@@ -1,0 +1,30 @@
+{
+  "_invariant": 8,
+  "_breaks": "two YC records share a website domain with different slugs and no alias",
+  "addCompanies": [
+    {
+      "slug": "yc-alpha",
+      "name": "Alpha",
+      "segment": ["payments"],
+      "partners": [],
+      "footnotes": [],
+      "unconfirmed": [],
+      "addedAt": "2026-12-08",
+      "sample": false,
+      "source": "yc-directory",
+      "website": "https://www.alpha.com/"
+    },
+    {
+      "slug": "yc-alpha-2",
+      "name": "Alpha Two",
+      "segment": ["payments"],
+      "partners": [],
+      "footnotes": [],
+      "unconfirmed": [],
+      "addedAt": "2026-12-08",
+      "sample": false,
+      "source": "yc-directory",
+      "website": "http://alpha.com/about"
+    }
+  ]
+}

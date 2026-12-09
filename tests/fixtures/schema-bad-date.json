@@ -1,0 +1,22 @@
+{
+  "_breaks": "publishedAt has no timezone offset, so the JSON fails Zod validation",
+  "story": {
+    "slug": "bad-date",
+    "headline": "h",
+    "dek": "d",
+    "summary": "s",
+    "claims": [],
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "x",
+    "sourceUrl": "https://x.example.com/a",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-08T10:00:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": true
+  }
+}

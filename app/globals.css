@@ -1,0 +1,270 @@
+@import 'tailwindcss';
+
+/* ── Lydite design tokens (source of truth; mirrored into the Tailwind theme below) ── */
+:root {
+  --paper: #ffffff; /* page background */
+  --ink: #14120e; /* primary text, headlines, logo mark */
+  --ink-2: #4a463f; /* body secondary */
+  --ink-3: #6f6a60; /* meta text — 5.4:1 on white, AA */
+  --rule: #e7e3d8; /* hairlines, table dividers */
+  --wash: #fffbea; /* newsletter bar, selected chip, pinned row */
+  --gold: #e3b21b; /* FILLS ONLY: primary button, active underline, logo streak, focus ring, S-tier */
+  --gold-ink: #8a6a00; /* gold as TEXT — 5.1:1 on white, AA */
+  --rust: #b5482e; /* Debated status, errors */
+  --tier-s: #e3b21b;
+  --tier-a: #f0cc5b;
+  --tier-b: #f6dd94;
+  --tier-c: #fbefc8;
+  --tier-d: #f3f1ea;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-wash: var(--wash);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-rust: var(--rust);
+  --color-tier-s: var(--tier-s);
+  --color-tier-a: var(--tier-a);
+  --color-tier-b: var(--tier-b);
+  --color-tier-c: var(--tier-c);
+  --color-tier-d: var(--tier-d);
+
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-chip: 6px;
+
+  /* type scale from §2 */
+  --text-page: 56px;
+  --text-page--line-height: 60px;
+  --text-top: 44px;
+  --text-top--line-height: 52px;
+  --text-list: 24px;
+  --text-list--line-height: 32px;
+  --text-post: 18px;
+  --text-post--line-height: 30px;
+  --text-ui: 16px;
+  --text-ui--line-height: 26px;
+  --text-meta: 14px;
+  --text-meta--line-height: 20px;
+  --text-table: 15px;
+  --text-table--line-height: 22px;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus ring: 2px gold with an ink offset. */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--ink);
+  border-radius: 2px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Newsletter bar is hidden for subscribers before first paint by an inline <head> script (no CLS). */
+html[data-nlbar='hidden'] .nlbar {
+  display: none;
+}
+
+/* Active nav / sub-tab: ink text, 2px gold underline offset 10px. */
+.nav-link {
+  position: relative;
+  color: var(--ink-2);
+}
+.nav-link:hover {
+  color: var(--ink);
+}
+.nav-link[aria-current='page'],
+.nav-link[data-active='true'] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.nav-link[aria-current='page']::after,
+.nav-link[data-active='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 2px;
+  background: var(--gold);
+}
+
+/* Segmented chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  border-radius: var(--radius-chip);
+  padding: 4px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+  border: 1px solid transparent;
+}
+.chip:hover {
+  color: var(--ink);
+}
+.chip[aria-pressed='true'],
+.chip[aria-selected='true'],
+.chip[aria-current='page'] {
+  background: var(--wash);
+  color: var(--ink);
+  border-color: var(--gold);
+  font-weight: 500;
+}
+.chip .count {
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+
+/* Hide scrollbars on the carousel but keep it scrollable */
+.no-scrollbar {
+  scrollbar-width: none;
+  /* Contain absolutely positioned children (sr-only labels) so they can't widen the page. */
+  position: relative;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Post body (MDX) */
+.prose-lydite {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--ink);
+  max-width: 68ch;
+}
+.prose-lydite > * + * {
+  margin-top: 1.1em;
+}
+.prose-lydite h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 38px;
+  margin-top: 1.8em;
+}
+.prose-lydite h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 30px;
+  margin-top: 1.5em;
+}
+.prose-lydite a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+.prose-lydite a:hover {
+  color: var(--gold-ink);
+}
+.prose-lydite blockquote {
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 32px;
+}
+.prose-lydite ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose-lydite ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose-lydite li + li {
+  margin-top: 0.4em;
+}
+.prose-lydite table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 22px;
+}
+.prose-lydite th {
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 12px 8px 0;
+}
+.prose-lydite td {
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 12px 8px 0;
+}
+.prose-lydite figure figcaption {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-3);
+  margin-top: 8px;
+}
+.prose-lydite hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.prose-lydite .footnotes {
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-2);
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  margin-top: 48px;
+}
+.prose-lydite sup a {
+  text-decoration: none;
+  color: var(--gold-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+}
+
+/* Pagefind result highlights */
+.pf-results mark {
+  background: var(--wash);
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* Grid items may shrink below their content width (scrollable chip rows, truncated text). */
+.grid > * {
+  min-width: 0;
+}

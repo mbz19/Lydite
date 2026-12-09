@@ -1,0 +1,197 @@
+[
+  {
+    "id": "halcyon-pay-series-c",
+    "date": "2026-12-08",
+    "type": "funding",
+    "companySlug": "halcyon-pay",
+    "status": "closed",
+    "round": "Series C",
+    "amount": 120000000,
+    "valuation": 1400000000,
+    "investors": [
+      {
+        "name": "Grayline Ventures",
+        "lead": true
+      },
+      {
+        "name": "Cobalt Peak Capital"
+      },
+      {
+        "name": "Saltmarsh Partners"
+      },
+      {
+        "name": "Ridgeway Fund"
+      },
+      {
+        "name": "Orrin Street Capital"
+      }
+    ],
+    "sourceUrl": "https://halcyonpay.example.com/newsroom/series-c",
+    "sourceLabel": "company",
+    "sample": true
+  },
+  {
+    "id": "northwind-acquires-tallow",
+    "date": "2026-12-07",
+    "type": "acquisition",
+    "companySlug": "northwind-credit",
+    "status": "pending-approval",
+    "round": "Acquisition of Tallow Data",
+    "amount": null,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://northwind-credit.example.com/news/tallow",
+    "sourceLabel": "company",
+    "sample": true,
+    "counterpartySlug": "tallow-data"
+  },
+  {
+    "id": "ferrule-series-a",
+    "date": "2026-12-05",
+    "type": "funding",
+    "companySlug": "ferrule-wealth",
+    "status": "closed",
+    "round": "Series A",
+    "amount": 28000000,
+    "valuation": null,
+    "investors": [
+      {
+        "name": "Lanternfish Capital",
+        "lead": true
+      },
+      {
+        "name": "Birchline Ventures"
+      }
+    ],
+    "sourceUrl": "https://ferrule.example.com/press/series-a",
+    "sourceLabel": "company",
+    "sample": true
+  },
+  {
+    "id": "marlin-coin-trust-charter",
+    "date": "2026-12-04",
+    "type": "charter-license",
+    "companySlug": "marlin-coin",
+    "status": "pending-approval",
+    "round": "State trust charter application",
+    "amount": null,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://plainfieldledger.example.com/2026/12/04/marlin-charter",
+    "sourceLabel": "press",
+    "sample": true
+  },
+  {
+    "id": "quillguard-seed",
+    "date": "2026-12-03",
+    "type": "funding",
+    "companySlug": "quillguard",
+    "status": "closed",
+    "round": "Seed",
+    "amount": 6500000,
+    "valuation": null,
+    "investors": [
+      {
+        "name": "Tidewater Angels",
+        "lead": true
+      },
+      {
+        "name": "Northgate Seed Fund"
+      },
+      {
+        "name": "Fenwick Lane Capital"
+      },
+      {
+        "name": "Arbor Ten"
+      }
+    ],
+    "sourceUrl": "https://quillguard.example.com/blog/seed",
+    "sourceLabel": "company",
+    "sample": true
+  },
+  {
+    "id": "bramblebank-juniper-card",
+    "date": "2026-12-02",
+    "type": "partnership",
+    "companySlug": "juniper-remit",
+    "status": "announced",
+    "round": "Card issuer move to Bramblebank",
+    "amount": null,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://juniperremit.example.com/news/card",
+    "sourceLabel": "company",
+    "sample": true,
+    "counterpartySlug": "bramblebank"
+  },
+  {
+    "id": "covey-mutual-series-b",
+    "date": "2026-11-30",
+    "type": "funding",
+    "companySlug": "covey-mutual",
+    "status": "closed",
+    "round": "Series B",
+    "amount": 45000000,
+    "valuation": 310000000,
+    "investors": [
+      {
+        "name": "Prairie Signal Capital",
+        "lead": true
+      },
+      {
+        "name": "Grayline Ventures"
+      },
+      {
+        "name": "Hollis Bay Partners"
+      }
+    ],
+    "sourceUrl": "https://coveymutual.example.com/news/series-b",
+    "sourceLabel": "company",
+    "sample": true
+  },
+  {
+    "id": "first-heron-driftwood-merger",
+    "date": "2026-11-26",
+    "type": "merger",
+    "companySlug": "first-heron-bank",
+    "status": "pending-approval",
+    "round": "All-stock merger",
+    "amount": 410000000,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://filings.example.com/first-heron/s-4",
+    "sourceLabel": "filing",
+    "sample": true,
+    "counterpartySlug": "driftwood-savings",
+    "amountDisplay": "$410M (stock)"
+  },
+  {
+    "id": "kestrel-advisor-ipo",
+    "date": "2026-11-20",
+    "type": "ipo",
+    "companySlug": "kestrel-advisor",
+    "status": "closed",
+    "round": "IPO",
+    "amount": 210000000,
+    "valuation": 1900000000,
+    "investors": [],
+    "sourceUrl": "https://kestrel.example.com/investors/prospectus",
+    "sourceLabel": "filing",
+    "sample": true
+  },
+  {
+    "id": "mosaic-lattice-network",
+    "date": "2026-11-18",
+    "type": "partnership",
+    "companySlug": "mosaic-systems",
+    "status": "announced",
+    "round": "Wallet network partner",
+    "amount": null,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://mosaic.example.com/press/lattice",
+    "sourceLabel": "company",
+    "sample": true,
+    "counterpartySlug": "lattice-rail"
+  }
+]

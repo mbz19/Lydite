@@ -1,0 +1,2459 @@
+[
+  {
+    "slug": "jpmorgan-chase-co-1",
+    "name": "JPMorgan Chase Bk NA",
+    "holdingCompany": "JPMorgan Chase & Co",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Columbus",
+      "state": "OH"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 4091315,
+      "display": "$4,091.3B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 1,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "bank-of-america-corp-2",
+    "name": "Bank of America NA",
+    "holdingCompany": "Bank of America Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Charlotte",
+      "state": "NC"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 2654645,
+      "display": "$2,654.6B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 2,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "citigroup-3",
+    "name": "Citibank NA",
+    "holdingCompany": "Citigroup",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Sioux Falls",
+      "state": "SD"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 1976180,
+      "display": "$1,976.2B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 3,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "wells-fargo-co-4",
+    "name": "Wells Fargo Bk NA",
+    "holdingCompany": "Wells Fargo & Co",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Sioux Falls",
+      "state": "SD"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 1907928,
+      "display": "$1,907.9B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 4,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "goldman-sachs-group-5",
+    "name": "Goldman Sachs Bk USA",
+    "holdingCompany": "Goldman Sachs Group",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "New York",
+      "state": "NY"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 758788,
+      "display": "$758.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 5,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "u-s-bancorp-6",
+    "name": "U S Bk NA",
+    "holdingCompany": "U S Bancorp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Cincinnati",
+      "state": "OH"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 705555,
+      "display": "$705.6B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 6,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "capital-one-financial-7",
+    "name": "Capital One NA",
+    "holdingCompany": "Capital One Financial",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "McLean",
+      "state": "VA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 662157,
+      "display": "$662.2B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 7,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "pnc-financial-services-group-8",
+    "name": "PNC Bk NA",
+    "holdingCompany": "PNC Financial Services Group",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Wilmington",
+      "state": "DE"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 609772,
+      "display": "$609.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 8,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "truist-financial-9",
+    "name": "Truist Bk",
+    "holdingCompany": "Truist Financial",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Charlotte",
+      "state": "NC"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 548346,
+      "display": "$548.3B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 9,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "bank-of-ny-mellon-corp-10",
+    "name": "Bank of NY Mellon",
+    "holdingCompany": "Bank of NY Mellon Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "New York",
+      "state": "NY"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "no",
+    "assets": {
+      "valueMillions": 425115,
+      "display": "$425.1B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 10,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "morgan-stanley-11",
+    "name": "Morgan Stanley Bk NA",
+    "holdingCompany": "Morgan Stanley",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Salt Lake City",
+      "state": "UT"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 419318,
+      "display": "$419.3B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 11,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "state-street-corp-12",
+    "name": "State Street B&TC",
+    "holdingCompany": "State Street Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Boston",
+      "state": "MA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "no",
+    "assets": {
+      "valueMillions": 412620,
+      "display": "$412.6B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 12,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "td-group-us-holdings-llc-13",
+    "name": "TD Bk NA",
+    "holdingCompany": "TD Group US Holdings LLC",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Wilmington",
+      "state": "DE"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 342804,
+      "display": "$342.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 13,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "fifth-third-bancorp-14",
+    "name": "Fifth Third Bk NA",
+    "holdingCompany": "Fifth Third Bancorp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Cincinnati",
+      "state": "OH"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 299177,
+      "display": "$299.2B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 14,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "huntington-bancshares-15",
+    "name": "Huntington NB",
+    "holdingCompany": "Huntington Bancshares",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Columbus",
+      "state": "OH"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 283074,
+      "display": "$283.1B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 15,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "bmo-financial-corp-16",
+    "name": "BMO Bk NA",
+    "holdingCompany": "BMO Financial Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Chicago",
+      "state": "IL"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 254973,
+      "display": "$255.0B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 16,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "morgan-stanley-17",
+    "name": "Morgan Stanley Priv Bk NA",
+    "holdingCompany": "Morgan Stanley",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Purchase",
+      "state": "NY"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 250425,
+      "display": "$250.4B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 17,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "first-citizens-bancshares-18",
+    "name": "First-Citizens B&TC",
+    "holdingCompany": "First Citizens Bancshares",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Raleigh",
+      "state": "NC"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 236317,
+      "display": "$236.3B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 18,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "citizens-financial-group-19",
+    "name": "Citizens Bk NA",
+    "holdingCompany": "Citizens Financial Group",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Providence",
+      "state": "RI"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 232517,
+      "display": "$232.5B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 19,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "m-t-bank-corp-20",
+    "name": "Manufacturers & Traders TC",
+    "holdingCompany": "M&T Bank Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Buffalo",
+      "state": "NY"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 218788,
+      "display": "$218.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 20,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "american-express-co-21",
+    "name": "American Express NB",
+    "holdingCompany": "American Express Co",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Sandy",
+      "state": "UT"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 213946,
+      "display": "$213.9B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 21,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "keycorp-22",
+    "name": "KeyBank NA",
+    "holdingCompany": "KeyCorp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Cleveland",
+      "state": "OH"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 188555,
+      "display": "$188.6B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 22,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "ally-financial-23",
+    "name": "Ally Bk",
+    "holdingCompany": "Ally Financial",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Sandy",
+      "state": "UT"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 188184,
+      "display": "$188.2B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 23,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "northern-trust-corp-24",
+    "name": "Northern TC",
+    "holdingCompany": "Northern Trust Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Chicago",
+      "state": "IL"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "no",
+    "assets": {
+      "valueMillions": 178566,
+      "display": "$178.6B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 24,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "hsbc-north-america-holdings-25",
+    "name": "HSBC Bk USA NA",
+    "holdingCompany": "HSBC North America Holdings",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Tysons",
+      "state": "VA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 173101,
+      "display": "$173.1B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 25,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "regions-financial-26",
+    "name": "Regions Bk",
+    "holdingCompany": "Regions Financial",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Birmingham",
+      "state": "AL"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 159787,
+      "display": "$159.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 26,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "pinnacle-financial-partners-27",
+    "name": "Pinnacle Bk",
+    "holdingCompany": "Pinnacle Financial Partners",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Nashville",
+      "state": "TN"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 128792,
+      "display": "$128.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 27,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "ubs-americas-holding-llc-28",
+    "name": "UBS Bk USA NA",
+    "holdingCompany": "UBS Americas Holding LLC",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Salt Lake City",
+      "state": "UT"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 124438,
+      "display": "$124.4B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 28,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "santander-holdings-usa-29",
+    "name": "Santander Bk NA",
+    "holdingCompany": "Santander Holdings USA",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Wilmington",
+      "state": "DE"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 103965,
+      "display": "$104.0B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 29,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "rbc-us-group-holdings-llc-30",
+    "name": "City NB",
+    "holdingCompany": "RBC US Group Holdings LLC",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 99103,
+      "display": "$99.1B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 30,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "western-alliance-bancorp-31",
+    "name": "Western Alliance Bk",
+    "holdingCompany": "Western Alliance Bancorp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Phoenix",
+      "state": "AZ"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 98569,
+      "display": "$98.6B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 31,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "zions-bancorporation-32",
+    "name": "Zions Bancorporation NA",
+    "holdingCompany": "Zions Bancorporation",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Salt Lake City",
+      "state": "UT"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 89041,
+      "display": "$89.0B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 32,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "flagstar-bank-na-33",
+    "name": "Flagstar Bk NA",
+    "holdingCompany": "Flagstar Bank NA",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Hicksville",
+      "state": "NY"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 87714,
+      "display": "$87.7B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 33,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "webster-financial-corp-34",
+    "name": "Webster Bk NA",
+    "holdingCompany": "Webster Financial Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Stamford",
+      "state": "CT"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 85895,
+      "display": "$85.9B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 34,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "east-west-bancorp-35",
+    "name": "East West Bk",
+    "holdingCompany": "East West Bancorp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Pasadena",
+      "state": "CA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 84319,
+      "display": "$84.3B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 35,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "first-horizon-corp-36",
+    "name": "First Horizon Bk",
+    "holdingCompany": "First Horizon Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Memphis",
+      "state": "TN"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 84116,
+      "display": "$84.1B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 36,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "old-national-bancorp-37",
+    "name": "Old NB",
+    "holdingCompany": "Old National Bancorp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Evansville",
+      "state": "IN"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 73857,
+      "display": "$73.9B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 37,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "umb-financial-corp-38",
+    "name": "UMB Bk NA",
+    "holdingCompany": "UMB Financial Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Kansas City",
+      "state": "MO"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 71899,
+      "display": "$71.9B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 38,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "southstate-bank-corp-39",
+    "name": "SouthState Bk NA",
+    "holdingCompany": "SouthState Bank Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Winter Haven",
+      "state": "FL"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 68794,
+      "display": "$68.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 39,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "cibc-bancorp-usa-40",
+    "name": "CIBC Bk USA",
+    "holdingCompany": "CIBC Bancorp USA",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Chicago",
+      "state": "IL"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 66504,
+      "display": "$66.5B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 40,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "valley-national-bancorp-41",
+    "name": "Valley NB",
+    "holdingCompany": "Valley National Bancorp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Passaic",
+      "state": "NJ"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 66228,
+      "display": "$66.2B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 41,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "columbia-banking-system-42",
+    "name": "Columbia Bk",
+    "holdingCompany": "Columbia Banking System",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Lake Oswego",
+      "state": "OR"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 65368,
+      "display": "$65.4B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 42,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "sofi-technologies-43",
+    "name": "SoFi Bk NA",
+    "holdingCompany": "SoFi Technologies",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Cottonwood Heights",
+      "state": "UT"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 56821,
+      "display": "$56.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 43,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "cullen-frost-bankers-44",
+    "name": "Frost Bk",
+    "holdingCompany": "Cullen/Frost Bankers",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "San Antonio",
+      "state": "TX"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 53950,
+      "display": "$54.0B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 44,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "bok-financial-corp-45",
+    "name": "BOKF NA",
+    "holdingCompany": "BOK Financial Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Tulsa",
+      "state": "OK"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 52985,
+      "display": "$53.0B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 45,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "associated-banc-corp-46",
+    "name": "Associated Bk NA",
+    "holdingCompany": "Associated Banc-Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Green Bay",
+      "state": "WI"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 51757,
+      "display": "$51.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 46,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "fnb-corp-47",
+    "name": "First NB of PA",
+    "holdingCompany": "FNB Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Greenville",
+      "state": "PA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 50802,
+      "display": "$50.8B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 47,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "everbank-financial-corp-48",
+    "name": "EverBank NA",
+    "holdingCompany": "EverBank Financial Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Jacksonville",
+      "state": "FL"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 46691,
+      "display": "$46.7B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 48,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "raymond-james-financial-49",
+    "name": "Raymond James Bk",
+    "holdingCompany": "Raymond James Financial",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Saint Petersburg",
+      "state": "FL"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "limited",
+    "assets": {
+      "valueMillions": 45603,
+      "display": "$45.6B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 49,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "prosperity-bancshares-50",
+    "name": "Prosperity Bk",
+    "holdingCompany": "Prosperity Bancshares",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "El Campo",
+      "state": "TX"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 43875,
+      "display": "$43.9B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 50,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "barclays-us-llc-51",
+    "name": "Barclays Bk DE",
+    "holdingCompany": "Barclays US LLC",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Wilmington",
+      "state": "DE"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 43454,
+      "display": "$43.5B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 51,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "bank-ozk-52",
+    "name": "Bank OZK",
+    "holdingCompany": "Bank OZK",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Little Rock",
+      "state": "AR"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 41703,
+      "display": "$41.7B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 52,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "db-usa-corp-53",
+    "name": "Deutsche Bk Trust Co Americas",
+    "holdingCompany": "DB USA Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "New York",
+      "state": "NY"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "no",
+    "assets": {
+      "valueMillions": 40535,
+      "display": "$40.5B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 53,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "atlantic-union-bankshares-54",
+    "name": "Atlantic Union Bk",
+    "holdingCompany": "Atlantic Union Bankshares",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Richmond",
+      "state": "VA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 38021,
+      "display": "$38.0B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 54,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "hancock-whitney-corp-55",
+    "name": "Hancock Whitney Bk",
+    "holdingCompany": "Hancock Whitney Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Gulfport",
+      "state": "MS"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 36329,
+      "display": "$36.3B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 55,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "commerce-bancshares-56",
+    "name": "Commerce Bk",
+    "holdingCompany": "Commerce Bancshares",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Kansas City",
+      "state": "MO"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 35017,
+      "display": "$35.0B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 56,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "banc-of-california-57",
+    "name": "Banc of California",
+    "holdingCompany": "Banc of California",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 34899,
+      "display": "$34.9B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 57,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "bankunited-58",
+    "name": "BankUnited NA",
+    "holdingCompany": "BankUnited",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Miami Lakes",
+      "state": "FL"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 34865,
+      "display": "$34.9B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 58,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "lauritzen-corp-59",
+    "name": "First NB of Omaha",
+    "holdingCompany": "Lauritzen Corp",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Omaha",
+      "state": "NE"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 34201,
+      "display": "$34.2B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 59,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "united-bankshares-60",
+    "name": "United Bk",
+    "holdingCompany": "United Bankshares",
+    "charter": "commercial bank",
+    "hq": {
+      "city": "Fairfax",
+      "state": "VA"
+    },
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": {
+      "valueMillions": 33639,
+      "display": "$33.6B",
+      "asOf": "2026-06-30",
+      "footnote": 1
+    },
+    "fedRank": 60,
+    "footnotes": [
+      {
+        "n": 1,
+        "title": "Federal Reserve, Large Commercial Banks (data as of June 30, 2026; posted Oct 2, 2026)",
+        "url": "https://www.federalreserve.gov/releases/lbr/current/",
+        "accessed": "2026-12-08"
+      }
+    ],
+    "lastChecked": "2026-12-08",
+    "unconfirmed": [
+      "consumerFacing is Lydite's classification; verify"
+    ],
+    "source": "fed-lbr",
+    "sample": false
+  },
+  {
+    "slug": "charles-schwab-bank",
+    "name": "Charles Schwab Bank",
+    "holdingCompany": null,
+    "charter": "savings bank",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "synchrony-bank",
+    "name": "Synchrony Bank",
+    "holdingCompany": null,
+    "charter": "savings association",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "usaa-federal-savings-bank",
+    "name": "USAA Federal Savings Bank",
+    "holdingCompany": null,
+    "charter": "savings association",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "navy-federal-credit-union",
+    "name": "Navy Federal Credit Union",
+    "holdingCompany": null,
+    "charter": "credit union",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "state-employees-credit-union",
+    "name": "State Employees' Credit Union",
+    "holdingCompany": null,
+    "charter": "credit union",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "penfed-credit-union",
+    "name": "PenFed Credit Union",
+    "holdingCompany": null,
+    "charter": "credit union",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "becu",
+    "name": "BECU",
+    "holdingCompany": null,
+    "charter": "credit union",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "schoolsfirst-federal-credit-union",
+    "name": "SchoolsFirst Federal Credit Union",
+    "holdingCompany": null,
+    "charter": "credit union",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "alliant-credit-union",
+    "name": "Alliant Credit Union",
+    "holdingCompany": null,
+    "charter": "credit union",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "varo-bank",
+    "name": "Varo Bank",
+    "holdingCompany": null,
+    "charter": "digital national bank",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "lendingclub-bank",
+    "name": "LendingClub Bank",
+    "holdingCompany": null,
+    "charter": "digital national bank",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "axos-bank",
+    "name": "Axos Bank",
+    "holdingCompany": null,
+    "charter": "digital savings bank",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "sallie-mae-bank",
+    "name": "Sallie Mae Bank",
+    "holdingCompany": null,
+    "charter": "industrial bank",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "square-financial-services-block",
+    "name": "Square Financial Services (Block)",
+    "holdingCompany": null,
+    "charter": "industrial bank",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "comenity-capital-bank-bread-financial",
+    "name": "Comenity Capital Bank (Bread Financial)",
+    "holdingCompany": null,
+    "charter": "industrial bank",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "credit-one-bank",
+    "name": "Credit One Bank",
+    "holdingCompany": null,
+    "charter": "national bank",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  },
+  {
+    "slug": "marcus-by-goldman-sachs",
+    "name": "Marcus by Goldman Sachs",
+    "holdingCompany": null,
+    "charter": "consumer brand of Goldman Sachs Bank USA",
+    "hq": null,
+    "segment": [
+      "incumbents"
+    ],
+    "consumerFacing": "yes",
+    "assets": null,
+    "fedRank": null,
+    "footnotes": [],
+    "lastChecked": null,
+    "unconfirmed": [
+      "assets",
+      "HQ"
+    ],
+    "source": "manual",
+    "sample": false
+  }
+]

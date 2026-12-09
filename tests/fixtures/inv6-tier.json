@@ -1,0 +1,5 @@
+{
+  "_invariant": 6,
+  "_breaks": "an 85-point unregulated tool marked S, and a total that doesn't match its points",
+  "patch": { "tools": [{ "slug": "base-tool", "tier": "S", "total": 90 }] }
+}

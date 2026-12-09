@@ -1,0 +1,42 @@
+/**
+ * Site-wide configuration. Everything a non-developer may need to flip lives here.
+ * `pnpm prelaunch` checks several of these values before launch.
+ */
+export const siteConfig = {
+  name: 'Lydite',
+  tagline: 'Personal finance and fintech news for Americans, with a close eye on AI in money.',
+  description:
+    'Lydite covers personal finance and fintech news for Americans, with a close eye on how AI is changing both: the companies building it, the regulators policing it, the research behind it, and what it means for your money.',
+  // TODO: set the production domain before launch.
+  url: 'https://lydite.com',
+  author: 'Merik',
+  locale: 'en_US',
+  // TODO: confirm the feedback address before launch.
+  feedbackEmail: 'feedback@lydite.com',
+
+  buttondown: {
+    // TODO: replace "lydite" with the real Buttondown username before launch (pnpm prelaunch fails until then).
+    username: 'lydite',
+    // The Buttondown API needs the paid tier. Part B (newsletter workflow) reads this.
+    apiEnabled: false,
+  },
+
+  /** On X stays off until the budget allows API access. */
+  x: { enabled: false },
+
+  /** While true, every non-sample story must carry `reviewedBy` (build fails otherwise). */
+  humanReview: true,
+
+  /** Production hides SAMPLE records only when this is false. Flip before launch. */
+  showSamples: true,
+
+  /** Stories and company profiles whose companies intersect `companySlugs` show `text`. */
+  disclosures: [
+    {
+      companySlugs: ['capital-one-financial-7', 'discover-global-network', 'brex-capital-one'],
+      text: '[[Merik has worked at Capital One. — final wording TBD]]',
+    },
+  ],
+} as const;
+
+export type SiteConfig = typeof siteConfig;

@@ -1,0 +1,15 @@
+{
+  "_invariant": 3,
+  "_breaks": "a watchlist company carries a funding figure",
+  "patch": {
+    "companies": [
+      {
+        "slug": "real-co",
+        "fundingTotal": { "value": 5000000, "footnote": 1 },
+        "footnotes": [
+          { "n": 1, "title": "Somewhere", "url": "https://realco.com/news", "accessed": "2026-12-08" }
+        ]
+      }
+    ]
+  }
+}

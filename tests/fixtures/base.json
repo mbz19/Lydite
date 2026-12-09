@@ -1,0 +1,100 @@
+{
+  "_note": "Minimal valid dataset. Each inv*.json fixture overrides one collection to break exactly one §12 invariant.",
+  "stories": [
+    {
+      "slug": "base-story",
+      "headline": "Sample headline",
+      "dek": "Sample dek",
+      "summary": "Sample summary.",
+      "claims": [{ "text": "A claim", "label": "company-reported" }],
+      "section": "money",
+      "sourceLabel": "company",
+      "sourceName": "Sample Co newsroom",
+      "sourceUrl": "https://sampleco.example.com/a",
+      "sourceTier": 1,
+      "publishedAt": "2026-12-08T10:00:00-05:00",
+      "topics": ["lending"],
+      "segments": ["lending"],
+      "companies": ["sample-co"],
+      "methods": ["base-method"],
+      "dealId": "base-deal",
+      "aiInvolved": false,
+      "consumerImpact": 5,
+      "reviewedBy": "Merik",
+      "sample": true
+    }
+  ],
+  "deals": [
+    {
+      "id": "base-deal",
+      "date": "2026-12-08",
+      "type": "funding",
+      "companySlug": "sample-co",
+      "status": "closed",
+      "round": "Seed",
+      "amount": 1000000,
+      "valuation": null,
+      "investors": [],
+      "sourceUrl": "https://sampleco.example.com/seed",
+      "sourceLabel": "company",
+      "sample": true
+    }
+  ],
+  "companies": [
+    {
+      "slug": "sample-co",
+      "name": "Sample Co",
+      "segment": ["lending"],
+      "partners": [],
+      "fundingTotal": { "value": 1000000, "footnote": 1 },
+      "footnotes": [
+        {
+          "n": 1,
+          "title": "Seed release",
+          "url": "https://sampleco.example.com/seed",
+          "accessed": "2026-12-08"
+        }
+      ],
+      "unconfirmed": [],
+      "addedAt": "2026-12-08",
+      "sample": true
+    },
+    {
+      "slug": "real-co",
+      "name": "Real Co",
+      "segment": ["payments"],
+      "partners": [],
+      "footnotes": [],
+      "unconfirmed": [],
+      "addedAt": "2026-12-08",
+      "sample": false,
+      "source": "watchlist",
+      "website": "https://realco.com"
+    }
+  ],
+  "methods": [
+    {
+      "slug": "base-method",
+      "name": "Method",
+      "stage": "score",
+      "status": "standard",
+      "definition": "d",
+      "body": "b",
+      "regulators": []
+    }
+  ],
+  "tools": [
+    {
+      "slug": "base-tool",
+      "name": "Tool",
+      "does": "x",
+      "segment": "wealth",
+      "points": { "reach": 40, "independent": 25, "transparency": 20 },
+      "total": 85,
+      "tier": "A",
+      "regulatedProvider": false,
+      "lastChecked": "2026-12-08",
+      "sample": true
+    }
+  ]
+}

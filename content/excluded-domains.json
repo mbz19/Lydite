@@ -1,0 +1,30 @@
+{
+  "note": "Seeded from BUILD_PROMPT.md §9a. Part B moves this list into pipeline/sources.yaml `excluded`. Deals may never cite these domains (invariant 9).",
+  "domains": [
+    { "domain": "wsj.com", "name": "Wall Street Journal", "reason": "paid subscription" },
+    { "domain": "bloomberg.com", "name": "Bloomberg", "reason": "paid subscription" },
+    { "domain": "ft.com", "name": "Financial Times", "reason": "paid subscription" },
+    { "domain": "reuters.com", "name": "Reuters", "reason": "metered paywall since 2024" },
+    { "domain": "cnn.com", "name": "CNN Business", "reason": "metered paywall" },
+    { "domain": "marketwatch.com", "name": "MarketWatch", "reason": "paid subscription" },
+    { "domain": "barrons.com", "name": "Barron's", "reason": "paid subscription" },
+    { "domain": "theinformation.com", "name": "The Information", "reason": "paid subscription" },
+    { "domain": "fortune.com", "name": "Fortune", "reason": "paid subscription" },
+    { "domain": "businessinsider.com", "name": "Business Insider", "reason": "paid subscription" },
+    { "domain": "nytimes.com", "name": "NYT / DealBook", "reason": "paid subscription" },
+    { "domain": "americanbanker.com", "name": "American Banker", "reason": "paid subscription" },
+    {
+      "domain": "financial-planning.com",
+      "name": "Financial Planning (Arizent)",
+      "reason": "paid subscription"
+    },
+    { "domain": "kiplinger.com", "name": "Kiplinger", "reason": "paid subscription" },
+    { "domain": "wired.com", "name": "Wired", "reason": "paid subscription" },
+    { "domain": "technologyreview.com", "name": "MIT Technology Review", "reason": "paid subscription" },
+    { "domain": "cnbc.com/select", "name": "CNBC Select", "reason": "affiliate reviews (trust)" },
+    { "domain": "forbes.com/advisor", "name": "Forbes Advisor", "reason": "affiliate reviews (trust)" },
+    { "domain": "nerdwallet.com", "name": "NerdWallet reviews", "reason": "affiliate reviews (trust)" },
+    { "domain": "bankrate.com", "name": "Bankrate reviews", "reason": "affiliate reviews (trust)" }
+  ],
+  "discoveryDomains": ["sbtaylor.substack.com", "fintechbusinessweekly.substack.com"]
+}

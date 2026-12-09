@@ -1,0 +1,7 @@
+{
+  "_invariant": 10,
+  "_breaks": "an AI & Tech story without aiTopic or whyItMatters",
+  "patch": {
+    "stories": [{ "slug": "base-story", "section": "ai-tech", "dealId": null }]
+  }
+}

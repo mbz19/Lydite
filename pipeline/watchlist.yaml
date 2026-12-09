@@ -1,0 +1,1012 @@
+# Major-player watchlist. Tier 1 primary sources. Verify every newsroom/feed URL with verify_sources.py, and every ticker/CIK against SEC EDGAR, before enabling.
+- name: "Visa"
+  slug: visa
+  group: "Card networks"
+  segment: ["networks"]
+  ticker: "V"
+  sec_cik: "TODO"
+  products: ["Visa Direct", "Visa Intelligent Commerce", "Click to Pay"]
+  watch_for: ["acquisitions", "agentic payments", "tokenization", "stablecoin settlement", "platform partnerships"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Mastercard"
+  slug: mastercard
+  group: "Card networks"
+  segment: ["networks"]
+  ticker: "MA"
+  sec_cik: "TODO"
+  products: ["Mastercard Agent Pay", "Finicity", "Click to Pay"]
+  watch_for: ["acquisitions", "agentic payments", "open banking", "stablecoin rails"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "American Express"
+  slug: american-express
+  group: "Card networks"
+  segment: ["networks"]
+  ticker: "AXP"
+  sec_cik: "TODO"
+  products: ["Amex cards", "Amex GBT"]
+  watch_for: ["co-brand deals", "AI servicing", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Discover Global Network"
+  slug: discover-global-network
+  group: "Card networks"
+  segment: ["networks"]
+  ticker: null
+  sec_cik: null
+  products: ["Discover network", "PULSE"]
+  watch_for: ["network migration"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+  note: "Part of Capital One; track via Capital One newsroom"
+- name: "FedNow (Federal Reserve)"
+  slug: fednow-federal-reserve
+  group: "Payment rails"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["FedNow Service"]
+  watch_for: ["participant growth", "fraud tools", "limits"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "The Clearing House (RTP)"
+  slug: the-clearing-house-rtp
+  group: "Payment rails"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["RTP network"]
+  watch_for: ["volume milestones", "request-for-pay"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Nacha (ACH)"
+  slug: nacha-ach
+  group: "Payment rails"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["ACH Network", "Same Day ACH"]
+  watch_for: ["rule changes", "fraud rules"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Early Warning Services (Zelle, Paze)"
+  slug: early-warning-services-zelle-paze
+  group: "Payment rails"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["Zelle", "Paze"]
+  watch_for: ["scam reimbursement", "wallet launches", "regulatory actions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Apple"
+  slug: apple
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "AAPL"
+  sec_cik: "TODO"
+  products: ["Apple Pay", "Apple Card", "Apple Wallet", "Tap to Pay on iPhone", "Apple Pay Later (ended)"]
+  watch_for: ["issuer transition", "wallet access rules", "new payment features"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Google (Alphabet)"
+  slug: google-alphabet
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "GOOGL"
+  sec_cik: "TODO"
+  products: ["Google Wallet", "Google Pay", "Agent Payments Protocol (AP2)", "Gemini"]
+  watch_for: ["agentic payments", "wallet features", "finance AI"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Amazon"
+  slug: amazon
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "AMZN"
+  sec_cik: "TODO"
+  products: ["Amazon Pay", "Amazon lending", "Alexa+ shopping"]
+  watch_for: ["agentic shopping", "payment partnerships", "BNPL partners"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Meta"
+  slug: meta
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "META"
+  sec_cik: "TODO"
+  products: ["Meta Pay", "WhatsApp Pay"]
+  watch_for: ["payments in messaging", "creator payouts"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "X (X Money)"
+  slug: x-x-money
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: null
+  sec_cik: null
+  products: ["X Money", "X Visa debit card"]
+  watch_for: ["state licenses", "feature launches", "partners"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Microsoft"
+  slug: microsoft
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "MSFT"
+  sec_cik: "TODO"
+  products: ["Copilot", "Azure OpenAI for banks"]
+  watch_for: ["bank AI partnerships", "agentic commerce"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Samsung"
+  slug: samsung
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "005930.KS"
+  sec_cik: "TODO"
+  products: ["Samsung Wallet"]
+  watch_for: ["US wallet features"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Shopify"
+  slug: shopify
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "SHOP"
+  sec_cik: "TODO"
+  products: ["Shop Pay", "Shop Pay Installments", "Shopify Balance"]
+  watch_for: ["agentic checkout", "payments partnerships"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Walmart (OnePay)"
+  slug: walmart-onepay
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "WMT"
+  sec_cik: "TODO"
+  products: ["OnePay app", "OnePay card"]
+  watch_for: ["credit card launch", "banking features", "partners"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Uber"
+  slug: uber
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "UBER"
+  sec_cik: "TODO"
+  products: ["Uber Wallet", "Uber card"]
+  watch_for: ["driver payouts", "payments features"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "PayPal"
+  slug: paypal
+  group: "Big Tech & platforms"
+  segment: ["big-tech"]
+  ticker: "PYPL"
+  sec_cik: "TODO"
+  products: ["PayPal", "Venmo", "Braintree", "PYUSD", "PayPal checkout agents"]
+  watch_for: ["acquisitions", "stablecoin", "agentic checkout"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "OpenAI"
+  slug: openai
+  group: "AI labs in commerce"
+  segment: ["big-tech"]
+  ticker: null
+  sec_cik: null
+  products: ["ChatGPT checkout", "Agentic Commerce Protocol"]
+  watch_for: ["merchant/payment partnerships", "finance features"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Anthropic"
+  slug: anthropic
+  group: "AI labs in commerce"
+  segment: ["big-tech"]
+  ticker: null
+  sec_cik: null
+  products: ["Claude for Financial Services"]
+  watch_for: ["bank partnerships", "finance agents"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Perplexity"
+  slug: perplexity
+  group: "AI labs in commerce"
+  segment: ["big-tech"]
+  ticker: null
+  sec_cik: null
+  products: ["Perplexity shopping", "Comet"]
+  watch_for: ["payment partnerships", "agentic checkout"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Stripe"
+  slug: stripe
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["Stripe Payments", "Bridge (stablecoins)", "Link"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Adyen"
+  slug: adyen
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "ADYEN.AS"
+  sec_cik: "TODO"
+  products: ["Adyen platform"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Block"
+  slug: block
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "XYZ"
+  sec_cik: "TODO"
+  products: ["Square", "Cash App", "Afterpay", "Square Financial Services"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Fiserv"
+  slug: fiserv
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "FI"
+  sec_cik: "TODO"
+  products: ["Clover", "Carat"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "FIS"
+  slug: fis
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "FIS"
+  sec_cik: "TODO"
+  products: ["Worldpay legacy issuer/banking"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Global Payments"
+  slug: global-payments
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "GPN"
+  sec_cik: "TODO"
+  products: ["Worldpay deal", "Heartland", "TSYS"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Worldpay"
+  slug: worldpay
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["merchant acquiring"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "JPMorgan Payments"
+  slug: jpmorgan-payments
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["Chase Payment Solutions"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Elavon (U.S. Bank)"
+  slug: elavon-u-s-bank
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["merchant acquiring"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Checkout.com"
+  slug: checkout-com
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["acquiring"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Toast"
+  slug: toast
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "TOST"
+  sec_cik: "TODO"
+  products: ["restaurant payments"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Shift4"
+  slug: shift4
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "FOUR"
+  sec_cik: "TODO"
+  products: ["acquiring"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Nuvei"
+  slug: nuvei
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["acquiring"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Marqeta"
+  slug: marqeta
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "MQ"
+  sec_cik: "TODO"
+  products: ["card issuing"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Lithic"
+  slug: lithic
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["card issuing"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Highnote"
+  slug: highnote
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["card issuing"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Galileo (SoFi)"
+  slug: galileo-sofi
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: ["issuer processing"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Payoneer"
+  slug: payoneer
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "PAYO"
+  sec_cik: "TODO"
+  products: ["cross-border payouts"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Corpay"
+  slug: corpay
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "CPAY"
+  sec_cik: "TODO"
+  products: ["B2B payments"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Bill"
+  slug: bill
+  group: "Processors & acquirers"
+  segment: ["payments"]
+  ticker: "BILL"
+  sec_cik: "TODO"
+  products: ["AP/AR automation"]
+  watch_for: ["acquisitions", "AI fraud tools", "agentic payments", "pricing"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Affirm"
+  slug: affirm
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "AFRM"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Klarna"
+  slug: klarna
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "KLAR"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Afterpay (Block)"
+  slug: afterpay-block
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Sezzle"
+  slug: sezzle
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "SEZL"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Zip"
+  slug: zip
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "ZIP.AX"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Upstart"
+  slug: upstart
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "UPST"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Pagaya"
+  slug: pagaya
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "PGY"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "LendingClub"
+  slug: lendingclub
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "LC"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Synchrony"
+  slug: synchrony
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "SYF"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Bread Financial"
+  slug: bread-financial
+  group: "BNPL & consumer credit"
+  segment: ["lending"]
+  ticker: "BFH"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI underwriting", "partnerships", "regulation", "funding/ABS"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Wise"
+  slug: wise
+  group: "P2P, remittance & wallets"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["fees", "AI features", "stablecoin remittance", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Remitly"
+  slug: remitly
+  group: "P2P, remittance & wallets"
+  segment: ["payments"]
+  ticker: "RELY"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["fees", "AI features", "stablecoin remittance", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Western Union"
+  slug: western-union
+  group: "P2P, remittance & wallets"
+  segment: ["payments"]
+  ticker: "WU"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["fees", "AI features", "stablecoin remittance", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "MoneyGram"
+  slug: moneygram
+  group: "P2P, remittance & wallets"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["fees", "AI features", "stablecoin remittance", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Venmo (PayPal)"
+  slug: venmo-paypal
+  group: "P2P, remittance & wallets"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["fees", "AI features", "stablecoin remittance", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Cash App (Block)"
+  slug: cash-app-block
+  group: "P2P, remittance & wallets"
+  segment: ["payments"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["fees", "AI features", "stablecoin remittance", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Circle"
+  slug: circle
+  group: "Stablecoins & crypto rails"
+  segment: ["crypto"]
+  ticker: "CRCL"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["stablecoin launches", "bank charters", "payment partnerships", "GENIUS Act rules"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Paxos"
+  slug: paxos
+  group: "Stablecoins & crypto rails"
+  segment: ["crypto"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["stablecoin launches", "bank charters", "payment partnerships", "GENIUS Act rules"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Coinbase"
+  slug: coinbase
+  group: "Stablecoins & crypto rails"
+  segment: ["crypto"]
+  ticker: "COIN"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["stablecoin launches", "bank charters", "payment partnerships", "GENIUS Act rules"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Bridge (Stripe)"
+  slug: bridge-stripe
+  group: "Stablecoins & crypto rails"
+  segment: ["crypto"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["stablecoin launches", "bank charters", "payment partnerships", "GENIUS Act rules"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "BVNK (Mastercard)"
+  slug: bvnk-mastercard
+  group: "Stablecoins & crypto rails"
+  segment: ["crypto"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["stablecoin launches", "bank charters", "payment partnerships", "GENIUS Act rules"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Anchorage Digital"
+  slug: anchorage-digital
+  group: "Stablecoins & crypto rails"
+  segment: ["crypto"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["stablecoin launches", "bank charters", "payment partnerships", "GENIUS Act rules"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Robinhood Crypto"
+  slug: robinhood-crypto
+  group: "Stablecoins & crypto rails"
+  segment: ["crypto"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["stablecoin launches", "bank charters", "payment partnerships", "GENIUS Act rules"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Chime"
+  slug: chime
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: "CHYM"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "SoFi"
+  slug: sofi
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: "SOFI"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Robinhood"
+  slug: robinhood
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: "HOOD"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Dave"
+  slug: dave
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: "DAVE"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "MoneyLion"
+  slug: moneylion
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Varo"
+  slug: varo
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Current"
+  slug: current
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Mercury"
+  slug: mercury
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Ramp"
+  slug: ramp
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Brex (Capital One)"
+  slug: brex-capital-one
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Rocket Money (Rocket)"
+  slug: rocket-money-rocket
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Credit Karma (Intuit)"
+  slug: credit-karma-intuit
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "NerdWallet"
+  slug: nerdwallet
+  group: "Consumer fintechs & neobanks"
+  segment: ["banking"]
+  ticker: "NRDS"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["funding", "IPO", "charters", "AI money assistants", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Plaid"
+  slug: plaid
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "MX"
+  slug: mx
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Finicity (Mastercard)"
+  slug: finicity-mastercard
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Akoya"
+  slug: akoya
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Experian"
+  slug: experian
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: "EXPN.L"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Equifax"
+  slug: equifax
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: "EFX"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "TransUnion"
+  slug: transunion
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: "TRU"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "FICO"
+  slug: fico
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: "FICO"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "VantageScore"
+  slug: vantagescore
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Socure"
+  slug: socure
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Alloy"
+  slug: alloy
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Persona"
+  slug: persona
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Sardine"
+  slug: sardine
+  group: "Data, credit & identity"
+  segment: ["data-infra"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["AI credit scoring", "open banking (1033) access", "fraud/identity", "acquisitions"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Charles Schwab"
+  slug: charles-schwab
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: "SCHW"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Fidelity"
+  slug: fidelity
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Vanguard"
+  slug: vanguard
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Morgan Stanley (E*Trade)"
+  slug: morgan-stanley-e-trade
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: "MS"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Betterment"
+  slug: betterment
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Wealthfront"
+  slug: wealthfront
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Public"
+  slug: public
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Acorns"
+  slug: acorns
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Stash"
+  slug: stash
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: null
+  sec_cik: null
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify
+- name: "Interactive Brokers"
+  slug: interactive-brokers
+  group: "Wealth & brokerage"
+  segment: ["wealth"]
+  ticker: "IBKR"
+  sec_cik: "TODO"
+  products: []
+  watch_for: ["robo/AI advice", "platform M&A", "pricing", "regulation"]
+  newsroom: TODO-verify
+  feed: TODO-verify

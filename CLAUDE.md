@@ -1,0 +1,130 @@
+# Lydite — notes for Claude Code
+
+Lydite is a static news site + newsletter about US personal finance and fintech, with a focus on AI in
+consumer money. Full spec: `BUILD_PROMPT.md` (Part A = base layer, built; Part B = admin/CMS, newsletter
+sending, pipeline scaffold — separate session). `RSS_PIPELINE.md` replaces the ingestion parts of §9 and is
+built in its own session (Python only under `pipeline/`; no UI or `app/` changes). `AI_TECH_ADDON.md` amended
+both spec files in place (2026-12-09); the edits are already in them.
+
+AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8, and every story needs `whyItMatters`; AI news with a finance angle belongs in fintech/money.
+
+## Hard rules
+
+- **Never copy reference-site branding.** `design-refs/` (Lorm's _Atlas_) is for layout, density, grid,
+  type hierarchy and table patterns only. Never use its name, logo, wordmark, colors, illustrations or text.
+- **Seed data is fictional and labeled.** Every seed record is `sample: true`, uses invented names and
+  `example.com` URLs, and renders a SAMPLE chip. Never invent news, numbers or quotes attributed to real
+  companies, regulators or people. Sample stories/deals reference only sample companies.
+- **"Not public" vs. "Not yet sourced".** "Not public" only when the field is listed in the company's
+  `undisclosed` (someone checked on `lastChecked`). Otherwise an empty field is "Not yet sourced" (italic).
+  Never add figures to real-company records (`companies.watchlist.json`, `companies.yc.json`, `banks.json`);
+  figures arrive only via `companies.manual.json` with footnotes. Funding is never summed from deals.
+- **Static export only.** `output: 'export'`, Cloudflare Pages free tier. No server actions, middleware,
+  route handlers that need a server, Vercel APIs, or the Next image optimizer (`images.unoptimized`).
+- **Dates come from data, never the wall clock.** "Today" = the ET calendar day of the latest
+  `publishedAt` (see `lib/dates.ts`). Never call `new Date()` during render. Only exception: footer year
+  (`lib/buildInfo.ts`).
+- **Copy in BUILD_PROMPT.md §8 is the source of truth** (mirrored verbatim in `content/copy.ts`, checked
+  by a test). Ask before changing it. `[[…]]` placeholders render as-is and are flagged by `pnpm prelaunch`.
+- **Ask before** adding a client dependency over 50 kB gzipped, adding any paid service, or changing §8 copy.
+
+## Design tokens (`app/globals.css`, mirrored in the Tailwind `@theme`)
+
+| Token        | Value                                                               | Use                                                                               |
+| ------------ | ------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `--paper`    | `#FFFFFF`                                                           | background                                                                        |
+| `--ink`      | `#14120E`                                                           | text, headlines, logo mark                                                        |
+| `--ink-2`    | `#4A463F`                                                           | secondary body                                                                    |
+| `--ink-3`    | `#6F6A60`                                                           | meta (AA 5.4:1)                                                                   |
+| `--rule`     | `#E7E3D8`                                                           | hairlines                                                                         |
+| `--wash`     | `#FFFBEA`                                                           | newsletter bar, selected chip, pinned row                                         |
+| `--gold`     | `#E3B21B`                                                           | **fills only**: primary button, active underline, logo streak, focus ring, S tier |
+| `--gold-ink` | `#8A6A00`                                                           | gold as **text** (AA 5.1:1). Never put `--gold` text on white                     |
+| `--rust`     | `#B5482E`                                                           | Debated, errors                                                                   |
+| Tiers        | S `#E3B21B` · A `#F0CC5B` · B `#F6DD94` · C `#FBEFC8` · D `#F3F1EA` | all with ink text                                                                 |
+
+Fonts: Newsreader (display, 400/500/600), IBM Plex Sans (UI/body), IBM Plex Mono (numbers, `tnum`).
+Radius max 4px (chips 6px). No gradients, no shadows beyond 1px rules. Max width 1200px + 24px gutters.
+Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
+
+## Build invariants (build fails; enforced in `lib/invariants.ts`, run from `lib/data.ts`)
+
+1. `example.com` URL ⇔ `sample: true`.
+2. Every company figure (`fundingTotal`, `lastRound`, `assets`, each `partners` item) references an
+   existing footnote.
+3. `watchlist`/`yc-directory` records carry no `fundingTotal`/`lastRound`/`assets`/`partners` unless they
+   came from `companies.manual.json` with footnotes.
+4. Sample stories/deals reference only sample companies.
+5. `siteConfig.humanReview` ⇒ every non-sample story has `reviewedBy`.
+6. Tool `total` = sum of `points`; `tier` = `lib/tier.ts` output.
+7. Referential integrity: companies, companySlug, counterpartySlug, dealId, methods, topic ids resolve.
+8. No unaliased website-domain collisions between company records (`content/data/aliases.json`).
+9. No deal `sourceUrl` on an excluded domain (`content/excluded-domains.json`), and no `x-post` deal source.
+10. `section: 'ai-tech'` ⇒ `aiTopic` set and `whyItMatters` non-empty, ≤ 160 chars; `aiTopic` only on ai-tech stories.
+
+## Layout of the repo
+
+- `site.config.ts` — config (Buttondown username, `x.enabled`, `humanReview`, `showSamples`, disclosures).
+- `lib/` — all data reads (`data.ts`) and derived rules (`schema`, `merge`, `rank`, `tier`, `dates`,
+  `labels`, `fieldStatus`). Pages never compute rules themselves.
+- `content/data/*.json`, `content/posts/*.{mdx,md,html}`, `content/topics.ts`.
+- `pipeline/` — Python scripts (`refresh_yc.py`, `seed_banks.py`) and `watchlist.yaml`. Keep; don't rewrite.
+
+## Commands
+
+- `pnpm dev` — dev server (search shows "Search works in the built site.").
+- `pnpm build` — `next build && pagefind --site out` (the one command Cloudflare runs).
+- `pnpm start` — serve `out/` with clean URLs at :4173.
+- `pnpm test` — Vitest. `pnpm lint`, `pnpm typecheck`, `pnpm prelaunch`.
+- `node scripts/shots.mjs <dir> <width> <path…>` — screenshots of the served build (puppeteer-core + local Chrome).
+
+## Decisions worth knowing (not obvious from the spec)
+
+- **Ranking** (`lib/rank.ts`): an explicit `rank` on a story _replaces_ the computed score (editor override).
+  Top 5 of the day enforces quotas (≥2 Your Money, ≥1 Fintech) by swapping in the best missing story for
+  the lowest-ranked story whose removal doesn't break another quota. Then the AI & Tech cap (`AI_TECH_TOP_CAP = 1`)
+  swaps extra ai-tech stories for the best non-ai-tech ones; the Rest of Today carousel keeps ≤3 (newest).
+- **Company merge** (`lib/merge.ts`): records join on slug/alias (`content/data/aliases.json`) or a
+  cross-source website-domain match; a same-source domain collision is a build error. Watchlist rows have no
+  websites, so Stripe/Coinbase merge through aliases. Canonical slug = alias target; old slugs still resolve.
+- **New Companies panel** excludes every bulk-import record (watchlist, YC, banks — `bulkImport: true`)
+  and the pinned Lydite row, not only YC/Fed/FDIC.
+- **Drafts**: shown in `pnpm dev`; hidden in production unless `SHOW_DRAFTS=1` (preview builds, e.g. for
+  Lighthouse on a post). With zero published posts, `/posts/[slug]` emits a placeholder `_none` param so the
+  static export still builds.
+- **Directory index**: `app/data/directory.json/route.ts` (force-static) writes the full row index
+  (~31 kB gzipped). The page server-renders the first 50 rows and fetches the index on idle or first
+  interaction. Profiles use `lastRoundCell(c, { ycFallback: false })`; the table shows "YC {batch}".
+- **Newsletter bar is permanent** (Merik, 2026-12-08; overrides §5.1 "dismissible"): no × button. It hides
+  only after a signup from the bar (`localStorage['lydite:subscribed'] = '1'`, read by the `<head>` script
+  in `NLBAR_HEAD_SCRIPT`). The old `lydite:nlbar` dismiss flag is ignored. The Daily/Weekly toggle shows at every width.
+- **Today block** (`components/news/TodayTop.tsx`) follows the Your Money layout at Merik's request
+  (2026-12-08), not the larger §5.2 sizes: 6/6 columns, lead serif 28, rows serif 20 with one meta line
+  (section tag · AI · source · date, time). Numbers 1–5 and the `+` summary toggle stay.
+- Placeholder regulation/alert seeds use a fictional "Example State" regulator or say "placeholder" plainly,
+  so no real agency is quoted.
+
+## Status
+
+- Phase 1 (scaffold) — done.
+- Phase 2 (data layer, schema, merge, invariants, rank) — done.
+- Phase 3 (News: Today, sections, story pages) — done.
+- Phase 4 (Posts: index, page, RSS, sanitizer) — done.
+- Phase 5 (Deals, Directory, ~468 profiles) — done. `node scripts/check-directory.mjs` checks CLS,
+  pagination, filters, search and nulls-last sort against the served build.
+- Phase 6 (Playbook: Methods timeline, method pages, Tools tiers) — done. Tiers render from `computeTier`;
+  the tier badge's point breakdown is CSS-only (hover or keyboard focus).
+- Phase 7 (About/Methodology, topics, Pagefind, prelaunch) — done. §8 copy lives in `content/copy.ts`,
+  generated by `node scripts/extract-copy.mjs > content/copy.ts`; `tests/copy.test.ts` diffs it against
+  BUILD_PROMPT.md (regenerate it after any §8 edit). Pagefind indexes only detail pages (`data-pagefind-body` on story/post/profile/method
+  articles, About, Tools, Deals); chips, label rows and "Related stories" are `data-pagefind-ignore`.
+  `node scripts/check-search.mjs` checks search in the served build. Topic pages list companies only for
+  topics that are segments (`TOPIC_SEGMENT` in `lib/topics.ts`).
+- Phase 8 (responsive + Lighthouse + README) — done. Header switches to the desktop nav at `lg` (1024px);
+  no page overflows at 375/768/1024/1280. Lighthouse (mobile): `/` 97/100/100/100, `/directory`
+  98/100/100/100, profiles and posts 100 across. Draft posts score SEO 66 only because of their deliberate
+  `noindex`. `scripts/lighthouse.sh` reruns it. **Part A is complete; Part B and RSS_PIPELINE.md are separate sessions.**
+- AI & Tech addon (2026-12-09) — done across the built site: sub-nav tab, `/news/ai-tech`, home section after
+  Papers (aiTopic chips, 2×3 grid, "↳ Why it matters for your money"), story-page wash box, invariant 10,
+  rank cap tests, 6 seed stories (56 total), seed post 4 (draft, in prelaunch). On narrow screens the sub-nav
+  scrolls the active tab into view (`SiteHeader.tsx`).

@@ -1,0 +1,5 @@
+{
+  "_invariant": 4,
+  "_breaks": "a sample story links to a real company",
+  "patch": { "stories": [{ "slug": "base-story", "companies": ["sample-co", "real-co"] }] }
+}

@@ -1,0 +1,5 @@
+{
+  "_invariant": 7,
+  "_breaks": "a story points at a deal and a method that don't exist",
+  "patch": { "stories": [{ "slug": "base-story", "dealId": "no-such-deal", "methods": ["no-such-method"] }] }
+}

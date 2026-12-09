@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "cash-flow-underwriting",
+    "name": "Cash-flow underwriting",
+    "stage": "score",
+    "status": "emerging",
+    "definition": "Deciding whether to lend using the money moving in and out of an applicant's bank account, not only their credit report.",
+    "body": "Lenders ask permission to read an applicant's bank transactions, usually through a data aggregator. Models look at income regularity, spending, balances and overdrafts over recent months.\n\nThe idea is to see ability to repay directly, which helps people with thin or no credit files. Some lenders use it alongside a credit score; others use it to approve applicants a score alone would decline.\n\nBecause it relies on account access, it ties into rules about consumer data sharing and how lenders explain decisions.",
+    "regulators": [
+      "CFPB",
+      "FDIC",
+      "OCC"
+    ]
+  },
+  {
+    "slug": "alternative-data-credit-scoring",
+    "name": "Alternative-data credit scoring",
+    "stage": "score",
+    "status": "debated",
+    "definition": "Credit scores that add data beyond traditional credit reports, such as rent, utility and phone payments or education and employment history.",
+    "body": "Scoring companies and lenders add new data sources to predict repayment. Some sources, like on-time rent, are reported by the consumer or a landlord; others come from bank accounts or public records.\n\nSupporters say it brings millions of people with thin files into mainstream credit. Models can be built with traditional statistics or machine learning.\n\nThe data a model uses, and how it weighs it, decides who gets approved and at what price.",
+    "regulators": [
+      "CFPB",
+      "FTC"
+    ],
+    "debate": "Some data, such as education or where someone shops, can stand in for protected characteristics like race. Critics argue this can reproduce discrimination even when the model never sees race, and that consumers often can't see or correct the data."
+  },
+  {
+    "slug": "ml-pricing",
+    "name": "ML pricing",
+    "stage": "score",
+    "status": "debated",
+    "definition": "Using machine-learning models to set the interest rate, credit limit or insurance premium each customer is offered.",
+    "body": "Instead of a few price tiers, a model predicts risk and sometimes the customer's likely response to different prices, then sets an individual price.\n\nIt can lower prices for low-risk customers who would have been lumped into a higher tier.\n\nPricing models must still follow fair-lending and insurance-rating rules.",
+    "regulators": [
+      "CFPB",
+      "State insurance regulators"
+    ],
+    "debate": "When models optimize for what a customer will accept rather than for risk alone, prices can differ between people with the same risk. Regulators and advocates question whether that is fair and whether it treats protected groups differently."
+  },
+  {
+    "slug": "transaction-fraud-models",
+    "name": "Transaction fraud models",
+    "stage": "watch",
+    "status": "standard",
+    "definition": "Models that score each card or account transaction for the chance it is fraudulent, in milliseconds, before it is approved.",
+    "body": "Issuers and processors compare a transaction with the customer's history and with patterns from known fraud: location, merchant, amount, device and timing.\n\nHigh-risk transactions are declined or sent for a quick check, such as a text asking the customer to confirm.\n\nThese models have been standard in card payments for decades; newer versions use more data and deeper models.",
+    "regulators": [
+      "OCC",
+      "Fed",
+      "FDIC"
+    ]
+  },
+  {
+    "slug": "aml-transaction-monitoring",
+    "name": "AML transaction monitoring",
+    "stage": "watch",
+    "status": "standard",
+    "definition": "Systems that watch account activity for signs of money laundering or other financial crime and flag it for investigators.",
+    "body": "Banks and many fintechs must monitor transactions under anti-money-laundering rules. Traditional systems use fixed rules, such as large cash deposits just under reporting limits.\n\nMachine-learning models are increasingly used to rank alerts and cut false positives, which make up most of what rule-based systems flag.\n\nWhen an investigation confirms concerns, the institution may file a suspicious activity report.",
+    "regulators": [
+      "FinCEN",
+      "OCC",
+      "Fed",
+      "FDIC"
+    ]
+  },
+  {
+    "slug": "identity-deepfake-detection",
+    "name": "Identity and deepfake detection",
+    "stage": "watch",
+    "status": "emerging",
+    "definition": "Tools that check that a person opening an account or making a request is real and is who they claim to be, including spotting AI-generated faces, voices and documents.",
+    "body": "Identity checks compare a selfie with an ID document, look for signs of tampering, and check device and behavior signals.\n\nGenerative AI makes convincing fake faces, voices and documents cheaper to produce, so vendors add detectors for synthetic media and liveness checks.\n\nBanks also use voice and behavior analysis to catch impostors on calls.",
+    "regulators": [
+      "FinCEN",
+      "FTC"
+    ]
+  },
+  {
+    "slug": "robo-advice",
+    "name": "Robo-advice",
+    "stage": "advise",
+    "status": "standard",
+    "definition": "Automated investment management that builds and rebalances a portfolio based on a customer's answers about goals and risk.",
+    "body": "A questionnaire sets a risk level, and software picks a mix of low-cost funds and rebalances it over time. Many services add automatic tax-loss harvesting.\n\nRobo-advisers registered as investment advisers owe clients a fiduciary duty.\n\nThe category has existed for more than a decade and is now offered by most large brokerages.",
+    "regulators": [
+      "SEC",
+      "FINRA"
+    ]
+  },
+  {
+    "slug": "llm-money-assistants",
+    "name": "LLM money assistants",
+    "stage": "advise",
+    "status": "emerging",
+    "definition": "Chat assistants built on large language models that answer questions about a customer's accounts, spending or financial decisions.",
+    "body": "Banks and apps connect a language model to account data so customers can ask questions in plain words, such as what they spent on groceries or whether they can afford a purchase.\n\nSome assistants only explain and summarize; others suggest actions or move money with the customer's approval.\n\nAccuracy, data privacy and the line between information and advice are the main open questions.",
+    "regulators": [
+      "CFPB",
+      "SEC",
+      "FINRA"
+    ]
+  },
+  {
+    "slug": "personalized-offers",
+    "name": "Personalized offers",
+    "stage": "advise",
+    "status": "debated",
+    "definition": "Models that choose which product, rate or promotion each customer sees, based on their data.",
+    "body": "Banks and apps rank offers such as cards, loans or savings accounts for each customer, often predicting who is likely to accept.\n\nDone well, it shows people products that fit them.\n\nIt relies on customer data and sits close to marketing and pricing rules.",
+    "regulators": [
+      "CFPB",
+      "FTC"
+    ],
+    "debate": "Critics worry that offers can steer people toward costlier products or exclude some groups from better ones, a concern regulators have raised about digital marketing."
+  },
+  {
+    "slug": "agentic-payments",
+    "name": "Agentic payments",
+    "stage": "move",
+    "status": "emerging",
+    "definition": "Payments started by an AI agent acting for a customer, such as an assistant that finds and buys a product within limits the customer sets.",
+    "body": "Card networks and payment companies are building ways for agents to hold tokenized credentials and pay with the customer's permission.\n\nKey pieces are proving the agent is authorized, setting spending limits, and deciding who is responsible when something goes wrong.\n\nThe area is new, and standards are still forming.",
+    "regulators": [
+      "CFPB",
+      "Fed"
+    ]
+  },
+  {
+    "slug": "smart-routing",
+    "name": "Smart routing",
+    "stage": "move",
+    "status": "standard",
+    "definition": "Software that picks the best network or processor for each payment to raise approval rates and cut costs.",
+    "body": "Merchants and processors can often send a payment through more than one path. Routing systems use data on past approvals and fees to choose one.\n\nNewer systems use machine learning to predict approval for each transaction.\n\nRouting choices for debit cards are shaped by network-choice rules.",
+    "regulators": [
+      "Fed"
+    ]
+  },
+  {
+    "slug": "real-time-payments-risk",
+    "name": "Real-time payments risk",
+    "stage": "move",
+    "status": "emerging",
+    "definition": "Fraud and scam checks for instant payments, which settle in seconds and usually can't be reversed.",
+    "body": "Instant payment systems leave little time to catch fraud, so banks score payments before they are sent and watch for signs a customer is being scammed.\n\nModels look at new payees, unusual amounts and behavior during the session, such as being on a phone call while sending money.\n\nWho repays scam victims is a live policy question.",
+    "regulators": [
+      "Fed",
+      "CFPB"
+    ]
+  },
+  {
+    "slug": "explainability-adverse-action",
+    "name": "Explainability and adverse-action reasons",
+    "stage": "prove",
+    "status": "standard",
+    "definition": "Methods for explaining why a model made a decision, especially the specific reasons a lender must give when it denies credit.",
+    "body": "Under the Equal Credit Opportunity Act and Regulation B, lenders must tell applicants the principal reasons for denying credit or offering worse terms.\n\nFor complex models, lenders use explanation techniques to find which inputs drove a decision and translate them into reasons a person can act on.\n\nRegulators have said that using a complex model is no excuse for vague reasons.",
+    "regulators": [
+      "CFPB"
+    ]
+  },
+  {
+    "slug": "fair-lending-testing",
+    "name": "Fair-lending testing",
+    "stage": "prove",
+    "status": "standard",
+    "definition": "Statistical tests that check whether a credit model or policy treats protected groups differently.",
+    "body": "Lenders estimate whether approval rates and prices differ by race, sex, age or other protected traits, often using proxy methods because they can't ask most applicants.\n\nIf a model causes disparities, lenders look for a less discriminatory alternative that still predicts well.\n\nTesting is expected by bank examiners and is part of model governance.",
+    "regulators": [
+      "CFPB",
+      "OCC",
+      "FDIC",
+      "Fed",
+      "DOJ"
+    ]
+  },
+  {
+    "slug": "model-risk-management",
+    "name": "Model risk management",
+    "stage": "prove",
+    "status": "standard",
+    "definition": "The policies banks use to build, validate, monitor and document models so errors and misuse are caught.",
+    "body": "Banking supervisors expect independent validation of important models, ongoing monitoring, and clear records of a model's limits.\n\nAI and language models raise new questions about testing, vendor models and explaining behavior.\n\nThe framework applies to models bought from vendors as well as those built in-house.",
+    "regulators": [
+      "Fed",
+      "OCC",
+      "FDIC"
+    ]
+  }
+]

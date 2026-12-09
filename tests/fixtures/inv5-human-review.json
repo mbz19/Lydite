@@ -1,0 +1,15 @@
+{
+  "_invariant": 5,
+  "_breaks": "a non-sample story without reviewedBy while humanReview is on",
+  "patch": {
+    "stories": [
+      {
+        "slug": "base-story",
+        "sample": false,
+        "sourceUrl": "https://sampleco.com/a",
+        "companies": [],
+        "reviewedBy": null
+      }
+    ]
+  }
+}

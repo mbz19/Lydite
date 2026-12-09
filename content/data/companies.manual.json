@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "lydite",
+    "name": "Lydite",
+    "segment": [
+      "data-infra"
+    ],
+    "description": "Lydite is a news site and newsletter about personal finance and fintech for Americans, with a focus on AI in consumer money. News stories are written and checked by AI models against their sources; posts are written by Merik.",
+    "founded": 2026,
+    "partners": [],
+    "footnotes": [],
+    "unconfirmed": [],
+    "undisclosed": [
+      "fundingTotal",
+      "lastRound",
+      "partners"
+    ],
+    "lastChecked": "2026-12-08",
+    "addedAt": "2026-12-08",
+    "pinned": true,
+    "sample": false,
+    "source": "manual"
+  }
+]

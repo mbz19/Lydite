@@ -1,0 +1,11 @@
+out
+.next
+node_modules
+content/data/*.json
+pnpm-lock.yaml
+# Specs are source documents (tests diff §8 against BUILD_PROMPT.md): never reformat them.
+BUILD_PROMPT.md
+RSS_PIPELINE.md
+design-refs
+pipeline
+AI_TECH_ADDON.md

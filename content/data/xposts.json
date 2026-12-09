@@ -1,0 +1,62 @@
+[
+  {
+    "id": "x1",
+    "handle": "sample_regwatcher",
+    "name": "Rhea Calloway (sample)",
+    "role": "Former state bank examiner",
+    "summary": "Says the new state guidance on AI chatbots is mostly about logging conversations",
+    "url": "https://x.example.com/sample_regwatcher/status/x1",
+    "postedAt": "2026-12-08T14:12:00-05:00",
+    "sample": true
+  },
+  {
+    "id": "x2",
+    "handle": "sample_cardnerd",
+    "name": "Tomas Wexley (sample)",
+    "role": "Payments researcher",
+    "summary": "Counts four card issuers now letting AI agents hold tokenized cards",
+    "url": "https://x.example.com/sample_cardnerd/status/x2",
+    "postedAt": "2026-12-08T11:40:00-05:00",
+    "sample": true
+  },
+  {
+    "id": "x3",
+    "handle": "sample_creditlab",
+    "name": "Imani Folarin (sample)",
+    "role": "Credit-model researcher",
+    "summary": "Shares a chart of approval rates with and without cash-flow data",
+    "url": "https://x.example.com/sample_creditlab/status/x3",
+    "postedAt": "2026-12-08T09:05:00-05:00",
+    "sample": true
+  },
+  {
+    "id": "x4",
+    "handle": "sample_fintechfounder",
+    "name": "Gus Haldane (sample)",
+    "role": "Founder, a sample savings app",
+    "summary": "Explains why his app stopped showing AI-picked savings offers",
+    "url": "https://x.example.com/sample_fintechfounder/status/x4",
+    "postedAt": "2026-12-07T17:30:00-05:00",
+    "sample": true
+  },
+  {
+    "id": "x5",
+    "handle": "sample_scamdesk",
+    "name": "Noor Velasquez (sample)",
+    "role": "Consumer reporter",
+    "summary": "Lists five signs a bank call uses a cloned voice",
+    "url": "https://x.example.com/sample_scamdesk/status/x5",
+    "postedAt": "2026-12-07T13:15:00-05:00",
+    "sample": true
+  },
+  {
+    "id": "x6",
+    "handle": "sample_ledgerdev",
+    "name": "Priya Sandoval (sample)",
+    "role": "Bank engineering lead",
+    "summary": "Describes testing an LLM assistant against 2,000 real customer questions",
+    "url": "https://x.example.com/sample_ledgerdev/status/x6",
+    "postedAt": "2026-12-07T10:02:00-05:00",
+    "sample": true
+  }
+]

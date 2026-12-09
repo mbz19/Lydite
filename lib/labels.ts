@@ -1,0 +1,187 @@
+/**
+ * One map from every enum id to its display label (§6). Every chip, table and tag reads from here.
+ */
+import type {
+  AiTopic,
+  Agency,
+  ClaimLabel,
+  DealStatus,
+  DealType,
+  LaunchType,
+  MethodStage,
+  MethodStatus,
+  MoneyTopic,
+  NewsSection,
+  RegStatus,
+  Segment,
+  SourceLabel,
+  Venue,
+} from './schema';
+import { TOPICS, type TopicId } from '@/content/topics';
+
+export const SEGMENT_LABELS: Record<Segment, string> = {
+  lending: 'Lending',
+  payments: 'Payments',
+  wealth: 'Wealth',
+  banking: 'Banking',
+  'fraud-risk': 'Fraud & Risk',
+  'data-infra': 'Data Infra',
+  insurance: 'Insurance',
+  crypto: 'Crypto',
+  networks: 'Networks',
+  'big-tech': 'Big Tech',
+  incumbents: 'Banks',
+};
+/** Chip order used by Deals, Directory and the home Companies section. */
+export const SEGMENT_ORDER: Segment[] = [
+  'lending',
+  'payments',
+  'wealth',
+  'banking',
+  'fraud-risk',
+  'data-infra',
+  'insurance',
+  'crypto',
+  'networks',
+  'big-tech',
+  'incumbents',
+];
+
+export const SOURCE_LABELS: Record<SourceLabel, string> = {
+  'peer-reviewed': 'Peer-reviewed',
+  preprint: 'Preprint',
+  company: 'Company',
+  press: 'Press',
+  regulator: 'Regulator',
+  filing: 'Filing',
+  'x-post': 'X post',
+};
+
+export const CLAIM_LABELS: Record<ClaimLabel, string> = {
+  filed: 'Filed',
+  'company-reported': 'Company-reported',
+  reportedly: 'Reportedly',
+  unverified: 'Unverified',
+};
+
+export const REG_STATUS_LABELS: Record<RegStatus, string> = {
+  proposed: 'Proposed',
+  'final-rule': 'Final rule',
+  guidance: 'Guidance',
+  enforcement: 'Enforcement',
+  speech: 'Speech',
+};
+
+export const SECTION_LABELS: Record<NewsSection, string> = {
+  money: 'Your Money',
+  fintech: 'Fintech',
+  companies: 'Companies',
+  regulation: 'Regulation',
+  papers: 'Papers',
+  'ai-tech': 'AI & Tech',
+  'on-x': 'On X',
+};
+export const SECTION_PATHS: Record<NewsSection, string> = {
+  money: '/news/money',
+  fintech: '/news/fintech',
+  companies: '/news/companies',
+  regulation: '/news/regulation',
+  papers: '/news/papers',
+  'ai-tech': '/news/ai-tech',
+  'on-x': '/news/on-x',
+};
+
+export const MONEY_TOPIC_LABELS: Record<MoneyTopic, string> = {
+  'rates-savings': 'Rates & Savings',
+  'credit-cards': 'Credit Cards',
+  'credit-scores': 'Credit Scores',
+  'loans-mortgages': 'Loans & Mortgages',
+  'student-loans': 'Student Loans',
+  taxes: 'Taxes',
+  retirement: 'Retirement',
+  'scams-fraud': 'Scams & Fraud',
+};
+export const MONEY_TOPIC_ORDER = Object.keys(MONEY_TOPIC_LABELS) as MoneyTopic[];
+
+export const AI_TOPIC_LABELS: Record<AiTopic, string> = {
+  models: 'Models',
+  policy: 'Policy',
+  'big-tech': 'Big Tech',
+  agents: 'Agents',
+  'safety-security': 'Safety & Security',
+  research: 'Research',
+};
+export const AI_TOPIC_ORDER = Object.keys(AI_TOPIC_LABELS) as AiTopic[];
+
+export const AGENCY_LABELS: Record<Agency, string> = {
+  cfpb: 'CFPB',
+  sec: 'SEC',
+  fed: 'Fed',
+  occ: 'OCC',
+  fdic: 'FDIC',
+  ftc: 'FTC',
+  finra: 'FINRA',
+  irs: 'IRS',
+  state: 'States',
+};
+/** Regulation chips (§5.2). FINRA and IRS stories appear under All. */
+export const AGENCY_CHIPS: Agency[] = ['cfpb', 'sec', 'fed', 'occ', 'fdic', 'ftc', 'state'];
+
+export const VENUE_LABELS: Record<Venue, string> = { arxiv: 'arXiv', ssrn: 'SSRN', journal: 'Journal' };
+
+export const DEAL_TYPE_LABELS: Record<DealType, string> = {
+  funding: 'Funding',
+  acquisition: 'Acquisition',
+  merger: 'Merger',
+  ipo: 'IPO',
+  partnership: 'Partnership',
+  'charter-license': 'Charter/License',
+};
+export const DEAL_STATUS_LABELS: Record<DealStatus, string> = {
+  announced: 'Announced',
+  'pending-approval': 'Pending approval',
+  closed: 'Closed',
+  terminated: 'Terminated',
+};
+
+export const METHOD_STATUS_LABELS: Record<MethodStatus, string> = {
+  standard: 'Standard',
+  emerging: 'Emerging',
+  debated: 'Debated',
+};
+export const STAGE_LABELS: Record<MethodStage, { title: string; blurb: string; paperChip: string }> = {
+  score: { title: 'Score It', blurb: 'deciding who gets credit', paperChip: 'Credit' },
+  watch: { title: 'Watch It', blurb: 'stopping fraud and crime', paperChip: 'Fraud' },
+  advise: { title: 'Advise It', blurb: 'helping people decide', paperChip: 'Advice' },
+  move: { title: 'Move It', blurb: 'moving money', paperChip: 'Payments' },
+  prove: { title: 'Prove It', blurb: "showing it's fair and safe", paperChip: 'Fairness' },
+};
+export const STAGE_ORDER: MethodStage[] = ['score', 'watch', 'advise', 'move', 'prove'];
+
+export const LAUNCH_TYPE_LABELS: Record<LaunchType, string> = {
+  feature: 'Feature',
+  app: 'App',
+  api: 'API',
+  model: 'Model',
+  policy: 'Policy',
+};
+
+export const AUDIENCE_LABELS = { consumer: 'Consumer', business: 'Business', mixed: 'Mixed' } as const;
+export const CONSUMER_FACING_LABELS = {
+  yes: 'Yes',
+  limited: 'Limited',
+  no: 'No',
+  unknown: 'Unknown',
+} as const;
+export const COMPANY_SOURCE_LABELS = {
+  'yc-directory': 'YC directory',
+  watchlist: 'Lydite watchlist',
+  'fed-lbr': 'Federal Reserve',
+  fdic: 'FDIC',
+  manual: 'Manual',
+} as const;
+
+const TOPIC_MAP = new Map<string, string>(TOPICS.map((t) => [t.id, t.label]));
+export function topicLabel(id: TopicId | string): string {
+  return TOPIC_MAP.get(id) ?? id;
+}

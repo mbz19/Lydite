@@ -1,0 +1,5 @@
+{
+  "_invariant": 2,
+  "_breaks": "fundingTotal cites footnote 7, which doesn't exist",
+  "patch": { "companies": [{ "slug": "sample-co", "fundingTotal": { "value": 1000000, "footnote": 7 } }] }
+}

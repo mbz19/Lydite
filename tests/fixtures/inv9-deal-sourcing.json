@@ -1,0 +1,16 @@
+{
+  "_invariant": 9,
+  "_breaks": "a real deal cites a paywalled outlet",
+  "patch": {
+    "deals": [
+      {
+        "id": "base-deal",
+        "sample": false,
+        "companySlug": "real-co",
+        "sourceUrl": "https://www.wsj.com/articles/x",
+        "sourceLabel": "press"
+      }
+    ],
+    "stories": [{ "slug": "base-story", "dealId": null }]
+  }
+}

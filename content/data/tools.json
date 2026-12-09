@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "saffron-score",
+    "name": "Saffron Score",
+    "does": "Explains your credit score and simulates changes",
+    "segment": "lending",
+    "points": {
+      "reach": 34,
+      "independent": 26,
+      "transparency": 26
+    },
+    "total": 86,
+    "tier": "S",
+    "regulatedProvider": true,
+    "lastChecked": "2026-12-06",
+    "sample": true
+  },
+  {
+    "slug": "ledgerlight",
+    "name": "Ledgerlight",
+    "does": "Budgeting assistant inside a bank app",
+    "segment": "banking",
+    "points": {
+      "reach": 36,
+      "independent": 25,
+      "transparency": 24
+    },
+    "total": 85,
+    "tier": "S",
+    "regulatedProvider": true,
+    "lastChecked": "2026-12-05",
+    "sample": true
+  },
+  {
+    "slug": "penny-compass",
+    "name": "Penny Compass",
+    "does": "AI chat that categorizes spending and flags bills",
+    "segment": "banking",
+    "points": {
+      "reach": 38,
+      "independent": 24,
+      "transparency": 22
+    },
+    "total": 84,
+    "tier": "A",
+    "regulatedProvider": false,
+    "lastChecked": "2026-12-04",
+    "sample": true
+  },
+  {
+    "slug": "hearth-savings-coach",
+    "name": "Hearth Savings Coach",
+    "does": "Sets savings goals and moves money automatically",
+    "segment": "banking",
+    "points": {
+      "reach": 30,
+      "independent": 18,
+      "transparency": 20
+    },
+    "total": 68,
+    "tier": "A",
+    "regulatedProvider": true,
+    "lastChecked": "2026-12-02",
+    "sample": true
+  },
+  {
+    "slug": "tallyfox",
+    "name": "Tallyfox",
+    "does": "Finds and cancels unused subscriptions",
+    "segment": "payments",
+    "points": {
+      "reach": 22,
+      "independent": 12,
+      "transparency": 16
+    },
+    "total": 50,
+    "tier": "B",
+    "regulatedProvider": false,
+    "lastChecked": "2026-11-30",
+    "sample": true
+  },
+  {
+    "slug": "brightjar-invest",
+    "name": "Brightjar Invest",
+    "does": "Robo-adviser with an AI question box",
+    "segment": "wealth",
+    "points": {
+      "reach": 20,
+      "independent": 10,
+      "transparency": 18
+    },
+    "total": 48,
+    "tier": "B",
+    "regulatedProvider": true,
+    "lastChecked": "2026-11-28",
+    "sample": true
+  },
+  {
+    "slug": "quietcredit-builder",
+    "name": "Quietcredit Builder",
+    "does": "Credit-builder loan with AI tips",
+    "segment": "lending",
+    "points": {
+      "reach": 14,
+      "independent": 6,
+      "transparency": 12
+    },
+    "total": 32,
+    "tier": "C",
+    "regulatedProvider": false,
+    "lastChecked": "2026-11-25",
+    "sample": true
+  },
+  {
+    "slug": "wren-tax-helper",
+    "name": "Wren Tax Helper",
+    "does": "Answers tax questions in plain English",
+    "segment": "wealth",
+    "points": {
+      "reach": 10,
+      "independent": 8,
+      "transparency": 9
+    },
+    "total": 27,
+    "tier": "C",
+    "regulatedProvider": false,
+    "lastChecked": "2026-11-22",
+    "sample": true
+  },
+  {
+    "slug": "cobble-bills",
+    "name": "Cobble Bills",
+    "does": "Negotiates bills for a share of savings",
+    "segment": "payments",
+    "points": {
+      "reach": 8,
+      "independent": 2,
+      "transparency": 7
+    },
+    "total": 17,
+    "tier": "D",
+    "regulatedProvider": false,
+    "lastChecked": "2026-11-19",
+    "sample": true
+  },
+  {
+    "slug": "mintmoth",
+    "name": "Mintmoth",
+    "does": "Round-up investing with AI nudges",
+    "segment": "wealth",
+    "points": {
+      "reach": 6,
+      "independent": 4,
+      "transparency": 5
+    },
+    "total": 15,
+    "tier": "D",
+    "regulatedProvider": false,
+    "lastChecked": "2026-11-15",
+    "sample": true
+  }
+]

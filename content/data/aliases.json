@@ -1,0 +1,4 @@
+[
+  { "slug": "yc-stripe", "aliasOf": "stripe", "note": "Stripe appears in both the watchlist and the YC fintech directory." },
+  { "slug": "yc-coinbase", "aliasOf": "coinbase", "note": "Coinbase appears in both the watchlist and the YC fintech directory." }
+]

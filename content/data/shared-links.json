@@ -1,0 +1,42 @@
+[
+  {
+    "title": "What an AI agent can and can't buy with your card",
+    "domain": "plainfieldledger.example.com",
+    "url": "https://plainfieldledger.example.com/0",
+    "shareCount": 412,
+    "date": "2026-12-08",
+    "sample": true
+  },
+  {
+    "title": "A plain guide to cash-flow underwriting",
+    "domain": "cedarpost.example.com",
+    "url": "https://cedarpost.example.com/1",
+    "shareCount": 351,
+    "date": "2026-12-08",
+    "sample": true
+  },
+  {
+    "title": "How a voice-clone scam call unfolds, minute by minute",
+    "domain": "lanternwire.example.com",
+    "url": "https://lanternwire.example.com/2",
+    "shareCount": 298,
+    "date": "2026-12-08",
+    "sample": true
+  },
+  {
+    "title": "The savings-rate tracker, updated daily",
+    "domain": "tinworks.example.com",
+    "url": "https://tinworks.example.com/3",
+    "shareCount": 240,
+    "date": "2026-12-08",
+    "sample": true
+  },
+  {
+    "title": "Why your credit score moved this month",
+    "domain": "cedarpost.example.com",
+    "url": "https://cedarpost.example.com/4",
+    "shareCount": 187,
+    "date": "2026-12-08",
+    "sample": true
+  }
+]

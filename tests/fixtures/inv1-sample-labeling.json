@@ -1,0 +1,5 @@
+{
+  "_invariant": 1,
+  "_breaks": "a story on example.com without sample: true",
+  "patch": { "stories": [{ "slug": "base-story", "sample": false }] }
+}

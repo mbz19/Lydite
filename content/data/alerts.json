@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Placeholder: a CFPB consumer-blog post appears here",
+    "agency": "cfpb",
+    "url": "https://alerts.example.com/cfpb/0",
+    "date": "2026-12-08",
+    "sample": true
+  },
+  {
+    "title": "Placeholder: an FTC consumer alert appears here",
+    "agency": "ftc",
+    "url": "https://alerts.example.com/ftc/1",
+    "date": "2026-12-08",
+    "sample": true
+  },
+  {
+    "title": "Placeholder: an IRS newsroom item appears here",
+    "agency": "irs",
+    "url": "https://alerts.example.com/irs/2",
+    "date": "2026-12-07",
+    "sample": true
+  },
+  {
+    "title": "Placeholder: a second FTC consumer alert",
+    "agency": "ftc",
+    "url": "https://alerts.example.com/ftc/3",
+    "date": "2026-12-06",
+    "sample": true
+  },
+  {
+    "title": "Placeholder: a second CFPB consumer-blog post",
+    "agency": "cfpb",
+    "url": "https://alerts.example.com/cfpb/4",
+    "date": "2026-12-05",
+    "sample": true
+  },
+  {
+    "title": "Placeholder: an older IRS newsroom item",
+    "agency": "irs",
+    "url": "https://alerts.example.com/irs/5",
+    "date": "2026-12-02",
+    "sample": true
+  }
+]
