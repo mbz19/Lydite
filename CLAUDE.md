@@ -34,7 +34,8 @@ AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8,
 - Seeds: 10 headline-shaped stories (4 with notes, incl. the seed day's top story and Larkspur in AI & Tech);
   46 keep the AI shape (`classifiedBy: 'llm'`), so both layouts render. The one `partlyVerified` seed moved to
   `halcyon-card-ai-dispute-letters`. `tests/ai-mode.test.ts` mocks `mode: 'ai'` to check the switch.
-- §8.2 and the §8.6 first bullet carry the headline-mode copy, **proposed, pending Merik's approval**. The AI-mode
+- §8.2 carries the headline-mode copy (**approved by Merik, 2026-12-10**). The §8.6 first bullet's headline-mode
+  copy is still **proposed, pending Merik's approval**. The AI-mode
   copy sits in an HTML comment in BUILD_PROMPT §8 marked "use when mode = ai"; `extract-copy.mjs` skips comments.
 
 ## Hard rules

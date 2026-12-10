@@ -452,7 +452,7 @@ Regenerate scripts (already written; keep them and don't rewrite them):
 
 ## 8. Site copy (original; use verbatim)
 
-> Revised by Merik on 2026-12-08: §8.2 step 1, §8.4 Directory, §8.6 last bullet. Revised 2026-12-09: §8.2 step 2, §8.5 Research and AI. Revised 2026-12-10 for headline mode (HEADLINE_MODE_ADDON.md): §8.2 replaced and §8.6 first bullet replaced, **proposed, pending Merik's approval**; the AI-mode versions are kept in the comment below. Anything inside `[[…]]` is an unresolved placeholder: render it as-is, and list it in the pre-launch checklist (§12).
+> Revised by Merik on 2026-12-08: §8.2 step 1, §8.4 Directory, §8.6 last bullet. Revised 2026-12-09: §8.2 step 2, §8.5 Research and AI. Revised 2026-12-10 for headline mode (HEADLINE_MODE_ADDON.md): §8.2 replaced (**approved by Merik, 2026-12-10**) and §8.6 first bullet replaced (**proposed, pending Merik's approval**); the AI-mode versions are kept in the comment below. Anything inside `[[…]]` is an unresolved placeholder: render it as-is, and list it in the pre-launch checklist (§12).
 
 <!-- use when mode = ai: the AI-mode copy for §8.2 and the first bullet of §8.6. Swap it in (verbatim)
 when site.config.mode becomes 'ai', then regenerate content/copy.ts. The copy extractor ignores comments.
