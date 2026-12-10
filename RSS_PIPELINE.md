@@ -37,6 +37,9 @@ pipeline/
   out/    candidates.json  report.md               ← dry-run output; .gitignored
   review/ queue.json
   tests/  fixtures/ …    ← §12
+  run_local.sh           ← the scheduled entry point on Merik's Mac (§13)
+  com.lydite.pipeline.plist  ← launchd schedule, committed but NOT loaded (§13)
+.github/workflows/pipeline.yml  ← fallback only; schedule and dispatch both commented out (§13)
 requirements.txt  (feedparser, httpx, trafilatura, rapidfuzz, pyyaml, jsonschema, anthropic, pytest, respx)
 ```
 
@@ -128,7 +131,7 @@ With `llm.enabled: false` or `--dry-run`, stop after §7 and write `out/candidat
 
 ## 9. Publish to the review queue (`publish.py`)
 
-- Export JSON Schema from Zod (`zod-to-json-schema`) to `pipeline/schema/story.schema.json` via a `pnpm schema:export` script. CI checks that it's current.
+- Export JSON Schema from Zod (`zod-to-json-schema`) to `pipeline/schema/story.schema.json` via a `pnpm schema:export` script. `run_local.sh` checks that it's current before each run (§13).
 - Map each result to `Story`: `sourceLabel` from role/domain (regulator domains → `regulator`, SEC filings → `filing`, press wires/newsrooms → `company`, arXiv → `preprint`, newsrooms/trade → `press`). Also `sourceTier`, `section` (filter output, falling back to BUILD_PROMPT §9a section mapping), `aiTopic` and `whyItMatters` (for `ai-tech`), `publishedAt` (ET offset), `aiInvolved`, `consumerImpact`, `alsoCoveredBy`, `sample: false`, **no `reviewedBy`**, and a slug from the headline + date.
 - Validate each record with `jsonschema`. Invalid → log it and skip it. Append valid records to `review/queue.json` with a `pipeline` block: `{item_ids, cluster_size, cost_usd, model_ids, run_id}`.
 - Add every processed item `id` (kept or dropped) to `state/seen.json`.
@@ -169,12 +172,57 @@ Assert: canonicalization, 304 handling, every gate's `drop_reason`, cluster repr
 
 ---
 
-## 13. GitHub Actions (`.github/workflows/pipeline.yml`)
+## 13. Running it: on Merik's Mac (amended 2026-12-10)
 
-- `workflow_dispatch` **enabled** (manual runs with a `dry_run` input, default `true`). The `schedule` block is present but **commented out**: twice daily, `17 11 * * *` and `17 21 * * *` UTC (≈ 6:17 AM / 4:17 PM ET in winter, an hour later in summer; note this in a comment).
-- `concurrency: pipeline` (no overlapping runs). Python 3.12 with a pip cache. Run `pytest` first, then the pipeline.
-- Commit only `pipeline/state/*.json` and `pipeline/review/queue.json` with `chore(ci): pipeline run {run_id} [skip ci]`. Exit early when the triggering commit's author is `github-actions[bot]`.
-- Secret: `ANTHROPIC_API_KEY` (only needed when `llm.enabled: true`). A run should take under 5 minutes, about 300 Actions minutes/month at twice daily, inside the free tier.
+The pipeline runs **on Merik's Mac**, not on GitHub Actions. A run commits state and the review queue and pushes; **Cloudflare Pages rebuilds on push**.
+
+### 13.1 `pipeline/run_local.sh`
+
+Bash, `set -euo pipefail`, runnable by hand (`pipeline/run_local.sh [pipeline flags…]`) and from launchd. Flags pass through to `python -m pipeline.run`. Steps, in order:
+1. `cd` to the repo root (from the script's own path, so it doesn't depend on the working directory). Take a lock (`mkdir pipeline/out/.run.lock`, removed by an `EXIT` trap); if it's held, print that and exit 0, so a manual run and a scheduled run never overlap.
+2. **Git preflight:** refuse to run unless the branch is `main`, then `git pull --ff-only`. If either fails, print why and exit non-zero, before any fetching.
+3. Activate the venv (`pipeline/.venv`, gitignored). If it's missing, print the one-line setup command (`python3.12 -m venv pipeline/.venv && pipeline/.venv/bin/pip install -r requirements.txt`) and exit non-zero. Don't create it silently.
+4. Check that the schema is current: run `pnpm schema:export`, then `git diff --exit-code pipeline/schema/`. Stop if it's stale.
+5. Run `pytest pipeline/tests -q`. Stop on failure. Nothing is fetched or committed.
+6. **Credentials** (§13.2), only when this run will call Claude (`llm.enabled: true` in `config.yaml`, or `--llm` was passed).
+7. Run `python -m pipeline.run "$@"`.
+8. Commit **only** `pipeline/state/*.json` and `pipeline/review/queue.json`: `git add` those paths, and if anything is staged, `git commit -m "chore(pipeline): run {timestamp}" -- <those paths>` (timestamp = ET ISO-8601 with offset, e.g. `2026-12-11T06:17:04-05:00`), then `git push`. Nothing else Merik has in progress gets staged or committed. No `[skip ci]`: the push is meant to trigger Cloudflare Pages and `review.yml` (BUILD_PROMPT §5.12), and that marker suppresses both. If nothing changed, print "no changes" and don't commit. If the push fails, exit non-zero with the git error. Don't retry or force-push.
+9. Print a final status line: start/end time, credential source, commit hash or "no changes", exit code.
+
+All output goes to stdout/stderr. launchd sends it to `pipeline/out/launchd.log` (gitignored).
+
+### 13.2 Credentials (LLM runs only)
+
+Resolved in this order, inside the script's own process environment:
+1. `ANTHROPIC_API_KEY` already set and non-empty → use it. Source: `env`.
+2. Otherwise read the macOS Keychain: `security find-generic-password -s lydite-anthropic -w 2>/dev/null`. Non-empty → `export ANTHROPIC_API_KEY` for this process only. Source: `keychain`.
+3. Otherwise `unset ANTHROPIC_API_KEY` (an empty but set variable still wins over the sign-in and authenticates with an empty key) and fall back to the **`ant` CLI sign-in** (`ant auth login`, stored under `~/.config/anthropic/`). Source: `ant`.
+
+Then, **before any LLM call**, run `ant auth status` and print its output with a line `credential in use: env|keychain|ant`. Read its `Credentials` block for an `(active)` row. Don't rely on its exit code, which only reports status. If `ant` isn't installed, or source 3 is in play and there's no active row, stop before the pipeline runs and say which of the three to set up.
+
+Python side: `llm/` builds its client as a bare `anthropic.Anthropic()`. It never passes `api_key=` and never reads the key itself, so the SDK resolves the same order (env key, then the `ant` profile).
+
+**Never write a key to any file:** not `.env`, config, logs, the plist, the report, or shell history. The README tells Merik to store it with `security add-generic-password -s lydite-anthropic -a "$USER" -w`, which prompts for the value so it stays out of history. The script never echoes the key or `set -x`es around it.
+
+### 13.3 `pipeline/com.lydite.pipeline.plist` (committed, NOT loaded)
+
+- `Label` `com.lydite.pipeline`. `ProgramArguments` `/bin/bash`, `REPO_PATH/pipeline/run_local.sh`. `WorkingDirectory` `REPO_PATH`. `StandardOutPath`/`StandardErrorPath` `REPO_PATH/pipeline/out/launchd.log`. `REPO_PATH` is a literal placeholder, so no personal path is committed. The README's install command fills it in.
+- `StartCalendarInterval`: two entries, `{Hour 6, Minute 17}` and `{Hour 16, Minute 17}`, **in the Mac's local time** (launchd has no time-zone setting; DST is handled by the clock).
+- `EnvironmentVariables` `PATH` = `/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin`, because launchd's default PATH has no `ant`, `pnpm` or Homebrew Python. No `RunAtLoad`, no `KeepAlive`. Never any key in the plist.
+- Run as a per-user **LaunchAgent** (`~/Library/LaunchAgents`), not a LaunchDaemon. It needs Merik's login session for the Keychain and for git's SSH/credential helper.
+
+### 13.4 README: a "Running the pipeline" section
+
+- Manual run: `pipeline/run_local.sh --dry-run`.
+- **Load:** `sed "s|REPO_PATH|$PWD|g" pipeline/com.lydite.pipeline.plist > ~/Library/LaunchAgents/com.lydite.pipeline.plist && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.lydite.pipeline.plist` (run from the repo root). **Run now to test:** `launchctl kickstart -k gui/$(id -u)/com.lydite.pipeline`. **Status:** `launchctl print gui/$(id -u)/com.lydite.pipeline`. **Unload:** `launchctl bootout gui/$(id -u)/com.lydite.pipeline && rm ~/Library/LaunchAgents/com.lydite.pipeline.plist`. Reload after editing the plist: unload, then load.
+- **The Mac must be awake and Merik logged in.** If it's asleep at 6:17/16:17, launchd runs the job once on wake (missed runs coalesce into one). If it's shut down or logged out, the run is skipped. Times are local, so travel shifts them.
+- **macOS privacy:** the repo lives under `~/Documents`, which macOS protects. If `launchd.log` shows "Operation not permitted", grant `/bin/bash` Full Disk Access (System Settings → Privacy & Security), or move the clone outside `~/Documents`.
+- Credentials: Keychain command (§13.2), or `ant auth login`, then `ant auth status` to confirm.
+- Logs: `pipeline/out/launchd.log`.
+
+### 13.5 Fallback: `.github/workflows/pipeline.yml` (kept, fully disabled)
+
+Keep the file so it can be switched on if the Mac route stops working, but **comment out both `schedule` and `workflow_dispatch`**. GitHub rejects a workflow whose `on:` is empty (and flags it on every push), so the only live trigger is an inert `on: workflow_call:`, which runs only when another workflow calls it, and none does. A header comment says it's a fallback and points to §13.1. The commented content stays as before: dispatch with a `dry_run` input (default `true`); schedule `17 11 * * *` and `17 21 * * *` UTC (≈ 6:17 AM / 4:17 PM ET in winter, an hour later in summer); `concurrency: pipeline`; Python 3.12 with a pip cache; `pytest` then the pipeline; commit only the same two paths with `chore(ci): pipeline run {run_id} [skip ci]`, exiting early when the triggering commit's author is `github-actions[bot]` (BUILD_PROMPT's no-loops rule for workflow commits); secret `ANTHROPIC_API_KEY`. Re-enabling it is an "ask before" item (§14). Never enable it while the launchd job is loaded, or runs will race on `state/`.
 
 ---
 
@@ -185,7 +233,11 @@ Assert: canonicalization, 304 handling, every gate's `drop_reason`, cluster repr
 3. `out/candidates.json` contains no excluded domain, no CNBC Select/Pro URL, and no item older than the window. Each cluster appears once, with `alsoCoveredBy`.
 4. Running `--dry-run` twice in a row: the second run shows mostly 304s and 0 new items.
 5. `git status` after a run shows changes only in `pipeline/state/` (and `review/queue.json` in LLM mode). Nothing in `cache/` or `out/` is tracked.
-6. **LLM smoke test** (only after Merik adds the API key and fills the prices): `--llm --max-candidates 3` costs under $0.05, writes 0–3 valid queue entries, and logs spend.
-7. Update `CLAUDE.md` with a "Pipeline rules" section: free sources only, RSS/sitemaps only, robots.txt, no article text committed, `llm.enabled` + spend cap, human review via `queue.json`.
+6. **LLM smoke test** (only after Merik stores a key in the Keychain or runs `ant auth login`, and fills the prices): `--llm --max-candidates 3` costs under $0.05, writes 0–3 valid queue entries, and logs spend.
+7. Update `CLAUDE.md` with a "Pipeline rules" section: free sources only, RSS/sitemaps only, robots.txt, no article text committed, `llm.enabled` + spend cap, human review via `queue.json`, and **runs on Merik's Mac via `run_local.sh`; the launchd job and the GitHub workflow stay off until he says otherwise; keys only in env, Keychain or the `ant` sign-in, never in a file**.
+8. **`run_local.sh --dry-run`** (Claude runs it once in the session, on a branch other than `main`, to see the guard, then shows Merik the `main` command to run himself): it refuses off `main`. On `main` it runs pytest, then the pipeline. The only commit is `chore(pipeline): run {timestamp}`, touching only `pipeline/state/*.json` (and `review/queue.json`) with no `[skip ci]`, and it's pushed. An unrelated uncommitted file in the tree is still uncommitted afterward. A second run started during the first exits at the lock. A failing test stops the run before any fetch or commit.
+9. **Credentials:** with `ANTHROPIC_API_KEY` unset and the Keychain item present, an `--llm` run prints `ant auth status` and `credential in use: keychain` before the first Claude call. With neither, it prints `credential in use: ant` (or stops with setup instructions if no `(active)` row). A dry run doesn't touch credentials. `git grep -nE 'sk-ant-'` finds nothing, and no file the run writes (`out/`, `state/`, logs) contains the key.
+10. **launchd:** `plutil -lint pipeline/com.lydite.pipeline.plist` passes. It has two `StartCalendarInterval` entries (06:17, 16:17), the `REPO_PATH` placeholder, and no key. `launchctl print gui/$(id -u)/com.lydite.pipeline` shows it is **not** loaded. The README has the load, test, status and unload commands, and the awake/logged-in, sleep-coalescing and Full Disk Access notes.
+11. **Fallback workflow:** `.github/workflows/pipeline.yml` parses as YAML. Its only live trigger is `workflow_call`, with `schedule` and `workflow_dispatch` commented out. Nothing in `.github/workflows/` calls it, and the Actions tab shows no "Run workflow" button and no invalid-workflow error.
 
-**Ask before:** adding any paid API or service, enabling the schedule, or setting `llm.enabled: true`.
+**Ask before:** adding any paid API or service, **loading the launchd job**, re-enabling the GitHub workflow's schedule or dispatch, or setting `llm.enabled: true`.

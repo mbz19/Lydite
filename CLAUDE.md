@@ -3,7 +3,8 @@
 Lydite is a static news site + newsletter about US personal finance and fintech, with a focus on AI in
 consumer money. Full spec: `BUILD_PROMPT.md` (Part A = base layer, built; Part B = admin/CMS, newsletter
 sending, pipeline scaffold — separate session). `RSS_PIPELINE.md` replaces the ingestion parts of §9 and is
-built in its own session (Python only under `pipeline/`; no UI or `app/` changes). `AI_TECH_ADDON.md` amended
+built in its own session (Python only under `pipeline/`; no UI or `app/` changes) and runs locally on Merik's Mac
+(§13, see "Decisions" below). `AI_TECH_ADDON.md` amended
 both spec files in place (2026-12-09); the edits are already in them.
 
 AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8, and every story needs `whyItMatters`; AI news with a finance angle belongs in fintech/money.
@@ -103,6 +104,16 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
   (section tag · AI · source · date, time). Numbers 1–5 and the `+` summary toggle stay.
 - Placeholder regulation/alert seeds use a fictional "Example State" regulator or say "placeholder" plainly,
   so no real agency is quoted.
+- **The RSS pipeline runs on Merik's Mac, not GitHub Actions** (Merik, 2026-12-10; RSS_PIPELINE.md §13 amended
+  in place). Entry point `pipeline/run_local.sh`: venv → pytest → pipeline → commit only `pipeline/state/*.json`
+  + `pipeline/review/queue.json` as `chore(pipeline): run {timestamp}` → `git push` (Cloudflare rebuilds on push).
+  Schedule: `pipeline/com.lydite.pipeline.plist` (launchd, 6:17 AM / 4:17 PM local), committed but **not loaded**.
+  `.github/workflows/pipeline.yml` stays as a fallback with `schedule` and `workflow_dispatch` both commented out.
+  **Ask before** loading the launchd job or re-enabling the workflow, and never run both.
+- **Pipeline credentials:** `ANTHROPIC_API_KEY` env → macOS Keychain (`security find-generic-password -s
+  lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth status` and prints the source in use
+  before any LLM call. Python uses a bare `anthropic.Anthropic()`. **Never write a key to any file** (no `.env`,
+  config, plist, log or report).
 
 ## Status
 
