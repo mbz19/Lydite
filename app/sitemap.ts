@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/site.config';
 import { TOPICS } from '@/content/topics';
 import { getCompanies, getMethods, getPosts, getStories } from '@/lib/data';
+import { hasStoryPage } from '@/lib/news';
 
 export const dynamic = 'force-static';
 
@@ -26,7 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...fixed.map((p) => ({ url: u(p) })),
-    ...getStories().map((s) => ({ url: u(`/news/${s.slug}`), lastModified: s.publishedAt })),
+    ...getStories()
+      .filter(hasStoryPage)
+      .map((s) => ({ url: u(`/news/${s.slug}`), lastModified: s.publishedAt })),
     ...getPosts().map((p) => ({ url: u(`/posts/${p.frontmatter.slug}`), lastModified: p.frontmatter.date })),
     ...getCompanies().map((c) => ({
       url: u(`/directory/${c.slug}`),

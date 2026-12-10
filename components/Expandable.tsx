@@ -27,7 +27,7 @@ export function Expandable({
           type="button"
           aria-expanded={open}
           aria-controls={id}
-          aria-label={`${open ? 'Hide' : 'Show'} summary: ${label}`}
+          aria-label={`${open ? 'Hide' : 'Show'} details: ${label}`}
           onClick={() => setOpen((o) => !o)}
           className="text-ink-3 hover:bg-wash hover:text-ink -mt-0.5 -mr-1.5 grid size-8 shrink-0 place-items-center rounded-[4px] text-[22px] leading-none"
         >

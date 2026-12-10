@@ -3,7 +3,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import { CompanySchema, DealSchema, MethodSchema, StorySchema, ToolSchema } from '@/lib/schema';
 import { mergeCompanies } from '@/lib/merge';
-import { checkAll, type Dataset } from '@/lib/invariants';
+import { checkAll, type Dataset, type NewsMode } from '@/lib/invariants';
 import { TOPIC_IDS } from '@/content/topics';
 
 export const FIXTURES = path.join(__dirname, 'fixtures');
@@ -47,10 +47,11 @@ export function buildDataset(fixture?: { patch?: Record<string, Rec[]>; addCompa
   return { dataset, mergeErrors: merged.errors };
 }
 
-export function runInvariants(fixture?: Parameters<typeof buildDataset>[0]) {
+export function runInvariants(fixture?: Parameters<typeof buildDataset>[0], mode: NewsMode = 'headline') {
   const { dataset, mergeErrors } = buildDataset(fixture);
   return checkAll(dataset, {
     humanReview: true,
+    mode,
     excluded: JSON.parse(
       fs.readFileSync(path.join(__dirname, '..', 'content', 'excluded-domains.json'), 'utf8'),
     ),

@@ -2,26 +2,37 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClaimLabelPill, Container, InitialsTile, SampleChip, SectionTag, TopicTag } from '@/components/ui';
-import { LabelRow, SourceLine } from '@/components/news/StoryBits';
+import {
+  AlsoCoveredBy,
+  LabelRow,
+  MerikNote,
+  SourceAnchor,
+  SourceLine,
+  StoryLink,
+} from '@/components/news/StoryBits';
 import { getCompany, getStories, getStory } from '@/lib/data';
 import { formatMediumET, formatTimeET } from '@/lib/dates';
 import { SECTION_PATHS } from '@/lib/labels';
-import { disclosuresFor, initials, relatedStories, reviewLine, toCard } from '@/lib/news';
+import { disclosuresFor, hasStoryPage, initials, relatedStories, storyFooterLine, toCard } from '@/lib/news';
 
 export const dynamicParams = false;
 
+/** Only stories with a note or a summary get a page (sitemap and Pagefind follow from this). */
 export function generateStaticParams() {
-  return getStories().map((s) => ({ slug: s.slug }));
+  return getStories()
+    .filter(hasStoryPage)
+    .map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const s = getStory(slug);
   if (!s) return {};
+  const description = s.dek ?? (s.excerpt || s.note);
   return {
     title: s.headline,
-    description: s.dek,
-    openGraph: { title: s.headline, description: s.dek, type: 'article', publishedTime: s.publishedAt },
+    description,
+    openGraph: { title: s.headline, description, type: 'article', publishedTime: s.publishedAt },
     alternates: { canonical: `/news/${s.slug}` },
   };
 }
@@ -29,8 +40,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function StoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const story = getStory(slug);
-  if (!story) notFound();
+  if (!story || !hasStoryPage(story)) notFound();
   const card = toCard(story);
+  /** AI-written (summary + claims) vs. headline-shaped (publisher headline + excerpt + Merik's note). */
+  const aiWritten = Boolean(story.summary);
   const disclosures = disclosuresFor(story.companies);
   const related = relatedStories(story).map(toCard);
   const companies = story.companies.map((c) => getCompany(c)).filter((c) => c !== undefined);
@@ -47,8 +60,8 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         <h1 className="md:text-top mt-3 font-serif text-[34px] leading-[42px] font-medium tracking-[-0.01em]">
           {story.headline}
         </h1>
-        <p className="text-ink-2 mt-4 font-serif text-[20px] leading-8">{story.dek}</p>
-        {story.whyItMatters && (
+        {story.dek && <p className="text-ink-2 mt-4 font-serif text-[20px] leading-8">{story.dek}</p>}
+        {story.whyItMatters && !story.note && (
           <div className="border-rule bg-wash mt-5 rounded-[4px] border px-4 py-3">
             <p className="text-gold-ink text-[12px] leading-4 font-semibold tracking-[0.08em] uppercase">
               Why it matters for your money
@@ -56,8 +69,8 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
             <p className="mt-1 text-[16px] leading-[26px]">{story.whyItMatters}</p>
           </div>
         )}
-        <div className="border-rule mt-6 flex flex-col gap-3 border-b pb-6">
-          <LabelRow s={card} />
+        <div className={`border-rule mt-6 flex flex-col gap-3 ${aiWritten ? 'border-b pb-6' : ''}`}>
+          {aiWritten && <LabelRow s={card} />}
           <p className="text-meta text-ink-3">
             {story.sourceName} ·{' '}
             <time dateTime={story.publishedAt}>
@@ -76,9 +89,33 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           </p>
         ))}
 
-        <div className="prose-lydite mt-6">
-          <p>{story.summary}</p>
-        </div>
+        {aiWritten ? (
+          <div className="prose-lydite mt-6">
+            <p>{story.summary}</p>
+          </div>
+        ) : (
+          story.excerpt && (
+            <figure className="border-rule mt-6 border-l-2 pl-5">
+              <figcaption className="text-ink-3 text-[12px] leading-4 font-semibold tracking-[0.08em] uppercase">
+                From {story.sourceName}
+              </figcaption>
+              <blockquote cite={story.sourceUrl} className="mt-2 font-serif text-[20px] leading-8">
+                <p>{story.excerpt}</p>
+              </blockquote>
+            </figure>
+          )
+        )}
+
+        {story.note && (
+          <div className="mt-6">
+            {story.section === 'ai-tech' && (
+              <p className="text-gold-ink mb-2 text-[12px] leading-4 font-semibold tracking-[0.08em] uppercase">
+                Why it matters for your money
+              </p>
+            )}
+            <MerikNote note={card.note} noteBy={card.noteBy} />
+          </div>
+        )}
 
         {story.partlyVerified && (
           <p className="border-gold-ink/40 mt-6 rounded-[4px] border px-4 py-3 text-[15px] leading-6">
@@ -87,7 +124,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           </p>
         )}
 
-        {story.claims.length > 0 && (
+        {story.claims && story.claims.length > 0 && (
           <section aria-labelledby="claims" className="border-rule mt-8 rounded-[4px] border p-5">
             <h2 id="claims" className="text-[15px] font-semibold">
               What the source says
@@ -107,38 +144,22 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         )}
 
         <p className="mt-8">
-          <a
+          <SourceAnchor
             href={story.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            sourceName={story.sourceName}
             className="bg-gold text-ink inline-flex h-12 items-center rounded-[4px] px-5 text-[16px] font-semibold hover:bg-[#d6a612]"
           >
-            Read the original at {story.sourceName}{' '}
-            <span aria-hidden="true" className="ml-1.5">
-              ↗
-            </span>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+            {aiWritten ? 'Read the original at' : 'Read the full story at'} {story.sourceName}
+          </SourceAnchor>
         </p>
 
-        {story.alsoCoveredBy && story.alsoCoveredBy.length > 0 && (
-          <p className="text-ink-2 mt-5 text-[15px]">
-            <span className="text-ink font-medium">Also covered by: </span>
-            {story.alsoCoveredBy.map((a, i) => (
-              <span key={a.url}>
-                {i > 0 && ', '}
-                <a
-                  href={a.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="decoration-rule hover:text-gold-ink underline underline-offset-2"
-                >
-                  {a.name}
-                </a>
-              </span>
-            ))}
-          </p>
+        {!aiWritten && (
+          <div className="mt-6">
+            <LabelRow s={card} />
+          </div>
         )}
+
+        <AlsoCoveredBy items={card.alsoCoveredBy} className="mt-5" />
 
         {(story.topics.length > 0 || companies.length > 0) && (
           <div className="border-rule mt-8 space-y-4 border-t pt-6">
@@ -168,7 +189,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         )}
 
         <p className="border-rule text-ink-3 mt-8 border-t pt-5 text-[14px] leading-[22px] italic">
-          {reviewLine(story.reviewedBy)}
+          {storyFooterLine(story)}
         </p>
       </article>
 
@@ -182,9 +203,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
               <li key={r.slug} className="border-rule border-b py-4">
                 <SectionTag section={r.section} />
                 <h3 className="mt-1 font-serif text-[20px] leading-7">
-                  <Link href={`/news/${r.slug}`} className="hover:text-gold-ink">
-                    {r.headline}
-                  </Link>
+                  <StoryLink s={r} />
                 </h3>
                 <div className="mt-1">
                   <SourceLine s={r} icon={false} />

@@ -2,18 +2,9 @@
   {
     "slug": "voice-clone-scam-calls-rise-quillguard",
     "headline": "Cloned-voice scam calls to bank customers doubled this fall, Quillguard says",
-    "dek": "The fraud company says callers used AI copies of relatives' voices to push people into instant transfers, and it lists the warning signs.",
-    "summary": "Quillguard, a fraud-prevention firm that sells call-screening tools to banks, says attempted scam calls using AI-cloned voices doubled between September and November across the banks it monitors. In the calls it describes, a scammer plays a short clip that sounds like a relative in trouble, then asks for money by instant payment. Quillguard says the most common red flags were urgency, a request to keep the call secret, and pressure to use a payment app instead of a bank transfer. The company recommends agreeing on a family code word and hanging up to call the person back on a known number. It did not say how many banks or calls the figures cover. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "Attempted cloned-voice scam calls doubled from September to November at banks Quillguard monitors.",
-        "label": "company-reported"
-      },
-      {
-        "text": "Quillguard did not say how many banks or calls the figures cover.",
-        "label": "company-reported"
-      }
-    ],
+    "excerpt": "Quillguard, a fraud-prevention firm that sells call-screening tools to banks, says attempted scam calls using AI-cloned voices doubled between September and November across the banks it monitors.",
+    "note": "If a relative calls in a panic asking for an instant transfer, hang up and call them back on a number you already have. A family code word costs nothing.",
+    "noteBy": "Merik",
     "section": "money",
     "sourceLabel": "company",
     "sourceName": "Quillguard blog",
@@ -37,9 +28,6 @@
     "methods": [
       "identity-deepfake-detection"
     ],
-    "partlyVerified": {
-      "detail": "The doubling figure comes from Quillguard's own customers; we couldn't confirm how many banks it covers."
-    },
     "alsoCoveredBy": [
       {
         "name": "Cedar Post Money",
@@ -49,19 +37,13 @@
         "name": "Harrow County Gazette",
         "url": "https://harrowgazette.example.com/voice-scams"
       }
-    ]
+    ],
+    "classifiedBy": "rules"
   },
   {
     "slug": "bramblebank-raises-savings-rate",
     "headline": "Bramblebank raises its high-yield savings rate to 4.10%",
-    "dek": "The digital bank's increase applies to all balances and takes effect today, the bank says.",
-    "summary": "Bramblebank, a digital bank, says it raised the annual percentage yield on its high-yield savings account to 4.10% from 3.85%, effective today for new and existing customers. The bank says there is no minimum balance and no monthly fee, and that the rate applies to every dollar in the account. Savings rates can change at any time, and Bramblebank did not say how long it expects to keep the new rate. Deposits at Bramblebank are FDIC-insured up to the standard limit, according to the bank. Customers comparing accounts can look at the yield, fees, transfer limits and how quickly money moves to and from an external account. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "Bramblebank raised its savings APY to 4.10% from 3.85%.",
-        "label": "company-reported"
-      }
-    ],
+    "excerpt": "Bramblebank, a digital bank, says it raised the annual percentage yield on its high-yield savings account to 4.10% from 3.85%, effective today for new and existing customers.",
     "section": "money",
     "sourceLabel": "company",
     "sourceName": "Bramblebank news",
@@ -82,12 +64,14 @@
     "consumerImpact": 7,
     "reviewedBy": "Merik",
     "sample": true,
-    "moneyTopic": "rates-savings"
+    "moneyTopic": "rates-savings",
+    "classifiedBy": "rules"
   },
   {
     "slug": "halcyon-card-ai-dispute-letters",
     "headline": "Halcyon Pay cardholders can now have an AI assistant draft dispute letters",
     "dek": "The assistant fills in the charge, the date and the reason, and a person on Halcyon's team reviews disputes over $500.",
+    "excerpt": "Halcyon Pay says cardholders can now ask its in-app assistant to draft a dispute for a charge they don't recognize or a purchase that never arrived.",
     "summary": "Halcyon Pay says cardholders can now ask its in-app assistant to draft a dispute for a charge they don't recognize or a purchase that never arrived. According to the company, the assistant pulls the merchant name, amount and date from the transaction, asks the customer a few questions, and produces a letter the customer can edit before sending. Halcyon says a staff member reviews any dispute over $500 before it goes to the merchant. Federal rules give cardholders the right to dispute billing errors on credit cards within set time limits, and Halcyon says its assistant shows the deadline for each charge. The feature is available to all cardholders. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -122,12 +106,17 @@
     "moneyTopic": "credit-cards",
     "methods": [
       "llm-money-assistants"
-    ]
+    ],
+    "classifiedBy": "llm",
+    "partlyVerified": {
+      "detail": "Halcyon says staff review every dispute over $500; we couldn't confirm how that review works."
+    }
   },
   {
     "slug": "northwind-small-mortgage-cash-flow",
     "headline": "Northwind Credit starts offering small mortgages approved with bank-account data",
     "dek": "The lender says loans under $150,000 can be approved using income and bill history from an applicant's checking account.",
+    "excerpt": "Northwind Credit, an online lender, says it now offers mortgages under $150,000 and will consider applicants' checking-account history alongside their credit reports.",
     "summary": "Northwind Credit, an online lender, says it now offers mortgages under $150,000 and will consider applicants' checking-account history alongside their credit reports. With the applicant's permission, Northwind reads up to 12 months of transactions to check income, rent and bill payments. The lender says the product is aimed at buyers of lower-priced homes, where small loans are often harder to get. Northwind did not publish rates or approval figures. Applicants who are denied must be told the main reasons, and Northwind says its notices will name the specific cash-flow factors that counted against an application, such as frequent overdrafts. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -163,19 +152,13 @@
     "methods": [
       "cash-flow-underwriting",
       "explainability-adverse-action"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "pebblestone-refi-estimator",
     "headline": "Pebblestone Lending adds an estimator for student-loan refinancing",
-    "dek": "The tool shows how a refinance would change monthly payments and what federal protections a borrower would give up.",
-    "summary": "Pebblestone Lending, a student-loan refinancer, says its new estimator lets borrowers enter their loans and see projected payments under a private refinance. The company says the tool also lists federal benefits a borrower would lose by refinancing federal loans into a private loan, including income-driven repayment and federal forgiveness programs. Pebblestone says the estimate uses a soft credit check that doesn't affect credit scores. The company did not say whether a model or fixed rules produce the estimates. Borrowers with federal loans usually compare refinance offers against the protections they would give up, especially if their income is uncertain. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "The estimator uses a soft credit check.",
-        "label": "company-reported"
-      }
-    ],
+    "excerpt": "Pebblestone Lending, a student-loan refinancer, says its new estimator lets borrowers enter their loans and see projected payments under a private refinance.",
     "section": "money",
     "sourceLabel": "company",
     "sourceName": "Pebblestone Lending news",
@@ -196,12 +179,14 @@
     "consumerImpact": 7,
     "reviewedBy": "Merik",
     "sample": true,
-    "moneyTopic": "student-loans"
+    "moneyTopic": "student-loans",
+    "classifiedBy": "rules"
   },
   {
     "slug": "ferrule-tax-loss-alerts",
     "headline": "Ferrule Wealth will alert clients before year-end tax-loss harvesting trades",
     "dek": "The robo-adviser says clients can now see and approve harvesting trades its software plans in December.",
+    "excerpt": "Ferrule Wealth, an automated investment service, says clients will get an alert before its software sells investments at a loss to offset taxable gains, a practice known as tax-loss harvesting. Until now the trades happened automatically.",
     "summary": "Ferrule Wealth, an automated investment service, says clients will get an alert before its software sells investments at a loss to offset taxable gains, a practice known as tax-loss harvesting. Until now the trades happened automatically. The company says the alert explains the estimated tax effect and the replacement fund it plans to buy, and clients can approve or skip each trade. Ferrule says the change responds to client requests for more control late in the year. Tax-loss harvesting has limits, including wash-sale rules that can disallow a loss when a substantially identical investment is bought within 30 days. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -232,12 +217,14 @@
     "moneyTopic": "taxes",
     "methods": [
       "robo-advice"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "kestrel-retirement-income-planner",
     "headline": "Kestrel Advisor's planner now models Social Security timing",
     "dek": "The retirement planner shows how claiming age changes lifetime income, using the client's earnings record.",
+    "excerpt": "Kestrel Advisor says its retirement planner can now show how starting Social Security at different ages would change a client's income over time.",
     "summary": "Kestrel Advisor says its retirement planner can now show how starting Social Security at different ages would change a client's income over time. Clients upload their earnings statement, and the planner compares claiming at 62, at full retirement age and at 70. The company says the planner also accounts for a spouse's benefits. Kestrel says the projections are estimates and do not account for future changes to the program. The feature is included for clients with managed accounts and costs extra for others, according to the company. Claiming later generally raises the monthly benefit, but the best age depends on health, savings and other income. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -264,12 +251,14 @@
     "consumerImpact": 6,
     "reviewedBy": "Merik",
     "sample": true,
-    "moneyTopic": "retirement"
+    "moneyTopic": "retirement",
+    "classifiedBy": "llm"
   },
   {
     "slug": "credit-score-rent-reporting-study",
     "headline": "Adding rent payments raised scores for most thin-file renters in a sample study",
     "dek": "Researchers at a fictional university looked at 4,000 renters who opted in to rent reporting.",
+    "excerpt": "A study by researchers at a fictional university found that adding on-time rent payments to credit files raised scores for most renters who had few other accounts.",
     "summary": "A study by researchers at a fictional university found that adding on-time rent payments to credit files raised scores for most renters who had few other accounts. The researchers followed 4,000 renters who opted in to report rent through a landlord program. They found the largest gains among people with no credit cards or loans, while renters with long credit histories saw little change. A small share saw scores fall after late payments were reported. The authors say results depend on the scoring model a lender uses, since not all models count rent. They did not study whether higher scores led to more approvals. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -302,19 +291,13 @@
     "moneyTopic": "credit-scores",
     "methods": [
       "alternative-data-credit-scoring"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "driftwood-cd-rates-step-down",
     "headline": "Driftwood Savings trims its one-year CD rate to 3.95%",
-    "dek": "The savings bank says existing certificates keep their rates until maturity.",
-    "summary": "Driftwood Savings says it lowered the annual percentage yield on its one-year certificate of deposit to 3.95% from 4.15% for new accounts opened from today. The bank says customers who already hold certificates keep their rate until maturity. Driftwood's minimum deposit for the one-year certificate remains $500, and early withdrawals still cost 90 days of interest, according to the bank. The bank did not explain the change. Savers who want to lock in a rate usually compare the yield, the term, the minimum deposit and the penalty for taking money out early, and check that deposits are within insurance limits. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "New one-year CDs now earn 3.95% APY, down from 4.15%.",
-        "label": "company-reported"
-      }
-    ],
+    "excerpt": "Driftwood Savings says it lowered the annual percentage yield on its one-year certificate of deposit to 3.95% from 4.15% for new accounts opened from today. The bank says customers who already hold certificates keep their rate until maturity.",
     "section": "money",
     "sourceLabel": "press",
     "sourceName": "Harrow County Gazette",
@@ -335,12 +318,14 @@
     "consumerImpact": 5,
     "reviewedBy": "Merik",
     "sample": true,
-    "moneyTopic": "rates-savings"
+    "moneyTopic": "rates-savings",
+    "classifiedBy": "rules"
   },
   {
     "slug": "first-heron-overdraft-assistant-explains-fees",
     "headline": "First Heron Bank's assistant now warns customers before an overdraft fee",
     "dek": "The bank says the assistant sends a message when a pending charge would overdraw an account, with a way to move money.",
+    "excerpt": "First Heron Bank says its app assistant now sends a warning when a pending charge is likely to overdraw a customer's checking account, giving them until the end of the day to move money and avoid a fee.",
     "summary": "First Heron Bank says its app assistant now sends a warning when a pending charge is likely to overdraw a customer's checking account, giving them until the end of the day to move money and avoid a fee. The bank says the assistant explains which charges caused the shortfall and offers a transfer from savings. First Heron says the warnings use the same balance data as its app and do not change its overdraft policy or fees. The bank did not say how often its forecasts are wrong. Customers can also opt out of overdraft coverage for debit-card purchases, which means those purchases are declined instead. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -371,12 +356,14 @@
     "moneyTopic": "rates-savings",
     "methods": [
       "llm-money-assistants"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "halcyon-secured-card-graduation",
     "headline": "Halcyon Pay says secured cardholders can move to an unsecured card after six months",
     "dek": "The company says it will review accounts automatically and return deposits when a card graduates.",
+    "excerpt": "Halcyon Pay says holders of its secured credit card will be reviewed for an unsecured card after six months of on-time payments. Until now, reviews happened only on request.",
     "summary": "Halcyon Pay says holders of its secured credit card will be reviewed for an unsecured card after six months of on-time payments. Until now, reviews happened only on request. The company says it will return the security deposit when a card graduates, and that the review uses payment history, income and credit-report data. Halcyon did not say what share of cardholders it expects to qualify. Secured cards require a deposit that usually equals the credit limit and are often used to build credit. Cardholders can check whether a card reports to all three national credit bureaus before applying. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -404,12 +391,14 @@
     "consumerImpact": 6,
     "reviewedBy": "Merik",
     "sample": true,
-    "moneyTopic": "credit-cards"
+    "moneyTopic": "credit-cards",
+    "classifiedBy": "llm"
   },
   {
     "slug": "covey-renters-claims-ai-triage-delays",
     "headline": "Covey Mutual renters' claims took longer after AI triage, a sample review finds",
     "dek": "A consumer group's review of 300 claims found that disputed claims waited longer for a person.",
+    "excerpt": "A fictional consumer group says it reviewed 300 renters'-insurance claims filed with Covey Mutual and found that disputed claims took longer to reach a human adjuster after the insurer began using an AI model to sort claims.",
     "summary": "A fictional consumer group says it reviewed 300 renters'-insurance claims filed with Covey Mutual and found that disputed claims took longer to reach a human adjuster after the insurer began using an AI model to sort claims. The group says simple claims were paid faster. Covey Mutual said in a statement to the group that a person reviews every denial. The group did not say how it chose the claims, and its findings could not be confirmed. Policyholders whose claims are denied can ask for the reason in writing and appeal, and state insurance regulators handle complaints. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -441,23 +430,15 @@
     "consumerImpact": 5,
     "reviewedBy": "Merik",
     "sample": true,
-    "moneyTopic": "scams-fraud"
+    "moneyTopic": "scams-fraud",
+    "classifiedBy": "llm"
   },
   {
     "slug": "halcyon-pay-raises-series-c",
     "headline": "Halcyon Pay raises $120M Series C led by Grayline Ventures",
-    "dek": "The payments app says it will spend the money on its AI dispute assistant and on expanding its debit card.",
-    "summary": "Halcyon Pay says it raised $120 million in a Series C round led by Grayline Ventures, valuing the company at $1.4 billion. Cobalt Peak Capital, Saltmarsh Partners and other investors joined, the company says. Halcyon says it will use the money to expand its debit card and its AI assistant, which explains charges and drafts disputes. The company says it has raised $260 million in total. Halcyon did not disclose revenue or user numbers. The round follows a period in which payments startups raised less money than in earlier years, though AI-focused products have drawn investor interest. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "Halcyon raised $120 million at a $1.4 billion valuation.",
-        "label": "company-reported"
-      },
-      {
-        "text": "Halcyon has raised $260 million in total.",
-        "label": "company-reported"
-      }
-    ],
+    "excerpt": "Halcyon Pay says it raised $120 million in a Series C round led by Grayline Ventures, valuing the company at $1.4 billion. Cobalt Peak Capital, Saltmarsh Partners and other investors joined, the company says.",
+    "note": "A big raise usually comes before a push for new customers. Expect sign-up bonuses, and read the fee schedule before you move a paycheck.",
+    "noteBy": "Merik",
     "section": "fintech",
     "sourceLabel": "company",
     "sourceName": "Halcyon Pay newsroom",
@@ -478,12 +459,14 @@
     "consumerImpact": 3,
     "reviewedBy": "Merik",
     "sample": true,
-    "dealId": "halcyon-pay-series-c"
+    "dealId": "halcyon-pay-series-c",
+    "classifiedBy": "rules"
   },
   {
     "slug": "northwind-to-acquire-tallow-data",
     "headline": "Northwind Credit agrees to buy Tallow Data, pending approval",
     "dek": "The lender says owning a bank-data connector will let it run cash-flow checks without a third party.",
+    "excerpt": "Northwind Credit says it agreed to acquire Tallow Data, which connects bank accounts to apps and labels transactions. Terms weren't disclosed.",
     "summary": "Northwind Credit says it agreed to acquire Tallow Data, which connects bank accounts to apps and labels transactions. Terms weren't disclosed. Northwind says the deal will let it run its cash-flow underwriting checks in-house rather than through an outside data provider. The companies say Tallow will keep serving its existing customers. The deal needs regulatory approval and is expected to close next year, according to Northwind. Consumers who connected accounts through Tallow keep the same permissions, the companies say, and can revoke access at any time. In a real story, Lydite would trace the report to its original source where one exists, label figures nobody has confirmed as reportedly, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -521,19 +504,13 @@
     "dealId": "northwind-acquires-tallow",
     "methods": [
       "cash-flow-underwriting"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "mosaic-wallet-agent-checkout",
     "headline": "Mosaic Systems lets its shopping assistant pay with a customer's wallet card",
-    "dek": "Purchases need approval in the wallet and are capped at a limit the customer sets.",
-    "summary": "Mosaic Systems says its AI shopping assistant can now complete purchases using a card stored in the company's phone wallet. The customer sets a spending limit and approves each purchase with a fingerprint or face check, according to the company. Mosaic says the assistant uses a token rather than the card number, and the card issuer sees that an agent started the payment. The feature is available at a small group of merchants. Mosaic did not say who is responsible if the assistant buys the wrong item; it says normal card dispute rights apply. In a real story, Lydite would trace the report to its original source where one exists, label figures nobody has confirmed as reportedly, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "Each purchase needs approval in the wallet.",
-        "label": "company-reported"
-      }
-    ],
+    "excerpt": "Mosaic Systems says its AI shopping assistant can now complete purchases using a card stored in the company's phone wallet. The customer sets a spending limit and approves each purchase with a fingerprint or face check, according to the company.",
     "section": "fintech",
     "sourceLabel": "press",
     "sourceName": "Tinworks Daily",
@@ -557,12 +534,14 @@
     "sample": true,
     "methods": [
       "agentic-payments"
-    ]
+    ],
+    "classifiedBy": "rules"
   },
   {
     "slug": "ferrule-wealth-series-a",
     "headline": "Ferrule Wealth raises a $28M Series A",
     "dek": "Lanternfish Capital led the round; the robo-adviser didn't disclose its valuation.",
+    "excerpt": "Ferrule Wealth, an automated investment service, says it raised $28 million in a Series A round led by Lanternfish Capital, with Birchline Ventures joining. The company did not disclose its valuation or total funding.",
     "summary": "Ferrule Wealth, an automated investment service, says it raised $28 million in a Series A round led by Lanternfish Capital, with Birchline Ventures joining. The company did not disclose its valuation or total funding. Ferrule says it will hire engineers for its AI assistant, which answers questions about clients' portfolios, and add retirement accounts. Ferrule says its assistant explains holdings and fees but does not give personalized advice beyond the portfolio a client has chosen. The company did not disclose assets under management. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -593,12 +572,14 @@
     "consumerImpact": 2,
     "reviewedBy": "Merik",
     "sample": true,
-    "dealId": "ferrule-series-a"
+    "dealId": "ferrule-series-a",
+    "classifiedBy": "llm"
   },
   {
     "slug": "marlin-coin-applies-for-trust-charter",
     "headline": "Marlin Coin applies for a state trust charter, a sample report says",
     "dek": "A charter would let the token issuer hold customer reserves itself.",
+    "excerpt": "Marlin Coin, which issues a dollar-backed token, has applied for a trust charter in a fictional state, according to a report in a sample newspaper.",
     "summary": "Marlin Coin, which issues a dollar-backed token, has applied for a trust charter in a fictional state, according to a report in a sample newspaper. A charter would let the company hold the reserves backing its token instead of relying on partner banks, the report says. Marlin Coin did not comment. The report did not say when a decision is expected. Holders of dollar-backed tokens depend on the issuer's reserves and its legal structure if it fails, which is one reason charters draw attention. In a real story, Lydite would trace the report to its original source where one exists, label figures nobody has confirmed as reportedly, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -626,12 +607,14 @@
     "consumerImpact": 3,
     "reviewedBy": "Merik",
     "sample": true,
-    "dealId": "marlin-coin-trust-charter"
+    "dealId": "marlin-coin-trust-charter",
+    "classifiedBy": "llm"
   },
   {
     "slug": "quillguard-seed-round",
     "headline": "Quillguard raises a $6.5M seed round for voice-fraud detection",
     "dek": "Tidewater Angels led the round.",
+    "excerpt": "Quillguard says it raised $6.5 million in seed funding led by Tidewater Angels, with Northgate Seed Fund and others joining. The company sells models that score transactions and calls for fraud risk to banks.",
     "summary": "Quillguard says it raised $6.5 million in seed funding led by Tidewater Angels, with Northgate Seed Fund and others joining. The company sells models that score transactions and calls for fraud risk to banks. Quillguard says it will use the money to expand a model that flags cloned voices on calls to bank call centers. The company says First Heron Bank is a customer. It did not disclose revenue. Banks have been adding voice and behavior checks as AI makes voice impersonation cheaper. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -662,12 +645,14 @@
     "dealId": "quillguard-seed",
     "methods": [
       "identity-deepfake-detection"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "juniper-remit-moves-card-to-bramblebank",
     "headline": "Juniper Remit moves its debit card program to Bramblebank",
     "dek": "Customers will get new cards over the next three months, the remittance app says.",
+    "excerpt": "Juniper Remit says it is moving its debit card program to Bramblebank as the issuing bank. Customers will receive new cards over the next three months, and the old cards will keep working until then, the company says.",
     "summary": "Juniper Remit says it is moving its debit card program to Bramblebank as the issuing bank. Customers will receive new cards over the next three months, and the old cards will keep working until then, the company says. Juniper says account numbers for direct deposit will change and that it will notify customers by email and in the app. Juniper did not say why it switched banks. When a card program changes issuers, customers usually need to update saved card details with merchants and any direct-deposit details with employers. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -697,12 +682,14 @@
     "consumerImpact": 6,
     "reviewedBy": "Merik",
     "sample": true,
-    "dealId": "bramblebank-juniper-card"
+    "dealId": "bramblebank-juniper-card",
+    "classifiedBy": "llm"
   },
   {
     "slug": "covey-mutual-series-b",
     "headline": "Covey Mutual raises $45M at a $310M valuation",
     "dek": "Prairie Signal Capital led the insurtech's Series B.",
+    "excerpt": "Covey Mutual says it raised $45 million in a Series B round led by Prairie Signal Capital, valuing the company at $310 million. Grayline Ventures and Hollis Bay Partners joined.",
     "summary": "Covey Mutual says it raised $45 million in a Series B round led by Prairie Signal Capital, valuing the company at $310 million. Grayline Ventures and Hollis Bay Partners joined. Covey says it will expand its renters and auto insurance to more states and invest in its claims-triage model. The company says it has raised $97 million in total. Covey says a person reviews every claim denial, a policy it published in December. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -730,12 +717,14 @@
     "consumerImpact": 2,
     "reviewedBy": "Merik",
     "sample": true,
-    "dealId": "covey-mutual-series-b"
+    "dealId": "covey-mutual-series-b",
+    "classifiedBy": "llm"
   },
   {
     "slug": "tallow-data-categories-api",
     "headline": "Tallow Data opens a transaction-labeling API to budgeting apps",
     "dek": "The API sorts purchases into categories and flags recurring bills.",
+    "excerpt": "Tallow Data says budgeting apps can now use its API to label bank transactions, sort them into spending categories and flag recurring bills.",
     "summary": "Tallow Data says budgeting apps can now use its API to label bank transactions, sort them into spending categories and flag recurring bills. The company says a machine-learning model assigns categories and that apps can correct labels, which feeds back into the model. Tallow says the API is priced per account per month and did not disclose prices. The launch comes a day before Northwind Credit announced plans to buy Tallow. Budgeting apps use categories to show where money goes, and mistakes can make budgets less useful. In a real story, Lydite would trace the report to its original source where one exists, label figures nobody has confirmed as reportedly, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -762,12 +751,14 @@
     "aiInvolved": true,
     "consumerImpact": 4,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "lattice-rail-instant-payments-scam-checks",
     "headline": "Lattice Rail adds scam checks to instant payments",
     "dek": "The network says banks can see a risk score before money leaves an account.",
+    "excerpt": "Lattice Rail Network, which runs an account-to-account payment rail, says banks on its network can now see a scam-risk score before an instant payment is sent.",
     "summary": "Lattice Rail Network, which runs an account-to-account payment rail, says banks on its network can now see a scam-risk score before an instant payment is sent. The score looks at signals such as a brand-new payee and an unusually large amount, according to the network. Banks decide whether to pause, warn or block a payment. Lattice says it doesn't keep the content of payment messages. Instant payments usually can't be reversed, so banks try to stop scams before money moves. In a real story, Lydite would trace the report to its original source where one exists, label figures nobody has confirmed as reportedly, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -797,23 +788,15 @@
     "sample": true,
     "methods": [
       "real-time-payments-risk"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "example-state-fines-northwind-adverse-action",
     "headline": "Example State regulator fines Northwind Credit over vague denial notices",
-    "dek": "The fictional state regulator says Northwind's notices didn't explain which factors led to denials.",
-    "summary": "The Department of Financial Regulation of Example State, a fictional regulator, says it fined Northwind Credit $250,000 because the lender's denial notices listed generic reasons that didn't explain which factors in its model led to a denial. The department says Northwind agreed to rewrite its notices and to test them with applicants. Northwind did not admit wrongdoing, according to the order. The department says lenders using complex models must still give specific reasons. An enforcement order is the regulator's finding; Northwind can describe the matter differently. In a real story, Lydite would draw only on the agency's own release and documents, show the regulatory status as a chip, and have a separate model check each sentence against the release before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "Northwind was fined $250,000.",
-        "label": "filed"
-      },
-      {
-        "text": "Northwind did not admit wrongdoing.",
-        "label": "filed"
-      }
-    ],
+    "excerpt": "The Department of Financial Regulation of Example State, a fictional regulator, says it fined Northwind Credit $250,000 because the lender's denial notices listed generic reasons that didn't explain which factors in its model led to a denial.",
+    "note": "Lenders have to tell you why they turned you down. If a denial letter gives only a vague reason, you can ask for the specific one.",
+    "noteBy": "Merik",
     "section": "regulation",
     "sourceLabel": "regulator",
     "sourceName": "Example State Department of Financial Regulation",
@@ -839,12 +822,14 @@
     "agencyName": "Example State Department of Financial Regulation",
     "methods": [
       "explainability-adverse-action"
-    ]
+    ],
+    "classifiedBy": "rules"
   },
   {
     "slug": "placeholder-cfpb-guidance",
     "headline": "Placeholder: how a CFPB guidance item will appear on Lydite",
     "dek": "This sample row shows the layout for guidance from the CFPB. It does not describe a real action.",
+    "excerpt": "This placeholder shows how Lydite will present guidance from the Consumer Financial Protection Bureau once the pipeline is running.",
     "summary": "This placeholder shows how Lydite will present guidance from the Consumer Financial Protection Bureau once the pipeline is running. A real story would summarize what the guidance says, who it applies to and when it takes effect, using only the agency's own release. It would carry the Regulator source label and the Guidance status chip, and link to the release so readers can check it. Nothing here describes a real CFPB action, and no statement in this row should be read as the agency's position. In a real story, Lydite would draw only on the agency's own release and documents, show the regulatory status as a chip, and have a separate model check each sentence against the release before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -868,12 +853,14 @@
     "reviewedBy": "Merik",
     "sample": true,
     "regStatus": "guidance",
-    "agency": "cfpb"
+    "agency": "cfpb",
+    "classifiedBy": "llm"
   },
   {
     "slug": "placeholder-occ-proposed-rule",
     "headline": "Placeholder: how an OCC proposed rule will appear on Lydite",
     "dek": "This sample row shows the layout for a proposed rule from the OCC. It does not describe a real action.",
+    "excerpt": "This placeholder shows how Lydite will present a proposed rule from the Office of the Comptroller of the Currency.",
     "summary": "This placeholder shows how Lydite will present a proposed rule from the Office of the Comptroller of the Currency. A real story would explain what the proposal would change, who would be affected, and how long the public comment period runs, drawn only from the agency's own release and the proposal text. It would link to both. Nothing here describes a real OCC action, and no statement in this row should be read as the agency's position. In a real story, Lydite would draw only on the agency's own release and documents, show the regulatory status as a chip, and have a separate model check each sentence against the release before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -900,12 +887,14 @@
     "reviewedBy": "Merik",
     "sample": true,
     "regStatus": "proposed",
-    "agency": "occ"
+    "agency": "occ",
+    "classifiedBy": "llm"
   },
   {
     "slug": "placeholder-fdic-final-rule",
     "headline": "Placeholder: how an FDIC final rule will appear on Lydite",
     "dek": "This sample row shows the layout for a final rule from the FDIC. It does not describe a real action.",
+    "excerpt": "This placeholder shows how Lydite will present a final rule from the Federal Deposit Insurance Corporation.",
     "summary": "This placeholder shows how Lydite will present a final rule from the Federal Deposit Insurance Corporation. A real story would say what the rule requires, when it takes effect, and what changed from the proposal, drawn only from the agency's release and the rule text. It would link to both, and the status chip would read Final rule. Nothing here describes a real FDIC action, and no statement in this row should be read as the agency's position. In a real story, Lydite would draw only on the agency's own release and documents, show the regulatory status as a chip, and have a separate model check each sentence against the release before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -932,19 +921,13 @@
     "reviewedBy": "Merik",
     "sample": true,
     "regStatus": "final-rule",
-    "agency": "fdic"
+    "agency": "fdic",
+    "classifiedBy": "llm"
   },
   {
     "slug": "paper-cash-flow-features-approvals",
     "headline": "Cash-flow features raise approvals for thin-file applicants without more defaults, a sample paper finds",
-    "dek": "The authors test a credit model on fictional loan data with and without bank-transaction features.",
-    "summary": "A sample preprint tests whether adding bank-transaction features to a credit model changes who gets approved. Using a fictional dataset of 120,000 loan applications, the authors report that the model with cash-flow features approved more applicants with thin credit files at the same default rate as the baseline. They say the gains came mostly from income regularity and overdraft history. The authors note that their data come from a single lender and that results may not carry over to other products. The paper has not been peer-reviewed. In a real story, Lydite would summarize only what the paper itself reports, note the authors' stated limits, and have a separate model check each sentence against the paper before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "The cash-flow model approved more thin-file applicants at the same default rate.",
-        "label": "unverified"
-      }
-    ],
+    "excerpt": "A sample preprint tests whether adding bank-transaction features to a credit model changes who gets approved.",
     "section": "papers",
     "sourceLabel": "preprint",
     "sourceName": "Sample preprint",
@@ -971,12 +954,14 @@
     "venue": "arxiv",
     "methods": [
       "cash-flow-underwriting"
-    ]
+    ],
+    "classifiedBy": "rules"
   },
   {
     "slug": "paper-voice-deepfake-detection-calls",
     "headline": "Detectors miss many cloned voices on compressed phone audio, a sample study reports",
     "dek": "The authors test four detectors on fictional call-center recordings.",
+    "excerpt": "A sample paper tests how well voice-deepfake detectors work on phone-quality audio. The authors built a fictional set of call-center recordings mixing real and cloned voices, then compressed them the way phone networks do.",
     "summary": "A sample paper tests how well voice-deepfake detectors work on phone-quality audio. The authors built a fictional set of call-center recordings mixing real and cloned voices, then compressed them the way phone networks do. They report that all four detectors they tested performed much worse on compressed audio than on clean recordings. They suggest banks combine voice checks with other signals, such as call-back procedures. The authors say their cloned voices came from two tools and may not represent newer methods. The paper has not been peer-reviewed. In a real story, Lydite would summarize only what the paper itself reports, note the authors' stated limits, and have a separate model check each sentence against the paper before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1009,12 +994,14 @@
     "venue": "arxiv",
     "methods": [
       "identity-deepfake-detection"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "paper-llm-assistant-advice-accuracy",
     "headline": "Money chatbots gave wrong answers to one in seven tax questions, a sample paper finds",
     "dek": "The authors posed 700 fictional customer questions to three LLM assistants.",
+    "excerpt": "A sample paper evaluates language-model money assistants on 700 fictional customer questions about budgeting, taxes and retirement accounts. The authors report that answers to tax questions were wrong about one time in seven, more often than for budgeting questions.",
     "summary": "A sample paper evaluates language-model money assistants on 700 fictional customer questions about budgeting, taxes and retirement accounts. The authors report that answers to tax questions were wrong about one time in seven, more often than for budgeting questions. They found errors fell when assistants were given the customer's account data and a reference document, and when they were allowed to say they didn't know. The authors used fictional questions written by their team. The paper was accepted at a sample journal. In a real story, Lydite would summarize only what the paper itself reports, note the authors' stated limits, and have a separate model check each sentence against the paper before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1049,12 +1036,14 @@
     "venue": "journal",
     "methods": [
       "llm-money-assistants"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "paper-fair-lending-less-discriminatory-alternatives",
     "headline": "A search method finds fairer credit models with little accuracy loss, sample authors say",
     "dek": "The paper describes a way to look for less discriminatory alternatives to a lender's model.",
+    "excerpt": "A sample working paper describes a method for searching among many credit models for ones that reduce approval gaps between groups while keeping predictive accuracy.",
     "summary": "A sample working paper describes a method for searching among many credit models for ones that reduce approval gaps between groups while keeping predictive accuracy. Using fictional data, the authors report finding models that narrowed gaps substantially with a small drop in accuracy. They argue lenders could run such searches as part of fair-lending testing. The authors note that measuring group differences often depends on estimated rather than known demographics. The paper has not been peer-reviewed. In a real story, Lydite would summarize only what the paper itself reports, note the authors' stated limits, and have a separate model check each sentence against the paper before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1087,12 +1076,14 @@
     "venue": "ssrn",
     "methods": [
       "fair-lending-testing"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "paper-agent-payments-authorization",
     "headline": "A sample paper proposes spending mandates for AI shopping agents",
     "dek": "The authors describe a way for customers to grant agents limited, revocable permission to pay.",
+    "excerpt": "A sample preprint proposes a format for 'spending mandates' that let a customer authorize an AI agent to make purchases within limits, such as a maximum amount, a merchant list and an expiry date.",
     "summary": "A sample preprint proposes a format for 'spending mandates' that let a customer authorize an AI agent to make purchases within limits, such as a maximum amount, a merchant list and an expiry date. The authors describe how a card issuer could check a mandate before approving a payment and how a customer could revoke it. They don't test the design with real payments. The paper has not been peer-reviewed. In a real story, Lydite would summarize only what the paper itself reports, note the authors' stated limits, and have a separate model check each sentence against the paper before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1126,12 +1117,14 @@
     "venue": "arxiv",
     "methods": [
       "agentic-payments"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "paper-instant-payment-scam-signals",
     "headline": "Being on a call while paying is a strong scam signal, sample researchers report",
     "dek": "The authors study fictional instant-payment data for signs that a sender is being coached.",
+    "excerpt": "A sample paper studies signals that an instant payment is part of a scam in which the sender is being coached.",
     "summary": "A sample paper studies signals that an instant payment is part of a scam in which the sender is being coached. Using fictional bank data, the authors report that an active phone call during the payment session, a newly added payee and a large first payment were the strongest signals. They suggest banks pause payments that combine these signals and ask a question about the payee. The paper has not been peer-reviewed. In a real story, Lydite would summarize only what the paper itself reports, note the authors' stated limits, and have a separate model check each sentence against the paper before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1165,19 +1158,13 @@
     "venue": "arxiv",
     "methods": [
       "real-time-payments-risk"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "northwind-hires-chief-risk-officer",
     "headline": "Northwind Credit names a new chief risk officer",
-    "dek": "She previously ran model validation at a sample regional bank.",
-    "summary": "Northwind Credit says it hired a new chief risk officer who previously led model validation at a sample regional bank. The company says she will oversee its credit models, including the cash-flow model it uses for personal loans and small mortgages, and its fair-lending testing. Northwind says the role reports to the chief executive and the board's risk committee. The hire comes as the lender expands into mortgages. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "The role reports to the CEO and the board's risk committee.",
-        "label": "company-reported"
-      }
-    ],
+    "excerpt": "Northwind Credit says it hired a new chief risk officer who previously led model validation at a sample regional bank.",
     "section": "companies",
     "sourceLabel": "company",
     "sourceName": "Northwind Credit newsroom",
@@ -1199,12 +1186,14 @@
     "sample": true,
     "methods": [
       "model-risk-management"
-    ]
+    ],
+    "classifiedBy": "rules"
   },
   {
     "slug": "northwind-personal-loan-rate-cut",
     "headline": "Northwind Credit lowers its lowest personal-loan rate",
     "dek": "The lender's best rate drops by half a point for top-tier applicants.",
+    "excerpt": "Northwind Credit says it lowered the lowest annual percentage rate on its personal loans by half a percentage point for applicants in its top risk tier. Rates for other tiers did not change, according to the company.",
     "summary": "Northwind Credit says it lowered the lowest annual percentage rate on its personal loans by half a percentage point for applicants in its top risk tier. Rates for other tiers did not change, according to the company. Northwind says rates depend on credit history, income and the cash-flow data an applicant chooses to share. The company did not say how many applicants qualify for the top tier. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1230,12 +1219,14 @@
     "aiInvolved": false,
     "consumerImpact": 5,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "northwind-adverse-action-notices-rewrite",
     "headline": "Northwind Credit rewrites its loan denial notices",
     "dek": "The lender says notices will now name the specific factors behind a decision.",
+    "excerpt": "Northwind Credit says it rewrote the notices it sends when it denies a loan so they name the specific factors that counted most, such as income that varies month to month or recent overdrafts.",
     "summary": "Northwind Credit says it rewrote the notices it sends when it denies a loan so they name the specific factors that counted most, such as income that varies month to month or recent overdrafts. The company says it tested the new notices with applicants. Northwind says the change applies to personal loans and mortgages. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1265,12 +1256,14 @@
     "sample": true,
     "methods": [
       "explainability-adverse-action"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "halcyon-pay-adds-paycheck-early",
     "headline": "Halcyon Pay will release direct deposits up to two days early",
     "dek": "The payments app says there is no fee for early access.",
+    "excerpt": "Halcyon Pay says customers who set up direct deposit can get paychecks up to two days early at no charge. The company says timing depends on when the employer sends payment information.",
     "summary": "Halcyon Pay says customers who set up direct deposit can get paychecks up to two days early at no charge. The company says timing depends on when the employer sends payment information. Halcyon says early access is not a loan and does not affect credit. Several banks and apps already offer early direct deposit. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1297,12 +1290,14 @@
     "aiInvolved": false,
     "consumerImpact": 5,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "halcyon-pay-opens-new-york-office",
     "headline": "Halcyon Pay opens an office in New York",
     "dek": "The company says it will hire about 60 people there next year.",
+    "excerpt": "Halcyon Pay says it opened an office in New York and plans to hire about 60 people there next year in engineering, compliance and partnerships. The company's headquarters remain in Austin.",
     "summary": "Halcyon Pay says it opened an office in New York and plans to hire about 60 people there next year in engineering, compliance and partnerships. The company's headquarters remain in Austin. Halcyon says the office will house the team building its AI dispute assistant. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1328,12 +1323,14 @@
     "aiInvolved": false,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "halcyon-pay-names-compliance-head",
     "headline": "Halcyon Pay hires a head of compliance",
     "dek": "The new executive joins from a sample card issuer.",
+    "excerpt": "Halcyon Pay says it hired a head of compliance who previously worked at a sample card issuer. The company says the role covers consumer-protection rules for its card and transfers and oversight of its AI assistant.",
     "summary": "Halcyon Pay says it hired a head of compliance who previously worked at a sample card issuer. The company says the role covers consumer-protection rules for its card and transfers and oversight of its AI assistant. Halcyon says the executive reports to its general counsel. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1360,12 +1357,14 @@
     "aiInvolved": true,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "ferrule-wealth-adds-roth-ira",
     "headline": "Ferrule Wealth adds Roth IRAs",
     "dek": "The robo-adviser says clients can open and fund the accounts in the app.",
+    "excerpt": "Ferrule Wealth says clients can now open Roth individual retirement accounts in its app, with the same automated portfolios it offers for taxable accounts.",
     "summary": "Ferrule Wealth says clients can now open Roth individual retirement accounts in its app, with the same automated portfolios it offers for taxable accounts. The company says the minimum deposit is $100 and that its assistant explains contribution limits and income rules. Ferrule says it charges its standard advisory fee on the accounts. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1391,12 +1390,14 @@
     "aiInvolved": false,
     "consumerImpact": 5,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "ferrule-wealth-fee-change",
     "headline": "Ferrule Wealth drops its fee for balances under $5,000",
     "dek": "The robo-adviser says small accounts will no longer pay an advisory fee.",
+    "excerpt": "Ferrule Wealth says accounts with balances under $5,000 will no longer pay its annual advisory fee, starting next month. The fund expenses inside portfolios still apply, the company says. Ferrule says the change is meant to attract younger savers.",
     "summary": "Ferrule Wealth says accounts with balances under $5,000 will no longer pay its annual advisory fee, starting next month. The fund expenses inside portfolios still apply, the company says. Ferrule says the change is meant to attract younger savers. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1422,12 +1423,14 @@
     "aiInvolved": false,
     "consumerImpact": 5,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "ferrule-wealth-assistant-limits",
     "headline": "Ferrule Wealth publishes what its AI assistant won't do",
     "dek": "The company says the assistant won't recommend individual stocks or predict markets.",
+    "excerpt": "Ferrule Wealth published a list of things its AI assistant is designed not to do, including recommending individual stocks, predicting market moves or giving tax advice beyond general explanations.",
     "summary": "Ferrule Wealth published a list of things its AI assistant is designed not to do, including recommending individual stocks, predicting market moves or giving tax advice beyond general explanations. The company says the assistant refers clients to a licensed adviser for those questions. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1457,12 +1460,14 @@
     "sample": true,
     "methods": [
       "llm-money-assistants"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "bramblebank-ai-policy-published",
     "headline": "Bramblebank publishes how it uses AI in customer service",
     "dek": "The bank says customers can always ask for a person.",
+    "excerpt": "Bramblebank published a policy describing where it uses AI in customer service, including drafting chat replies and summarizing calls.",
     "summary": "Bramblebank published a policy describing where it uses AI in customer service, including drafting chat replies and summarizing calls. The bank says customers can ask to speak with a person at any time and that AI is not used to decide account closures. Bramblebank says it reviews a sample of AI-drafted replies each week. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1489,12 +1494,14 @@
     "aiInvolved": true,
     "consumerImpact": 4,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "bramblebank-atm-fee-refunds",
     "headline": "Bramblebank removes its out-of-network ATM fee",
     "dek": "The bank says it will also refund other banks' ATM fees up to $10 a month.",
+    "excerpt": "Bramblebank says it removed its fee for using out-of-network ATMs and will refund fees charged by other ATM owners up to $10 a month. The bank says refunds post at the end of each statement period.",
     "summary": "Bramblebank says it removed its fee for using out-of-network ATMs and will refund fees charged by other ATM owners up to $10 a month. The bank says refunds post at the end of each statement period. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1520,12 +1527,14 @@
     "aiInvolved": false,
     "consumerImpact": 4,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "bramblebank-hires-cto",
     "headline": "Bramblebank names a chief technology officer",
     "dek": "The new CTO previously led engineering at a sample payments company.",
+    "excerpt": "Bramblebank says it hired a chief technology officer who previously led engineering at a sample payments company. The bank says the CTO will oversee its app, its fintech partner integrations and its customer-service AI tools.",
     "summary": "Bramblebank says it hired a chief technology officer who previously led engineering at a sample payments company. The bank says the CTO will oversee its app, its fintech partner integrations and its customer-service AI tools. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1552,12 +1561,14 @@
     "aiInvolved": false,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "quillguard-first-heron-customer",
     "headline": "First Heron Bank adopts Quillguard's call-screening model",
     "dek": "Quillguard says the bank will flag possible cloned voices on calls to its service center.",
+    "excerpt": "Quillguard says First Heron Bank will use its model to flag possible cloned voices on calls to the bank's customer-service center. The company says flagged calls get extra verification, such as a call back to a number on file.",
     "summary": "Quillguard says First Heron Bank will use its model to flag possible cloned voices on calls to the bank's customer-service center. The company says flagged calls get extra verification, such as a call back to a number on file. Quillguard says the model does not record call content beyond what it needs to score the voice. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1587,12 +1598,14 @@
     "sample": true,
     "methods": [
       "identity-deepfake-detection"
-    ]
+    ],
+    "classifiedBy": "llm"
   },
   {
     "slug": "quillguard-opens-research-team",
     "headline": "Quillguard starts a research team on scam patterns",
     "dek": "The company says it will publish quarterly reports on scams it sees.",
+    "excerpt": "Quillguard says it started a research team that will publish quarterly reports on scam patterns across the banks it serves. The company says reports will describe trends without naming banks or customers. The company did not share further details.",
     "summary": "Quillguard says it started a research team that will publish quarterly reports on scam patterns across the banks it serves. The company says reports will describe trends without naming banks or customers. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1618,12 +1631,14 @@
     "aiInvolved": true,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "quillguard-soc2",
     "headline": "Quillguard completes a security audit",
     "dek": "The company says an outside auditor reviewed its controls.",
+    "excerpt": "Quillguard says an outside auditor completed a review of its security controls, which banks often require before buying from a vendor. The company did not publish the report but says customers can request it.",
     "summary": "Quillguard says an outside auditor completed a review of its security controls, which banks often require before buying from a vendor. The company did not publish the report but says customers can request it. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1649,12 +1664,14 @@
     "aiInvolved": false,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "covey-mutual-new-states",
     "headline": "Covey Mutual starts selling renters insurance in three more states",
     "dek": "The insurtech now sells in 14 states.",
+    "excerpt": "Covey Mutual says it began selling renters insurance in three more states, bringing its total to 14. The company says prices vary by state and that policies include liability coverage. Covey says customers can file claims in its app.",
     "summary": "Covey Mutual says it began selling renters insurance in three more states, bringing its total to 14. The company says prices vary by state and that policies include liability coverage. Covey says customers can file claims in its app. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1680,12 +1697,14 @@
     "aiInvolved": false,
     "consumerImpact": 4,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "covey-mutual-claims-human-review",
     "headline": "Covey Mutual says a person will review every AI-triaged denial",
     "dek": "The insurer published the policy after questions about claim delays.",
+    "excerpt": "Covey Mutual says a licensed adjuster will review every claim denial, including claims first sorted by its AI model. The company says the model is used to route claims, not to deny them. Covey published the policy on its website.",
     "summary": "Covey Mutual says a licensed adjuster will review every claim denial, including claims first sorted by its AI model. The company says the model is used to route claims, not to deny them. Covey published the policy on its website. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1712,12 +1731,14 @@
     "aiInvolved": true,
     "consumerImpact": 5,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "covey-mutual-auto-telematics",
     "headline": "Covey Mutual adds an optional driving-data discount",
     "dek": "Drivers can share phone-sensor data for a possible discount.",
+    "excerpt": "Covey Mutual says auto customers can opt in to share driving data from their phones for a possible discount at renewal.",
     "summary": "Covey Mutual says auto customers can opt in to share driving data from their phones for a possible discount at renewal. The company says it won't raise prices based on the data in states where that is restricted and that customers can opt out at any time. The company did not share further details. In a real story, Lydite would link to the company's own announcement, mark every claim the company makes about itself as company-reported, and have a separate model check each sentence against that announcement before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1743,23 +1764,15 @@
     "aiInvolved": true,
     "consumerImpact": 4,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "larkspur-labs-small-model-phones",
     "headline": "Larkspur Labs releases a smaller AI model that runs on phones",
-    "dek": "The lab says the model answers questions offline, with lower accuracy than its larger models.",
-    "summary": "Larkspur Labs says its newest language model is small enough to run on a recent phone without a network connection. The lab says the model handles short questions, summaries and simple drafting, and that it scores lower than its larger cloud models on its own reasoning tests. Larkspur says developers can download the model under a license that allows commercial use. It did not say how many devices the model has been tested on. In a real story, Lydite would link the original announcement or paper, mark the company's own claims as company-reported, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
-    "claims": [
-      {
-        "text": "The model runs on a recent phone without a network connection.",
-        "label": "company-reported"
-      },
-      {
-        "text": "It scores lower than the lab's larger models on its own reasoning tests.",
-        "label": "company-reported"
-      }
-    ],
+    "excerpt": "Larkspur Labs says its newest language model is small enough to run on a recent phone without a network connection.",
+    "note": "A model that runs on the phone itself could let a bank app answer questions without sending your data anywhere. Watch which apps actually do that.",
+    "noteBy": "Merik",
     "section": "ai-tech",
     "sourceLabel": "company",
     "sourceName": "Larkspur Labs blog",
@@ -1773,16 +1786,17 @@
     "segments": [],
     "companies": [],
     "aiTopic": "models",
-    "whyItMatters": "Banking and budgeting apps could run models like this on your phone, so questions about your money may not need to leave the device.",
     "aiInvolved": true,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "rules"
   },
   {
     "slug": "example-state-ai-ad-label-bill",
     "headline": "Example State lawmakers advance a bill to label AI-generated ads",
     "dek": "The bill would require a visible notice on ads made mostly with AI tools.",
+    "excerpt": "A committee in the Example State legislature voted to advance a bill that would require a visible label on advertisements created mostly with AI tools, according to Tinworks Daily.",
     "summary": "A committee in the Example State legislature voted to advance a bill that would require a visible label on advertisements created mostly with AI tools, according to Tinworks Daily. The paper reports that the bill covers video, audio and image ads shown in the state, and that it sets fines for repeat violations. Supporters quoted in the report say voters and shoppers should know when a person in an ad isn't real. The bill still needs a full vote in both chambers. In a real story, Lydite would link the original announcement or paper, mark the company's own claims as company-reported, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1807,12 +1821,14 @@
     "aiInvolved": true,
     "consumerImpact": 4,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "mosaic-systems-office-ai-assistant",
     "headline": "Mosaic Systems adds an AI writing assistant to its office software",
     "dek": "The assistant drafts and rewrites documents and email for business customers.",
+    "excerpt": "Mosaic Systems says business customers of its office software can now turn on an AI assistant that drafts documents, rewrites email and summarizes long threads.",
     "summary": "Mosaic Systems says business customers of its office software can now turn on an AI assistant that drafts documents, rewrites email and summarizes long threads. The company says administrators control which teams can use it and that customer content isn't used to train its models. Mosaic says the assistant is included in its top business plan and costs extra on other plans; it did not give prices. The company says it plans to add spreadsheet features next year. In a real story, Lydite would link the original announcement or paper, mark the company's own claims as company-reported, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1839,12 +1855,14 @@
     "aiInvolved": true,
     "consumerImpact": 2,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "copperline-ai-form-filling-agent",
     "headline": "Copperline AI previews an agent that fills out web forms for users",
     "dek": "The agent can book appointments and complete sign-ups, and asks before it submits.",
+    "excerpt": "Copperline AI says it has opened a preview of an AI agent that can navigate websites, fill out forms and book appointments on a user's behalf.",
     "summary": "Copperline AI says it has opened a preview of an AI agent that can navigate websites, fill out forms and book appointments on a user's behalf. The company says the agent shows each step on screen and asks for confirmation before it submits a form or makes a purchase. Copperline says the preview is limited to a waitlist and excludes banking and payment sites for now. It did not say when the agent would be widely available. In a real story, Lydite would link the original announcement or paper, mark the company's own claims as company-reported, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1873,12 +1891,14 @@
     "aiInvolved": true,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "chatbots-reveal-hidden-instructions-study",
     "headline": "Sample researchers trick chatbots into revealing their hidden instructions",
     "dek": "Simple rephrasing got several test chatbots to print the rules they were told to keep private.",
+    "excerpt": "Researchers writing in the Harbor Security Review say they got several test chatbots to reveal their hidden setup instructions by rephrasing requests or asking the bots to translate them.",
     "summary": "Researchers writing in the Harbor Security Review say they got several test chatbots to reveal their hidden setup instructions by rephrasing requests or asking the bots to translate them. The researchers say the bots were built on commercial models and configured by the team for the study. They report that adding a second model to screen replies blocked most, but not all, of the attempts. The team says it tested only text chatbots, not voice assistants. In a real story, Lydite would link the original announcement or paper, mark the company's own claims as company-reported, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1903,12 +1923,14 @@
     "aiInvolved": true,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   },
   {
     "slug": "models-struggle-multistep-arithmetic-preprint",
     "headline": "Large AI models still slip on multi-step arithmetic, a sample study finds",
     "dek": "Errors rose as problems needed more steps, even when each step was simple.",
+    "excerpt": "A sample preprint reports that several large language models made more arithmetic mistakes as problems required more steps, even when every individual step was simple.",
     "summary": "A sample preprint reports that several large language models made more arithmetic mistakes as problems required more steps, even when every individual step was simple. The authors say accuracy fell sharply on problems with more than six steps and improved when the models were allowed to use a calculator tool. The paper has not been peer-reviewed. The authors say they tested a fixed set of models and that newer versions may perform differently. In a real story, Lydite would link the original announcement or paper, mark the company's own claims as company-reported, and have a separate model check each sentence against the source before publishing. This is sample content written to show how Lydite lays out a story. It does not describe a real company, product or event.",
     "claims": [
       {
@@ -1938,6 +1960,7 @@
     "aiInvolved": true,
     "consumerImpact": 2,
     "reviewedBy": "Merik",
-    "sample": true
+    "sample": true,
+    "classifiedBy": "llm"
   }
 ]

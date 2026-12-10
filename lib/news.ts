@@ -5,18 +5,47 @@
 import { getCompany, getMethods, getStories } from './data';
 import { etDateKey, formatLongDay, formatShortET, formatTimeET, latestIso } from './dates';
 import { AI_TECH_CAROUSEL_CAP, selectTop5, rankStories } from './rank';
-import type { MethodStage, NewsSection, Story } from './schema';
+import type { ClaimLabel, MethodStage, NewsSection, Story } from './schema';
 import { siteConfig } from '@/site.config';
+
+export type NewsMode = 'headline' | 'ai';
+/** Read at call time so tests can switch modes (vi.mock of '@/site.config'). */
+export const newsMode = (): NewsMode => siteConfig.mode;
+
+/** Only stories with a note or a summary get a /news/[slug] page (and a sitemap entry and search record). */
+export function hasStoryPage(s: Pick<Story, 'note' | 'summary'>): boolean {
+  return Boolean(s.note?.trim() || s.summary?.trim());
+}
+
+/**
+ * Where a headline links. Headline mode: always straight to the source (new tab). AI mode: the story page
+ * when there is one, else the source.
+ */
+export function storyHref(s: Story, mode: NewsMode = newsMode()): { href: string; external: boolean } {
+  return mode === 'ai' && hasStoryPage(s)
+    ? { href: `/news/${s.slug}`, external: false }
+    : { href: s.sourceUrl, external: true };
+}
 
 export interface StoryCard {
   slug: string;
   headline: string;
+  /** Headline link target (see storyHref). */
+  href: string;
+  external: boolean;
+  /** /news/[slug] exists. */
+  hasPage: boolean;
+  /** Display dek: the publisher's excerpt in headline mode; the AI dek (or excerpt) in AI mode. */
   dek: string;
+  excerpt: string;
+  note: string | null;
+  noteBy: string | null;
+  alsoCoveredBy: { name: string; url: string }[];
   section: NewsSection;
   sourceName: string;
   sourceLabel: Story['sourceLabel'];
   sourceUrl: string;
-  claimLabel: Story['claims'][number]['label'] | null;
+  claimLabel: ClaimLabel | null;
   partlyVerified: boolean;
   publishedAt: string;
   dayKey: string;
@@ -37,7 +66,8 @@ export interface StoryCard {
   venue: Story['venue'] | null;
   stages: MethodStage[];
   methodNames: string[];
-  short: string; // 2–4 sentence inline summary
+  /** The "+" panel text: the excerpt in headline mode; a 2–4 sentence summary in AI mode. */
+  short: string;
   sample: boolean;
 }
 
@@ -57,15 +87,24 @@ export function authorsLine(authors?: string[]): string | null {
 export function toCard(s: Story): StoryCard {
   const methods = getMethods();
   const ms = (s.methods ?? []).map((m) => methods.find((x) => x.slug === m)).filter(Boolean);
+  const mode = newsMode();
+  const { href, external } = storyHref(s, mode);
   return {
     slug: s.slug,
     headline: s.headline,
-    dek: s.dek,
+    href,
+    external,
+    hasPage: hasStoryPage(s),
+    dek: mode === 'ai' ? (s.dek ?? s.excerpt) : s.excerpt,
+    excerpt: s.excerpt,
+    note: s.note?.trim() || null,
+    noteBy: s.note ? (s.noteBy ?? null) : null,
+    alsoCoveredBy: s.alsoCoveredBy ?? [],
     section: s.section,
     sourceName: s.sourceName,
     sourceLabel: s.sourceLabel,
     sourceUrl: s.sourceUrl,
-    claimLabel: s.claims[0]?.label ?? null,
+    claimLabel: s.claims?.[0]?.label ?? null,
     partlyVerified: Boolean(s.partlyVerified),
     publishedAt: s.publishedAt,
     dayKey: etDateKey(s.publishedAt),
@@ -75,7 +114,8 @@ export function toCard(s: Story): StoryCard {
     aiInvolved: s.aiInvolved,
     moneyTopic: s.moneyTopic ?? null,
     aiTopic: s.aiTopic ?? null,
-    whyItMatters: s.whyItMatters ?? null,
+    // The "why it matters" slot: Merik's note when present (rendered as his note), else the AI line.
+    whyItMatters: s.note ? null : (s.whyItMatters ?? null),
     segments: s.segments,
     companies: s.companies,
     dealId: s.dealId ?? null,
@@ -86,7 +126,7 @@ export function toCard(s: Story): StoryCard {
     venue: s.venue ?? null,
     stages: [...new Set(ms.map((m) => m!.stage))],
     methodNames: ms.map((m) => m!.name),
-    short: shortSummary(s.summary),
+    short: mode === 'ai' && s.summary ? shortSummary(s.summary) : s.excerpt,
     sample: s.sample,
   };
 }
@@ -239,7 +279,19 @@ export function companyBriefs(slugs: string[]): Record<string, CompanyBrief> {
   return out;
 }
 
-/** Story footer line, chosen by reviewedBy (§5.4). */
+/** Story footer line (§5.4): headline-shaped stories (no summary) get the headline-mode line. */
+export function storyFooterLine(s: Pick<Story, 'summary' | 'note' | 'sourceName' | 'reviewedBy'>): string {
+  return s.summary ? reviewLine(s.reviewedBy) : headlineLine(s.sourceName, s.reviewedBy, Boolean(s.note));
+}
+
+/** "Headline and excerpt from {source}. Selected by Merik{, with a note}. Read the source for the full story." */
+export function headlineLine(sourceName: string, reviewedBy: string | undefined, hasNote: boolean): string {
+  const who = reviewedBy?.trim();
+  const selected = who ? ` Selected by ${who}${hasNote ? ', with a note' : ''}.` : '';
+  return `Headline and excerpt from ${sourceName}.${selected} Read the source for the full story.`;
+}
+
+/** AI-written story footer line, chosen by reviewedBy (§5.4). */
 export function reviewLine(reviewedBy?: string): string {
   return reviewedBy?.trim()
     ? `Written and checked by AI models against the linked source, then approved by ${reviewedBy.trim()} before publishing. Check the source.`

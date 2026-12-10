@@ -11,7 +11,7 @@ export const COPY = {
   },
   '8.2': {
     title: "Publishing Process",
-    body: "1. Every morning, we check company newsrooms, US regulators, research papers and established newsrooms for new stories.\n2. One AI model keeps stories about personal finance, fintech and AI, and removes duplicates.\n3. A second model writes each story using only its original source.\n4. A third model checks every sentence against that source and deletes anything the source doesn't support. Stories that fail aren't published.\n5. Every story links to its source.\n\n> Posts are written by Merik. News stories are written and checked by AI models, and while the site is new, Merik approves each one before it goes up. Mistakes can still get through. Check the source.",
+    body: "1. Every morning, we check company newsrooms, US regulators, research papers and established newsrooms for new stories.\n2. Software sorts stories about personal finance, fintech and AI, and removes duplicates.\n3. Merik reviews the list and chooses what goes up. Some stories get a short note from him, marked with his name.\n4. Every story shows the publisher's own headline and a short excerpt, and links to the original.\n\n> Posts are written by Merik. News items come from their publishers. Lydite doesn't rewrite them. Read the source for the full story.",
   },
   '8.3': {
     title: "Labels",
@@ -27,7 +27,7 @@ export const COPY = {
   },
   '8.6': {
     title: "Limits & Disclosures",
-    body: "- AI models write and check every news story (see Publishing Process).\n- Lawsuits and enforcement actions are allegations until a court or agency rules.\n- Everything here is for information and education only. None of it is financial, investment, tax or legal advice, and nothing here is a recommendation to buy, sell or use any product.\n- Company names and logos belong to their owners. Showing them implies no endorsement.\n- Merik has worked at [[Capital One — confirm wording, and confirm Capital One's outside-activity and public-communication policy allows this site, before launch]]. Stories and profiles about Capital One and the companies it owns carry a disclosure line, and posts disclose any other relevant relationship.",
+    body: "- News items are publishers' headlines and short excerpts, chosen by Merik. His notes are labeled as his and are his opinion.\n- Lawsuits and enforcement actions are allegations until a court or agency rules.\n- Everything here is for information and education only. None of it is financial, investment, tax or legal advice, and nothing here is a recommendation to buy, sell or use any product.\n- Company names and logos belong to their owners. Showing them implies no endorsement.\n- Merik has worked at [[Capital One — confirm wording, and confirm Capital One's outside-activity and public-communication policy allows this site, before launch]]. Stories and profiles about Capital One and the companies it owns carry a disclosure line, and posts disclose any other relevant relationship.",
   },
 } as const;
 

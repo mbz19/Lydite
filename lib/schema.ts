@@ -52,6 +52,7 @@ export const MoneyTopic = z.enum([
   'retirement',
   'scams-fraud',
 ]);
+export const ClassifiedBy = z.enum(['rules', 'llm', 'manual']);
 export const MethodStatus = z.enum(['standard', 'emerging', 'debated']);
 export const MethodStage = z.enum(['score', 'watch', 'advise', 'move', 'prove']);
 export const Agency = z.enum(['cfpb', 'sec', 'fed', 'occ', 'fdic', 'ftc', 'finra', 'irs', 'state']);
@@ -78,6 +79,7 @@ export type DealStatus = z.infer<typeof DealStatus>;
 export type NewsSection = z.infer<typeof NewsSection>;
 export type MoneyTopic = z.infer<typeof MoneyTopic>;
 export type AiTopic = z.infer<typeof AiTopic>;
+export type ClassifiedBy = z.infer<typeof ClassifiedBy>;
 export type MethodStatus = z.infer<typeof MethodStatus>;
 export type MethodStage = z.infer<typeof MethodStage>;
 export type Agency = z.infer<typeof Agency>;
@@ -106,13 +108,27 @@ const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'kebab-case slug');
 const UsdInt = z.number().int().nonnegative();
 
 // ── Story ───────────────────────────────────────────────────────────────────
+export const EXCERPT_MAX_WORDS = 40;
+export const EXCERPT_MAX_CHARS = 320;
+export const NOTE_MAX_CHARS = 280;
+
 export const StorySchema = z
   .strictObject({
     slug: Slug,
+    /** In headline mode this is the publisher's own headline. */
     headline: z.string().min(1),
-    dek: z.string().min(1),
-    summary: z.string().min(1),
-    claims: z.array(z.strictObject({ text: z.string().min(1), label: ClaimLabel })),
+    /** AI mode only (writer output). Headline-mode stories show `excerpt` instead (invariant 12). */
+    dek: z.string().min(1).optional(),
+    /** AI mode only (invariant 12). */
+    summary: z.string().min(1).optional(),
+    /** AI mode only (invariant 12). */
+    claims: z.array(z.strictObject({ text: z.string().min(1), label: ClaimLabel })).optional(),
+    /** Plain text from the publisher's feed, ≤ 40 words / 320 chars (invariant 11). '' = headline only. */
+    excerpt: z.string(),
+    /** Merik's one-line take, labeled as his. Needs noteBy and reviewedBy. */
+    note: z.string().min(1).max(NOTE_MAX_CHARS).optional(),
+    noteBy: z.string().min(1).optional(),
+    classifiedBy: ClassifiedBy,
     section: NewsSection,
     sourceLabel: SourceLabel,
     sourceName: z.string().min(1),
@@ -152,6 +168,9 @@ export const StorySchema = z
       ctx.addIssue({ code: 'custom', message: "agency 'state' needs agencyName" });
     if (s.section === 'regulation' && (!s.regStatus || !s.agency))
       ctx.addIssue({ code: 'custom', message: 'regulation stories need regStatus and agency' });
+    if (s.note && (!s.noteBy?.trim() || !s.reviewedBy?.trim()))
+      ctx.addIssue({ code: 'custom', message: 'a note needs noteBy and reviewedBy' });
+    if (s.noteBy && !s.note) ctx.addIssue({ code: 'custom', message: 'noteBy without a note' });
   });
 export type Story = z.infer<typeof StorySchema>;
 

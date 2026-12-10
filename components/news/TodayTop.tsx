@@ -1,8 +1,7 @@
-import Link from 'next/link';
 import type { StoryCard, TodayData } from '@/lib/news';
 import { Expandable } from '../Expandable';
 import { AiTag, SampleChip, SectionTag } from '../ui';
-import { LabelRow, StoryPanel } from './StoryBits';
+import { LabelRow, MerikNote, SourceAnchor, StoryLink, StoryPanel } from './StoryBits';
 
 /** One meta line: section tag · [AI] · source · Dec 8, 1:30 PM · SAMPLE. */
 function MetaLine({ s, section = true, ai = true }: { s: StoryCard; section?: boolean; ai?: boolean }) {
@@ -43,17 +42,27 @@ export function TodayTop({ today }: { today: TodayData }) {
               <SectionTag section={lead.section} />
             </p>
             <h2 className="mt-2 font-serif text-[28px] leading-9 font-medium">
-              <Link href={`/news/${lead.slug}`} className="hover:text-gold-ink">
-                {lead.headline}
-              </Link>
+              <StoryLink s={lead} />
             </h2>
-            <p className="text-ink-2 mt-3 text-[17px] leading-7">{lead.dek}</p>
+            {lead.dek && <p className="text-ink-2 mt-3 text-[17px] leading-7">{lead.dek}</p>}
+            <MerikNote note={lead.note} noteBy={lead.noteBy} className="mt-4" />
             <div className="mt-4">
               <LabelRow s={lead} />
             </div>
             <div className="mt-2">
               <MetaLine s={lead} section={false} ai={false} />
             </div>
+            {lead.external && (
+              <p className="mt-5">
+                <SourceAnchor
+                  href={lead.sourceUrl}
+                  sourceName={lead.sourceName}
+                  className="border-ink text-ink hover:bg-wash inline-flex h-10 items-center rounded-[4px] border px-4 text-[15px] font-semibold"
+                >
+                  Read at {lead.sourceName}
+                </SourceAnchor>
+              </p>
+            )}
           </article>
         )}
 
@@ -72,19 +81,18 @@ export function TodayTop({ today }: { today: TodayData }) {
                     </span>
                     <div className="min-w-0">
                       <h3 className="font-serif text-[20px] leading-7">
-                        <Link href={`/news/${s.slug}`} className="hover:text-gold-ink">
-                          {s.headline}
-                        </Link>
+                        <StoryLink s={s} />
                       </h3>
                       <div className="mt-1">
                         <MetaLine s={s} />
                       </div>
+                      <MerikNote note={s.note} noteBy={s.noteBy} className="mt-2" />
                     </div>
                   </div>
                 }
                 panel={
                   <div className="pt-2 pl-7">
-                    <StoryPanel s={s} />
+                    <StoryPanel s={s} showNote={false} />
                   </div>
                 }
               />

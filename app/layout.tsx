@@ -12,6 +12,15 @@ const newsreader = Newsreader({
   variable: '--font-newsreader',
   display: 'swap',
 });
+/** Merik's notes only (Newsreader italic 400). Not preloaded: most pages have no note. */
+const newsreaderItalic = Newsreader({
+  subsets: ['latin'],
+  weight: '400',
+  style: 'italic',
+  variable: '--font-newsreader-italic',
+  display: 'swap',
+  preload: false,
+});
 const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
@@ -49,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${newsreader.variable} ${newsreaderItalic.variable} ${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

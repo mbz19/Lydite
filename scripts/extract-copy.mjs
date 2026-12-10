@@ -1,10 +1,11 @@
 // Extracts §8 subsections from BUILD_PROMPT.md exactly as written. Used to generate content/copy.ts
 // and by tests/copy.test.ts to diff them. Each block is the text between the "### 8.x" heading and the
-// next heading or "---", with surrounding blank lines trimmed.
+// next heading or "---", with surrounding blank lines trimmed. HTML comments are skipped.
 import fs from 'node:fs';
 
 export function extractSection8(md) {
-  const lines = md.split('\n');
+  // HTML comments (e.g. the "use when mode = ai" copy) are not site copy.
+  const lines = md.replace(/<!--[\s\S]*?-->\n?/g, '').split('\n');
   const start = lines.findIndex((l) => l.startsWith('## 8.'));
   const end = lines.findIndex((l, i) => i > start && l.startsWith('## ') && !l.startsWith('## 8'));
   const body = lines.slice(start, end);

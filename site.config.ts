@@ -21,6 +21,13 @@ export const siteConfig = {
     apiEnabled: false,
   },
 
+  /**
+   * News mode. 'headline' (launch default): items are the publisher's headline + a ≤ 40-word feed excerpt,
+   * chosen by Merik, linking out; no Claude API calls anywhere. 'ai': AI-written summaries + claims
+   * (BUILD_PROMPT §5.4, RSS_PIPELINE §8). The data model holds both; only rendering and invariants change.
+   */
+  mode: 'headline' as 'headline' | 'ai',
+
   /** On X stays off until the budget allows API access. */
   x: { enabled: false },
 

@@ -1,0 +1,20 @@
+{
+  "_invariant": 11,
+  "_breaks": "a non-sample story whose excerpt runs past 40 words (and 320 chars)",
+  "patch": {
+    "stories": [
+      {
+        "slug": "base-story",
+        "sample": false,
+        "sourceUrl": "https://sampleco.com/a",
+        "companies": [],
+        "dealId": null,
+        "dek": null,
+        "summary": null,
+        "claims": null,
+        "classifiedBy": "rules",
+        "excerpt": "Sample Co said on Monday that it is changing how it reviews loan applications, starting this month, and that applicants who were turned down in the past year can ask for a second look under the new rules, which add rent and utility payment history to the review along with income and existing debt."
+      }
+    ]
+  }
+}

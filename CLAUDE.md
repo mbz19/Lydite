@@ -7,7 +7,35 @@ built in its own session (Python only under `pipeline/`; no UI or `app/` changes
 (§13, see "Decisions" below). `AI_TECH_ADDON.md` amended
 both spec files in place (2026-12-09); the edits are already in them.
 
-AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8, and every story needs `whyItMatters`; AI news with a finance angle belongs in fintech/money.
+AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8, and needs `aiTopic`; AI news with a finance angle belongs in fintech/money.
+`HEADLINE_MODE_ADDON.md` amended both spec files in place (2026-12-10); see "Headline mode" below.
+
+## Headline mode (`site.config.mode`, default `'headline'`)
+
+- **No Claude API in headline mode.** News items are the publisher's own headline + a short feed excerpt, chosen
+  by Merik, linking out. The AI path (summaries, claims, checker) stays in the specs and code behind `mode = 'ai'`;
+  switching needs no data-model change. Pipeline: `mode: headline` in `pipeline/config.yaml` skips RSS_PIPELINE §8
+  and the credential step; classification is keyword rules (§8h); Merik publishes with `python -m pipeline.review` (§8r).
+- **Excerpt cap: ≤ 40 words and ≤ 320 chars** (invariant 11), cut at a sentence boundary, else a word boundary + "…";
+  under 8 words → `''` (headline only). `lib/excerpt.ts` is the reference; the pipeline's `excerpt.py` must match it.
+- **Notes are labeled as Merik's.** `note` ≤ 280 chars, needs `noteBy` + `reviewedBy` (schema). Always render with
+  `MerikNote` (`components/news/StoryBits.tsx`): gold-ink "Merik:" label, Newsreader italic 16/24 ink-2
+  (`font-note`, a separate non-preloaded italic face), 2px gold left rule. Never style it like publisher text.
+- **Story pages only when a note or summary exists** (`hasStoryPage` in `lib/news.ts`). `generateStaticParams`,
+  the sitemap and so Pagefind follow from it. Never hand-write `/news/${slug}` links: use `StoryLink` with a
+  `toCard()` card (`href`/`external` from `storyHref`). Headline mode: every headline goes to the source
+  (new tab, `rel="noopener"`, "↗"); AI mode: to the story page when there is one.
+- **Invariant 12** forbids `summary`, `claims`, `whyItMatters`, `dek`, `partlyVerified` and `classifiedBy: 'llm'`
+  on non-sample stories in headline mode (dek/partlyVerified added because only the AI writer/checker produce them).
+  Invariant 10 requires `whyItMatters` only in AI mode, on stories with a `summary`; in headline mode a note fills
+  the AI & Tech "Why it matters for your money" slot.
+- Story footer follows the story's shape (`storyFooterLine`): with a summary, the AI review line; without, "Headline
+  and excerpt from {source}. Selected by Merik{, with a note}. Read the source for the full story."
+- Seeds: 10 headline-shaped stories (4 with notes, incl. the seed day's top story and Larkspur in AI & Tech);
+  46 keep the AI shape (`classifiedBy: 'llm'`), so both layouts render. The one `partlyVerified` seed moved to
+  `halcyon-card-ai-dispute-letters`. `tests/ai-mode.test.ts` mocks `mode: 'ai'` to check the switch.
+- §8.2 and the §8.6 first bullet carry the headline-mode copy, **proposed, pending Merik's approval**. The AI-mode
+  copy sits in an HTML comment in BUILD_PROMPT §8 marked "use when mode = ai"; `extract-copy.mjs` skips comments.
 
 ## Hard rules
 
@@ -61,7 +89,10 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
 7. Referential integrity: companies, companySlug, counterpartySlug, dealId, methods, topic ids resolve.
 8. No unaliased website-domain collisions between company records (`content/data/aliases.json`).
 9. No deal `sourceUrl` on an excluded domain (`content/excluded-domains.json`), and no `x-post` deal source.
-10. `section: 'ai-tech'` ⇒ `aiTopic` set and `whyItMatters` non-empty, ≤ 160 chars; `aiTopic` only on ai-tech stories.
+10. `section: 'ai-tech'` ⇒ `aiTopic` set; `aiTopic` only on ai-tech stories; `whyItMatters` ≤ 160 chars, and required
+    only in AI mode on stories with a `summary`.
+11. Non-sample `excerpt` ≤ 40 words and ≤ 320 chars.
+12. Headline mode: non-sample stories carry no AI-mode fields and aren't `classifiedBy: 'llm'`.
 
 ## Layout of the repo
 
@@ -101,17 +132,19 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
   in `NLBAR_HEAD_SCRIPT`). The old `lydite:nlbar` dismiss flag is ignored. The Daily/Weekly toggle shows at every width.
 - **Today block** (`components/news/TodayTop.tsx`) follows the Your Money layout at Merik's request
   (2026-12-08), not the larger §5.2 sizes: 6/6 columns, lead serif 28, rows serif 20 with one meta line
-  (section tag · AI · source · date, time). Numbers 1–5 and the `+` summary toggle stay.
+  (section tag · AI · source · date, time). Numbers 1–5 and the `+` toggle stay. In headline mode the lead adds
+  the note and an outlined "Read at {source} ↗" button; rows 2–5 show the note under the meta line (the panel
+  then omits it).
 - Placeholder regulation/alert seeds use a fictional "Example State" regulator or say "placeholder" plainly,
   so no real agency is quoted.
 - **The RSS pipeline runs on Merik's Mac, not GitHub Actions** (Merik, 2026-12-10; RSS_PIPELINE.md §13 amended
   in place). Entry point `pipeline/run_local.sh`: venv → pytest → pipeline → commit only `pipeline/state/*.json`
-  + `pipeline/review/queue.json` as `chore(pipeline): run {timestamp}` → `git push` (Cloudflare rebuilds on push).
-  Schedule: `pipeline/com.lydite.pipeline.plist` (launchd, 6:17 AM / 4:17 PM local), committed but **not loaded**.
-  `.github/workflows/pipeline.yml` stays as a fallback with `schedule` and `workflow_dispatch` both commented out.
-  **Ask before** loading the launchd job or re-enabling the workflow, and never run both.
+  - `pipeline/review/queue.json` as `chore(pipeline): run {timestamp}` → `git push` (Cloudflare rebuilds on push).
+    Schedule: `pipeline/com.lydite.pipeline.plist` (launchd, 6:17 AM / 4:17 PM local), committed but **not loaded**.
+    `.github/workflows/pipeline.yml` stays as a fallback with `schedule` and `workflow_dispatch` both commented out.
+    **Ask before** loading the launchd job or re-enabling the workflow, and never run both.
 - **Pipeline credentials:** `ANTHROPIC_API_KEY` env → macOS Keychain (`security find-generic-password -s
-  lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth status` and prints the source in use
+lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth status` and prints the source in use
   before any LLM call. Python uses a bare `anthropic.Anthropic()`. **Never write a key to any file** (no `.env`,
   config, plist, log or report).
 
@@ -120,9 +153,9 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
 - Phase 1 (scaffold) — done.
 - Phase 2 (data layer, schema, merge, invariants, rank) — done; re-verified 2026-12-10 (commit "phase 2").
   `pnpm validate` prints the build log (also printed at the start of `pnpm build`): 101 watchlist + 275 YC
-  + 77 banks merge to 468 companies (2 merges: stripe, coinbase). Real companies show "Not yet sourced" for
-  every empty figure; only the 60 Fed-LBR bank assets are sourced. Each fixture in `tests/fixtures/inv{1..10}-*.json`
-  fails its invariant; invariant 2 dedupes its errors (unmerged records sit in both raw and merged lists).
+  - 77 banks merge to 468 companies (2 merges: stripe, coinbase). Real companies show "Not yet sourced" for
+    every empty figure; only the 60 Fed-LBR bank assets are sourced. Each fixture in `tests/fixtures/inv{1..10}-*.json`
+    fails its invariant; invariant 2 dedupes its errors (unmerged records sit in both raw and merged lists).
 - Phase 3 (News: Today, sections, story pages) — done; re-verified 2026-12-10 (commit "phase 3").
   `tests/news.test.ts` covers the checks: top 5 = `selectTop5` for the seed day (and rendered in that order
   in `out/index.html`), quotas, AI & Tech caps (seed day has 2 ai-tech; 0 reach the top 5, 2 in the carousel),
@@ -145,6 +178,13 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
   no page overflows at 375/768/1024/1280. Lighthouse (mobile): `/` 97/100/100/100, `/directory`
   98/100/100/100, profiles and posts 100 across. Draft posts score SEO 66 only because of their deliberate
   `noindex`. `scripts/lighthouse.sh` reruns it. **Part A is complete; Part B and RSS_PIPELINE.md are separate sessions.**
+- Headline mode addon (2026-12-10, commit "headline mode") — done: config `mode`, schema (`excerpt`, `note`,
+  `noteBy`, `classifiedBy`; `dek`/`summary`/`claims` optional), invariants 10–12 with fixtures
+  `inv11-excerpt-limit.json` and `inv12-headline-mode.json`, `lib/excerpt.ts`, News UI (Today, sections, sub-tabs,
+  `+` panel, story page, carousel, and story links on profiles/topics/playbook), sitemap, seeds, §8 copy, both
+  spec files. Built site: 50 story pages (46 AI-written + 4 notes), 6 headline-only stories link out only. Tests:
+  `tests/excerpt.test.ts`, `tests/headline-mode.test.ts`, `tests/ai-mode.test.ts`. The pipeline itself
+  (incl. the review CLI) is still unbuilt; RSS_PIPELINE.md now specs it for headline mode.
 - AI & Tech addon (2026-12-09) — done across the built site: sub-nav tab, `/news/ai-tech`, home section after
   Papers (aiTopic chips, 2×3 grid, "↳ Why it matters for your money"), story-page wash box, invariant 10,
   rank cap tests, 6 seed stories (56 total), seed post 4 (draft, in prelaunch). On narrow screens the sub-nav

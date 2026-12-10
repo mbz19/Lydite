@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PlaybookHeader, StatusDot } from '@/components/playbook/PlaybookHeader';
 import { Container, SampleChip } from '@/components/ui';
+import { StoryLink } from '@/components/news/StoryBits';
 import { METHOD_STATUS_LABELS, STAGE_LABELS } from '@/lib/labels';
 import { latestMethodStories, methodsByStage } from '@/lib/playbook';
 
@@ -36,9 +37,7 @@ export default function PlaybookMethodsPage() {
                   </Link>
                 </p>
                 <h3 className="mt-1.5 font-serif text-[22px] leading-[30px]">
-                  <Link href={`/news/${s.slug}`} className="hover:text-gold-ink">
-                    {s.headline}
-                  </Link>
+                  <StoryLink s={s} />
                 </h3>
                 <p className="text-meta text-ink-3 mt-2 flex flex-wrap items-center gap-2">
                   {s.authorsLine ?? s.sourceName}

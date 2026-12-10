@@ -21,7 +21,7 @@ import type { Agency, AiTopic, MethodStage, MoneyTopic, Segment } from '@/lib/sc
 import { ChipBar, LoadMore, type ChipOption } from '../ChipBar';
 import { Expandable } from '../Expandable';
 import { AiTag, InitialsTile, Pill, SampleChip, SectionHeader } from '../ui';
-import { SourceLine, StoryLink, StoryPanel, WhyItMatters } from './StoryBits';
+import { MerikNote, SourceLine, StoryLink, StoryPanel, WhyItMatters } from './StoryBits';
 
 const Empty = ({ children = 'No stories here yet.' }: { children?: string }) => (
   <p className="border-rule text-ink-3 border-t py-8">{children}</p>
@@ -66,7 +66,8 @@ export function YourMoneySection({ stories }: { stories: StoryCard[] }) {
               <h3 className="font-serif text-[28px] leading-9 font-medium">
                 <StoryLink s={lead} />
               </h3>
-              <p className="text-ink-2 mt-3 line-clamp-2 text-[17px] leading-7">{lead.dek}</p>
+              {lead.dek && <p className="text-ink-2 mt-3 line-clamp-2 text-[17px] leading-7">{lead.dek}</p>}
+              <MerikNote note={lead.note} noteBy={lead.noteBy} className="mt-3" />
               <p className="mt-4 flex flex-wrap items-center gap-2">
                 {lead.aiInvolved && <AiTag />}
                 <Src s={lead} />
@@ -84,6 +85,7 @@ export function YourMoneySection({ stories }: { stories: StoryCard[] }) {
                     <Src s={s} />
                     {s.sample && <SampleChip />}
                   </p>
+                  <MerikNote note={s.note} noteBy={s.noteBy} className="mt-2" />
                 </li>
               ))}
             </ul>
@@ -154,11 +156,12 @@ export function FintechSection({
                     <h3 className="font-serif text-[20px] leading-7">
                       <StoryLink s={s} />
                     </h3>
-                    <p className="text-ink-2 mt-1 truncate text-[15px]">{s.dek}</p>
+                    {s.dek && <p className="text-ink-2 mt-1 truncate text-[15px]">{s.dek}</p>}
                     <p className="mt-1 flex flex-wrap items-center gap-2">
                       <Src s={s} />
                       {s.sample && <SampleChip />}
                     </p>
+                    <MerikNote note={s.note} noteBy={s.noteBy} className="mt-2" />
                   </div>
                 </li>
               );
@@ -274,12 +277,10 @@ export function CompaniesSection({ columns }: { columns: CompanyColumn[] }) {
                             >
                               {s.date}
                             </time>
-                            <Link
-                              href={`/news/${s.slug}`}
-                              className="text-table hover:text-gold-ink font-medium"
-                            >
-                              {s.headline}
-                            </Link>
+                            <span className="min-w-0">
+                              <StoryLink s={s} className="text-table font-medium" />
+                              <span className="text-meta text-ink-3 block">{s.sourceName}</span>
+                            </span>
                           </div>
                         }
                         panel={
@@ -365,7 +366,12 @@ export function RegRow({ s, big = false }: { s: StoryCard; big?: boolean }) {
       <h3 className={`mt-2 font-serif ${big ? 'text-[22px] leading-8' : 'text-[20px] leading-7'}`}>
         <StoryLink s={s} />
       </h3>
-      <p className={`text-ink-2 mt-1 text-[15px] leading-6 ${big ? 'truncate' : 'line-clamp-2'}`}>{s.dek}</p>
+      {s.dek && (
+        <p className={`text-ink-2 mt-1 text-[15px] leading-6 ${big ? 'truncate' : 'line-clamp-2'}`}>
+          {s.dek}
+        </p>
+      )}
+      <MerikNote note={s.note} noteBy={s.noteBy} className="mt-2" />
     </>
   );
 }
@@ -463,8 +469,8 @@ export function AiTechRow({ s, big = false }: { s: StoryCard; big?: boolean }) {
       <h3 className={`font-serif ${big ? 'text-[22px] leading-8' : 'text-[20px] leading-7'}`}>
         <StoryLink s={s} />
       </h3>
-      <p className="text-ink-2 mt-1 truncate text-[15px] leading-6">{s.dek}</p>
-      <WhyItMatters text={s.whyItMatters} className="mt-1.5" />
+      {s.dek && <p className="text-ink-2 mt-1 truncate text-[15px] leading-6">{s.dek}</p>}
+      <WhyItMatters s={s} className="mt-1.5" />
       <div className="mt-2">
         <SourceLine s={s} showTime={big} />
       </div>
@@ -484,7 +490,8 @@ export function PaperRow({ s }: { s: StoryCard }) {
         <h3 className="font-serif text-[18px] leading-[26px]">
           <StoryLink s={s} />
         </h3>
-        <p className="text-ink-2 mt-1 line-clamp-2 text-[15px] leading-6">{s.dek}</p>
+        {s.dek && <p className="text-ink-2 mt-1 line-clamp-2 text-[15px] leading-6">{s.dek}</p>}
+        <MerikNote note={s.note} noteBy={s.noteBy} className="mt-2" />
         <p className="text-meta text-ink-3 mt-1 flex flex-wrap items-center gap-2">
           <span>
             {s.authorsLine ?? s.sourceName} · <time dateTime={s.publishedAt}>{s.date}</time>

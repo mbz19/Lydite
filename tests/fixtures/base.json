@@ -5,8 +5,14 @@
       "slug": "base-story",
       "headline": "Sample headline",
       "dek": "Sample dek",
+      "excerpt": "Sample Co says it is changing how it reviews loan applications, starting this month.",
       "summary": "Sample summary.",
-      "claims": [{ "text": "A claim", "label": "company-reported" }],
+      "claims": [
+        {
+          "text": "A claim",
+          "label": "company-reported"
+        }
+      ],
       "section": "money",
       "sourceLabel": "company",
       "sourceName": "Sample Co newsroom",
@@ -21,7 +27,8 @@
       "aiInvolved": false,
       "consumerImpact": 5,
       "reviewedBy": "Merik",
-      "sample": true
+      "sample": true,
+      "classifiedBy": "llm"
     }
   ],
   "deals": [
@@ -46,7 +53,10 @@
       "name": "Sample Co",
       "segment": ["lending"],
       "partners": [],
-      "fundingTotal": { "value": 1000000, "footnote": 1 },
+      "fundingTotal": {
+        "value": 1000000,
+        "footnote": 1
+      },
       "footnotes": [
         {
           "n": 1,
@@ -89,7 +99,11 @@
       "name": "Tool",
       "does": "x",
       "segment": "wealth",
-      "points": { "reach": 40, "independent": 25, "transparency": 20 },
+      "points": {
+        "reach": 40,
+        "independent": 25,
+        "transparency": 20
+      },
       "total": 85,
       "tier": "A",
       "regulatedProvider": false,

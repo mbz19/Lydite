@@ -81,11 +81,12 @@ describe('built site (runs when out/ exists)', () => {
     expect(pos.every((p) => p > 0 && p < rest)).toBe(true);
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
   });
-  const story = fs.existsSync('out/news/voice-clone-scam-calls-rise-quillguard.html')
-    ? fs.readFileSync('out/news/voice-clone-scam-calls-rise-quillguard.html', 'utf8')
+  // An AI-written sample story (the top story is headline-shaped; see tests/headline-mode.test.ts).
+  const story = fs.existsSync('out/news/halcyon-card-ai-dispute-letters.html')
+    ? fs.readFileSync('out/news/halcyon-card-ai-dispute-letters.html', 'utf8')
     : null;
   it.skipIf(!story)(
-    'story page carries the reviewed footer line and no disclosure for sample companies',
+    'AI-written story page carries the reviewed footer line and no disclosure for sample companies',
     () => {
       expect(story).toContain('then approved by Merik before publishing');
       expect(story).not.toContain('Disclosure:');

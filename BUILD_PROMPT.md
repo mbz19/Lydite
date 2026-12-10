@@ -146,7 +146,7 @@ Rest of Today                                                     [←] [→]
 3:07 PM [icon]        │ 2:55 PM [icon]       │ 2:40 PM          │ ...
 Headline serif 20     │ Headline             │ Headline         │
 ```
-- The `+` button expands an inline summary (2–4 sentences), shows the labels, and adds an "Open source ↗" link.
+- The `+` button expands an inline summary (2–4 sentences), shows the labels, and adds an "Open source ↗" link. *(AI mode. In headline mode it expands the excerpt instead; see below.)*
 - The carousel is horizontal scroll-snap with arrow buttons and keyboard support. Times use Plex Mono, colored `--gold-ink`.
 - The "Rest of Today" carousel may include `ai-tech` stories, at most 3 of them.
 - **Dates are data-derived, never wall-clock.** "Today" = stories whose `publishedAt`, converted to `America/New_York`, falls on the same calendar day as the latest `publishedAt` in the data. The page heading formats that date. Compute all of this at build time in `lib/dates.ts`; never call `new Date()` during render (it causes hydration mismatches and makes a static page claim the wrong day). Under the heading, show "Updated {latest publishedAt, h:mm a ET}" in meta text so a stale build is visible.
@@ -162,6 +162,13 @@ Headline serif 20     │ Headline             │ Headline         │
   - **Cap on slots 1–5:** at most **1** `ai-tech` story. Apply it after the Your Money/Fintech quota swap: if 2 or more `ai-tech` stories are in the top 5, swap the lowest-scoring extras for the next-highest non-`ai-tech` stories. Add test cases for this to the `rank.ts` tests (§12).
   - Unit-test this function (§12).
 - Each Today headline row shows a small section tag (Your Money / Fintech / Regulation …) in `--gold-ink` caps 11px, so readers see the mix.
+
+**Headline mode** (`site.config.mode = 'headline'`, the launch default; added 2026-12-10 by HEADLINE_MODE_ADDON.md). Lydite launches with no Claude API calls. A news item is the **publisher's own headline plus a short excerpt from its feed**, chosen by Merik, linking to the original. Some items carry a one-line **note** from Merik. The AI-mode layout above stays in the spec and returns when `mode = 'ai'`, with no data-model change.
+- **Headline links.** Every story headline links **straight to the source** (new tab, `rel="noopener"`), with a small "↗", and the source name is shown next to it. In AI mode a headline links to `/news/[slug]` when that page exists.
+- **The `+` button** expands: the excerpt, the labels (source label only; there are no claim labels without claims), Merik's note if present, "Also covered by", a "Read at {source} ↗" link, and "Story page" when one exists.
+- **Merik's note**, wherever it appears (Today slots 1–5, section lists, the expand panel, the story page), renders as a gold-ink "Merik:" label, then the note in Newsreader italic 16/24 `--ink-2`, with a 2px `--gold` left rule. It must never look like the publisher's text.
+- **Top story (slot 1):** the headline (serif; the Today block uses 28/36 per CLAUDE.md, overriding the 44/52 in the wireframe) links to the source, then the excerpt as the dek, then the note if present, the labels and source line, then **"Read at {source} ↗"** as a secondary (outlined) button.
+- An excerpt under 8 words is empty: the item shows its headline only.
 
 **Below the fold, the home page continues as one long scroll** (ref: 10, 11), in this order: **Your Money → Fintech → Companies → Regulation → Papers → AI & Tech → On X → Launches**. Each section has a serif 36 title, a "See all →" link on the right in `--gold-ink`, a `+` "load more" button centered under it, and 96px of space between sections:
 
@@ -224,7 +231,7 @@ Dek 1 line ink-2                         │ Dek
 Source · time                            │ Source · time
 (2 columns × 3 rows)
 ```
-Chips filter on `aiTopic` (§6).
+Chips filter on `aiTopic` (§6). In headline mode the "↳ Why it matters for your money" line shows **Merik's note** (styled as his note) when the story has one, and is omitted otherwise.
 
 ```
 On X                                       (hidden when config.x.enabled = false)
@@ -246,22 +253,26 @@ Launches                                                    Playbook · Tools �
 Four cards (1px rule border, 4px radius) for new AI features shipped by banks and fintechs. Types: Feature · App · API · Model · Policy (a company's own AI-use or data policy).
 
 ### 5.3 News sub-tabs (Your Money, Fintech, Regulation, Companies, Papers, AI & Tech)
-**Your Money** and **Fintech** use the same list layout plus their chip filters from the home sections. **AI & Tech** uses the same list layout, with the `whyItMatters` line under each dek and the `aiTopic` chips. Your Money also gets a right rail, "Official consumer alerts", with the latest 5 items from the CFPB consumer blog, FTC Consumer Alerts and IRS newsroom, each linking out.
+**Your Money** and **Fintech** use the same list layout plus their chip filters from the home sections. **AI & Tech** uses the same list layout, with the `whyItMatters` line under each dek and the `aiTopic` chips (in headline mode, Merik's note fills that line, or it's omitted). In headline mode the dek is the excerpt, and a row with a note shows it under the dek. Your Money also gets a right rail, "Official consumer alerts", with the latest 5 items from the CFPB consumer blog, FTC Consumer Alerts and IRS newsroom, each linking out.
 
 A reverse-chronological list grouped by date. Each row shows the headline (serif 22), dek (one line, truncated), labels, source and time. Regulation rows also carry a **status chip** (Proposed / Final rule / Guidance / Enforcement / Speech) and the agency name.
 
 ### 5.4 Story page `/news/[slug]`
-Headline, dek, label row, then the summary (from the data, 120–220 words). Next comes a **"What the source says"** box listing key claims, each with its claim-strength label, then a prominent **"Read the original at {source} ↗"** button. Below that are topic tags and 3 related stories (most shared `companies`, then `topics`, then the same `section`; newest first). If `alsoCoveredBy` has entries, list them as "Also covered by".
+**Which stories get a page:** only stories with a `note` or a `summary` (in either mode). Other stories have no internal page, so the sitemap and Pagefind skip them, and every link to them goes to the source.
+
+**Note-only page (headline mode):** headline, source + time, the excerpt in a quote-styled block labeled "From {source}", Merik's note (under a "Why it matters for your money" label on `ai-tech` stories), a prominent **"Read the full story at {source} ↗"** button, the labels, "Also covered by", topic tags and companies, and related stories. Footer: *"Headline and excerpt from {source}. Selected by Merik{, with a note}. Read the source for the full story."* (the name comes from `reviewedBy`).
+
+**AI-written page** (stories with a `summary`; AI mode, or sample stories that keep the AI shape): headline, dek, label row, then the summary (from the data, 120–220 words). Next comes a **"What the source says"** box listing key claims, each with its claim-strength label, then a prominent **"Read the original at {source} ↗"** button. Below that are topic tags and 3 related stories (most shared `companies`, then `topics`, then the same `section`; newest first). If `alsoCoveredBy` has entries, list them as "Also covered by".
 
 When `whyItMatters` is present, show it in a wash box right under the dek, labeled "Why it matters for your money".
 
-Footer line, chosen by `reviewedBy`:
+Claim-strength labels and the "What the source says" box render only when `claims` exist. Footer line for AI-written stories, chosen by `reviewedBy`:
 - **`reviewedBy` set:** *"Written and checked by AI models against the linked source, then approved by {reviewedBy} before publishing. Check the source."*
 - **`reviewedBy` empty:** *"Written and checked by AI models against the linked source. No person reviewed it before publishing. Check the source."*
 
 **Conflict disclosure.** `site.config.ts` holds `disclosures: [{ companySlugs: ['capital-one-financial-7', 'discover-global-network', 'brex-capital-one'], text: "[[Merik has worked at Capital One. — final wording TBD]]" }]`. A story whose `companies` intersects a disclosure's `companySlugs` shows that text in a wash box above the summary, and so does the matching company profile.
 
-`site.config.ts` holds `humanReview: true` while Merik approves every story. While it's `true`, the build fails if a non-sample story lacks `reviewedBy` (§12). Seed stories set `reviewedBy: "Merik"`.
+`site.config.ts` holds `mode: 'headline' | 'ai'` (default `'headline'`; every headline-mode behavior keys off it, and `pipeline/config.yaml` mirrors it) and `humanReview: true` while Merik approves every story. In headline mode, approval *is* Merik's selection. While it's `true`, the build fails if a non-sample story lacks `reviewedBy` (§12). Seed stories set `reviewedBy: "Merik"`.
 
 ### 5.5 Posts  (ref: 02-memos.png)
 Page title "Posts". Rows alternate image-left/image-right. Each row has the date (Plex Mono), title (serif 40), dek (sans 20, ink-2) and a **Read** button (ink fill, white text). Cover images are local SVG/PNG in `public/posts/`. Generate simple on-brand placeholder covers: white field, ink grid of small squares, and one gold streak. Do not show photos of people.
@@ -349,12 +360,18 @@ NewsSection   = 'money' | 'fintech' | 'companies' | 'regulation' | 'papers' | 'a
 MoneyTopic    = 'rates-savings' | 'credit-cards' | 'credit-scores' | 'loans-mortgages' | 'student-loans' | 'taxes' | 'retirement' | 'scams-fraud'
 AiTopic       = 'models' | 'policy' | 'big-tech' | 'agents' | 'safety-security' | 'research'
 MethodStatus  = 'standard' | 'emerging' | 'debated'
+ClassifiedBy  = 'rules' | 'llm' | 'manual'
 
 Agency        = 'cfpb' | 'sec' | 'fed' | 'occ' | 'fdic' | 'ftc' | 'finra' | 'irs' | 'state'
 Venue         = 'arxiv' | 'ssrn' | 'journal'
 FigureField   = 'fundingTotal' | 'lastRound' | 'valuation' | 'assets' | 'partners' | 'founded'
 
-Story   { slug, headline, dek, summary, claims: {text, label: ClaimLabel}[], section: NewsSection,
+Story   { slug, headline /* the publisher's own in headline mode */,
+          dek?, summary?, claims?: {text, label: ClaimLabel}[]   /* AI mode only (invariant 12); samples may keep them */,
+          excerpt: string /* plain text from the publisher's feed, ≤ 40 words and ≤ 320 chars, cut at a sentence
+                             boundary where possible, else a word boundary + "…"; '' when under 8 words (invariant 11) */,
+          note?: string /* ≤ 280 chars, Merik's take; needs noteBy and reviewedBy */, noteBy?: string,
+          classifiedBy: ClassifiedBy, section: NewsSection,
           sourceLabel, sourceName, sourceUrl, sourceIcon?, sourceTier: 1|2|3,
           publishedAt (ISO 8601 with explicit offset, e.g. 2026-12-08T15:07:00-05:00), rank?: number,
           topics: TopicId[], segments: Segment[], companies: string[] /* Company slugs, may be [] */,
@@ -404,7 +421,7 @@ Topic chips render as small outlined tags and link to `/topics/[id]`.
 
 ## 7. Seed data rules (important)
 
-- Seed **every** collection so each page looks full: **56 stories** (`section` holds one value, so the minimums below already need 52): 12 Your Money covering every money topic, 10 Fintech (at least 2 with a `dealId`), 4 Regulation with different statuses and agencies, 6 Papers (with `authors` and `venue`), 18 Companies (3 each for 6 sample companies, linked through `companies`), and 6 AI & Tech (1 per `aiTopic`, each with `whyItMatters`, 2 of them on the latest day; same rules as other seed stories: fictional, `sample: true`, `example.com` sources, no real companies). Put at least 14 stories on the latest day, including at least 3 Your Money and 2 Fintech, so the quota logic and the carousel are both exercised. Mark 1 story `partlyVerified`. Every seed story sets `sourceTier`, `consumerImpact` and `reviewedBy: "Merik"`. Seed stories link **only to sample companies**, never to real ones. Also seed: 10 deals, 16 companies across all segments (plus the pinned Lydite row), 15 methods, 10 tools across all tiers, 4 posts, 8 launches, 6 X posts and 5 shared links.
+- Seed **every** collection so each page looks full: **56 stories** (`section` holds one value, so the minimums below already need 52): 12 Your Money covering every money topic, 10 Fintech (at least 2 with a `dealId`), 4 Regulation with different statuses and agencies, 6 Papers (with `authors` and `venue`), 18 Companies (3 each for 6 sample companies, linked through `companies`), and 6 AI & Tech (1 per `aiTopic`, each with `whyItMatters`, 2 of them on the latest day; same rules as other seed stories: fictional, `sample: true`, `example.com` sources, no real companies). Put at least 14 stories on the latest day, including at least 3 Your Money and 2 Fintech, so the quota logic and the carousel are both exercised. Mark 1 story `partlyVerified`. Every seed story sets `sourceTier`, `consumerImpact`, `excerpt`, `classifiedBy` and `reviewedBy: "Merik"`. **Headline mode (2026-12-10):** 10 seed stories have the headline-mode shape (no `dek`, `summary`, `claims`, `whyItMatters` or `partlyVerified`; an `excerpt`; `classifiedBy: 'rules'`), 4 of them with a sample `note` (`noteBy: "Merik"`), including the seed day's top story and one `ai-tech` story. The other 46 keep the AI-mode shape (`classifiedBy: 'llm'`) so both layouts stay testable. Seed stories link **only to sample companies**, never to real ones. Also seed: 10 deals, 16 companies across all segments (plus the pinned Lydite row), 15 methods, 10 tools across all tiers, 4 posts, 8 launches, 6 X posts and 5 shared links.
 - **All seed entries must be fictional and marked `sample: true`.** Use obviously invented company names (e.g., "Northwind Credit", "Halcyon Pay", "Ferrule Wealth") and `example.com` source URLs. **Never** invent news, numbers or quotes attributed to real companies, regulators or people.
 - Any item with `sample: true` shows a small **SAMPLE** chip (ink-3 outline) so placeholder content can never be mistaken for real reporting.
 - The 4 seed posts are placeholder essays titled "Why Lydite", "What a touchstone has to do with your credit score", "How this site checks its sources" and "What a new AI model release means for your bank app" (topic `ai`). Write them in short lorem-free English (150–300 words each), flagged in frontmatter `draft: true` so Merik replaces them before launch.
@@ -435,7 +452,23 @@ Regenerate scripts (already written; keep them and don't rewrite them):
 
 ## 8. Site copy (original; use verbatim)
 
-> Revised by Merik on 2026-12-08: §8.2 step 1, §8.4 Directory, §8.6 last bullet. Revised 2026-12-09: §8.2 step 2, §8.5 Research and AI. Anything inside `[[…]]` is an unresolved placeholder: render it as-is, and list it in the pre-launch checklist (§12).
+> Revised by Merik on 2026-12-08: §8.2 step 1, §8.4 Directory, §8.6 last bullet. Revised 2026-12-09: §8.2 step 2, §8.5 Research and AI. Revised 2026-12-10 for headline mode (HEADLINE_MODE_ADDON.md): §8.2 replaced and §8.6 first bullet replaced, **proposed, pending Merik's approval**; the AI-mode versions are kept in the comment below. Anything inside `[[…]]` is an unresolved placeholder: render it as-is, and list it in the pre-launch checklist (§12).
+
+<!-- use when mode = ai: the AI-mode copy for §8.2 and the first bullet of §8.6. Swap it in (verbatim)
+when site.config.mode becomes 'ai', then regenerate content/copy.ts. The copy extractor ignores comments.
+
+### 8.2 Publishing Process (mode = ai)
+1. Every morning, we check company newsrooms, US regulators, research papers and established newsrooms for new stories.
+2. One AI model keeps stories about personal finance, fintech and AI, and removes duplicates.
+3. A second model writes each story using only its original source.
+4. A third model checks every sentence against that source and deletes anything the source doesn't support. Stories that fail aren't published.
+5. Every story links to its source.
+
+> Posts are written by Merik. News stories are written and checked by AI models, and while the site is new, Merik approves each one before it goes up. Mistakes can still get through. Check the source.
+
+### 8.6 Limits & Disclosures, first bullet (mode = ai)
+- AI models write and check every news story (see Publishing Process).
+-->
 
 ### 8.1 About Lydite
 > Lydite is the old name for a touchstone. Assayers drew a piece of gold across the black stone, and the color of the streak showed how pure it was. Lydia, the kingdom the stone is named after, also struck the world's first coins.
@@ -444,12 +477,11 @@ Regenerate scripts (already written; keep them and don't rewrite them):
 
 ### 8.2 Publishing Process
 1. Every morning, we check company newsrooms, US regulators, research papers and established newsrooms for new stories.
-2. One AI model keeps stories about personal finance, fintech and AI, and removes duplicates.
-3. A second model writes each story using only its original source.
-4. A third model checks every sentence against that source and deletes anything the source doesn't support. Stories that fail aren't published.
-5. Every story links to its source.
+2. Software sorts stories about personal finance, fintech and AI, and removes duplicates.
+3. Merik reviews the list and chooses what goes up. Some stories get a short note from him, marked with his name.
+4. Every story shows the publisher's own headline and a short excerpt, and links to the original.
 
-> Posts are written by Merik. News stories are written and checked by AI models, and while the site is new, Merik approves each one before it goes up. Mistakes can still get through. Check the source.
+> Posts are written by Merik. News items come from their publishers. Lydite doesn't rewrite them. Read the source for the full story.
 
 ### 8.3 Labels
 **Source:** Peer-reviewed (accepted at a journal or conference) · Preprint (a paper not yet peer-reviewed) · Company (the company's own announcement; we mark claims it makes about itself) · Press (a news report) · Regulator (a release, rule or action from a US agency) · Filing (an SEC or other official filing) · X post (a post by the named person, linked).
@@ -471,7 +503,7 @@ Tiers: **S** = offered by a regulated provider and scores 80+ · **A** 60–79 �
 **Regulators:** CFPB, SEC, Federal Reserve, OCC, FDIC, FTC, FINRA and state financial regulators. **Research and AI:** arXiv (quantitative finance, AI, machine learning), peer-reviewed journals, and announcements from major AI labs. **Companies:** official newsrooms, blogs and filings. **News:** established newsrooms, banking and payments trade publications, and press wires. We only use sources anyone can read for free, so you can always check our work. **People:** a curated list of regulators, founders, researchers and journalists on X (coming soon). **Coverage:** United States only.
 
 ### 8.6 Limits & Disclosures
-- AI models write and check every news story (see Publishing Process).
+- News items are publishers' headlines and short excerpts, chosen by Merik. His notes are labeled as his and are his opinion.
 - Lawsuits and enforcement actions are allegations until a court or agency rules.
 - Everything here is for information and education only. None of it is financial, investment, tax or legal advice, and nothing here is a recommendation to buy, sell or use any product.
 - Company names and logos belong to their owners. Showing them implies no endorsement.
@@ -485,7 +517,7 @@ Create `pipeline/` (Python 3.12, `uv` or `pip` + `requirements.txt`):
 ```
 pipeline/
   README.md          ← explains the 4 stages + review queue + how it writes JSON and commits
-  config.yaml        ← models: filter=claude-haiku-5-5, writer=claude-haiku-5-5, checker=claude-sonnet-5-5;
+  config.yaml        ← mode: headline (mirrors site.config.mode; RSS_PIPELINE §8h); models: filter=claude-haiku-5-5, writer=claude-haiku-5-5, checker=claude-sonnet-5-5;
                        daily_spend_cap_usd: 0.25; relevance_keywords: [...]
   sources.yaml       ← the full source registry in §9a
   x_accounts.yaml    ← empty registry Merik will fill (schema in §9b)
@@ -662,13 +694,17 @@ The trust rules in this document are enforced in code, not left to convention. E
 2. **No figures without footnotes.** Every company figure (`fundingTotal`, `lastRound`, `assets`, each `partners` item) must reference a footnote that exists in that company's `footnotes`.
 3. **No invented figures on real companies.** Records from `watchlist` or `yc-directory` may not carry `fundingTotal`, `lastRound`, `assets` or `partners` unless they came from `companies.manual.json` with footnotes. (The pipeline adds figures later through the manual/merge path.)
 4. **Sample stories stay away from real companies.** A story with `sample: true` may list only sample companies in `companies`, and a sample deal may reference only sample companies.
-5. **Human review.** While `site.config.humanReview` is `true`, every non-sample story needs `reviewedBy`.
+5. **Human review.** While `site.config.humanReview` is `true`, every non-sample story needs `reviewedBy`. In headline mode, approval *is* Merik's selection.
 6. **Tier consistency.** Each tool's `total` equals the sum of its `points`, and its `tier` equals `tier.ts` output.
 7. **Referential integrity.** Every `companies`, `companySlug`, `counterpartySlug`, `dealId`, `methods` and topic id resolves.
 8. **Merge safety.** There are no unaliased domain collisions (§7a).
 9. **Deal sourcing.** No deal uses a `sourceUrl` on a domain listed in `sources.yaml` `excluded`, and none uses an `x-post` or discovery-role source. (Until Part B creates `sources.yaml`, read this list from `content/excluded-domains.json`, seeded from §9a.)
-10. **AI & Tech completeness.** Every story with `section: 'ai-tech'` has `aiTopic` and a non-empty `whyItMatters` of at most 160 characters. No story in another section may set `aiTopic`.
+10. **AI & Tech completeness** (revised for headline mode). Every story with `section: 'ai-tech'` has `aiTopic`, and no story in another section may set `aiTopic`. `whyItMatters` (≤ 160 characters when present) is required **only in `ai` mode**, on AI-written stories (those with a `summary`), so switching modes never invalidates headline-mode stories already published. In headline mode an `ai-tech` story's `note`, if present, fills the "Why it matters for your money" slot.
+11. **Excerpt limit.** `excerpt` is ≤ 40 words and ≤ 320 characters on every non-sample story.
+12. **Headline-mode purity.** When `mode` is `'headline'`, non-sample stories have no `summary`, `claims` or `whyItMatters` (nor `dek` or `partlyVerified`, which only the AI writer and checker produce), and `classifiedBy` isn't `'llm'`.
 
-**Unit tests (Vitest, run in `pnpm test` and before `pnpm build` in CI):** `rank.ts` (quota swaps, ties, a day with no Fintech story, the 1-story `ai-tech` cap on slots 1–5), `merge.ts` (slug match, domain match, precedence, footnote renumbering), `tier.ts` (every boundary, including 80+ unregulated), `dates.ts` (a story at 11:30 PM ET on Dec 7 is not "Today" on Dec 8; DST change), `fieldStatus.ts`, and one fixture per invariant above that must fail (including invariant 10).
+The Story schema also requires `noteBy` and `reviewedBy` on any story with a `note`, and a note is at most 280 characters.
+
+**Unit tests (Vitest, run in `pnpm test` and before `pnpm build` in CI):** `rank.ts` (quota swaps, ties, a day with no Fintech story, the 1-story `ai-tech` cap on slots 1–5), `merge.ts` (slug match, domain match, precedence, footnote renumbering), `tier.ts` (every boundary, including 80+ unregulated), `dates.ts` (a story at 11:30 PM ET on Dec 7 is not "Today" on Dec 8; DST change), `fieldStatus.ts`, `excerpt.ts` (sentence boundary, word-boundary cut with "…", the 40-word/320-char caps, under 8 words → empty, HTML and feed-boilerplate stripping), and one fixture per invariant above that must fail (including invariants 10, 11 and 12). A mode test switches `mode` to `'ai'` and checks the same data still validates and renders the AI layout.
 
 **Pre-launch checklist (`pnpm prelaunch`)** prints and exits non-zero on: any `[[…]]` placeholder in rendered copy, any of the 4 seed posts still present (by slug), Buttondown username still `"lydite"` with its TODO, `x.enabled` misconfigured, or any `sample: true` record that would render in production. (Production hides SAMPLE content only when `site.config.showSamples` is `false`; it defaults to `true` until Merik flips it.)

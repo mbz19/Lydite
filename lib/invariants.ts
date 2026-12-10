@@ -14,6 +14,8 @@ import type {
   Tool,
   XPost,
 } from './schema';
+import { EXCERPT_MAX_CHARS, EXCERPT_MAX_WORDS } from './schema';
+import { countWords } from './excerpt';
 import { computeTier, sumPoints } from './tier';
 import { normalizeDomain } from './merge';
 
@@ -33,8 +35,12 @@ export interface Dataset {
   postTopics?: { slug: string; topics: string[] }[];
 }
 
+export type NewsMode = 'headline' | 'ai';
+
 export interface InvariantConfig {
   humanReview: boolean;
+  /** siteConfig.mode; defaults to 'headline'. */
+  mode?: NewsMode;
   excluded: ExcludedDomains;
   mergeErrors?: string[];
   topicIds: readonly string[];
@@ -272,15 +278,20 @@ export function checkDealSourcing(d: Dataset, excluded: ExcludedDomains): string
   return errs;
 }
 
-/** 10. AI & Tech completeness. */
+/**
+ * 10. AI & Tech completeness. aiTopic is required on every ai-tech story and only there. whyItMatters is
+ * required in AI mode, on AI-written stories (those with a summary), so switching modes never invalidates
+ * headline-mode stories already published. In headline mode a story's note fills that slot instead.
+ */
 export const WHY_IT_MATTERS_MAX = 160;
-export function checkAiTech(d: Dataset): string[] {
+export function checkAiTech(d: Dataset, mode: NewsMode = 'headline'): string[] {
   const errs: string[] = [];
   for (const s of d.stories) {
     if (s.section === 'ai-tech') {
       if (!s.aiTopic) errs.push(`[10 ai-tech] story ${s.slug} is in AI & Tech but has no aiTopic`);
       const why = s.whyItMatters?.trim() ?? '';
-      if (!why) errs.push(`[10 ai-tech] story ${s.slug} is in AI & Tech but has no whyItMatters`);
+      if (!why && mode === 'ai' && s.summary)
+        errs.push(`[10 ai-tech] story ${s.slug} is in AI & Tech but has no whyItMatters`);
       else if (why.length > WHY_IT_MATTERS_MAX)
         errs.push(
           `[10 ai-tech] story ${s.slug} whyItMatters is ${why.length} chars (max ${WHY_IT_MATTERS_MAX})`,
@@ -288,6 +299,42 @@ export function checkAiTech(d: Dataset): string[] {
     } else if (s.aiTopic) {
       errs.push(`[10 ai-tech] story ${s.slug} sets aiTopic but its section is ${s.section}, not ai-tech`);
     }
+  }
+  return errs;
+}
+
+/** 11. Excerpt limit: ≤ 40 words and ≤ 320 chars on every non-sample story. */
+export function checkExcerpts(d: Dataset): string[] {
+  const errs: string[] = [];
+  for (const s of d.stories) {
+    if (s.sample) continue;
+    const words = countWords(s.excerpt);
+    if (words > EXCERPT_MAX_WORDS)
+      errs.push(`[11 excerpt] story ${s.slug} excerpt is ${words} words (max ${EXCERPT_MAX_WORDS})`);
+    if (s.excerpt.length > EXCERPT_MAX_CHARS)
+      errs.push(
+        `[11 excerpt] story ${s.slug} excerpt is ${s.excerpt.length} chars (max ${EXCERPT_MAX_CHARS})`,
+      );
+  }
+  return errs;
+}
+
+/**
+ * 12. Headline-mode purity. In headline mode a non-sample story carries none of the AI pipeline's output
+ * (summary, claims, whyItMatters, and also dek and partlyVerified, which only the writer and checker produce),
+ * and was not classified by an LLM.
+ */
+const AI_ONLY_FIELDS = ['summary', 'claims', 'whyItMatters', 'dek', 'partlyVerified'] as const;
+export function checkHeadlineMode(d: Dataset, mode: NewsMode = 'headline'): string[] {
+  if (mode !== 'headline') return [];
+  const errs: string[] = [];
+  for (const s of d.stories) {
+    if (s.sample) continue;
+    const present = AI_ONLY_FIELDS.filter((f) => s[f] !== undefined);
+    if (present.length)
+      errs.push(`[12 headline mode] story ${s.slug} has AI-mode fields: ${present.join(', ')}`);
+    if (s.classifiedBy === 'llm')
+      errs.push(`[12 headline mode] story ${s.slug} has classifiedBy 'llm' in headline mode`);
   }
   return errs;
 }
@@ -303,6 +350,8 @@ export function checkAll(d: Dataset, cfg: InvariantConfig): string[] {
     ...checkReferences(d, cfg.topicIds),
     ...(cfg.mergeErrors ?? []).map((e) => `[8 merge safety] ${e}`),
     ...checkDealSourcing(d, cfg.excluded),
-    ...checkAiTech(d),
+    ...checkAiTech(d, cfg.mode),
+    ...checkExcerpts(d),
+    ...checkHeadlineMode(d, cfg.mode),
   ];
 }

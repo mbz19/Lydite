@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { StoryCard } from '@/lib/news';
 import { SampleChip, SourceIcon } from '../ui';
+import { StoryLink } from './StoryBits';
 
 /** Horizontal scroll-snap carousel with arrow buttons and keyboard support (§5.2). */
 export function RestOfToday({ items }: { items: StoryCard[] }) {
@@ -97,10 +97,9 @@ export function RestOfToday({ items }: { items: StoryCard[] }) {
               {s.sample && <SampleChip />}
             </p>
             <h3 className="mt-2 font-serif text-[20px] leading-7">
-              <Link href={`/news/${s.slug}`} className="hover:text-gold-ink">
-                {s.headline}
-              </Link>
+              <StoryLink s={s} />
             </h3>
+            <p className="text-meta text-ink-3 mt-1">{s.sourceName}</p>
           </li>
         ))}
       </ul>

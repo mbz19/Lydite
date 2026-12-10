@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Container, DraftChip, SampleChip, SectionTag } from '@/components/ui';
+import { StoryLink } from '@/components/news/StoryBits';
 import { TOPICS, type TopicId } from '@/content/topics';
 import { topicLabel } from '@/lib/labels';
 import { topicCompanies, topicCounts, topicPosts, topicStories } from '@/lib/topics';
@@ -55,9 +56,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
                   <li key={s.slug} className="border-rule border-b py-3.5">
                     <SectionTag section={s.section} />
                     <p className="text-list mt-0.5 font-serif">
-                      <Link href={`/news/${s.slug}`} className="hover:text-gold-ink">
-                        {s.headline}
-                      </Link>
+                      <StoryLink s={s} />
                     </p>
                     <p className="text-meta text-ink-3 flex items-center gap-2">
                       {s.sourceName} · <time dateTime={s.publishedAt}>{s.date}</time>{' '}

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { StoryCard } from '@/lib/news';
 import { ChipBar, LoadMore, type ChipOption } from '../ChipBar';
 import { SampleChip } from '../ui';
-import { LabelRow, StoryLink } from './StoryBits';
+import { LabelRow, MerikNote, StoryLink } from './StoryBits';
 import { AiTechRow, PaperRow, RegRow, fintechFilter } from './HomeSections';
 import {
   AGENCY_CHIPS,
@@ -152,7 +152,8 @@ export function NewsList({
                     <h3 className="font-serif text-[22px] leading-8">
                       <StoryLink s={s} />
                     </h3>
-                    <p className="text-ink-2 mt-1 truncate text-[15px] leading-6">{s.dek}</p>
+                    {s.dek && <p className="text-ink-2 mt-1 truncate text-[15px] leading-6">{s.dek}</p>}
+                    <MerikNote note={s.note} noteBy={s.noteBy} className="mt-2" />
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                       <LabelRow s={s} />
                       <span className="text-meta text-ink-3">

@@ -7,7 +7,7 @@ import { Copy, inline } from '@/lib/copyRender';
 export const metadata: Metadata = {
   title: 'About & Methodology',
   description:
-    'What Lydite is, how stories are found, written and checked, what the labels mean, and how the Directory, Deals and Tools are researched.',
+    'What Lydite is, how stories are found and chosen, what the labels mean, and how the Directory, Deals and Tools are researched.',
 };
 
 const SECTIONS: { id: string; k: CopyKey; nav: string }[] = [

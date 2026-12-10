@@ -1,0 +1,16 @@
+{
+  "_invariant": 12,
+  "_breaks": "in headline mode, a non-sample story that carries an AI summary and claims and was classified by an LLM",
+  "patch": {
+    "stories": [
+      {
+        "slug": "base-story",
+        "sample": false,
+        "sourceUrl": "https://sampleco.com/a",
+        "companies": [],
+        "dealId": null,
+        "classifiedBy": "llm"
+      }
+    ]
+  }
+}

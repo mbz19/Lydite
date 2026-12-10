@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { StatusDot } from '@/components/playbook/PlaybookHeader';
 import { Container, SampleChip, SectionTag } from '@/components/ui';
+import { StoryLink } from '@/components/news/StoryBits';
 import { getMethod, getMethods } from '@/lib/data';
 import { METHOD_STATUS_LABELS, STAGE_LABELS } from '@/lib/labels';
 import { storiesForMethod } from '@/lib/playbook';
@@ -98,9 +99,7 @@ export default async function MethodPage({ params }: { params: Promise<{ slug: s
                 <li key={s.slug} className="border-rule border-b py-3">
                   <SectionTag section={s.section} />
                   <p className="mt-0.5 font-serif text-[19px] leading-7">
-                    <Link href={`/news/${s.slug}`} className="hover:text-gold-ink">
-                      {s.headline}
-                    </Link>
+                    <StoryLink s={s} />
                   </p>
                   <p className="text-meta text-ink-3 flex items-center gap-2">
                     {s.sourceName} · {s.date} {s.sample && <SampleChip />}

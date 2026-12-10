@@ -242,6 +242,7 @@ function load(): Loaded {
   };
   const problems = checkAll(dataset, {
     humanReview: siteConfig.humanReview,
+    mode: siteConfig.mode,
     excluded,
     mergeErrors: merged.errors,
     topicIds: TOPIC_IDS,
@@ -252,6 +253,7 @@ function load(): Loaded {
   const report = [
     `stories ${stories.length} · deals ${deals.length} · companies ${merged.companies.length} (from ${rawCompanies.length} records) · methods ${methods.length} · tools ${tools.length} · launches ${launches.length} · x posts ${xposts.length} · shared links ${sharedLinks.length} · alerts ${alerts.length} · posts ${posts.length}`,
     `stories by section: ${NewsSection.options.map((sec) => `${sec} ${stories.filter((x) => x.section === sec).length}`).join(' · ')}`,
+    `news mode ${siteConfig.mode}: headline-shaped ${stories.filter((x) => !x.summary).length} · AI-written ${stories.filter((x) => x.summary).length} · with a note ${stories.filter((x) => x.note).length} · story pages ${stories.filter((x) => x.note || x.summary).length}`,
     `company records by source: sample ${sampleCompanies.length} · manual ${manual.length} · watchlist ${watchlist.length} · yc-directory ${yc.length} · ${bankFile} ${banks.length} (fed-lbr ${bySource('fed-lbr')}, fdic ${bySource('fdic')}, manual ${banks.filter((b) => b.source === 'manual').length})`,
     `sample records: ${[...stories, ...deals, ...sampleCompanies, ...tools, ...launches, ...xposts, ...sharedLinks, ...alerts].filter((r) => r.sample).length}`,
   ];

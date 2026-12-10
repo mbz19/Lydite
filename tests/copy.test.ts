@@ -18,6 +18,20 @@ describe('§8 copy is verbatim', () => {
       expect(COPY[k].body).toBe(spec[k]);
     });
   }
+  it('headline mode: §8.2 and §8.6 carry the headline-mode copy; the AI-mode copy sits in a comment', () => {
+    expect(COPY['8.2'].body).toContain('Merik reviews the list and chooses what goes up.');
+    expect(COPY['8.2'].body).not.toMatch(/AI model/);
+    expect(COPY['8.6'].body.split('\n')[0]).toBe(
+      "- News items are publishers' headlines and short excerpts, chosen by Merik. His notes are labeled as his and are his opinion.",
+    );
+    const md = fs.readFileSync(path.join(root, 'BUILD_PROMPT.md'), 'utf8');
+    const block = md.match(/<!-- use when mode = ai:[\s\S]*?-->/)?.[0] ?? '';
+    expect(block).toContain('3. A second model writes each story using only its original source.');
+    expect(block).toContain('- AI models write and check every news story (see Publishing Process).');
+    // The extractor ignores the comment, so its headings don't leak into the site copy.
+    expect(extractSection8(md)['8.2:title']).toBe('Publishing Process');
+  });
+
   it('the spec still has the §8.6 placeholder (so prelaunch must flag it)', () => {
     expect(COPY['8.6'].body).toMatch(/\[\[Capital One/);
   });

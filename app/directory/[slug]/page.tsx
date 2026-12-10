@@ -17,7 +17,8 @@ import {
   type Cell,
 } from '@/lib/directory';
 import { AUDIENCE_LABELS, COMPANY_SOURCE_LABELS, CONSUMER_FACING_LABELS, SEGMENT_LABELS } from '@/lib/labels';
-import { disclosuresFor, initials } from '@/lib/news';
+import { disclosuresFor, initials, toCard } from '@/lib/news';
+import { StoryLink } from '@/components/news/StoryBits';
 import type { Company } from '@/lib/schema';
 
 export const dynamicParams = false;
@@ -332,9 +333,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
                 <li key={s.slug} className="border-rule border-b py-3">
                   <SectionTag section={s.section} />
                   <p className="mt-0.5 font-serif text-[19px] leading-7">
-                    <Link href={`/news/${s.slug}`} className="hover:text-gold-ink">
-                      {s.headline}
-                    </Link>
+                    <StoryLink s={toCard(s)} />
                   </p>
                   <p className="text-meta text-ink-3 flex items-center gap-2">
                     {s.sourceName} · {formatShortET(s.publishedAt)} {s.sample && <SampleChip />}
