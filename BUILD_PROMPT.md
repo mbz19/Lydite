@@ -526,9 +526,9 @@ Each entry: `{name, publisher, tier, role, access, sections: [NewsSection], segm
 | 1 | arXiv q-fin + cs.AI/cs.LG (keyword-filtered) | primary | open | Papers |
 | 1 | Company newsrooms (watchlist §9a-2) + Business Wire / PR Newswire / GlobeNewswire | primary | open | Companies; Company label |
 | 2 | **AP News** (Business, Technology) | trade | open | Wire-grade; counts as an established newsroom for Deals |
-| 2 | **CNBC** (news articles only) | trade | open | Exclude `/pro/` (paywalled) and CNBC Select (affiliate reviews) |
+| 2 | **CNBC** (news articles only; Fintech section `cnbc.com/fintech/`) | trade | open | Exclude `/pro/` (paywalled) and CNBC Select (affiliate reviews) |
 | 2 | **Axios** (free articles only) | trade | open | Exclude Axios Pro URLs |
-| 2 | **TechCrunch** (Fintech, AI) | trade | open | Deals and launches |
+| 2 | **TechCrunch** (Fintech `techcrunch.com/category/fintech/`, AI) | trade | open | Deals and launches |
 | 1 | **CFPB consumer blog & advisories** | primary | open | Your Money (scams, credit, fees); also feeds the "Official consumer alerts" rail |
 | 1 | **FTC Consumer Alerts** (consumer.ftc.gov) | primary | open | Your Money: scams & fraud, AI-enabled scams |
 | 1 | **IRS newsroom** | primary | open | Your Money: taxes |
@@ -543,7 +543,7 @@ Each entry: `{name, publisher, tier, role, access, sections: [NewsSection], segm
 | 2 | **Marketplace** (APM) | consumer | open | Consumer-impact angle |
 | 2 | **PBS NewsHour** (Economy) | consumer | open | Consumer-impact angle |
 | 2 | **Ars Technica** (Tech policy) | trade | verify | AI policy, security; verify no paywall on news |
-| 2 | **Banking Dive** | trade | open | Daily priority. Bank–fintech partnerships, OCC/FDIC |
+| 2 | **Banking Dive** (incl. Fintech topic `bankingdive.com/topic/fintech/`) | trade | open | Daily priority. Bank–fintech partnerships, OCC/FDIC |
 | 2 | **Payments Dive** | trade | open | Daily priority. Rails, wallets, agentic payments |
 | 2 | **CFO Dive / Retail Dive** (payments-tagged only) | trade | open | Merchant AI, B2B payments |
 | 2 | **Finextra** | trade | free-registration | `us_filter: true`. High factual rating; trace press releases |
@@ -557,6 +557,8 @@ Each entry: `{name, publisher, tier, role, access, sections: [NewsSection], segm
 | 2 | **CoinDesk**, **The Block** (news only) | trade | open | Crypto segment only. Exclude research/pro tiers |
 | 3 | **Forbes** (staff bylines only) | consumer | open | Never "Contributor" posts or Forbes Advisor reviews |
 | 3 | **Tearsheet** | trade | verify | Keep only if articles are free |
+| 3 | **FinTech Magazine** (fintechmagazine.com) | trade | verify | `us_filter: true`. Staff news only; skip sponsored, partner and interview/feature pieces; trace press releases |
+| 3 | **FinTech Global** (fintech.global) | trade | verify | `us_filter: true`. News articles only (research reports are paid); trace press releases |
 | 1 | OpenAI, Anthropic, Google DeepMind / Google AI, Meta AI, Microsoft AI, Mistral: official news/blog pages | primary | open | AI & Tech. Company label; mark self-claims (e.g., benchmark results) `company-reported` |
 | 1 | NIST AI (AI RMF, AI Safety/Standards news), White House OSTP, FTC AI-related actions | primary | open | AI & Tech (policy). Regulation section if the action targets finance |
 | 2 | AP News (Technology) | trade | open | AI & Tech |
@@ -605,7 +607,7 @@ These companies drive the biggest deals and launches in consumer fintech, so the
 
 ### 9b. X accounts (`pipeline/x_accounts.yaml`, left empty for Merik)
 
-Schema: `{handle, name, kind: regulator|company|executive|founder|researcher|journalist|investor, segments: [Segment], why, added_at, verified: bool}`. Add three commented-out example rows using obviously fake handles. X posts may feed only the **On X** tab, using the X post label and linking to the original. They are never a source for Deals or for facts in other sections. X ingestion stays off (`enabled: false` in `config.yaml`) until the budget allows API access. The On X page shows "Coming soon" until then.
+Schema: `{handle, name, kind: regulator|company|executive|founder|researcher|journalist|investor, segments: [Segment], why, added_at, verified: bool}`. Add three commented-out example rows using obviously fake handles. X posts may feed only the **On X** tab, using the X post label and linking to the original. They are never a source for Deals or for facts in other sections. Seed it with one real row from Merik: `@CryptoWendyO` (Wendy O; `kind: investor`, `segments: [crypto]`, `verified: false` until checked). X ingestion stays off (`enabled: false` in `config.yaml`) until the budget allows API access. The On X page shows "Coming soon" until then.
 
 Rules to write into the README: keyword prefilter before any LLM call; never store or republish full article text (keep the URL, title and our own summary only); respect robots.txt and each feed's terms; output must validate against `lib/schema.ts` (export JSON Schema from Zod via `zod-to-json-schema` into `pipeline/schema/`).
 

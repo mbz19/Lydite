@@ -53,7 +53,7 @@ For each source:
 4. **Paywall re-check:** fetch 2 recent article URLs and run the gate detector (§7). If both are gated behind a paid wall → `status: paywalled`, move the source to `excluded`, and flag it in the report. A free-registration gate → keep it, with access `free-registration`.
 5. No feed and no news sitemap → `status: no-feed`.
 
-Print a table (source · feeds found · status · items in last 7 days · notes) and write the results back into `sources.yaml`. **Show Merik this table before going further.** Candidate starting points to verify (don't trust them blindly): SEC press releases RSS, Federal Reserve press feeds (`federalreserve.gov/feeds/`), CFPB newsroom and blog feeds, FTC press and Consumer Alerts feeds, arXiv RSS (`rss.arxiv.org/rss/q-fin`) or the arXiv API, Industry Dive section feeds (Banking Dive, Payments Dive), TechCrunch category feeds, CNBC section feeds (Personal Finance, Fintech).
+Print a table (source · feeds found · status · items in last 7 days · notes) and write the results back into `sources.yaml`. **Show Merik this table before going further.** Candidate starting points to verify (don't trust them blindly): SEC press releases RSS, Federal Reserve press feeds (`federalreserve.gov/feeds/`), CFPB newsroom and blog feeds, FTC press and Consumer Alerts feeds, arXiv RSS (`rss.arxiv.org/rss/q-fin`) or the arXiv API, Industry Dive section feeds (Banking Dive incl. `bankingdive.com/topic/fintech/`, Payments Dive), TechCrunch category feeds (incl. `techcrunch.com/category/fintech/`), CNBC section feeds (Personal Finance, Fintech `cnbc.com/fintech/`), FinTech Magazine (`fintechmagazine.com`), FinTech Global (`fintech.global`).
 
 ---
 
