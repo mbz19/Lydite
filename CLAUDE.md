@@ -112,7 +112,13 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
   + 77 banks merge to 468 companies (2 merges: stripe, coinbase). Real companies show "Not yet sourced" for
   every empty figure; only the 60 Fed-LBR bank assets are sourced. Each fixture in `tests/fixtures/inv{1..10}-*.json`
   fails its invariant; invariant 2 dedupes its errors (unmerged records sit in both raw and merged lists).
-- Phase 3 (News: Today, sections, story pages) — done.
+- Phase 3 (News: Today, sections, story pages) — done; re-verified 2026-12-10 (commit "phase 3").
+  `tests/news.test.ts` covers the checks: top 5 = `selectTop5` for the seed day (and rendered in that order
+  in `out/index.html`), quotas, AI & Tech caps (seed day has 2 ai-tech; 0 reach the top 5, 2 in the carousel),
+  data-derived date header, `reviewLine` and `disclosuresFor`. Seed data can't show the unreviewed footer or a
+  story disclosure (all seeds have `reviewedBy`; invariant 4 keeps sample stories off real companies), so those
+  switch only in unit tests; the disclosure does render on the 3 real profiles. The On X home section is hidden
+  in production while `x.enabled` is false (shown in `pnpm dev`).
 - Phase 4 (Posts: index, page, RSS, sanitizer) — done.
 - Phase 5 (Deals, Directory, ~468 profiles) — done. `node scripts/check-directory.mjs` checks CLS,
   pagination, filters, search and nulls-last sort against the served build.

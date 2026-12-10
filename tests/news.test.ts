@@ -28,6 +28,13 @@ describe('News · Today on the seed data', () => {
     expect(today.top.map((s) => s.slug)).not.toContain('northwind-small-mortgage-cash-flow');
   });
 
+  it('keeps AI & Tech capped: ≤1 in the top 5, ≤3 in Rest of Today (the seed day has 2)', () => {
+    const day = stories.filter((s) => etDateKey(s.publishedAt) === today.dayKey);
+    expect(day.filter((s) => s.section === 'ai-tech').length).toBeGreaterThanOrEqual(2);
+    expect(today.top.filter((s) => s.section === 'ai-tech').length).toBeLessThanOrEqual(1);
+    expect(today.rest.filter((s) => s.section === 'ai-tech').length).toBeLessThanOrEqual(3);
+  });
+
   it('has at least 14 stories on the latest day', () => {
     expect(today.top.length + today.rest.length).toBeGreaterThanOrEqual(14);
   });
@@ -66,6 +73,13 @@ describe('built site (runs when out/ exists)', () => {
   it.skipIf(!html)('home renders the date header and top story from the data', () => {
     expect(html).toContain('Tuesday, December 8th');
     expect(html).toContain('Cloned-voice scam calls to bank customers doubled this fall');
+  });
+  it.skipIf(!html)('home renders all five top stories in rank.ts order, above Rest of Today', () => {
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;');
+    const rest = html!.indexOf('Rest of Today');
+    const pos = getToday()!.top.map((s) => html!.indexOf(esc(s.headline)));
+    expect(pos.every((p) => p > 0 && p < rest)).toBe(true);
+    expect([...pos].sort((a, b) => a - b)).toEqual(pos);
   });
   const story = fs.existsSync('out/news/voice-clone-scam-calls-rise-quillguard.html')
     ? fs.readFileSync('out/news/voice-clone-scam-calls-rise-quillguard.html', 'utf8')
