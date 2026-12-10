@@ -355,8 +355,8 @@ export function DirectoryTable({
                     <td className="px-3 py-3.5 whitespace-nowrap">
                       <FigureCell cell={r.hq} />
                     </td>
-                    <td className="tnum px-3 py-3.5 font-mono text-[14px]">
-                      <FigureCell cell={r.founded} />
+                    <td className="px-3 py-3.5 text-[14px] whitespace-nowrap">
+                      <FigureCell cell={r.founded} mono />
                     </td>
                   </tr>
                 ))}

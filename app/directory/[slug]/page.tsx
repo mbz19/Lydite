@@ -10,10 +10,12 @@ import {
   foundedCell,
   fundingCell,
   hqCell,
+  hqFootnote,
   isBank,
   lastRoundCell,
   partnersCell,
   toDealRow,
+  ycFootnote,
   type Cell,
 } from '@/lib/directory';
 import { AUDIENCE_LABELS, COMPANY_SOURCE_LABELS, CONSUMER_FACING_LABELS, SEGMENT_LABELS } from '@/lib/labels';
@@ -84,7 +86,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 function Lead({ c }: { c: Company }) {
   if (c.description) return <p className="text-ink text-[18px] leading-[30px]">{c.description}</p>;
   if (c.oneLiner) {
-    const yc = c.footnotes.find((f) => f.url.includes('ycombinator.com'));
+    const yc = ycFootnote(c);
     return (
       <p className="text-[18px] leading-[30px]">
         <span className="text-gold-ink mr-2 text-[12px] font-semibold tracking-[0.08em] uppercase">
@@ -105,6 +107,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
   const c = getCompany(slug);
   if (!c) notFound();
   const bank = isBank(c);
+  const yc = ycFootnote(c);
   const disclosures = disclosuresFor([c.slug]);
   const slugs = new Set([c.slug, ...(c.aliases ?? [])]);
   const stories = getStories()
@@ -214,13 +217,23 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
                 )}
               </Row>
               <Row label="HQ">
-                <Figure cell={hqCell(c)} />
+                <Figure cell={{ ...hqCell(c), fn: hqFootnote(c) }} />
               </Row>
               <Row label="Founded">
                 <Figure cell={foundedCell(c)} />
               </Row>
-              {c.ycBatch && <Row label="Y Combinator batch">{c.ycBatch}</Row>}
-              {typeof c.teamSize === 'number' && <Row label="Team size (YC listing)">{c.teamSize}</Row>}
+              {c.ycBatch && (
+                <Row label="Y Combinator batch">
+                  {c.ycBatch}
+                  {yc && <FnRef n={yc.n} />}
+                </Row>
+              )}
+              {typeof c.teamSize === 'number' && (
+                <Row label="Team size (YC listing)">
+                  {c.teamSize.toLocaleString('en-US')}
+                  {yc && <FnRef n={yc.n} />}
+                </Row>
+              )}
               {c.audience && <Row label="Audience">{AUDIENCE_LABELS[c.audience]}</Row>}
               {typeof c.aiNative === 'boolean' && <Row label="AI-native">{c.aiNative ? 'Yes' : 'No'}</Row>}
               {c.ticker && <Row label="Ticker">{c.ticker}</Row>}

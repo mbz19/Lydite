@@ -164,8 +164,17 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   switch only in unit tests; the disclosure does render on the 3 real profiles. The On X home section is hidden
   in production while `x.enabled` is false (shown in `pnpm dev`).
 - Phase 4 (Posts: index, page, RSS, sanitizer) — done.
-- Phase 5 (Deals, Directory, ~468 profiles) — done. `node scripts/check-directory.mjs` checks CLS,
-  pagination, filters, search and nulls-last sort against the served build.
+- Phase 5 (Deals, Directory, ~468 profiles) — done; re-verified 2026-12-10 (commit "phase 5"). 468 profiles
+  build (470 records, 2 merges); Stripe's profile shows "Lydite watchlist + YC directory" and "Not yet sourced"
+  for every empty figure. `node scripts/check-directory.mjs` (needs `pnpm start`) checks both tables in the
+  served build: CLS 0 on load, one document load per page, Directory pagination, every filter (Source,
+  Audience, Consumer-facing, AI-native, segment chips) against counts from `/data/directory.json`, search,
+  every column sorted both ways across all pages with empty cells last, and the Map placeholder; Deals: every
+  column both ways, segment and type chips match their counts, search, Map. Fixed in this pass: a Deals row
+  showing "Target:/Partner: {counterparty}" sorted as empty (its sort key is now the counterparty name; a unit
+  test ties `sort === null` to an empty cell). Profiles now footnote HQ (Fed list for banks, YC listing for
+  YC records), YC batch and team size; sample/manual HQ has no source, so no footnote (`hqFootnote`,
+  `ycFootnote` in `lib/directory.ts`).
 - Phase 6 (Playbook: Methods timeline, method pages, Tools tiers) — done. Tiers render from `computeTier`;
   the tier badge's point breakdown is CSS-only (hover or keyboard focus).
 - Phase 7 (About/Methodology, topics, Pagefind, prelaunch) — done. §8 copy lives in `content/copy.ts`,

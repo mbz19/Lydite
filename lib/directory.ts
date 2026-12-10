@@ -77,6 +77,23 @@ export function isYc(c: Company): boolean {
   return Boolean(c.sources?.includes('yc-directory') || c.ycBatch);
 }
 
+/** The footnote for a company's Y Combinator directory page, if it has one. */
+export function ycFootnote(c: Company) {
+  const f = c.footnotes.find((x) => x.url.includes('ycombinator.com'));
+  return f ? { n: f.n, url: f.url, title: f.title } : undefined;
+}
+
+/**
+ * Where a profile's HQ came from: the Fed large-bank list for banks, the YC listing for YC records.
+ * Sample and manual records have no source for HQ, so they get no footnote.
+ */
+export function hqFootnote(c: Company) {
+  if (!(c.hq?.city || c.hq?.state)) return undefined;
+  if (isBank(c)) return fnFor(c, c.assets?.footnote);
+  if (isYc(c)) return ycFootnote(c);
+  return undefined;
+}
+
 export function fundingCell(c: Company): Cell {
   if (isBank(c)) {
     if (c.assets) {
@@ -125,11 +142,10 @@ export function lastRoundCell(c: Company, { ycFallback = true } = {}): Cell {
     };
   }
   if (ycFallback && c.ycBatch) {
-    const yc = c.footnotes.find((f) => f.url.includes('ycombinator.com'));
     return {
       text: `YC ${c.ycBatch}`,
       status: 'sourced',
-      fn: yc ? { n: yc.n, url: yc.url, title: yc.title } : undefined,
+      fn: ycFootnote(c),
       sort: `YC ${c.ycBatch}`,
     };
   }
@@ -276,7 +292,8 @@ export function toDealRow(d: Deal): DealRow {
       funding: 'With',
       ipo: 'With',
     }[d.type];
-    investors = { text: `${prefix}: ${cp.name}`, more: 0, sort: null };
+    // The cell shows a name, so it sorts as a value (only "—" sorts as empty).
+    investors = { text: `${prefix}: ${cp.name}`, more: 0, sort: cp.name };
   } else {
     investors = { text: '—', more: 0, sort: null };
   }
