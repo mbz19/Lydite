@@ -118,7 +118,8 @@ export function checkFootnotes(d: Dataset): string[] {
       if (!ns.has(n)) errs.push(`[2 footnotes] ${c.slug}.${field} cites footnote ${n}, which does not exist`);
     }
   }
-  return errs;
+  // Raw and merged lists both hold every unmerged record; report each problem once.
+  return [...new Set(errs)];
 }
 
 /** 3. No invented figures on real companies from watchlist or YC. */

@@ -28,6 +28,11 @@ describe('§12 invariants', () => {
     });
   }
 
+  it('invariant 2 reports an unmerged record once (it appears in both raw and merged lists)', () => {
+    const errors = runInvariants(readFixture('inv2-footnotes.json')).filter((e) => e.startsWith('[2 '));
+    expect(errors).toEqual(['[2 footnotes] sample-co.fundingTotal cites footnote 7, which does not exist']);
+  });
+
   it('invariant 6 catches an 80+ unregulated tool marked S', () => {
     const errors = runInvariants({ patch: { tools: [{ slug: 'base-tool', tier: 'S' }] } });
     expect(errors).toContain('[6 tier consistency] tool base-tool tier S ≠ computed A');

@@ -107,7 +107,11 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
 ## Status
 
 - Phase 1 (scaffold) — done.
-- Phase 2 (data layer, schema, merge, invariants, rank) — done.
+- Phase 2 (data layer, schema, merge, invariants, rank) — done; re-verified 2026-12-10 (commit "phase 2").
+  `pnpm validate` prints the build log (also printed at the start of `pnpm build`): 101 watchlist + 275 YC
+  + 77 banks merge to 468 companies (2 merges: stripe, coinbase). Real companies show "Not yet sourced" for
+  every empty figure; only the 60 Fed-LBR bank assets are sourced. Each fixture in `tests/fixtures/inv{1..10}-*.json`
+  fails its invariant; invariant 2 dedupes its errors (unmerged records sit in both raw and merged lists).
 - Phase 3 (News: Today, sections, story pages) — done.
 - Phase 4 (Posts: index, page, RSS, sanitizer) — done.
 - Phase 5 (Deals, Directory, ~468 profiles) — done. `node scripts/check-directory.mjs` checks CLS,
