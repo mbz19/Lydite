@@ -1,5 +1,5 @@
 {
-  "note": "Seeded from BUILD_PROMPT.md §9a. Part B moves this list into pipeline/sources.yaml `excluded`. Deals may never cite these domains (invariant 9).",
+  "note": "Seeded from BUILD_PROMPT.md §9a. pipeline/sources.yaml `excluded` is the pipeline's registry; the pipeline reads both, so keep them in step. Deals may never cite these domains (invariant 9).",
   "domains": [
     { "domain": "wsj.com", "name": "Wall Street Journal", "reason": "paid subscription" },
     { "domain": "bloomberg.com", "name": "Bloomberg", "reason": "paid subscription" },
@@ -21,6 +21,8 @@
     { "domain": "kiplinger.com", "name": "Kiplinger", "reason": "paid subscription" },
     { "domain": "wired.com", "name": "Wired", "reason": "paid subscription" },
     { "domain": "technologyreview.com", "name": "MIT Technology Review", "reason": "paid subscription" },
+    { "domain": "usatoday.com", "name": "USA Today", "reason": "metered paywall (verify_sources 2026-12-10)" },
+    { "domain": "finainews.com", "name": "FinAI News", "reason": "paywall (verify_sources 2026-12-10)" },
     { "domain": "cnbc.com/select", "name": "CNBC Select", "reason": "affiliate reviews (trust)" },
     { "domain": "forbes.com/advisor", "name": "Forbes Advisor", "reason": "affiliate reviews (trust)" },
     { "domain": "nerdwallet.com", "name": "NerdWallet reviews", "reason": "affiliate reviews (trust)" },

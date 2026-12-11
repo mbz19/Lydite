@@ -1,0 +1,1284 @@
+# Lydite source registry (BUILD_PROMPT §9a, RSS_PIPELINE §2). verify_sources.py rewrites status, feeds,
+# last_verified, items_7d, verify_notes and each feed's ok/check; edit names, tiers, roles, sections, path rules and `ingest` by hand.
+# ingest: false = verified but not ingested as news (deal discovery, newsletters, reference; see notes).
+# Free sources only: a source that adds a paid wall moves to `excluded` automatically and is flagged in the table.
+sources:
+- id: cfpb-newsroom
+  name: CFPB newsroom & rules
+  publisher: CFPB
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - regulation
+  segments: []
+  url: https://www.consumerfinance.gov/about-us/newsroom/
+  domain: consumerfinance.gov
+  feeds:
+  - url: https://www.consumerfinance.gov/about-us/newsroom/feed/
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 1
+  verify_notes: 2 articles checked, open
+- id: cfpb-blog
+  name: CFPB consumer blog & advisories
+  publisher: CFPB
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://www.consumerfinance.gov/about-us/blog/
+  domain: consumerfinance.gov
+  feeds:
+  - url: https://www.consumerfinance.gov/about-us/blog/feed/
+    ok: false
+    check: no item in 30 days (0 items)
+  us_filter: false
+  status: no-feed
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: 'https://www.consumerfinance.gov/about-us/blog/feed/: no item in 30 days (0 items)'
+- id: sec-press
+  name: SEC press releases & litigation
+  publisher: SEC
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - regulation
+  segments: []
+  url: https://www.sec.gov/newsroom/press-releases
+  domain: sec.gov
+  feeds:
+  - url: https://www.sec.gov/news/pressreleases.rss
+    ok: true
+  - url: https://www.sec.gov/enforcement-litigation/litigation-releases/rss
+    ok: true
+    reg_status: enforcement
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 24
+  verify_notes: 2 articles checked, open
+- id: sec-edgar
+  name: SEC EDGAR filings (8-K, S-4, S-1, Form D)
+  publisher: SEC EDGAR
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - companies
+  segments: []
+  url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent
+  domain: sec.gov/cgi-bin
+  feeds:
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&company=&dateb=&owner=include&start=0&count=40&output=atom
+    ok: true
+  us_filter: false
+  ingest: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 40
+  notes: Deals discovery (Part B). Not ingested as news until watchlist CIKs are verified (watchlist.yaml sec_cik TODO).
+  verify_notes: 2 articles checked, open
+- id: fed-press
+  name: Federal Reserve press releases & FEDS Notes
+  publisher: Federal Reserve
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - regulation
+  segments: []
+  url: https://www.federalreserve.gov/newsevents/pressreleases.htm
+  domain: federalreserve.gov
+  feeds:
+  - url: https://www.federalreserve.gov/feeds/press_all.xml
+    ok: true
+  - url: https://www.federalreserve.gov/feeds/feds_notes.xml
+    ok: true
+    check: 'stale: newest item 2026-11-25'
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 4
+  verify_notes: '2 articles checked, open; https://www.federalreserve.gov/feeds/feds_notes.xml: stale: newest item 2026-11-25'
+- id: occ-news
+  name: OCC news releases
+  publisher: OCC
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - regulation
+  segments: []
+  url: https://www.occ.gov/news-issuances/news-releases/index-news-releases.html
+  domain: occ.gov
+  feeds:
+  - url: https://www.occ.gov/rss/occ_news.xml
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 4
+  verify_notes: 2 articles checked, open
+- id: fdic-press
+  name: FDIC press releases
+  publisher: FDIC
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - regulation
+  segments: []
+  url: https://www.fdic.gov/news/press-releases
+  domain: fdic.gov
+  feeds:
+  - url: https://www.fdic.gov/rss.xml
+    ok: true
+    check: 'stale: newest item 2026-12-02'
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: '2 articles checked, open; https://www.fdic.gov/rss.xml: stale: newest item 2026-12-02'
+- id: ftc-press
+  name: FTC press releases
+  publisher: FTC
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - regulation
+  segments: []
+  url: https://www.ftc.gov/news-events/news/press-releases
+  domain: ftc.gov
+  feeds:
+  - url: https://www.ftc.gov/feeds/press-release.xml
+    ok: true
+  us_filter: false
+  path_exclude: []
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 2
+  verify_notes: 2 articles checked, open
+- id: ftc-consumer-alerts
+  name: FTC Consumer Alerts
+  publisher: FTC Consumer Alerts
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - money
+  segments:
+  - fraud-risk
+  url: https://consumer.ftc.gov/consumer-alerts
+  domain: consumer.ftc.gov
+  feeds:
+  - url: https://consumer.ftc.gov/blog/gd-rss.xml
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 1
+  verify_notes: 2 articles checked, open
+- id: finra-news
+  name: FINRA news
+  publisher: FINRA
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - regulation
+  segments:
+  - wealth
+  url: https://www.finra.org/media-center/newsreleases
+  domain: finra.org
+  feeds:
+  - url: https://www.finra.org/media-center/newsreleases/rss/
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 1
+  verify_notes: 2 articles checked, open
+- id: irs-newsroom
+  name: IRS newsroom
+  publisher: IRS
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://www.irs.gov/newsroom
+  domain: irs.gov
+  feeds:
+  - url: https://www.irs.gov/newsroom/rss.xml
+    ok: false
+    check: HTTP 404
+  us_filter: false
+  status: no-feed
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: 'https://www.irs.gov/newsroom/rss.xml: HTTP 404'
+- id: nyfed-liberty-street
+  name: NY Fed Liberty Street Economics / Household Debt and Credit
+  publisher: New York Fed
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://libertystreeteconomics.newyorkfed.org/
+  domain: newyorkfed.org
+  feeds:
+  - url: https://libertystreeteconomics.newyorkfed.org/feed/
+    ok: true
+    check: 'stale: newest item 2026-11-24'
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: '2 articles checked, open; https://libertystreeteconomics.newyorkfed.org/feed/: stale: newest item 2026-11-24'
+- id: arxiv
+  name: arXiv q-fin + cs.AI/cs.LG (keyword-filtered)
+  publisher: arXiv
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - papers
+  segments: []
+  url: https://arxiv.org/
+  domain: arxiv.org
+  feeds:
+  - url: https://rss.arxiv.org/rss/q-fin
+    ok: true
+  - url: https://rss.arxiv.org/rss/cs.AI
+    ok: true
+  - url: https://rss.arxiv.org/rss/cs.LG
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 822
+  verify_notes: 2 articles checked, open
+- id: press-wires
+  name: Business Wire / PR Newswire / GlobeNewswire (financial services)
+  publisher: Press release
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - companies
+  segments: []
+  url: https://www.prnewswire.com/news-releases/financial-services-latest-news/
+  domain: prnewswire.com
+  feeds:
+  - url: https://www.prnewswire.com/rss/financial-services-latest-news/financial-services-latest-news-list.rss
+    ok: true
+  - url: https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeGVtRWA==
+    ok: true
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 84
+  notes: Watchlist company newsrooms join this source once their feed URLs are verified (watchlist.yaml).
+  verify_notes: 2 articles checked, open
+  strict: true
+- id: openai-news
+  name: OpenAI news
+  publisher: OpenAI
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - ai-tech
+  segments: []
+  url: https://openai.com/news/
+  domain: openai.com
+  feeds:
+  - url: https://openai.com/news/rss.xml
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 12
+  verify_notes: 2 articles checked, open
+  strict: true
+- id: anthropic-news
+  name: Anthropic news
+  publisher: Anthropic
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - ai-tech
+  segments: []
+  url: https://www.anthropic.com/news
+  domain: anthropic.com
+  feeds: []
+  us_filter: false
+  status: no-feed
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: no feed or news sitemap found
+  strict: true
+- id: google-ai
+  name: Google DeepMind / Google AI blogs
+  publisher: Google
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - ai-tech
+  segments: []
+  url: https://blog.google/technology/ai/
+  domain: blog.google
+  feeds:
+  - url: https://blog.google/technology/ai/rss/
+    ok: true
+  - url: https://deepmind.google/blog/rss.xml
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 12
+  verify_notes: 2 articles checked, open
+  strict: true
+- id: meta-ai
+  name: Meta AI blog
+  publisher: Meta AI
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - ai-tech
+  segments: []
+  url: https://ai.meta.com/blog/
+  domain: ai.meta.com
+  feeds: []
+  us_filter: false
+  status: no-feed
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: no feed or news sitemap found
+  strict: true
+- id: microsoft-ai
+  name: Microsoft AI blog
+  publisher: Microsoft
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - ai-tech
+  segments: []
+  url: https://blogs.microsoft.com/ai/
+  domain: blogs.microsoft.com
+  feeds:
+  - url: https://news.microsoft.com/source/feed/
+    ok: true
+  us_filter: false
+  require_ai: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 6
+  notes: Whole Microsoft news feed; only items with an AI term pass (require_ai).
+  verify_notes: 2 articles checked, open
+  strict: true
+- id: mistral-news
+  name: Mistral AI news
+  publisher: Mistral AI
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - ai-tech
+  segments: []
+  url: https://mistral.ai/news
+  domain: mistral.ai
+  feeds:
+  - url: https://mistral.ai/news/rss
+    ok: true
+    check: 'stale: newest item 2026-12-03'
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: '2 articles checked, open; https://mistral.ai/news/rss: stale: newest item 2026-12-03'
+  strict: true
+- id: nist-ai
+  name: NIST news (AI RMF, AI standards)
+  publisher: NIST
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - ai-tech
+  segments: []
+  url: https://www.nist.gov/news-events/news
+  domain: nist.gov
+  feeds:
+  - url: https://www.nist.gov/news-events/news/rss.xml
+    ok: true
+  us_filter: false
+  require_ai: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 2
+  notes: Only items with an AI term pass (require_ai).
+  verify_notes: 2 articles checked, open
+  strict: true
+- id: whitehouse-ostp
+  name: White House OSTP
+  publisher: White House
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - ai-tech
+  segments: []
+  url: https://www.whitehouse.gov/ostp/
+  domain: whitehouse.gov
+  feeds:
+  - url: https://www.whitehouse.gov/news/feed/
+    ok: true
+  us_filter: false
+  require_ai: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 21
+  notes: Whole White House news feed; only items with an AI term pass (require_ai).
+  verify_notes: 2 articles checked, open
+  strict: true
+- id: ap-news
+  name: AP News (Business, Technology, Personal finance)
+  publisher: AP News
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  - money
+  - ai-tech
+  segments: []
+  url: https://apnews.com/business
+  domain: apnews.com
+  feeds:
+  - url: https://apnews.com/news-sitemap-content.xml
+    type: sitemap
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 822
+  notes: AP publishes no official RSS; uses its news sitemap (whole site, keyword-gated).
+  verify_notes: 2 articles checked, open
+  strict: true
+  path_exclude:
+  - /video/
+  - /videos/
+- id: cnbc
+  name: CNBC (news articles; Fintech, Technology)
+  publisher: CNBC
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments: []
+  url: https://www.cnbc.com/fintech/
+  domain: cnbc.com
+  feeds:
+  - url: https://www.cnbc.com/sitemap_news.xml
+    type: sitemap
+    ok: true
+    check: 'stale: newest item 2026-11-21'
+  path_exclude:
+  - /select/
+  - /pro/
+  - /video/
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 0
+  notes: CNBC's RSS host (search.cnbc.com) disallows all bots in robots.txt; discovery falls back to the news sitemap.
+  verify_notes: '2 articles checked, open; https://www.cnbc.com/sitemap_news.xml: stale: newest item 2026-11-21'
+  strict: true
+- id: cnbc-personal-finance
+  name: CNBC Personal Finance
+  publisher: CNBC
+  tier: 2
+  role: consumer
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://www.cnbc.com/personal-finance/
+  domain: cnbc.com
+  feeds:
+  - url: https://www.cnbc.com/sitemap_news.xml
+    type: sitemap
+    ok: true
+    check: 'stale: newest item 2026-11-21'
+  path_exclude:
+  - /select/
+  - /pro/
+  - /video/
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 0
+  notes: CNBC's RSS host (search.cnbc.com) disallows all bots in robots.txt; discovery falls back to the news sitemap.
+  verify_notes: '2 articles checked, open; https://www.cnbc.com/sitemap_news.xml: stale: newest item 2026-11-21'
+  strict: true
+- id: axios
+  name: Axios (free articles)
+  publisher: Axios
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments: []
+  url: https://www.axios.com/
+  domain: axios.com
+  feeds:
+  - url: https://api.axios.com/feed/
+    ok: false
+    check: robots-disallowed
+  path_exclude:
+  - /pro/
+  us_filter: false
+  status: blocked
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: 'https://api.axios.com/feed/: robots-disallowed'
+- id: techcrunch
+  name: TechCrunch (Fintech, AI)
+  publisher: TechCrunch
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  - ai-tech
+  segments: []
+  url: https://techcrunch.com/category/fintech/
+  domain: techcrunch.com
+  feeds:
+  - url: https://techcrunch.com/category/fintech/feed/
+    ok: true
+  - url: https://techcrunch.com/category/artificial-intelligence/feed/
+    section_hint: ai-tech
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 22
+  verify_notes: 2 articles checked, open
+- id: cbs-moneywatch
+  name: CBS News MoneyWatch
+  publisher: CBS News
+  tier: 2
+  role: consumer
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://www.cbsnews.com/moneywatch/
+  domain: cbsnews.com
+  feeds:
+  - url: https://www.cbsnews.com/latest/rss/moneywatch
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 30
+  verify_notes: 2 articles checked, open
+  strict: true
+  path_exclude:
+  - /video/
+  - /videos/
+- id: nbc-news-business
+  name: NBC News Business
+  publisher: NBC News
+  tier: 2
+  role: consumer
+  access: verify
+  sections:
+  - money
+  segments: []
+  url: https://www.nbcnews.com/business
+  domain: nbcnews.com
+  feeds:
+  - url: https://feeds.nbcnews.com/nbcnews/public/business
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 22
+  verify_notes: 2 articles checked, open
+  strict: true
+  path_exclude:
+  - /video/
+  - /videos/
+- id: abc-news-business
+  name: ABC News Business
+  publisher: ABC News
+  tier: 2
+  role: consumer
+  access: verify
+  sections:
+  - money
+  segments: []
+  url: https://abcnews.go.com/Business
+  domain: abcnews.go.com
+  feeds:
+  - url: https://abcnews.go.com/abcnews/moneyheadlines
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 25
+  verify_notes: 2 articles checked, open
+  strict: true
+  path_exclude:
+  - /video/
+  - /videos/
+- id: yahoo-finance-pf
+  name: Yahoo Finance Personal Finance (original reporting)
+  publisher: Yahoo Finance
+  tier: 2
+  role: consumer
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://finance.yahoo.com/personal-finance/
+  domain: finance.yahoo.com
+  feeds:
+  - url: https://finance.yahoo.com/news-sitemap.xml
+    type: sitemap
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 1000
+  notes: News sitemap is whole-site (markets, tech, …); only /personal-finance/ URLs pass. Syndicated pieces link to other
+    publishers; dedupe prefers the original.
+  verify_notes: 2 articles checked, open
+  strict: true
+  path_include:
+  - /personal-finance/
+- id: npr-business
+  name: NPR (Business, Planet Money)
+  publisher: NPR
+  tier: 2
+  role: consumer
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://www.npr.org/sections/business/
+  domain: npr.org
+  feeds:
+  - url: https://feeds.npr.org/1006/rss.xml
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 10
+  verify_notes: 0 articles checked, open
+  strict: true
+- id: marketplace
+  name: Marketplace (APM)
+  publisher: Marketplace
+  tier: 2
+  role: consumer
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://www.marketplace.org/
+  domain: marketplace.org
+  feeds:
+  - url: https://www.marketplace.org/feed/
+    ok: null
+    check: not checked
+  us_filter: false
+  status: blocked
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: robots.txt disallows LyditeBot
+- id: pbs-newshour-economy
+  name: PBS NewsHour (Economy)
+  publisher: PBS NewsHour
+  tier: 2
+  role: consumer
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://www.pbs.org/newshour/economy
+  domain: pbs.org
+  feeds:
+  - url: https://www.pbs.org/newshour/feeds/rss/economy
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 15
+  verify_notes: 2 articles checked, open
+  strict: true
+  path_exclude:
+  - /video/
+  - /videos/
+- id: ars-technica
+  name: Ars Technica (Tech policy, AI)
+  publisher: Ars Technica
+  tier: 2
+  role: trade
+  access: verify
+  sections:
+  - ai-tech
+  segments: []
+  url: https://arstechnica.com/ai/
+  domain: arstechnica.com
+  feeds:
+  - url: https://feeds.arstechnica.com/arstechnica/tech-policy
+    ok: true
+  - url: https://arstechnica.com/ai/feed/
+    section_hint: ai-tech
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 26
+  verify_notes: 2 articles checked, open
+- id: banking-dive
+  name: Banking Dive (incl. Fintech topic)
+  publisher: Banking Dive
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments:
+  - banking
+  url: https://www.bankingdive.com/topic/fintech/
+  domain: bankingdive.com
+  feeds:
+  - url: https://www.bankingdive.com/feeds/news/
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: payments-dive
+  name: Payments Dive
+  publisher: Payments Dive
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments:
+  - payments
+  url: https://www.paymentsdive.com/
+  domain: paymentsdive.com
+  feeds:
+  - url: https://www.paymentsdive.com/feeds/news/
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: cfo-retail-dive
+  name: CFO Dive / Retail Dive (payments-tagged)
+  publisher: Industry Dive
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments:
+  - payments
+  url: https://www.retaildive.com/topic/payments/
+  domain: retaildive.com
+  feeds:
+  - url: https://www.cfodive.com/feeds/news/
+    ok: true
+  - url: https://www.retaildive.com/feeds/news/
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 20
+  verify_notes: 2 articles checked, open
+- id: finextra
+  name: Finextra
+  publisher: Finextra
+  tier: 2
+  role: trade
+  access: free-registration
+  sections:
+  - fintech
+  segments: []
+  url: https://www.finextra.com/
+  domain: finextra.com
+  feeds:
+  - url: https://www.finextra.com/rss/headlines.aspx
+    ok: true
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 36
+  verify_notes: 2 articles checked, open
+- id: fintech-futures
+  name: FinTech Futures
+  publisher: FinTech Futures
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments: []
+  url: https://www.fintechfutures.com/
+  domain: fintechfutures.com
+  feeds:
+  - url: https://www.fintechfutures.com/rss.xml
+    ok: true
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 39
+  verify_notes: 2 articles checked, open
+- id: financial-brand
+  name: The Financial Brand
+  publisher: The Financial Brand
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments:
+  - banking
+  url: https://thefinancialbrand.com/
+  domain: thefinancialbrand.com
+  feeds:
+  - url: https://thefinancialbrand.com/feed/
+    ok: false
+    check: not a feed
+  us_filter: false
+  status: no-feed
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: 'https://thefinancialbrand.com/feed/: not a feed'
+- id: pymnts
+  name: PYMNTS.com
+  publisher: PYMNTS
+  tier: 2
+  role: trade
+  access: free-registration
+  sections:
+  - fintech
+  segments: []
+  url: https://www.pymnts.com/
+  domain: pymnts.com
+  feeds:
+  - url: https://www.pymnts.com/feed/
+    ok: true
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: bai-banking-strategies
+  name: BAI Banking Strategies
+  publisher: BAI
+  tier: 2
+  role: trade
+  access: verify
+  sections:
+  - fintech
+  segments:
+  - banking
+  url: https://www.bai.org/banking-strategies/
+  domain: bai.org
+  feeds: []
+  us_filter: false
+  status: blocked
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: robots.txt disallows LyditeBot
+- id: banking-exchange
+  name: Banking Exchange
+  publisher: Banking Exchange
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments:
+  - banking
+  url: https://www.bankingexchange.com/
+  domain: bankingexchange.com
+  feeds:
+  - url: https://www.bankingexchange.com/?format=feed&type=rss
+    ok: false
+    check: HTTP 404
+  us_filter: false
+  status: no-feed
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: 'https://www.bankingexchange.com/?format=feed&type=rss: HTTP 404'
+- id: crowdfund-insider
+  name: Crowdfund Insider
+  publisher: Crowdfund Insider
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments: []
+  url: https://www.crowdfundinsider.com/
+  domain: crowdfundinsider.com
+  feeds:
+  - url: https://www.crowdfundinsider.com/feed/
+    ok: true
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 10
+  notes: Lower weight.
+  verify_notes: 2 articles checked, open
+- id: coindesk
+  name: CoinDesk (news only)
+  publisher: CoinDesk
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments:
+  - crypto
+  url: https://www.coindesk.com/
+  domain: coindesk.com
+  feeds:
+  - url: https://www.coindesk.com/arc/outboundfeeds/rss/
+    ok: true
+  path_exclude:
+  - /research/
+  - /pro/
+  - /sponsored-content/
+  - /consensus-magazine/
+  - /video/
+  - /podcasts/
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 25
+  verify_notes: 0 articles checked, open
+- id: the-block
+  name: The Block (news only)
+  publisher: The Block
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - fintech
+  segments:
+  - crypto
+  url: https://www.theblock.co/
+  domain: theblock.co
+  feeds:
+  - url: https://www.theblock.co/rss.xml
+    ok: true
+  path_exclude:
+  - /research/
+  - /pro/
+  - /data/
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 20
+  verify_notes: 2 articles checked, open
+- id: the-verge-ai
+  name: The Verge (AI)
+  publisher: The Verge
+  tier: 2
+  role: trade
+  access: verify
+  sections:
+  - ai-tech
+  segments: []
+  url: https://www.theverge.com/ai-artificial-intelligence
+  domain: theverge.com
+  feeds:
+  - url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    section_hint: ai-tech
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: forbes-staff
+  name: Forbes (staff bylines only)
+  publisher: Forbes
+  tier: 3
+  role: consumer
+  access: open
+  sections:
+  - money
+  segments: []
+  url: https://www.forbes.com/money/
+  domain: forbes.com
+  feeds:
+  - url: https://www.forbes.com/news_sitemap.xml
+    type: sitemap
+    ok: true
+  path_exclude:
+  - /advisor/
+  - /video/
+  - /videos/
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 308
+  notes: Staff and contributor posts share /sites/; extraction drops any page with a "Contributor" byline.
+  verify_notes: 0 articles checked, open
+  strict: true
+- id: tearsheet
+  name: Tearsheet
+  publisher: Tearsheet
+  tier: 3
+  role: trade
+  access: verify
+  sections:
+  - fintech
+  segments: []
+  url: https://tearsheet.co/
+  domain: tearsheet.co
+  feeds:
+  - url: https://tearsheet.co/feed/
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: fintech-magazine
+  name: FinTech Magazine
+  publisher: FinTech Magazine
+  tier: 3
+  role: trade
+  access: verify
+  sections:
+  - fintech
+  segments: []
+  url: https://fintechmagazine.com/
+  domain: fintechmagazine.com
+  feeds: []
+  path_exclude:
+  - /interviews/
+  - /magazine/
+  - /whitepapers/
+  - /webinars/
+  us_filter: true
+  status: no-feed
+  last_verified: '2026-12-10'
+  items_7d: 0
+  verify_notes: no feed or news sitemap found
+- id: fintech-global
+  name: FinTech Global
+  publisher: FinTech Global
+  tier: 3
+  role: trade
+  access: verify
+  sections:
+  - fintech
+  segments: []
+  url: https://fintech.global/
+  domain: fintech.global
+  feeds:
+  - url: https://fintech.global/feed/
+    ok: true
+  path_exclude:
+  - /reports/
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: bloomberg-discovery
+  name: Bloomberg (discovery only)
+  publisher: Bloomberg
+  tier: 3
+  role: discovery
+  access: paid
+  sections:
+  - fintech
+  segments: []
+  url: https://www.bloomberg.com/
+  domain: bloomberg.com
+  feeds:
+  - url: https://feeds.bloomberg.com/markets/news.rss
+    ok: true
+  - url: https://feeds.bloomberg.com/economics/news.rss
+    ok: true
+  - url: https://feeds.bloomberg.com/technology/news.rss
+    ok: true
+  us_filter: true
+  strict: true
+  notes: 'Merik, 2026-12-10: discovery only. Headlines find stories; never linked, cited or used for Deals. An item survives
+    only if a free source in the same cluster covers it (that source is cited). Paywalled, so bloomberg.com stays in `excluded`
+    for linking. Reuters was also requested but its robots.txt disallows all bots, so it is not fetched.'
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 60
+  verify_notes: 'discovery only: never linked, paywall not checked'
+- id: brainfood
+  name: Brainfood (Simon Taylor)
+  publisher: Brainfood
+  tier: 3
+  role: discovery
+  access: open
+  sections:
+  - fintech
+  segments: []
+  url: https://www.fintechbrainfood.com/
+  domain: fintechbrainfood.com
+  feeds:
+  - url: https://www.fintechbrainfood.com/feed
+    ok: true
+  us_filter: true
+  ingest: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 2
+  notes: Discovery only, never cited. Not ingested until discovery tracing (one item → its original source) is built.
+  verify_notes: 2 articles checked, open
+- id: fintech-business-weekly
+  name: Fintech Business Weekly (Jason Mikula)
+  publisher: Fintech Business Weekly
+  tier: 3
+  role: discovery
+  access: open
+  sections:
+  - fintech
+  segments: []
+  url: https://fintechbusinessweekly.substack.com/
+  domain: fintechbusinessweekly.substack.com
+  feeds:
+  - url: https://fintechbusinessweekly.substack.com/feed
+    ok: true
+  us_filter: false
+  ingest: false
+  status: ok
+  last_verified: '2026-12-10'
+  items_7d: 2
+  notes: Discovery only, never cited. Not ingested until discovery tracing is built.
+  verify_notes: 2 articles checked, open
+- id: investopedia
+  name: Investopedia
+  publisher: Investopedia
+  tier: 3
+  role: reference
+  access: open
+  sections: []
+  segments: []
+  url: https://www.investopedia.com/
+  domain: investopedia.com
+  feeds: []
+  us_filter: false
+  ingest: false
+  status: reference
+  last_verified: '2026-12-10'
+  items_7d: 0
+  notes: Playbook definitions only. Never ingested as news.
+  verify_notes: 'reference only: never ingested'
+excluded:
+- name: Wall Street Journal
+  domain: wsj.com
+  reason: paid subscription
+- name: Bloomberg
+  domain: bloomberg.com
+  reason: 'paid subscription; discovery only (bloomberg-discovery): never linked or cited'
+- name: Financial Times
+  domain: ft.com
+  reason: paid subscription
+- name: Reuters
+  domain: reuters.com
+  reason: metered paywall since 2024; robots.txt disallows all bots (requested 2026-12-10, not fetchable)
+- name: CNN Business
+  domain: cnn.com
+  reason: metered paywall
+- name: MarketWatch
+  domain: marketwatch.com
+  reason: paid subscription
+- name: Barron's
+  domain: barrons.com
+  reason: paid subscription
+- name: The Information
+  domain: theinformation.com
+  reason: paid subscription
+- name: Fortune
+  domain: fortune.com
+  reason: paid subscription
+- name: Business Insider
+  domain: businessinsider.com
+  reason: paid subscription
+- name: NYT / DealBook
+  domain: nytimes.com
+  reason: paid subscription
+- name: American Banker
+  domain: americanbanker.com
+  reason: paid subscription
+- name: Financial Planning (Arizent)
+  domain: financial-planning.com
+  reason: paid subscription
+- name: Kiplinger
+  domain: kiplinger.com
+  reason: paid subscription
+- name: Wired
+  domain: wired.com
+  reason: paid subscription
+- name: MIT Technology Review
+  domain: technologyreview.com
+  reason: paid subscription
+- name: CNBC Select
+  domain: cnbc.com/select
+  reason: affiliate reviews (trust)
+- name: CNBC Pro
+  domain: cnbc.com/pro
+  reason: paid subscription
+- name: Axios Pro
+  domain: pro.axios.com
+  reason: paid subscription
+- name: Forbes Advisor
+  domain: forbes.com/advisor
+  reason: affiliate reviews (trust)
+- name: NerdWallet reviews
+  domain: nerdwallet.com
+  reason: affiliate reviews (trust)
+- name: Bankrate reviews
+  domain: bankrate.com
+  reason: affiliate reviews (trust)
+- name: USA Today Money
+  domain: usatoday.com
+  reason: paywalled (verify_sources 2026-12-10)
+  flag: 'moved automatically: tell Merik'
+- name: FinAI News (formerly Bank Automation News)
+  domain: finainews.com
+  reason: paywalled (verify_sources 2026-12-10)
+  flag: 'moved automatically: tell Merik'

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Example Money</title>
+  <link>https://news.test/</link>
+  <item>
+    <title>Banks raise savings rates again - Example Money</title>
+    <link>https://NEWS.test/money/savings-rates?utm_source=rss&amp;b=2&amp;a=1#top</link>
+    <description>&lt;p&gt;Several large banks raised savings rates this week, the second increase in a month, as competition for deposits grows.&lt;/p&gt;</description>
+    <pubDate>Thu, 10 Dec 2026 14:00:00 GMT</pubDate>
+    <dc:creator>Jane Reporter</dc:creator>
+  </item>
+  <item>
+    <title>Undated item about overdraft fees</title>
+    <link>https://news.test/money/undated</link>
+    <description>No date on this one.</description>
+  </item>
+</channel>
+</rss>

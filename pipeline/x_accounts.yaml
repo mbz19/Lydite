@@ -1,0 +1,15 @@
+# X accounts (BUILD_PROMPT §9b). Filled in by Merik. X ingestion stays off (config.yaml x.enabled: false) until the
+# budget allows API access. X posts may feed only the On X tab, never Deals or facts in other sections.
+# Schema: {handle, name, kind: regulator|company|executive|founder|researcher|journalist|investor,
+#          segments: [Segment], why, added_at, verified: bool}
+accounts:
+  - handle: "@CryptoWendyO"
+    name: "Wendy O"
+    kind: investor
+    segments: [crypto]
+    why: "Added by Merik."
+    added_at: "2026-12-10"
+    verified: false
+  # - { handle: "@example_regulator_x", name: "Example Regulator", kind: regulator, segments: [banking], why: "…", added_at: "2026-01-01", verified: false }
+  # - { handle: "@example_founder_x", name: "Example Founder", kind: founder, segments: [payments], why: "…", added_at: "2026-01-01", verified: false }
+  # - { handle: "@example_journo_x", name: "Example Journalist", kind: journalist, segments: [lending], why: "…", added_at: "2026-01-01", verified: false }

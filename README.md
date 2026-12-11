@@ -73,7 +73,65 @@ The checklist fails until these are done:
   `pipeline/x_accounts.yaml` and real posts. With it true and no real data, prelaunch fails.
 - Also check `feedbackEmail` and `url` in `site.config.ts`.
 
+## Running the pipeline
+
+The news pipeline (`RSS_PIPELINE.md`, code in `pipeline/`, details in `pipeline/README.md`) runs **on this Mac**,
+not on GitHub Actions. In headline mode (the default) it makes no Claude API calls and needs no key: it pulls RSS
+feeds and news sitemaps, filters and dedupes them, and queues the publisher's headline + a short excerpt in
+`pipeline/review/queue.json`. You publish with the review CLI. Each push makes Cloudflare Pages rebuild.
+
+**One-time setup** (Python 3.12):
+
+```sh
+python3.12 -m venv pipeline/.venv && pipeline/.venv/bin/pip install -r requirements.txt
+# or, with uv: uv venv --python 3.12 pipeline/.venv && uv pip install --python pipeline/.venv/bin/python -r requirements.txt
+```
+
+**Run by hand** (from the repo root, on `main`):
+
+```sh
+pipeline/run_local.sh --dry-run    # preview: writes only pipeline/out/report.md + candidates.json
+pipeline/run_local.sh              # real run: updates the queue, commits pipeline/state/*.json + queue.json, pushes
+pipeline/.venv/bin/python -m pipeline.review    # approve / reject / note / edit; offers to commit stories.json
+```
+
+`run_local.sh` refuses to run off `main`, pulls with `--ff-only`, checks `pnpm schema:export` is committed, runs the
+tests, runs the pipeline, then commits **only** `pipeline/state/*.json` and `pipeline/review/queue.json` as
+`chore(pipeline): run {timestamp}` and pushes. A second run started while one is going exits at the lock.
+
+**Schedule (launchd, 6:17 AM and 4:17 PM local time). Committed but not loaded.** Load it only when you want
+the schedule on (from the repo root):
+
+```sh
+# Load
+sed "s|REPO_PATH|$PWD|g" pipeline/com.lydite.pipeline.plist > ~/Library/LaunchAgents/com.lydite.pipeline.plist \
+  && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.lydite.pipeline.plist
+# Run now to test
+launchctl kickstart -k gui/$(id -u)/com.lydite.pipeline
+# Status
+launchctl print gui/$(id -u)/com.lydite.pipeline
+# Unload
+launchctl bootout gui/$(id -u)/com.lydite.pipeline && rm ~/Library/LaunchAgents/com.lydite.pipeline.plist
+```
+
+To change the plist, unload, edit, then load again.
+
+- **The Mac must be awake and you must be logged in.** If it's asleep at 6:17/16:17, launchd runs the job once
+  when it wakes (missed runs coalesce into one). If it's shut down or logged out, that run is skipped. Times are
+  the Mac's local time, so travel shifts them.
+- **macOS privacy:** the repo lives under `~/Documents`, which macOS protects. If `pipeline/out/launchd.log` shows
+  "Operation not permitted", give `/bin/bash` Full Disk Access (System Settings → Privacy & Security), or move
+  the clone outside `~/Documents`.
+- **Logs:** `pipeline/out/launchd.log` (not committed).
+- **GitHub Actions** (`.github/workflows/pipeline.yml`) is a disabled fallback: schedule and manual dispatch are
+  commented out. Never turn it on while the launchd job is loaded.
+
+**Credentials (AI mode only).** Headline mode never reads a key. If `mode: ai` and `llm.enabled: true` are ever
+switched on, `run_local.sh` uses `ANTHROPIC_API_KEY` from the environment, else the macOS Keychain, else the
+`ant` CLI sign-in, and prints `ant auth status` before the first call. Store the key with
+`security add-generic-password -s lydite-anthropic -a "$USER" -w` (it prompts, so the key stays out of shell
+history), or run `ant auth login`, then `ant auth status` to confirm. Never put a key in any file.
+
 ## Not in this layer
 
-The `/admin` CMS, newsletter sending and the news pipeline are Part B (BUILD_PROMPT.md §5.12, §9) and
-`RSS_PIPELINE.md`, each built in its own session.
+The `/admin` CMS and newsletter sending are Part B (BUILD_PROMPT.md §5.12), built in its own session.

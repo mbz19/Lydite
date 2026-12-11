@@ -42,6 +42,30 @@ AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8,
   ("Merik chooses each news item…"). Rewrite it if `mode` becomes `'ai'`. The seed post `why-lydite.mdx` still
   describes AI-written stories; it's a seed post that `pnpm prelaunch` already requires removing.
 
+## Pipeline rules (RSS_PIPELINE.md; code in `pipeline/`, Python only)
+
+- **Headline mode by default: no Claude API calls.** The pipeline queues the publisher's headline + a ≤ 40-word feed
+  excerpt in `pipeline/review/queue.json`; Merik publishes with `python -m pipeline.review` (human review is the
+  only way a news story reaches `stories.json`). `mode: ai` and `llm.enabled: true` are **ask-first**; even then
+  every call goes through the `daily_spend_cap_usd` (0.25) budget and the prices must be filled in.
+- **Free sources only; RSS/Atom/news sitemaps only; robots.txt always wins.** No listing-page scraping, headless
+  browsers, paywall bypassing or Google News RSS. Paid/metered outlets are in `sources.yaml` `excluded` and
+  `content/excluded-domains.json` (keep both in step); `verify_sources.py` moves a newly paywalled source there.
+- **Bloomberg is discovery only** (Merik, 2026-12-10): headlines help find stories, but a Bloomberg item is never
+  the source, never in `alsoCoveredBy`, never for Deals; a cluster with no free source is dropped. **Reuters** was
+  requested too but its robots.txt disallows all bots, so it isn't fetched.
+- **No article text is committed.** It lives in `pipeline/cache/` during a run and is deleted at the end;
+  committed files hold titles, URLs, our excerpts and metadata only.
+- `pipeline/excerpt.py` must match `lib/excerpt.ts` (a pytest parity test runs both); `pipeline/rank.py` mirrors
+  `lib/rank.ts`. `pnpm schema:export` writes `pipeline/schema/` (Story JSON Schema + company index); commit it
+  after any change to `lib/schema.ts` or company data, or `run_local.sh` stops.
+- **Runs on Merik's Mac via `pipeline/run_local.sh`** (main only; commits only `pipeline/state/*.json` +
+  `pipeline/review/queue.json`, then pushes). **The launchd job (`pipeline/com.lydite.pipeline.plist`) and the
+  GitHub workflow stay off until Merik says otherwise**; never run both.
+- **Keys only in the environment, the macOS Keychain (`lydite-anthropic`) or the `ant` sign-in, never in a file.**
+  Headline mode never reads one.
+- Tests: `pipeline/.venv/bin/python -m pytest pipeline/tests -q` (no network).
+
 ## Hard rules
 
 - **Never copy reference-site branding.** `design-refs/` (Lorm's _Atlas_) is for layout, density, grid,
@@ -209,8 +233,16 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   `inv11-excerpt-limit.json` and `inv12-headline-mode.json`, `lib/excerpt.ts`, News UI (Today, sections, sub-tabs,
   `+` panel, story page, carousel, and story links on profiles/topics/playbook), sitemap, seeds, §8 copy, both
   spec files. Built site: 50 story pages (46 AI-written + 4 notes), 6 headline-only stories link out only. Tests:
-  `tests/excerpt.test.ts`, `tests/headline-mode.test.ts`, `tests/ai-mode.test.ts`. The pipeline itself
-  (incl. the review CLI) is still unbuilt; RSS_PIPELINE.md now specs it for headline mode.
+  `tests/excerpt.test.ts`, `tests/headline-mode.test.ts`, `tests/ai-mode.test.ts`.
+- RSS pipeline (2026-12-10, commit "rss pipeline") — built in headline mode (RSS_PIPELINE.md; see "Pipeline rules").
+  `verify_sources.py`: 44/54 non-excluded sources ok (81%). Not ok, with reasons in `sources.yaml`: no feed (Anthropic,
+  Meta AI, IRS, CFPB blog (empty feed), Banking Exchange, The Financial Brand and FinTech Magazine (Cloudflare bot
+  challenge)), robots.txt disallows (Axios, Marketplace, BAI). Auto-excluded as paywalled: USA Today Money, FinAI News
+  (also added to `content/excluded-domains.json`). CNBC: its RSS host disallows bots and its news sitemap is stale
+  (newest item 2026-11-21), so CNBC contributes nothing for now. Yahoo Finance's sitemap has no /personal-finance/
+  URLs, so it's empty too. A live run: ~20 s, 53 feeds, 40 queued; a second run is all 304s / 0 new. Known gap:
+  title-fuzzy dedupe misses the same event under different headlines (e.g. 4 Affirm-bank items); Merik rejects
+  dupes in review. 92 pytest tests (network-free), incl. a parity test running `lib/excerpt.ts`.
 - AI & Tech addon (2026-12-09) — done across the built site: sub-nav tab, `/news/ai-tech`, home section after
   Papers (aiTopic chips, 2×3 grid, "↳ Why it matters for your money"), story-page wash box, invariant 10,
   rank cap tests, 6 seed stories (56 total), seed post 4 (draft, in prelaunch). On narrow screens the sub-nav

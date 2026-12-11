@@ -1,0 +1,142 @@
+"""Gates (RSS_PIPELINE §5): free, no LLM, applied in order. Each dropped item records a drop_reason."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+
+from .common import Matcher, domain_matches, parse_iso
+from .parse import Item
+
+DROP_WINDOW = "window"
+DROP_SEEN = "seen"
+DROP_EXCLUDED = "excluded-domain"
+DROP_PATH = "path-rule"
+DROP_NON_US = "non-us"
+DROP_NO_KEYWORD = "no-keyword-match"
+DROP_LANGUAGE = "non-english"
+FUTURE_SLACK = timedelta(hours=1)
+
+_ES_PT = {"de", "la", "el", "los", "las", "del", "para", "con", "por", "una", "um", "uma", "dos", "das", "não", "y", "en",
+          "ante", "sobre", "lanza", "anuncia", "que", "se", "da", "do", "diante", "lança", "com", "na", "no", "às", "à",
+          "millones", "milhões", "resumen", "programa", "medida"}
+_EN = {"the", "of", "and", "to", "in", "for", "with", "on", "a", "is", "as", "at", "by", "from"}
+
+
+def looks_non_english(title: str, language: str = "") -> bool:
+    """A declared non-English language, mostly non-Latin letters, or Spanish/Portuguese function words."""
+    if language and not language.startswith("en"):
+        return True
+    letters = [c for c in title if c.isalpha()]
+    if letters and sum(1 for c in letters if ord(c) > 0x24F) / len(letters) > 0.2:
+        return True
+    words = re.findall(r"[a-záéíóúñãõçâêô]+", title.lower())
+    es = sum(w in _ES_PT for w in words)
+    en = sum(w in _EN for w in words)
+    return es >= 3 and es > 2 * en or (es >= 2 and en == 0)
+
+
+NOT_FINANCE_GROUPS = {"AI labs in commerce"}  # their names are Lane C (AI) terms, not a finance angle
+
+
+def watchlist_names(watchlist: list[dict], ambiguous: set[str]) -> list[str]:
+    """'X (X Money)' → ['X Money'] ('X' is ambiguous); 'Early Warning Services (Zelle, Paze)' → all three.
+
+    AI labs are on the watchlist for their commerce moves, but their name alone isn't a finance angle: an OpenAI
+    blog post stays AI & Tech unless it also hits a Lane A term (payments, checkout, …).
+    """
+    out: list[str] = []
+    for w in watchlist:
+        if w.get("group") in NOT_FINANCE_GROUPS:
+            continue
+        name = w.get("name", "")
+        m = re.match(r"^(.*?)\s*\((.*)\)\s*$", name)
+        parts = [m.group(1)] + [p.strip() for p in m.group(2).split(",")] if m else [name]
+        for p in parts:
+            p = p.strip()
+            if p and p not in ambiguous and len(p) > 2:
+                out.append(p)
+    return sorted(set(out))
+
+
+@dataclass
+class Gates:
+    config: dict
+    sources: dict[str, dict]
+    excluded: list[str]  # domain or domain/path rules
+    seen: dict[str, str]  # id → first-seen ISO
+    watchlist: list[str]
+    now: datetime
+    window: timedelta
+
+    def __post_init__(self) -> None:
+        kw = self.config["keywords"]
+        self.lane_a = Matcher(kw["lane_a"])
+        self.lane_a_names = Matcher(self.watchlist, case_sensitive=True)
+        from .common import expand_terms
+
+        self.lane_a_generic = set(expand_terms(kw.get("lane_a_generic", [])))
+        self.lane_b = Matcher(kw["lane_b"])
+        self.lane_c = Matcher(kw["lane_c"])
+        self.lane_c_needs_ai = set(kw.get("lane_c_needs_ai", []))
+        usf = self.config["us_filter"]
+        self.non_us = Matcher(usf["non_us"], case_sensitive=True)
+        self.us = Matcher(usf["us"], case_sensitive=True)
+
+    def check(self, item: Item) -> str | None:
+        """Return a drop_reason, or None (and annotate lanes/hints) when the item passes every gate."""
+        src = self.sources.get(item.source_id, {})
+        # 1. Window (and nothing dated in the future: it would distort recency for the whole day)
+        age = self.now - parse_iso(item.published)
+        if age > self.window or age < -FUTURE_SLACK:
+            return DROP_WINDOW
+        # 2. Seen
+        if item.id in self.seen:
+            return DROP_SEEN
+        # 3. Excluded domains. A discovery-role source may sit on an excluded domain (Bloomberg): its items are
+        #    only used to find stories, never linked, so its own domain is let through here and dedupe drops any
+        #    cluster that has no citable member.
+        own = src.get("role") == "discovery" and src.get("domain") and domain_matches(item.url, src["domain"])
+        if not own and any(domain_matches(item.url, rule) for rule in self.excluded):
+            return DROP_EXCLUDED
+        # 4. Path rules (per feed, then per source)
+        feed = next((f for f in src.get("feeds", []) if f.get("url") == item.feed_url), {})
+        from urllib.parse import urlsplit
+
+        path = urlsplit(item.url).path.lower()
+        host = urlsplit(item.url).hostname or ""
+        excl = list(feed.get("path_exclude", [])) + list(src.get("path_exclude", []))
+        incl = list(feed.get("path_include", [])) + list(src.get("path_include", []))
+        if any(path.startswith(p.lower()) or host.startswith(p.lower().strip("/") + ".") for p in excl):
+            return DROP_PATH
+        if incl and not any(path.startswith(p.lower()) for p in incl):
+            return DROP_PATH
+        # 4b. Language: Lydite is English-only
+        if looks_non_english(item.title, item.language):
+            return DROP_LANGUAGE
+        text = f"{item.title} {item.excerpt}"
+        # 5. US filter
+        if src.get("us_filter") and self.non_us.any(text) and not (self.us.any(text) or self.lane_a_names.any(text)):
+            return DROP_NON_US
+        # 6. Keyword lanes
+        a = self.lane_a.hits(text) + self.lane_a_names.hits(text)
+        if src.get("strict") and a and all(t in self.lane_a_generic for t in a):
+            a = []  # whole-site feeds: generic business words alone ("IPO", "fee", "bank") aren't enough
+        b = self.lane_b.hits(text)
+        c = [t for t in self.lane_c.hits(text) if t not in self.lane_c_needs_ai or b]
+        sections = src.get("sections", [])
+        primary_reg = src.get("role") == "primary" and bool({"money", "regulation"} & set(sections))
+        c_ok = bool(c) and ("ai-tech" in sections or item.section_hint == "ai-tech")
+        if src.get("require_ai") and not (b or c):
+            return DROP_NO_KEYWORD  # broad primary sources (White House, NIST): AI items only
+        item.lanes = [n for n, hit in (("A", a), ("B", b), ("C", c)) if hit]
+        item.keyword_hits = sorted(set(a + b + c))
+        item.ai_hint = bool(b)
+        if a or primary_reg:
+            if a and item.section_hint == "ai-tech":
+                item.section_hint = None  # finance angle: the §9a mapping rule moves it out of ai-tech
+            return None
+        if c_ok:
+            item.section_hint = "ai-tech"
+            return None
+        return DROP_NO_KEYWORD

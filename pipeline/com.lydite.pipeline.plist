@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Lydite pipeline schedule (RSS_PIPELINE §13.3). Committed, NOT loaded. A per-user LaunchAgent: it needs Merik's
+  login session for the Keychain and git credentials. REPO_PATH is a placeholder; the README's load command fills
+  it in. Times are the Mac's local time (launchd has no time-zone setting). Never put a key in this file.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.lydite.pipeline</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>REPO_PATH/pipeline/run_local.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>REPO_PATH</string>
+  <key>StandardOutPath</key>
+  <string>REPO_PATH/pipeline/out/launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>REPO_PATH/pipeline/out/launchd.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Hour</key>
+      <integer>6</integer>
+      <key>Minute</key>
+      <integer>17</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>16</integer>
+      <key>Minute</key>
+      <integer>17</integer>
+    </dict>
+  </array>
+</dict>
+</plist>

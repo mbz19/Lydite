@@ -1,0 +1,228 @@
+{
+  "https://abcnews.go.com/abcnews/moneyheadlines": {
+    "etag": "W/\"Xqo082gm/ZoZ8HWgXDR5hQ==\"",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://apnews.com/news-sitemap-content.xml": {
+    "last_modified": "Fri, 11 Dec 2026 03:34:12 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://arstechnica.com/ai/feed/": {
+    "etag": "\"c91b72f6527063c772ecf8f948525faf\"",
+    "last_modified": "Fri, 11 Dec 2026 01:59:35 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://blog.google/technology/ai/rss/": {
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://consumer.ftc.gov/blog/gd-rss.xml": {
+    "etag": "\"1796960197\"",
+    "last_modified": "Fri, 11 Dec 2026 03:36:37 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://deepmind.google/blog/rss.xml": {
+    "etag": "\"nFyTHw\"",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeGVtRWA==": {
+    "etag": "86955dd6f315a438df9edca05ab71beb",
+    "last_modified": "Fri, 11 Dec 2026 01:32:00 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://feeds.arstechnica.com/arstechnica/tech-policy": {
+    "etag": "\"c91b72f6527063c772ecf8f948525faf\"",
+    "last_modified": "Fri, 11 Dec 2026 01:59:35 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://feeds.bloomberg.com/economics/news.rss": {
+    "etag": "W/\"3ae4-lE7ubCd4qIAj5a4GrEYGpXOjoTY\"",
+    "checked": "2026-12-11T03:37:45+00:00"
+  },
+  "https://feeds.bloomberg.com/markets/news.rss": {
+    "etag": "W/\"3a92-K/CUj4xLJRRTPx5Aox+BpEHdnAk\"",
+    "checked": "2026-12-11T03:37:44+00:00"
+  },
+  "https://feeds.bloomberg.com/technology/news.rss": {
+    "etag": "W/\"3da2-qOiDpNoCNMp5nOpLRM8Mcvo2ZpQ\"",
+    "checked": "2026-12-11T03:37:46+00:00"
+  },
+  "https://feeds.nbcnews.com/nbcnews/public/business": {
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://feeds.npr.org/1006/rss.xml": {
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://finance.yahoo.com/news-sitemap.xml": {
+    "etag": "\"3288d5d6ab993a258abf3b3bedfae027\"",
+    "last_modified": "Fri, 11 Dec 2026 03:35:31 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://fintech.global/feed/": {
+    "etag": "\"70e164242e7ce184afa9528b27badb21-gzip\"",
+    "last_modified": "Thu, 10 Dec 2026 16:28:44 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://libertystreeteconomics.newyorkfed.org/feed/": {
+    "etag": "W/\"66bd681e131dcaca1c57c5f2c8923070\"",
+    "last_modified": "Wed, 02 Dec 2026 22:51:17 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://mistral.ai/news/rss": {
+    "etag": "W/\"c7ce685ea915d62b3d5dc9ee788479b7-ssl\"",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://news.microsoft.com/source/feed/": {
+    "etag": "\"45f91430a51917a86e2e97110bafde67\"",
+    "last_modified": "Thu, 10 Dec 2026 16:30:56 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://openai.com/news/rss.xml": {
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://rss.arxiv.org/rss/cs.AI": {
+    "etag": "8c7359ad6bfa4ae619cd4af689300943ff3a868f4d71fa010e22c442b82cbbe8",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://rss.arxiv.org/rss/cs.LG": {
+    "etag": "1be6a2aff61acba3a5a268172b744495874a0e6ce158d78c06d30e3c08ecd6ef",
+    "checked": "2026-12-11T03:37:44+00:00"
+  },
+  "https://rss.arxiv.org/rss/q-fin": {
+    "etag": "e96e57f850f21209974908d80324177e530a6f3f7a50319dd34e57247d85ade1",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://tearsheet.co/feed/": {
+    "etag": "W/\"8f347881ce610d55fa6c9bb6a7d1f060\"",
+    "last_modified": "Thu, 10 Dec 2026 13:00:00 GMT",
+    "checked": "2026-12-11T03:37:44+00:00"
+  },
+  "https://techcrunch.com/category/artificial-intelligence/feed/": {
+    "etag": "W/\"c484aab25d207d29c0cd2a2663a1818d\"",
+    "last_modified": "Fri, 11 Dec 2026 02:27:01 GMT",
+    "checked": "2026-12-11T03:37:44+00:00"
+  },
+  "https://techcrunch.com/category/fintech/feed/": {
+    "etag": "W/\"c484aab25d207d29c0cd2a2663a1818d\"",
+    "last_modified": "Fri, 11 Dec 2026 02:27:01 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.bankingdive.com/feeds/news/": {
+    "last_modified": "Thu, 10 Dec 2026 17:28:06 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.cbsnews.com/latest/rss/moneywatch": {
+    "last_modified": "Fri, 11 Dec 2026 03:36:11 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.cfodive.com/feeds/news/": {
+    "last_modified": "Thu, 10 Dec 2026 22:08:09 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.cnbc.com/sitemap_news.xml": {
+    "etag": "W/\"ce12-660cf6fddf4f4\"",
+    "last_modified": "Sat, 21 Nov 2026 20:45:11 GMT",
+    "checked": "2026-12-11T03:37:44+00:00"
+  },
+  "https://www.consumerfinance.gov/about-us/newsroom/feed/": {
+    "etag": "\"cf2d4f2b316921693e3174aab3eeda30\"",
+    "last_modified": "Thu, 10 Dec 2026 05:00:00 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://www.crowdfundinsider.com/feed/": {
+    "etag": "W/\"6dc40f2dd5dc082de2e87881820887c3\"",
+    "last_modified": "Fri, 11 Dec 2026 03:21:20 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.fdic.gov/rss.xml": {
+    "etag": "\"1796957888\"",
+    "last_modified": "Fri, 11 Dec 2026 02:58:08 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://www.federalreserve.gov/feeds/feds_notes.xml": {
+    "etag": "W/\"b8d173de1d7ddd1:0\"",
+    "last_modified": "Wed, 25 Nov 2026 20:45:13 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.federalreserve.gov/feeds/press_all.xml": {
+    "etag": "W/\"db39c388c688dd1:0\"",
+    "last_modified": "Thu, 10 Dec 2026 16:50:17 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://www.finextra.com/rss/headlines.aspx": {
+    "last_modified": "Fri, 11 Dec 2026 03:31:00 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.finra.org/media-center/newsreleases/rss/": {
+    "etag": "W/\"1796958457\"",
+    "last_modified": "Fri, 11 Dec 2026 03:07:37 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://www.fintechfutures.com/rss.xml": {
+    "last_modified": "Fri, 11 Dec 2026 03:37:44 GMT",
+    "checked": "2026-12-11T03:37:44+00:00"
+  },
+  "https://www.forbes.com/news_sitemap.xml": {
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.ftc.gov/feeds/press-release.xml": {
+    "etag": "\"1796960138\"",
+    "last_modified": "Fri, 11 Dec 2026 03:35:38 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://www.nist.gov/news-events/news/rss.xml": {
+    "etag": "\"1796959828-gzip\"",
+    "last_modified": "Fri, 11 Dec 2026 03:30:28 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.occ.gov/rss/occ_news.xml": {
+    "etag": "\"80127b83fc88dd1:0\"",
+    "last_modified": "Thu, 10 Dec 2026 23:16:41 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://www.paymentsdive.com/feeds/news/": {
+    "last_modified": "Thu, 10 Dec 2026 16:21:00 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.pbs.org/newshour/feeds/rss/economy": {
+    "etag": "W/\"8ccde1e126d40b0ca7060b586c2026f2\"",
+    "last_modified": "Fri, 11 Dec 2026 03:32:56 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.prnewswire.com/rss/financial-services-latest-news/financial-services-latest-news-list.rss": {
+    "last_modified": "Fri, 11 Dec 2026 03:35:17 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://www.pymnts.com/feed/": {
+    "etag": "W/\"86c8cd135b3afab49f67aa0d895bdced\"",
+    "last_modified": "Fri, 11 Dec 2026 02:40:34 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.retaildive.com/feeds/news/": {
+    "last_modified": "Thu, 10 Dec 2026 18:03:00 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.sec.gov/enforcement-litigation/litigation-releases/rss": {
+    "etag": "\"1796959663\"",
+    "last_modified": "Fri, 11 Dec 2026 03:27:43 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.sec.gov/news/pressreleases.rss": {
+    "etag": "\"1796959663\"",
+    "last_modified": "Fri, 11 Dec 2026 03:27:43 GMT",
+    "checked": "2026-12-11T03:37:42+00:00"
+  },
+  "https://www.theblock.co/rss.xml": {
+    "etag": "W/\"a488944cd67585835e04f609917c2be2\"",
+    "last_modified": "Fri, 11 Dec 2026 03:06:42 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
+    "etag": "W/\"2b8e81defa1408c4f6619227af7aeb6f\"",
+    "checked": "2026-12-11T03:37:43+00:00"
+  },
+  "https://www.whitehouse.gov/news/feed/": {
+    "etag": "W/\"52937b45af7121dcc38a4c7af3199610\"",
+    "last_modified": "Fri, 11 Dec 2026 00:36:56 GMT",
+    "checked": "2026-12-11T03:37:43+00:00"
+  }
+}
