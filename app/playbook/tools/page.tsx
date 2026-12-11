@@ -12,8 +12,12 @@ export const metadata: Metadata = {
     'Consumer AI money tools scored out of 100 on reach, independent review and transparency. A tier is not a recommendation.',
 };
 
-/** Tier badge; hover or keyboard focus shows the point breakdown (CSS only, no client JS). */
-function TierBadge({ t }: { t: ToolRow }) {
+/**
+ * Tier badge; hover or keyboard focus shows the point breakdown (CSS only, no client JS).
+ * The table scrolls sideways below `lg`, which clips overflow in both axes, so the last rows open upward.
+ * Hidden with `display: none` (not `visibility`) so closed tooltips add no scrollable overflow.
+ */
+function TierBadge({ t, up }: { t: ToolRow; up: boolean }) {
   const id = `tier-${t.slug}`;
   return (
     <span className="group relative inline-block">
@@ -29,7 +33,9 @@ function TierBadge({ t }: { t: ToolRow }) {
       <span
         role="tooltip"
         id={id}
-        className="border-rule bg-paper text-ink-2 pointer-events-none invisible absolute top-full left-0 z-20 mt-2 w-64 rounded-[4px] border p-3 text-left text-[14px] leading-5 opacity-0 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+        className={`border-rule bg-paper text-ink-2 pointer-events-none absolute left-0 z-20 hidden w-64 rounded-[4px] border p-3 text-left text-[14px] leading-5 group-focus-within:block group-hover:block ${
+          up ? 'bottom-full mb-2' : 'top-full mt-2'
+        }`}
       >
         <span className="flex justify-between">
           <span>Reach</span>
@@ -72,7 +78,7 @@ export default function ToolsPage() {
         <CopyBlocks body={copySlice('8.4', '**Tools.**')} className="md:col-span-8" />
       </section>
 
-      <div data-pagefind-body className="overflow-x-auto">
+      <div data-pagefind-body className="overflow-x-auto lg:overflow-visible">
         <table className="text-table w-full min-w-[820px] border-collapse">
           <caption className="sr-only">Consumer AI money tools by tier</caption>
           <thead className="border-ink border-b">
@@ -98,10 +104,10 @@ export default function ToolsPage() {
             </tr>
           </thead>
           <tbody>
-            {rows.map((t) => (
+            {rows.map((t, i) => (
               <tr key={t.slug} className="border-rule border-b align-middle">
                 <td className="py-3.5 pr-3">
-                  <TierBadge t={t} />
+                  <TierBadge t={t} up={i >= Math.max(2, rows.length - 3)} />
                 </td>
                 <th scope="row" className="bg-paper sticky left-0 px-3 py-3.5 text-left font-semibold">
                   {t.name}
