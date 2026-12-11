@@ -8,7 +8,7 @@ import type { Segment } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Directory',
   description:
-    'US companies using AI in consumer finance, researched from public sources. Every figure has a footnote.',
+    'US fintech companies and banks, starting from public lists. Every figure has a numbered footnote to its source.',
 };
 
 export default function DirectoryPage() {
@@ -19,7 +19,7 @@ export default function DirectoryPage() {
 
   return (
     <Container>
-      <PageTitle sub="US companies using AI in consumer finance, researched from public sources. Every figure has a numbered footnote to its source.">
+      <PageTitle sub="US fintech companies and banks, starting from public lists. Most figures haven't been researched yet; we fill them in from sources over time. Every figure has a numbered footnote to its source.">
         Directory
       </PageTitle>
 

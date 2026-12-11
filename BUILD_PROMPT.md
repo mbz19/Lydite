@@ -452,7 +452,7 @@ Regenerate scripts (already written; keep them and don't rewrite them):
 
 ## 8. Site copy (original; use verbatim)
 
-> Revised by Merik on 2026-12-08: §8.2 step 1, §8.4 Directory, §8.6 last bullet. Revised 2026-12-09: §8.2 step 2, §8.5 Research and AI. Revised 2026-12-10 for headline mode (HEADLINE_MODE_ADDON.md): §8.2 and §8.6 first bullet replaced (both **approved by Merik, 2026-12-10**); the AI-mode versions are kept in the comment below. Anything inside `[[…]]` is an unresolved placeholder: render it as-is, and list it in the pre-launch checklist (§12).
+> Revised by Merik on 2026-12-08: §8.2 step 1, §8.4 Directory, §8.6 last bullet. Revised 2026-12-09: §8.2 step 2, §8.5 Research and AI. Revised 2026-12-10 for headline mode (HEADLINE_MODE_ADDON.md): §8.2 and §8.6 first bullet replaced (both **approved by Merik, 2026-12-10**); the AI-mode versions are kept in the comment below. §8.4 Directory, first sentence replaced (**approved by Merik, 2026-12-10**). Anything inside `[[…]]` is an unresolved placeholder: render it as-is, and list it in the pre-launch checklist (§12).
 
 <!-- use when mode = ai: the AI-mode copy for §8.2 and the first bullet of §8.6. Swap it in (verbatim)
 when site.config.mode becomes 'ai', then regenerate content/copy.ts. The copy extractor ignores comments.
@@ -490,7 +490,7 @@ when site.config.mode becomes 'ai', then regenerate content/copy.ts. The copy ex
 **Partly verified:** the main claim holds, but one detail couldn't be confirmed. The story names that detail.
 
 ### 8.4 Methodology
-**Directory.** US companies using AI in consumer finance, researched from public sources. Every figure has a numbered footnote to its source. When we've checked and a figure isn't public, the profile says "Not public." When we haven't researched a figure yet, it says "Not yet sourced." A newer figure always replaces an older one, never the reverse. Each profile shows when it was last checked and what couldn't be confirmed.
+**Directory.** US fintech companies and banks, starting from public lists. Most figures haven't been researched yet; we fill them in from sources over time. Every figure has a numbered footnote to its source. When we've checked and a figure isn't public, the profile says "Not public." When we haven't researched a figure yet, it says "Not yet sourced." A newer figure always replaces an older one, never the reverse. Each profile shows when it was last checked and what couldn't be confirmed.
 **Deals.** Raises, acquisitions and IPOs come only from the company's own announcement, an investor's own page, an official filing or an established newsroom. Never from X posts, newsletters or blogs.
 **Tools.** Consumer AI money tools are scored out of 100:
 - **Reach**, up to 40: app-store rating volume and downloads.

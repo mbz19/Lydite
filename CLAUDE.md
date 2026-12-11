@@ -36,6 +36,11 @@ AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8,
   `halcyon-card-ai-dispute-letters`. `tests/ai-mode.test.ts` mocks `mode: 'ai'` to check the switch.
 - §8.2 and the §8.6 first bullet carry the headline-mode copy (**approved by Merik, 2026-12-10**). The AI-mode
   copy sits in an HTML comment in BUILD_PROMPT §8 marked "use when mode = ai"; `extract-copy.mjs` skips comments.
+- §8.4 Directory now opens "US fintech companies and banks, starting from public lists. Most figures haven't been
+  researched yet; we fill them in from sources over time." (**approved by Merik, 2026-12-10**; the Directory page
+  subtitle repeats it). Lydite's own entry (`companies.manual.json` `description`) describes headline mode
+  ("Merik chooses each news item…"). Rewrite it if `mode` becomes `'ai'`. The seed post `why-lydite.mdx` still
+  describes AI-written stories; it's a seed post that `pnpm prelaunch` already requires removing.
 
 ## Hard rules
 
