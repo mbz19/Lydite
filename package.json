@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts",
     "prelaunch": "tsx scripts/prelaunch.ts",
-    "covers": "node scripts/make-covers.mjs"
+    "covers": "node scripts/make-covers.mjs",
+    "schema:export": "tsx scripts/export-schema.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

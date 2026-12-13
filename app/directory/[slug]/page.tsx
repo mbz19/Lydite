@@ -336,7 +336,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
           )}
         </section>
 
-        <section aria-labelledby="stories" className="mt-12">
+        <section data-pagefind-ignore="all" aria-labelledby="stories" className="mt-12">
           <h2 id="stories" className="border-ink border-b-2 pb-2 text-[17px] font-semibold">
             Stories
           </h2>

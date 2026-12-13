@@ -1,0 +1,109 @@
+# Lydite pipeline config (RSS_PIPELINE.md §10). Lists are matched case-insensitively on title + feed text, with
+# word boundaries; an alphabetic term also matches its plural (-s/-es), so "fee" matches "fees".
+mode: headline                 # headline | ai — mirrors site.config.mode; headline needs no API key. Ask before switching.
+contact_email: "feedback@lydite.com"   # TODO: confirm (same as site.config feedbackEmail). Sent in the User-Agent.
+window_hours: 36
+dedupe_hours: 48
+published_lookback_days: 7     # stories.json entries this recent are dedupe anchors (§6)
+max_candidates: 40
+max_ai_tech_candidates: 8      # of max_candidates (§7)
+min_words_ungated: 350
+fuzzy_title_threshold: 88      # rapidfuzz token_set_ratio (§6)
+fuzzy_min_tokens: 4            # token_set_ratio scores a subset as 100; shorter titles only match exactly
+seen_retention_days: 30
+
+http:
+  timeout_s: 20
+  retries: 2
+  per_host_interval_s: 1.0
+  max_concurrency: 8
+  max_bytes: 5000000
+  robots_ttl_hours: 24
+
+llm:
+  enabled: false               # AI mode only. Ask before setting true.
+  models: { filter: claude-haiku-5-5, writer: claude-haiku-5-5, checker: claude-sonnet-5-5 }
+  daily_spend_cap_usd: 0.25
+  prices_per_mtok:             # fill from Anthropic's pricing page before enabling
+    claude-haiku-5-5: { in: TODO, out: TODO }
+    claude-sonnet-5-5: { in: TODO, out: TODO }
+
+keywords:
+  # Lane A: personal finance & fintech (plus every watchlist company name, matched case-sensitively).
+  lane_a: [credit card, credit score, FICO, APR, interest rate, savings, CD, mortgage, refinance, student loan,
+           auto loan, BNPL, buy now pay later, overdraft, fee, checking account, tax, IRS, refund, retirement,
+           401(k), IRA, Social Security, scam, fraud, identity theft, payment, wallet, Zelle, Venmo, Cash App,
+           Apple Pay, stablecoin, neobank, fintech, bank, banking, lending, lender, underwriting, open banking,
+           Section 1033, acquisition, funding round, Series A–F, IPO, charter, credit union, consumer finance]
+  # Lane A terms too generic to pass an item alone from a `strict: true` source (whole-site feeds and sitemaps).
+  lane_a_generic: [acquisition, funding round, Series A–F, IPO, charter, fee, tax, bank, banking, payment, lending,
+                   lender, refund, savings, retirement, wallet, fraud, interest rate, CD, consumer finance]
+  # Lane B: AI. Sets aiInvolved (the "AI" tag on the site). The spec's bare "model", "agent" and "algorithm" are
+  # narrowed to AI phrases here: alone they tag mortgage "agents" and "business models" as AI stories.
+  lane_b: [AI, A.I., artificial intelligence, machine learning, generative, generative AI, LLM, large language model,
+           language model, AI model, chatbot, AI agent, agentic, deepfake, voice clone, voice cloning, cloned voice,
+           algorithmic, automated decision, automated decision-making, GPT, ChatGPT, Claude, Gemini, Copilot]
+  # Lane C: broad AI/tech. Passes an item only from sources whose sections include ai-tech.
+  lane_c: [model release, frontier model, open-weights, open-weight, AI policy, AI executive order, AI Act,
+           AI safety, AI agent, AI model, AI chip, GPU, generative AI, large language model, LLM, artificial intelligence,
+           OpenAI, Anthropic, Google DeepMind, DeepMind, Meta AI, Microsoft AI, Mistral, xAI, Perplexity]
+  # Lane C's chips/GPU terms count only with an AI term.
+  lane_c_needs_ai: [GPU, AI chip]
+  # Watchlist names too ambiguous to match on their own (common words). Never used for Lane A or company links.
+  ambiguous_names: [X, Block, Current, Public, Bill, Zip, Wise, Toast, Bridge, Persona, Mercury, Ramp, Dave, Alloy,
+                    Stash, Circle, Chime, Fidelity, Vanguard, Public.com, Apple, Amazon, Google, Meta, Microsoft,
+                    Samsung, Uber, Walmart, MX, FIS, Corpay, Lithic, Highnote, Zelle]
+
+us_filter:
+  # Dropped (for us_filter sources) when a non-US term appears and no US term does.
+  non_us: [UK, U.K., United Kingdom, Britain, British, England, London, FCA, Bank of England, PRA, EU, European Union,
+           Europe, European, ECB, Eurozone, Germany, German, France, French, Spain, Italy, Netherlands, Ireland,
+           Nordic, Sweden, India, Indian, RBI, SEBI, UPI, China, Chinese, PBOC, Hong Kong, Singapore, MAS, Japan,
+           Australia, Australian, ASIC, APRA, Canada, Canadian, OSFI, Brazil, Mexico, Nigeria, Kenya, Africa,
+           UAE, Dubai, Saudi, Middle East, Asia, APAC, LATAM, Latin America, Switzerland, Swiss]
+  us: [US, U.S., USA, United States, America, American, federal, Fed, Federal Reserve, CFPB, SEC, FTC, OCC, FDIC,
+       FINRA, IRS, Treasury, Congress, Senate, White House, Wall Street, Nasdaq, NYSE,
+       Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii,
+       Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan,
+       Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York,
+       North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina,
+       South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia, Wisconsin, Wyoming]
+
+classify:                      # headline mode (§8h)
+  money_topics:                # ordered; first match wins
+    - { topic: credit-cards, terms: [credit card, APR, rewards card, card rewards, rewards] }
+    - { topic: credit-scores, terms: [FICO, credit score, credit report, VantageScore, credit bureau] }
+    - { topic: loans-mortgages, terms: [mortgage, refinance, auto loan, car loan, personal loan, BNPL, buy now pay later, home equity, HELOC] }
+    - { topic: student-loans, terms: [student loan, FAFSA, student debt] }
+    - { topic: taxes, terms: [IRS, tax, refund, W-2, tax return, tax filing] }
+    - { topic: retirement, terms: [401(k), IRA, retirement, Social Security, pension] }
+    - { topic: scams-fraud, terms: [scam, fraud, identity theft, phishing, scammer, impostor] }
+    - { topic: rates-savings, terms: [savings, CD, interest rate, high-yield, Fed rate, rate cut, rate hike, deposit rate] }
+  ai_topics:                   # ordered; no match → research
+    - { topic: models, terms: [model release, open-weights, open-weight, frontier model, new model, releases model, launches model] }
+    - { topic: policy, terms: [executive order, bill, regulation, regulator, regulatory, AI Act, legislation, lawmakers, policy] }
+    - { topic: big-tech, terms: [Google, Apple, Microsoft, Amazon, Meta, Nvidia, Alphabet] }
+    - { topic: agents, terms: [agent, agentic, AI agent] }
+    - { topic: safety-security, terms: [jailbreak, deepfake, security, safety, vulnerability, misuse] }
+    - { topic: research, terms: [paper, preprint, study, researchers, benchmark] }
+  company_deal: [acquisition, acquire, acquires, acquired, funding round, Series A–F, raises, raised, IPO, charter,
+                 partnership, partners with, launches, merger, merge]
+  funding_terms: [funding round, Series A–F, raises, raised, seed round]   # adds the "funding" topic
+  impact_groups:               # each group adds its weight once; total capped at 10
+    fees: [fee, overdraft, late fee, junk fee, surcharge]
+    rates: [interest rate, APR, savings rate, mortgage rate, rate cut, rate hike, yield]
+    scams: [scam, fraud, phishing, identity theft, impostor]
+    credit_scores: [credit score, FICO, credit report]
+    refunds: [refund, restitution, reimburse, reimbursement, redress]
+    deadlines: [deadline, due date, last day, expires, expiring]
+    product_launch: [launch, launches, rolls out, introduces, unveils, debuts]
+  impact_weights: { fees: 3, rates: 3, scams: 3, credit_scores: 3, refunds: 3, deadlines: 3, product_launch: 1 }
+  reg_status:                  # title terms, first match wins
+    proposed: [proposed rule, request for comment, proposes, proposal, notice of proposed rulemaking]
+    final-rule: [final rule, finalizes, adopts rule]
+    guidance: [guidance, advisory, bulletin, circular, interpretive rule, policy statement]
+    enforcement: [settlement, consent order, penalty, charges, charged, lawsuit, sues, fined, cease-and-desist, enforcement action, action against, takes action, take action, judgment, complaint]
+    speech: [speech, remarks, testimony, statement by, statement, issues statement, statement on]
+
+limits: { queue_per_run: 40, published_per_et_day: 30, ai_tech_per_day: 5 }
+x: { enabled: false }

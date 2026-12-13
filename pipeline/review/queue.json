@@ -1,0 +1,1417 @@
+[
+  {
+    "slug": "google-warns-ai-fuels-surge-in-romance-scams-and-copycat-online-stores-2026-12-10",
+    "headline": "Google Warns AI Fuels Surge in Romance Scams and Copycat Online Stores",
+    "excerpt": "Five online scam trends have been evolving or making seasonal appearances during the second half of the year, Google said in a Thursday (Dec. 10) blog post.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "PYMNTS",
+    "sourceUrl": "https://www.pymnts.com/cybersecurity/fraud-prevention/2026/google-warns-ai-fuels-surge-in-romance-scams-and-copycat-online-stores/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T19:50:14-05:00",
+    "topics": [
+      "scams-fraud"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 3,
+    "sample": false,
+    "moneyTopic": "scams-fraud",
+    "pipeline": {
+      "item_ids": [
+        "cae29df4567e0c1f68958811b6949abbe22cc096"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "pymnts",
+      "score": 86
+    }
+  },
+  {
+    "slug": "cynthia-lummis-introduces-the-hold-act-to-shield-spot-bitcoin-etf-2026-12-10",
+    "headline": "Cynthia Lummis Introduces the HOLD Act to Shield Spot Bitcoin ETF Investors from Institutional Control in Network Hard Forks",
+    "excerpt": "U.S. Senator Cynthia Lummis, chair of the Senate Banking Subcommittee on Digital Assets and a Republican from Wyoming, introduced the Hard Fork Oversight and Limited Disposition Act—known as the HOLD Act—on December 9, 2026.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328789-cynthia-lummis-introduces-the-hold-act-to-shield-spot-bitcoin-etf-investors-from-institutional-control-in-network-hard-forks/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T21:11:27-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 1,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "fa1db91e89d7f697c56fd0e21fd59cc5f18bf785"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "crowdfund-insider",
+      "score": 76
+    }
+  },
+  {
+    "slug": "news-flash-what-it-means-for-banks-the-invisible-ai-intruder-inside-2026-12-10",
+    "headline": "News Flash | What It Means for Banks: The Invisible AI Intruder Inside Your Computer",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/blogposting/33726/news-flash--what-it-means-for-banks-the-invisible-ai-intruder-inside-your-computer",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T14:29:06-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "12e110432ce32e835e3b7da5dab83bf7234a25f2"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 74
+    }
+  },
+  {
+    "slug": "comptroller-gould-issues-statement-at-financial-stability-oversight-2026-12-10",
+    "headline": "Comptroller Gould Issues Statement at Financial Stability Oversight Council Meeting",
+    "excerpt": "Comptroller of the Currency Jonathan V. Gould issued the following statement today at the Financial Stability Oversight Council (FSOC) meeting about nonbank designations.",
+    "classifiedBy": "rules",
+    "section": "regulation",
+    "sourceLabel": "regulator",
+    "sourceName": "OCC",
+    "sourceUrl": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-114.html",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T18:00:00-05:00",
+    "topics": [
+      "regulation"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "regStatus": "speech",
+    "agency": "occ",
+    "pipeline": {
+      "item_ids": [
+        "74e086ef048352265aac9cebb17f0f42d400202c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "occ-news",
+      "score": 70
+    }
+  },
+  {
+    "slug": "tether-plans-to-invest-in-ethena-to-broaden-stablecoin-distribution-2026-12-10",
+    "headline": "Tether Plans to Invest in Ethena to Broaden Stablecoin Distribution and Tokenized Gold Usage",
+    "excerpt": "Tether announced plans for a strategic investment in Ethena Labs, the company developing infrastructure for decentralized finance applications.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328615-tether-plans-to-invest-in-ethena-to-broaden-stablecoin-distribution-and-tokenized-gold-usage/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T17:47:28-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "98961462db62a400f8f1cf2911837d7982df2f6e"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "crowdfund-insider",
+      "score": 69
+    }
+  },
+  {
+    "slug": "the-average-us-30-year-mortgage-rate-rises-to-7-23-its-first-increase-2026-12-10",
+    "headline": "The average US 30-year mortgage rate rises to 7.23%, its first increase in three weeks",
+    "excerpt": "The average long-term U.S. mortgage rate rose for the first time in three weeks, a setback for prospective homebuyers already facing mounting borrowing costs in the wake of a sharp runup in home loan rates this fall",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "ABC News",
+    "sourceUrl": "https://abcnews.com/Business/wireStory/average-us-30-year-mortgage-rate-rises-723-138821375",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T12:42:09-05:00",
+    "topics": [
+      "loans-mortgages"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "moneyTopic": "loans-mortgages",
+    "pipeline": {
+      "item_ids": [
+        "db1161bb6a5ac13f3b1421067cb5410b2ae2bb87"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "abc-news-business",
+      "score": 69
+    }
+  },
+  {
+    "slug": "looking-for-seasonal-work-steer-clear-of-job-scams-2026-12-10",
+    "headline": "Looking for seasonal work? Steer clear of job scams",
+    "excerpt": "By BCP Staff With the holidays coming up, there are more opportunities for seasonal work. You may see temporary work postings on job websites and social media, but unfortunately, some of those are scams.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "regulator",
+    "sourceName": "FTC Consumer Alerts",
+    "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T09:45:00-05:00",
+    "topics": [
+      "scams-fraud"
+    ],
+    "segments": [
+      "fraud-risk"
+    ],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "moneyTopic": "scams-fraud",
+    "agency": "ftc",
+    "pipeline": {
+      "item_ids": [
+        "44f91159e5aa58670a23dde646cbf91b64c84d84"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "ftc-consumer-alerts",
+      "score": 69
+    }
+  },
+  {
+    "slug": "education-department-resumes-student-loan-forgiveness-processing-but-2026-12-10",
+    "headline": "Education Department Resumes Student Loan Forgiveness Processing, But Major Concerns Remain",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Forbes",
+    "sourceUrl": "https://www.forbes.com/sites/adamminsky/2026/12/10/education-department-resumes-student-loan-forgiveness-processing-but-major-concerns-remain/",
+    "sourceTier": 3,
+    "publishedAt": "2026-12-10T18:06:33-05:00",
+    "topics": [
+      "student-loans"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "student-loans",
+    "pipeline": {
+      "item_ids": [
+        "d18606acd5a84c7bc545fa667d8147f6bbdc2f7f"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [
+        "extract:fetch-error"
+      ],
+      "traced_from": null,
+      "source_id": "forbes-staff",
+      "score": 68
+    }
+  },
+  {
+    "slug": "databricks-launches-genie-for-financial-services-2026-12-10",
+    "headline": "Databricks launches Genie for Financial Services",
+    "excerpt": "Databricks, the Data and AI company, today launched Genie for Financial Services, the first offering in Genie for Industries, built for the core workflows behind trillions of dollars in business decisions at banks, insurers and capital markets firms.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/pressarticle/111937/databricks-launches--genie-for-financial-services",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T10:37:00-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 1,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "27814f05847fe9107f6763a01a3b93540c95db67"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 68
+    }
+  },
+  {
+    "slug": "us-regulators-cut-bank-capital-requirements-2026-12-10",
+    "headline": "US Regulators Cut Bank Capital Requirements",
+    "excerpt": "The federal bank regulatory agencies issued a final rule that they said will modernize the regulatory capital framework for banks of all sizes.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "PYMNTS",
+    "sourceUrl": "https://www.pymnts.com/legal/bank-regulation/2026/us-regulators-cut-bank-capital-requirements/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T16:35:36-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "5e7b37351a490d86d19bf6a1e044124ab6fd6229"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "pymnts",
+      "score": 67
+    }
+  },
+  {
+    "slug": "third-coast-bank-forms-partnership-with-online-estate-planning-2026-12-10",
+    "headline": "Third Coast Bank forms partnership with online estate planning platform Paige",
+    "excerpt": "Third Coast Bank (the “Bank”), the wholly owned subsidiary of Third Coast Bancshares, Inc.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/pressarticle/111945/third-coast-bank-forms-partnership-with-online-estate-planning-platform-paige",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T15:56:00-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "844fc23598db82663549de0c7cb6c26be8eca787"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 66
+    }
+  },
+  {
+    "slug": "solana-brings-mastercard-and-stripe-into-post-quantum-working-group-2026-12-10",
+    "headline": "Solana Brings Mastercard and Stripe into Post- Quantum Working Group as Networks Accelerate Cryptography Overhaul",
+    "excerpt": "The Solana Foundation has formed a Post-Quantum Working Group that brings together roughly 60 organizations spanning payments, exchanges, custody providers, wallet developers, infrastructure teams, and cryptography specialists.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328807-solana-brings-mastercard-and-stripe-into-post-quantum-working-group-as-networks-accelerate-cryptography-overhaul/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T15:50:42-05:00",
+    "topics": [],
+    "segments": [
+      "crypto",
+      "networks",
+      "payments",
+      "data-infra"
+    ],
+    "companies": [
+      "coinbase",
+      "mastercard",
+      "stripe"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "d13aabc7437a1a409b4017f4eac9b5a31b9a297c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "crowdfund-insider",
+      "score": 66
+    }
+  },
+  {
+    "slug": "rocket-money-marketed-700-in-annual-user-savingsftc-says-vast-2026-12-10",
+    "headline": "Rocket Money Marketed $700 In Annual User Savings—FTC Says ‘Vast Majority’ Saved Nothing",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Forbes",
+    "sourceUrl": "https://www.forbes.com/sites/zacharyfolk/2026/12/10/rocket-money-marketed-700-in-annual-user-savings-ftc-says-vast-majority-saved-nothing/",
+    "sourceTier": 3,
+    "publishedAt": "2026-12-10T16:39:58-05:00",
+    "topics": [
+      "rates-savings"
+    ],
+    "segments": [
+      "banking"
+    ],
+    "companies": [
+      "rocket-money-rocket"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "rates-savings",
+    "pipeline": {
+      "item_ids": [
+        "c550bc05bef4850cb4d86e28451eaebb0eef98c4"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [
+        "extract:fetch-error"
+      ],
+      "traced_from": null,
+      "source_id": "forbes-staff",
+      "score": 65
+    }
+  },
+  {
+    "slug": "stocks-tank-after-fed-hikes-rates-and-signals-more-are-on-the-way-2026-12-10",
+    "headline": "Stocks tank after Fed hikes rates and signals more are on the way",
+    "excerpt": "Technology shares and the broad S&P 500 stock index tumbled a day after the Federal Reserve raised its benchmark interest rate by a quarter point.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "NBC News",
+    "sourceUrl": "https://www.nbcnews.com/business/markets/stock-market-fed-rate-hike-nvidia-rcna613922",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T13:29:29-05:00",
+    "topics": [
+      "rates-savings",
+      "funding"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "moneyTopic": "rates-savings",
+    "pipeline": {
+      "item_ids": [
+        "aa9f986e07375c341ff9b0b9bea538007f53837d"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "nbc-news-business",
+      "score": 65
+    }
+  },
+  {
+    "slug": "sisu-capital-llc-et-al-2026-12-10",
+    "headline": "Sisu Capital, LLC, et al.",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "regulation",
+    "sourceLabel": "regulator",
+    "sourceName": "SEC",
+    "sourceUrl": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26715",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T14:21:57-05:00",
+    "topics": [
+      "regulation"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "regStatus": "enforcement",
+    "agency": "sec",
+    "pipeline": {
+      "item_ids": [
+        "0ef237f097dbd60861a57adf9e040185cb94341f"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "sec-press",
+      "score": 64
+    }
+  },
+  {
+    "slug": "fed-finalizes-basel-g-sib-surcharge-rules-2026-12-10",
+    "headline": "Fed finalizes Basel, G-SIB surcharge rules",
+    "excerpt": "The nation’s largest banks would see a 4.1% reduction in capital requirements from the measures, which saw dissent from three Fed governors.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Banking Dive",
+    "sourceUrl": "https://www.bankingdive.com/news/fed-basel-gsib-surcharge-capital-requirements-bowman-barr-cook-jefferson-bank/876984/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T12:28:06-05:00",
+    "topics": [],
+    "segments": [
+      "banking"
+    ],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "f7e637c3f0a073d39188341322be7bb6995de617"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "banking-dive",
+      "score": 63
+    }
+  },
+  {
+    "slug": "us-mortgage-rate-ticks-upward-hovering-close-to-highs-for-the-year-2026-12-10",
+    "headline": "US mortgage rate ticks upward, hovering close to highs for the year",
+    "excerpt": "The average US 30-year mortgage rate rises to 7.23%, its first increase in three weeks The average long-term U.S. mortgage rate rose for the first time in three weeks, a setback for prospective homebuyers already facing mounting borrowing costs in…",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "AP News",
+    "sourceUrl": "https://apnews.com/article/federal-reserve-home-prices-mortgages-d59424125d18ad1aaad0fc9d27d41c09",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T12:01:50-05:00",
+    "topics": [
+      "loans-mortgages"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "moneyTopic": "loans-mortgages",
+    "pipeline": {
+      "item_ids": [
+        "2a8e03ca930d7eb93a08b90651a4f6dea5124f77"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "ap-news",
+      "score": 63
+    }
+  },
+  {
+    "slug": "tokenized-treasuries-now-pay-more-yield-than-aave-2026-12-10",
+    "headline": "Tokenized Treasuries Now Pay More Yield Than Aave",
+    "excerpt": "The Tokenization Pipeline Didn’t Blink Bitcoin had its largest one-day drop since 2022 last week and dropped below $50K for the first time since 2024.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "The Block",
+    "sourceUrl": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T12:00:00-05:00",
+    "topics": [],
+    "segments": [
+      "crypto"
+    ],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "910a3f52114c48128eff0185786148af1c8cf336"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "the-block",
+      "score": 63
+    }
+  },
+  {
+    "slug": "googles-new-gemini-transcription-models-are-built-right-into-the-app-2026-12-10",
+    "headline": "Google’s new Gemini transcription models are built right into the app",
+    "excerpt": "Google is launching two new AI models for audio transcription, and they'll be available to use inside the Gemini app, the company says.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "The Verge",
+    "sourceUrl": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T14:29:32-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "big-tech",
+    "pipeline": {
+      "item_ids": [
+        "d02666a7309a68d7750798fd2c2d59a182dbfcb5"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "the-verge-ai",
+      "score": 62
+    }
+  },
+  {
+    "slug": "affirm-to-move-forward-as-nevada-chartered-bank-following-fdic-2026-12-10",
+    "headline": "Affirm to Move Forward As Nevada Chartered Bank Following FDIC Approval for Deposit Insurance",
+    "excerpt": "Affirm (NASDAQ:AFRM) has received notice that it may proceed with a Nevada-chartered thrift company, which is equivalent to an industrial loan company. The Federal Deposit Insurance Corporation (FDIC) approved a deposit insurance application submitted by Affirm.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328903-affirm-to-move-forward-as-nevada-chartered-bank-following-fdic-approval-for-deposit-insurance/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T13:24:13-05:00",
+    "topics": [],
+    "segments": [
+      "lending"
+    ],
+    "companies": [
+      "affirm",
+      "yc-useforward"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "12e1e5498515c2c9acb2cca76949908b337445ec"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "crowdfund-insider",
+      "score": 62
+    }
+  },
+  {
+    "slug": "l-g-partners-mortgage-crm-platform-surecase-2026-12-10",
+    "headline": "L&G partners mortgage CRM platform Surecase",
+    "excerpt": "Mortgage CRM provider, Surecase has partnered with L&G’s Ignite platform, creating a more connected journey for advisers managing a client case and sourcing a mortgage.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/pressarticle/111944/lg-partners-mortgage-crm-platform-surecase",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T13:19:00-05:00",
+    "topics": [
+      "loans-mortgages"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "loans-mortgages",
+    "pipeline": {
+      "item_ids": [
+        "ee12cb4b503604e6b13084607f74b076c09bbd4d"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 62
+    }
+  },
+  {
+    "slug": "sovra-adds-moneygram-ramps-on-solana-to-expand-cash-access-2026-12-10",
+    "headline": "Sovra adds MoneyGram Ramps on Solana to expand cash access",
+    "excerpt": "Sovra, a self-custodial digital wallet built for the Middle East and North Africa (MENA) and its diaspora, today announced an integration with MoneyGram, one of the world’s leading global payments networks, that will enable its users to cash out their…",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/pressarticle/111943/sovra-adds-moneygram-ramps-on-solana-to-expand-cash-access",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T13:17:00-05:00",
+    "topics": [],
+    "segments": [
+      "payments"
+    ],
+    "companies": [
+      "moneygram"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "dc3793a957e4e5a8e637a930dd57bcde031da5c6"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [
+        "extract:fetch-error"
+      ],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 62
+    }
+  },
+  {
+    "slug": "geniosai-as-lloyds-veteran-derek-whigham-as-senior-security-advisor-2026-12-10",
+    "headline": "GeniosAI as Lloyds veteran Derek Whigham as senior security advisor",
+    "excerpt": "As financial organizations face increasing security and governance concerns, geniosAI, the financial intelligence platform that transforms how institutions analyze, decide, and build on their expertise, today announced the appointment of Derek Whigham as Senior Security Advisor to guide how the…",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/pressarticle/111942/geniosai-as-lloyds-veteran-derek-whigham-as-senior-security-advisor",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T13:15:00-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "faaed473a1bbf463a2d4ffad74668ac0eec3669c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 62
+    }
+  },
+  {
+    "slug": "summit-credit-union-picks-mahalo-for-digital-banking-services-2026-12-10",
+    "headline": "Summit Credit Union picks Mahalo for digital banking services",
+    "excerpt": "Greensboro, N.C.-based Summit Credit Union (‘Summit’) has selected Mahalo Banking as its new digital banking provider. The partnership will support Summit’s continued investment in digital banking by enhancing the member experience, strengthening security, and expanding the capabilities available to members.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/pressarticle/111941/summit-credit-union-picks-mahalo-for-digital-banking-services",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T13:14:00-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "9385a9bcbeef15993c9a97928914e329ed32c053"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 62
+    }
+  },
+  {
+    "slug": "dort-financial-credit-union-chooses-checkalt-for-lockbox-services-2026-12-10",
+    "headline": "Dort Financial Credit Union chooses CheckAlt for lockbox services",
+    "excerpt": "CheckAlt, a leader in integrated receivables and payment processing solutions, today announced that Dort Financial Credit Union ($2.4 billion in assets) has expanded its relationship with CheckAlt to include lockbox services.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/pressarticle/111940/dort-financial-credit-union-chooses-checkalt-for-lockbox-services",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T13:12:00-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "db377aeed84cfa4085a576653a57e37095e5b1bc"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [
+        "extract:fetch-error"
+      ],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 62
+    }
+  },
+  {
+    "slug": "upstate-ny-bank-to-buy-adirondack-region-peer-2026-12-10",
+    "headline": "Upstate NY bank to buy Adirondack-region peer",
+    "excerpt": "Pioneer Bancorp’s proposed purchase of Champlain Bank is its second deal announced this year and a “natural geographic expansion” for the acquiring lender.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Banking Dive",
+    "sourceUrl": "https://www.bankingdive.com/news/pioneer-bank-buy-champlain-adirondack-ny-albany/876981/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T12:04:47-05:00",
+    "topics": [],
+    "segments": [
+      "banking"
+    ],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "5ca0b58db0a9ae81f87032c1140b68ee26f9d60d"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "banking-dive",
+      "score": 60
+    }
+  },
+  {
+    "slug": "digital-asset-hedge-fund-questions-feds-hawkish-posture-says-signs-of-2026-12-10",
+    "headline": "Digital Asset Hedge Fund Questions Fed’s Hawkish Posture, Says Signs of Bitcoin Demand Returning",
+    "excerpt": "Yesterday, the US Federal Reserve raised benchmark rates by 25 basis points, a move markets had anticipated. Still, some observers believe the move was overly aggressive as the economy slows.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328873-digital-asset-hedge-fund-questions-feds-hawkish-posture-says-signs-of-bitcoin-demand-returning/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T11:16:20-05:00",
+    "topics": [
+      "funding"
+    ],
+    "segments": [
+      "insurance"
+    ],
+    "companies": [
+      "yc-hedge"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "f491c9c15f4a2590b66fa16a20dd9e2e66d0507b"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "crowdfund-insider",
+      "score": 58
+    }
+  },
+  {
+    "slug": "comptroller-gould-statement-on-modernizing-the-regulatory-capital-2026-12-10",
+    "headline": "Comptroller Gould Statement on Modernizing the Regulatory Capital Framework",
+    "excerpt": "Comptroller Gould Statement on Modernizing the Regulatory Capital Framework WASHINGTON - Comptroller of the Currency Jonathan V. Gould issued the following statement today regarding the final rule to modernize the regulatory capital framework for banking organizations of all sizes.",
+    "classifiedBy": "rules",
+    "section": "regulation",
+    "sourceLabel": "regulator",
+    "sourceName": "OCC",
+    "sourceUrl": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-113.html",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T11:00:01-05:00",
+    "topics": [
+      "regulation"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "regStatus": "speech",
+    "agency": "occ",
+    "alsoCoveredBy": [
+      {
+        "name": "Crowdfund Insider",
+        "url": "https://www.crowdfundinsider.com/2026/12/328882-comptroller-gould-statement-on-modernizing-the-regulatory-capital-framework/"
+      }
+    ],
+    "pipeline": {
+      "item_ids": [
+        "755b1e1391635003ed3400b590bf28e26c36be2a",
+        "8f38d2cdc86714aa14c9742da5c31a864cd5c8e7"
+      ],
+      "cluster_size": 2,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "occ-news",
+      "score": 58
+    }
+  },
+  {
+    "slug": "agencies-issue-final-rules-to-modernize-the-regulatory-capital-2026-12-10",
+    "headline": "Agencies Issue Final Rules to Modernize the Regulatory Capital Framework and Maintain the Strength of the Banking System",
+    "excerpt": "The federal bank regulatory agencies today finalized a rule to modernize the regulatory capital framework for banks of all sizes.",
+    "classifiedBy": "rules",
+    "section": "regulation",
+    "sourceLabel": "regulator",
+    "sourceName": "OCC",
+    "sourceUrl": "https://www.occ.gov/news-issuances/news-releases/2026/nr-ia-2026-112.html",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T11:00:00-05:00",
+    "topics": [
+      "regulation"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "regStatus": "final-rule",
+    "agency": "occ",
+    "alsoCoveredBy": [
+      {
+        "name": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm"
+      },
+      {
+        "name": "Crowdfund Insider",
+        "url": "https://www.crowdfundinsider.com/2026/12/328883-agencies-issue-final-rules-to-modernize-the-regulatory-capital-framework-and-maintain-the-strength-of-the-banking-system/"
+      }
+    ],
+    "pipeline": {
+      "item_ids": [
+        "1dd264c2bc66cbe877e5396ff27dce0a7bc306bb",
+        "9661abc1e51fd6e7d84fd8ec820fb0cabc68dac3",
+        "9e93363e538c4985f298ee41560cdfbc9c300d0d"
+      ],
+      "cluster_size": 3,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "occ-news",
+      "score": 58
+    }
+  },
+  {
+    "slug": "muse-now-integrates-with-adobe-hubspot-and-more-business-platforms-2026-12-10",
+    "headline": "Muse now integrates with Adobe, HubSpot, and more business platforms",
+    "excerpt": "Muse already works with dozens of other popular business apps like Shopify and Slack, and will now also connect to Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero, and Zendesk.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "TechCrunch",
+    "sourceUrl": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T11:00:00-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "shopify"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "d484fb054af4e4f267b4556f329b944615c5b1cd"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "techcrunch",
+      "score": 58
+    }
+  },
+  {
+    "slug": "honoring-human-rights-defenders-2026-12-10",
+    "headline": "Honoring human rights defenders",
+    "excerpt": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "company",
+    "sourceName": "OpenAI",
+    "sourceUrl": "https://openai.com/index/honoring-human-rights-defenders",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T09:00:00-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "openai"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "26704865ba4f1c547bd02f2ffc8d93380c1fe332"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "openai-news",
+      "score": 58
+    }
+  },
+  {
+    "slug": "affirm-receives-fdic-approval-to-establish-affirm-bank-2026-12-10",
+    "headline": "Affirm receives FDIC approval to establish Affirm Bank",
+    "excerpt": "SAN FRANCISCO--(BUSINESS WIRE)--Affirm Holdings, Inc. (NASDAQ: AFRM) (\"Affirm\" or the \"Company\") today announced that the Federal Deposit Insurance Corporation (“FDIC”) approved the deposit insurance application for Affirm Bank, a proposed Nevada-chartered industrial loan company (\"ILC\"), subject to specified…",
+    "classifiedBy": "rules",
+    "section": "companies",
+    "sourceLabel": "company",
+    "sourceName": "Press release",
+    "sourceUrl": "http://www.businesswire.com/news/home/20261209497670/en/Affirm-receives-FDIC-approval-to-establish-Affirm-Bank/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T13:06:00-05:00",
+    "topics": [],
+    "segments": [
+      "lending"
+    ],
+    "companies": [
+      "affirm"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "f95d1ca44cd42919c592914e5832e5666c473781"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [
+        "extract:robots"
+      ],
+      "traced_from": null,
+      "source_id": "press-wires",
+      "score": 57
+    }
+  },
+  {
+    "slug": "instinct-brings-its-ai-agent-to-google-messages-with-rcs-support-2026-12-10",
+    "headline": "Instinct brings its AI agent to Google Messages with RCS support",
+    "excerpt": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "TechCrunch",
+    "sourceUrl": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T11:39:55-05:00",
+    "topics": [],
+    "segments": [
+      "wealth"
+    ],
+    "companies": [
+      "yc-instinct-xyz"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "big-tech",
+    "pipeline": {
+      "item_ids": [
+        "b8e631073d925bcb87a35427693bf3b731b12af7"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "techcrunch",
+      "score": 57
+    }
+  },
+  {
+    "slug": "paypal-brings-bnpl-options-to-apple-pay-2026-12-10",
+    "headline": "PayPal brings BNPL options to Apple Pay",
+    "excerpt": "PayPal is bringing its buy now, pay later service to US customers checking out online and in-store with Apple Pay.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Finextra",
+    "sourceUrl": "https://www.finextra.com/newsarticle/48885/paypal-brings-bnpl-options-to-apple-pay",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-10T10:19:00-05:00",
+    "topics": [
+      "loans-mortgages"
+    ],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "paypal"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "loans-mortgages",
+    "pipeline": {
+      "item_ids": [
+        "289ff8f95d373d3fc146c71cb6c43bc98a05fede"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "finextra",
+      "score": 57
+    }
+  },
+  {
+    "slug": "sec-proposes-amendments-to-modernize-investment-adviser-recordkeeping-2026-12-10",
+    "headline": "SEC Proposes Amendments to Modernize Investment Adviser Recordkeeping Rule and Address Off-Channel Communications by Investment Advisers, Broker-Dealers, and Other Registrants",
+    "excerpt": "The Securities and Exchange Commission today proposed amendments to modernize the recordkeeping rule under the Investment Advisers Act of 1940 to better reflect current business practices and technological capabilities. The Commission also proposed a…",
+    "classifiedBy": "rules",
+    "section": "regulation",
+    "sourceLabel": "regulator",
+    "sourceName": "SEC",
+    "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T09:57:00-05:00",
+    "topics": [
+      "regulation"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "regStatus": "proposed",
+    "agency": "sec",
+    "pipeline": {
+      "item_ids": [
+        "2dfd4f648525da7910415b4f6dd3dcd14a186764"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "sec-press",
+      "score": 56
+    }
+  },
+  {
+    "slug": "fdic-approves-the-deposit-insurance-application-for-affirm-bank-2026-12-10",
+    "headline": "FDIC Approves the Deposit Insurance Application for Affirm Bank, Henderson, Nevada",
+    "excerpt": "The FDIC approved a deposit insurance application submitted by Affirm Holdings, Inc. (Affirm Holdings) to establish Affirm Bank, which will be a Nevada-chartere",
+    "classifiedBy": "rules",
+    "section": "regulation",
+    "sourceLabel": "regulator",
+    "sourceName": "FDIC",
+    "sourceUrl": "https://www.fdic.gov/news/press-releases/2026/fdic-approves-deposit-insurance-application-affirm-bank-henderson-nevada",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T07:00:00-05:00",
+    "topics": [
+      "regulation"
+    ],
+    "segments": [
+      "lending"
+    ],
+    "companies": [
+      "affirm"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "agency": "fdic",
+    "alsoCoveredBy": [
+      {
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/legal/bank-regulation/2026/fdic-clears-affirm-to-build-its-own-bank/"
+      }
+    ],
+    "pipeline": {
+      "item_ids": [
+        "57123211f0b8e56ee650f36d4c98da2f6df389ea",
+        "a94a80cb57bbe2164d4fed9040c5084764cc0494"
+      ],
+      "cluster_size": 2,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [
+        "needs-regStatus"
+      ],
+      "traced_from": "https://www.pymnts.com/legal/bank-regulation/2026/fdic-clears-affirm-to-build-its-own-bank/",
+      "source_id": "fdic-press",
+      "score": 51
+    }
+  },
+  {
+    "slug": "ftc-states-take-action-against-rocket-money-over-deceptive-savings-2026-12-10",
+    "headline": "FTC, States Take Action Against Rocket Money Over Deceptive Savings Claims and Hard-to-Cancel Subscriptions",
+    "excerpt": "Under settlement terms, Rocket Money must pay $27.5 million and stop unlawful conduct The Federal Trade Commission, joined by Florida, Maryland, North Carolina, Pennsylvania and Utah, is taking action against Rocket Money over trapping consumers in an unwanted and hard-to-cancel…",
+    "classifiedBy": "rules",
+    "section": "regulation",
+    "sourceLabel": "regulator",
+    "sourceName": "FTC",
+    "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-states-take-action-against-rocket-money-over-deceptive-savings-claims-hard-cancel-subscriptions",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T07:00:00-05:00",
+    "topics": [
+      "rates-savings",
+      "regulation"
+    ],
+    "segments": [
+      "banking"
+    ],
+    "companies": [
+      "rocket-money-rocket"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "rates-savings",
+    "regStatus": "enforcement",
+    "agency": "ftc",
+    "pipeline": {
+      "item_ids": [
+        "9fc6435c550bbdf66078326d757cd145e2b999e1"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "ftc-press",
+      "score": 51
+    }
+  },
+  {
+    "slug": "investing-in-san-francisco-2026-12-10",
+    "headline": "Investing in San Francisco",
+    "excerpt": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "company",
+    "sourceName": "OpenAI",
+    "sourceUrl": "https://openai.com/index/investing-in-san-francisco-housing",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T10:00:00-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "openai"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "6038bf24f14a4bd6e1b6dee62430b5c5dd220ce3"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "openai-news",
+      "score": 49
+    }
+  },
+  {
+    "slug": "dort-financial-credit-union-expands-19-year-relationship-with-2026-12-10",
+    "headline": "Dort Financial Credit Union Expands 19-Year Relationship with CheckAlt to Modernize Receivables Processing",
+    "excerpt": "NEW YORK--(BUSINESS WIRE)-- #CreditUnion--CheckAlt announced that Dort Financial Credit Union ($2.4 billion in assets) has expanded its relationship with CheckAlt to include lockbox services.",
+    "classifiedBy": "rules",
+    "section": "companies",
+    "sourceLabel": "company",
+    "sourceName": "Press release",
+    "sourceUrl": "http://www.businesswire.com/news/home/20261210580388/en/Dort-Financial-Credit-Union-Expands-19-Year-Relationship-with-CheckAlt-to-Modernize-Receivables-Processing/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T08:00:00-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "bac9f42631376399007c7105579a63ae7929225e"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [
+        "extract:robots"
+      ],
+      "traced_from": null,
+      "source_id": "press-wires",
+      "score": 48
+    }
+  },
+  {
+    "slug": "additional-privacy-information-for-australian-users-2026-12-10",
+    "headline": "Additional privacy information for Australian users",
+    "excerpt": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "company",
+    "sourceName": "OpenAI",
+    "sourceUrl": "https://openai.com/policies/au-privacy-information",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-10T07:00:00-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "openai"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "869e6acd58c424dabb2d55096acbc5bce9f8b937"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261211T033742Z-d0fc62",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "openai-news",
+      "score": 44
+    }
+  }
+]

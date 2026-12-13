@@ -187,3 +187,8 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .env*
+
+# Lydite pipeline (RSS_PIPELINE.md): article text and run output never get committed
+pipeline/cache/
+pipeline/out/
+pipeline/.venv/

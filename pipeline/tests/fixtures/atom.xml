@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Atom</title>
+  <entry>
+    <title>Fintech lender raises Series B</title>
+    <link href="https://atom.test/posts/series-b?fbclid=xyz"/>
+    <updated>2026-12-10T15:30:00Z</updated>
+    <summary>The lender raised a Series B round to expand its cash-flow underwriting to more states.</summary>
+    <author><name>Sam Writer</name></author>
+  </entry>
+</feed>

@@ -89,7 +89,7 @@ export default async function MethodPage({ params }: { params: Promise<{ slug: s
           )}
         </section>
 
-        <section aria-labelledby="related" className="mt-12">
+        <section data-pagefind-ignore="all" aria-labelledby="related" className="mt-12">
           <h2 id="related" className="border-ink border-b-2 pb-2 text-[17px] font-semibold">
             Related stories
           </h2>
