@@ -274,8 +274,13 @@ function visible<T extends { sample: boolean }>(items: T[]): T[] {
   return siteConfig.showSamples ? items : items.filter((i) => !i.sample);
 }
 
+/** Stories: real ones always; samples only while both `showSamples` and `showSampleStories` are on. */
+export function storyVisible(s: { sample: boolean }, cfg = siteConfig): boolean {
+  return !s.sample || (cfg.showSamples && cfg.showSampleStories);
+}
+
 // ── Getters ─────────────────────────────────────────────────────────────────
-export const getStories = (): Story[] => visible(load().stories);
+export const getStories = (): Story[] => load().stories.filter((s) => storyVisible(s));
 export const getStory = (slug: string) => getStories().find((s) => s.slug === slug);
 export const getDeals = (): Deal[] =>
   visible(load().deals).sort((a, b) =>

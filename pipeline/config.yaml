@@ -124,6 +124,7 @@ classify:                      # headline mode (§8h)
     enforcement: [settlement, consent order, penalty, charges, charged, lawsuit, sues, fined, cease-and-desist, enforcement action, action against, takes action, take action, judgment, complaint]
     speech: [speech, remarks, testimony, statement by, statement, issues statement, statement on]
 
-# AI & Tech per ET day (Merik, 2026-12-12; was 5 for both): queued counts published + queued, published caps review.
-limits: { queue_per_run: 40, published_per_et_day: 30, ai_tech_queued_per_day: 15, ai_tech_published_per_day: 10 }
+# Queue caps only (Merik, 2026-12-12). Publishing has no daily cap: the home page caps itself per day (site.config.ts
+# `home`: 30 stories, 10 AI & Tech) and section pages show everything. ai_tech_queued_per_day counts published + queued.
+limits: { queue_per_run: 40, ai_tech_queued_per_day: 15 }
 x: { enabled: false }

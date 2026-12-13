@@ -134,10 +134,8 @@ export function toCard(s: Story): StoryCard {
 const byNewest = (a: Story, b: Story) =>
   Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.slug.localeCompare(b.slug);
 
-export function storiesNewestFirst(section?: NewsSection): Story[] {
-  return getStories()
-    .filter((s) => !section || s.section === section)
-    .sort(byNewest);
+export function storiesNewestFirst(section?: NewsSection, pool: Story[] = getStories()): Story[] {
+  return pool.filter((s) => !section || s.section === section).sort(byNewest);
 }
 
 export interface TodayData {
@@ -149,8 +147,38 @@ export interface TodayData {
   rest: StoryCard[];
 }
 
-/** "Today" = stories on the ET calendar day of the latest publishedAt in the data (or in `all`, for tests). */
-export function getToday(all: Story[] = getStories()): TodayData | null {
+/**
+ * The home page's stories: per ET day, the `siteConfig.home.storiesPerDay` highest-ranked (rank.ts score against that
+ * day's latest story, editor `rank` overrides included), with at most `aiTechPerDay` AI & Tech. Section pages, topics
+ * and profiles use every story.
+ */
+export function homePool(all: Story[] = getStories(), caps = siteConfig.home): Story[] {
+  const byDay = new Map<string, Story[]>();
+  for (const s of all) {
+    const k = etDateKey(s.publishedAt);
+    byDay.set(k, [...(byDay.get(k) ?? []), s]);
+  }
+  const out: Story[] = [];
+  for (const day of byDay.values()) {
+    // rankStories returns copies with a score; keep the original records (callers compare and serialize them).
+    const latest = latestIso(day, (s) => s.publishedAt)!;
+    let n = 0;
+    let ai = 0;
+    const bySlug = new Map(day.map((s) => [s.slug, s]));
+    for (const { slug, section } of rankStories(day, latest)) {
+      const s = bySlug.get(slug)!;
+      if (n >= caps.storiesPerDay) break;
+      if (section === 'ai-tech' && ai >= caps.aiTechPerDay) continue;
+      if (section === 'ai-tech') ai++;
+      n++;
+      out.push(s);
+    }
+  }
+  return out;
+}
+
+/** "Today" = the home pool's stories on the ET calendar day of the latest publishedAt (pass `all` in tests). */
+export function getToday(all: Story[] = homePool()): TodayData | null {
   const latest = latestIso(all, (s) => s.publishedAt);
   if (!latest) return null;
   const dayKey = etDateKey(latest);
@@ -244,8 +272,11 @@ export function companyBrief(slug: string): CompanyBrief | null {
 }
 
 /** Companies with the most recent stories (via Story.companies), each with its latest stories. */
-export function companyColumns(perCompany = 3): { company: CompanyBrief; stories: StoryCard[] }[] {
-  const stories = storiesNewestFirst();
+export function companyColumns(
+  perCompany = 3,
+  pool: Story[] = getStories(),
+): { company: CompanyBrief; stories: StoryCard[] }[] {
+  const stories = storiesNewestFirst(undefined, pool);
   const order: string[] = [];
   const map = new Map<string, Story[]>();
   for (const s of stories) {

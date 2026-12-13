@@ -2,8 +2,19 @@ import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getStories } from '@/lib/data';
 import { etDateKey, latestIso } from '@/lib/dates';
-import { disclosuresFor, getToday, reviewLine, shortSummary, authorsLine } from '@/lib/news';
+import {
+  disclosuresFor,
+  getToday,
+  homePool,
+  reviewLine,
+  shortSummary,
+  authorsLine,
+  storiesNewestFirst,
+} from '@/lib/news';
+import { rankStories } from '@/lib/rank';
+import type { Story } from '@/lib/schema';
 import { selectTop5 } from '@/lib/rank';
+import { realToday } from './helpers';
 
 // Seed-day checks use the sample stories only, so real stories published later don't move "today".
 describe('News · Today on the seed data', () => {
@@ -73,13 +84,13 @@ describe('built site (runs when out/ exists)', () => {
   const html = fs.existsSync('out/index.html') ? fs.readFileSync('out/index.html', 'utf8') : null;
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;');
   it.skipIf(!html)('home renders the date header and top story from the data', () => {
-    const today = getToday()!;
+    const today = realToday()!;
     expect(html).toContain(today.heading);
     expect(html).toContain(esc(today.top[0].headline));
   });
   it.skipIf(!html)('home renders all five top stories in rank.ts order, above Rest of Today', () => {
     const rest = html!.indexOf('Rest of Today');
-    const pos = getToday()!.top.map((s) => html!.indexOf(esc(s.headline)));
+    const pos = realToday()!.top.map((s) => html!.indexOf(esc(s.headline)));
     expect(pos.every((p) => p > 0 && p < rest)).toBe(true);
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
   });
@@ -94,4 +105,61 @@ describe('built site (runs when out/ exists)', () => {
       expect(story).not.toContain('Disclosure:');
     },
   );
+});
+
+describe('home page caps (site.config `home`) vs. section pages', () => {
+  const base = getStories().find((s) => s.sample && s.section === 'money')!;
+  const mk = (i: number, section: Story['section'], day: string): Story => ({
+    ...base,
+    slug: `cap-${day}-${i}`,
+    section,
+    aiTopic: section === 'ai-tech' ? 'models' : undefined,
+    publishedAt: `${day}T${String(10 + (i % 12)).padStart(2, '0')}:${String(i).padStart(2, '0')}:00Z`,
+    consumerImpact: i % 10,
+  });
+  // Dec 12: 14 AI & Tech + 15 others (AI & Tech cap binds). Dec 11: 40 money/fintech (daily cap binds).
+  const dec12 = [
+    ...Array.from({ length: 14 }, (_, i) => mk(i, 'ai-tech', '2026-12-12')),
+    ...Array.from({ length: 15 }, (_, i) => mk(20 + i, i % 2 ? 'fintech' : 'money', '2026-12-12')),
+  ];
+  const dec11 = Array.from({ length: 40 }, (_, i) => mk(i, i % 2 ? 'fintech' : 'money', '2026-12-11'));
+  const all = [...dec12, ...dec11];
+  const pool = homePool(all, { storiesPerDay: 30, aiTechPerDay: 10 });
+  const on = (d: string) => pool.filter((s) => s.publishedAt.startsWith(d));
+  const slugs = (xs: { slug: string }[]) => xs.map((s) => s.slug).sort();
+
+  it('keeps at most 10 AI & Tech a day on the home page: the 10 best-ranked', () => {
+    const ai = on('2026-12-12').filter((s) => s.section === 'ai-tech');
+    const ranked = rankStories(
+      dec12,
+      latestIso(dec12, (s) => s.publishedAt)!,
+    );
+    expect(slugs(ai)).toEqual(slugs(ranked.filter((s) => s.section === 'ai-tech').slice(0, 10)));
+    expect(on('2026-12-12')).toHaveLength(25); // the 15 others all fit
+  });
+
+  it('keeps at most 30 stories a day on the home page: the 30 best-ranked', () => {
+    const ranked = rankStories(
+      dec11,
+      latestIso(dec11, (s) => s.publishedAt)!,
+    );
+    expect(slugs(on('2026-12-11'))).toEqual(slugs(ranked.slice(0, 30)));
+  });
+
+  it('returns the original records, not ranked copies', () => {
+    expect(pool.every((s) => all.includes(s) && !('score' in s))).toBe(true);
+  });
+
+  it('section pages are not capped: they list every story of the section', () => {
+    expect(storiesNewestFirst('ai-tech', all)).toHaveLength(14);
+    expect(storiesNewestFirst('ai-tech', pool)).toHaveLength(10);
+    // The default pool (used by /news/[section], topics and profiles) is every visible story.
+    expect(storiesNewestFirst().length).toBe(getStories().length);
+  });
+
+  it("Today's own limits still apply inside the capped pool", () => {
+    const t = getToday(pool)!;
+    expect(t.top.filter((s) => s.section === 'ai-tech').length).toBeLessThanOrEqual(1);
+    expect(t.rest.filter((s) => s.section === 'ai-tech').length).toBeLessThanOrEqual(3);
+  });
 });

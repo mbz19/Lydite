@@ -127,7 +127,11 @@ if git diff --cached --quiet -- "${EXISTING[@]}"; then
   echo "no changes"
 else
   STAMP="$(TZ=America/New_York date '+%Y-%m-%dT%H:%M:%S%z' | sed -E 's/([+-][0-9]{2})([0-9]{2})$/\1:\2/')"
-  git commit -q -m "chore(pipeline): run $STAMP" -- "${EXISTING[@]}"
+  # Headline mode: a run only refills the review queue, which the site never reads, so skip the Cloudflare rebuild
+  # (Merik, 2026-12-12; free plan: 500 builds/month). Merik's review push rebuilds. AI mode publishes, so it rebuilds.
+  SKIP=""
+  [ "$MODE" = "headline" ] && SKIP=" [skip ci]"
+  git commit -q -m "chore(pipeline): run $STAMP$SKIP" -- "${EXISTING[@]}"
   COMMIT="$(git rev-parse --short HEAD)"
   if ! git push; then
     echo "git push failed; the commit $COMMIT is local. Not retrying or forcing."

@@ -88,14 +88,15 @@ def test_note_length_enforced(repo):
     assert read_json(repo.stories)[0]["note"] == "short note"
 
 
-def test_daily_publish_limit(repo):
+def test_no_daily_publish_limit(repo):
+    # The home page caps itself per day (site.config.ts `home`); review publishes every approved story.
     day = [entry(f"p{i}", "money", 2) | {"reviewedBy": "Merik"} for i in range(30)]
     write_json(repo.stories, [{k: v for k, v in d.items() if k != "pipeline"} for d in day])
     write_json(repo.queue, [entry("a", "money", 1, 9)])
     s, out = session(repo, ["a", "q"], [])
     s.run()
-    assert "daily limit" in out.getvalue()
-    assert len(read_json(repo.queue)) == 1 and len(read_json(repo.stories)) == 30
+    assert "daily limit" not in out.getvalue()
+    assert len(read_json(repo.queue)) == 0 and len(read_json(repo.stories)) == 31
 
 
 def test_eof_saves(repo):

@@ -7,7 +7,7 @@ built in its own session (Python only under `pipeline/`; no UI or `app/` changes
 (§13, see "Decisions" below). `AI_TECH_ADDON.md` amended
 both spec files in place (2026-12-09); the edits are already in them.
 
-AI & Tech is capped (≤1 in Today top 5; per ET day ≤15 queued and ≤10 published, raised from 5 by Merik 2026-12-12), weighted 8, and needs `aiTopic` (seven topics, incl. `startups` for non-fintech startup news); AI news with a finance angle belongs in fintech/money.
+AI & Tech is capped (≤1 in Today top 5; ≤15 queued per ET day; ≤10 per day on the home page), weighted 8, and needs `aiTopic` (seven topics, incl. `startups` for non-fintech startup news); AI news with a finance angle belongs in fintech/money.
 `HEADLINE_MODE_ADDON.md` amended both spec files in place (2026-12-10); see "Headline mode" below.
 
 ## Headline mode (`site.config.mode`, default `'headline'`)
@@ -61,7 +61,8 @@ AI & Tech is capped (≤1 in Today top 5; per ET day ≤15 queued and ≤10 publ
   after any change to `lib/schema.ts` or company data, or `run_local.sh` stops.
 - **Runs on Merik's Mac via `pipeline/run_local.sh`** (main only; commits only `pipeline/state/*.json` +
   `pipeline/review/queue.json`, then pushes). **The launchd job (`pipeline/com.lydite.pipeline.plist`) and the
-  GitHub workflow stay off until Merik says otherwise**; never run both.
+  GitHub workflow stay off until Merik says otherwise**; never run both. (Merik turned the launchd job on 2026-12-12;
+  the workflow stays off.)
 - **Keys only in the environment, the macOS Keychain (`lydite-anthropic`) or the `ant` sign-in, never in a file.**
   Headline mode never reads one.
 - **Scope (Merik, 2026-12-12):** regulation, fintech, credit, banks (`keywords.bank_names`), startups (fintech or not) and
@@ -151,6 +152,16 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
   Top 5 of the day enforces quotas (≥2 Your Money, ≥1 Fintech) by swapping in the best missing story for
   the lowest-ranked story whose removal doesn't break another quota. Then the AI & Tech cap (`AI_TECH_TOP_CAP = 1`)
   swaps extra ai-tech stories for the best non-ai-tech ones; the Rest of Today carousel keeps ≤3 (newest).
+- **Daily routine (launchd loaded 2026-12-12, Merik):** the job queues at 6:17 AM / 4:17 PM; Merik publishes with
+  `python -m pipeline.review` in his own Terminal (interactive; it commits and pushes stories.json + queue.json).
+- **Home page caps, not publishing caps** (Merik, 2026-12-12). Review publishes every approved story (no daily limit).
+  The home page uses `homePool()` (`lib/news.ts`): per ET day the 30 best-ranked stories, ≤10 AI & Tech
+  (`site.config.ts` `home`). Today, Rest of Today and the home section blocks read that pool; section pages, topics
+  and profiles read every story (`storiesNewestFirst(section)` defaults to all). Today's ≤1/≤3 AI & Tech limits still apply.
+- **Sample stories are hidden** (`showSampleStories: false`, 2026-12-12); the other sample collections still follow
+  `showSamples`. Unit tests show seed stories anyway (`tests/setup.ts` mocks the config); tests that read `out/` use
+  `realStories()`/`realToday()` from `tests/helpers.ts`. With no notes, no story page builds, so `/news/[slug]` emits a
+  `noindex` `_none` placeholder (like posts); the sample story-page tests skip.
 - **Company merge** (`lib/merge.ts`): records join on slug/alias (`content/data/aliases.json`) or a
   cross-source website-domain match; a same-source domain collision is a build error. Watchlist rows have no
   websites, so Stripe/Coinbase merge through aliases. Canonical slug = alias target; old slugs still resolve.
@@ -174,8 +185,9 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
   so no real agency is quoted.
 - **The RSS pipeline runs on Merik's Mac, not GitHub Actions** (Merik, 2026-12-10; RSS_PIPELINE.md §13 amended
   in place). Entry point `pipeline/run_local.sh`: venv → pytest → pipeline → commit only `pipeline/state/*.json`
-  - `pipeline/review/queue.json` as `chore(pipeline): run {timestamp}` → `git push` (Cloudflare rebuilds on push).
-    Schedule: `pipeline/com.lydite.pipeline.plist` (launchd, 6:17 AM / 4:17 PM local), committed but **not loaded**.
+  - `pipeline/review/queue.json` as `chore(pipeline): run {timestamp} [skip ci]` → `git push` (headline mode skips the Cloudflare rebuild; Merik's
+    review push rebuilds. AI mode drops `[skip ci]`).
+    Schedule: `pipeline/com.lydite.pipeline.plist` (launchd, 6:17 AM / 4:17 PM local), **loaded by Merik's OK on 2026-12-12**.
     `.github/workflows/pipeline.yml` stays as a fallback with `schedule` and `workflow_dispatch` both commented out.
     **Ask before** loading the launchd job or re-enabling the workflow, and never run both.
 - **Pipeline credentials:** `ANTHROPIC_API_KEY` env → macOS Keychain (`security find-generic-password -s
@@ -255,8 +267,7 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   URLs, so it's empty too. A live run: ~20 s, 53 feeds, 40 queued; a second run is all 304s / 0 new. Known gap:
   title-fuzzy dedupe misses the same event under different headlines (e.g. 4 Affirm-bank items); Merik rejects
   dupes in review. 92 pytest tests (network-free), incl. a parity test running `lib/excerpt.ts`.
-- First real stories (2026-12-12): 86 approved by Merik (`reviewedBy: 'Merik'`) via the review session; 31 still queued
-  (19 over the daily caps, 12 his call). Excerpts: the lede skips the article's `<h1>` (AP pages glued their long
+- First real stories (2026-12-12): 86 approved by Merik (`reviewedBy: 'Merik'`) via the review session; 31 still queued. Excerpts: the lede skips the article's `<h1>` (AP pages glued their long
   headline to the first paragraph) and both excerpt builders drop a leading copy of the headline (OCC/Fed feeds).
   Seed-day tests read only sample stories (`getToday(stories)`), since real stories now set "today". Today on Dec 12 has
   no Your Money story (none approved for that day), so the ≥2 quota can't be met; the lead is a Yahoo commentary piece.

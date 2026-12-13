@@ -18,10 +18,14 @@ import { disclosuresFor, hasStoryPage, initials, relatedStories, storyFooterLine
 export const dynamicParams = false;
 
 /** Only stories with a note or a summary get a page (sitemap and Pagefind follow from this). */
+/** Placeholder param while no story has a page yet (no notes), so the static export still has this route. */
+const NO_STORY_PAGES = '_none';
+
 export function generateStaticParams() {
-  return getStories()
+  const slugs = getStories()
     .filter(hasStoryPage)
     .map((s) => ({ slug: s.slug }));
+  return slugs.length ? slugs : [{ slug: NO_STORY_PAGES }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

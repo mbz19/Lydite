@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import subprocess
 import sys
-from collections import Counter
 from typing import Callable, TextIO
 
 from .common import Paths, et_day, load_config, now_utc, read_json, to_et_iso, write_json
@@ -51,11 +50,6 @@ class Session:
         self.company_slugs = {c["slug"] for c in idx["companies"]}
         self.approved: list[dict] = []
         self.rejected: list[dict] = []
-        lim = self.cfg["limits"]
-        self.per_day_cap, self.ai_cap = lim["published_per_et_day"], lim["ai_tech_published_per_day"]
-        real = [s for s in self.stories if not s.get("sample")]
-        self.per_day = Counter(et_day(s["publishedAt"]) for s in real)
-        self.ai_per_day = Counter(et_day(s["publishedAt"]) for s in real if s.get("section") == "ai-tech")
 
     # ── io ──────────────────────────────────────────────────────────────────
     def say(self, *lines: str) -> None:
@@ -105,18 +99,12 @@ class Session:
         else:
             story.pop("note", None)
             story.pop("noteBy", None)
-        day = et_day(story["publishedAt"])
-        if self.per_day[day] >= self.per_day_cap:
-            return self._keep(e, f"{day} already has {self.per_day_cap} published stories (daily limit)")
-        if story["section"] == "ai-tech" and self.ai_per_day[day] >= self.ai_cap:
-            return self._keep(e, f"{day} already has {self.ai_cap} AI & Tech stories (daily cap)")
+        # No daily publishing caps (Merik, 2026-12-12): every approved story publishes and shows on its section page;
+        # the home page applies the per-day caps itself (site.config.ts `home`).
         errs = check_story(story, self.p.schema, mode=self.mode, stage="publish", company_slugs=self.company_slugs)
         if errs:
             return self._keep(e, "; ".join(errs))
         self.approved.append({"entry": e, "story": story})
-        self.per_day[day] += 1
-        if story["section"] == "ai-tech":
-            self.ai_per_day[day] += 1
         self.say("  ✓ approved")
         return True
 

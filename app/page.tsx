@@ -12,16 +12,18 @@ import { RestOfToday } from '@/components/news/RestOfToday';
 import { TodayTop } from '@/components/news/TodayTop';
 import { Container } from '@/components/ui';
 import { getLaunches, getSharedLinks, getXPosts, showOnX } from '@/lib/data';
-import { companyBriefs, companyColumns, getToday, storiesNewestFirst, toCard } from '@/lib/news';
+import { companyBriefs, companyColumns, getToday, homePool, storiesNewestFirst, toCard } from '@/lib/news';
 import { siteConfig } from '@/site.config';
 
 export default function HomePage() {
-  const today = getToday();
-  const money = storiesNewestFirst('money').map(toCard);
-  const fintech = storiesNewestFirst('fintech').map(toCard);
-  const regulation = storiesNewestFirst('regulation').map(toCard);
-  const papers = storiesNewestFirst('papers').map(toCard);
-  const aiTech = storiesNewestFirst('ai-tech').map(toCard);
+  // The home page is capped per day (siteConfig.home); the section pages under /news show every story.
+  const pool = homePool();
+  const today = getToday(pool);
+  const money = storiesNewestFirst('money', pool).map(toCard);
+  const fintech = storiesNewestFirst('fintech', pool).map(toCard);
+  const regulation = storiesNewestFirst('regulation', pool).map(toCard);
+  const papers = storiesNewestFirst('papers', pool).map(toCard);
+  const aiTech = storiesNewestFirst('ai-tech', pool).map(toCard);
   const launches = getLaunches();
   const briefs = companyBriefs([
     ...fintech.flatMap((s) => s.companies),
@@ -41,7 +43,7 @@ export default function HomePage() {
       <div className="mt-24 space-y-24">
         <YourMoneySection stories={money} />
         <FintechSection stories={fintech} companies={briefs} />
-        <CompaniesSection columns={companyColumns()} />
+        <CompaniesSection columns={companyColumns(3, pool)} />
         <RegulationSection stories={regulation} />
         <PapersSection stories={papers} />
         <AiTechSection stories={aiTech} />

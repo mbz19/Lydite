@@ -37,6 +37,20 @@ export const siteConfig = {
   /** Production hides SAMPLE records only when this is false. Flip before launch. */
   showSamples: true,
 
+  /**
+   * Sample (seed) stories. Off since real stories exist (Merik, 2026-12-12); the other sample collections (deals,
+   * tools, launches, alerts, sample companies) follow `showSamples` until real data replaces them.
+   */
+  showSampleStories: false,
+
+  /**
+   * Home page caps per ET day (Merik, 2026-12-12): the home page (Today and its section blocks) shows at most
+   * `storiesPerDay` stories a day, the highest-ranked, of which at most `aiTechPerDay` are AI & Tech. Section pages
+   * (/news/…), topics and profiles show every published story. Today's own limits (≤1 AI & Tech in the top 5, ≤3 in
+   * Rest of Today) still apply.
+   */
+  home: { storiesPerDay: 30, aiTechPerDay: 10 },
+
   /** Stories and company profiles whose companies intersect `companySlugs` show `text`. */
   disclosures: [
     {

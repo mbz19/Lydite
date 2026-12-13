@@ -6,6 +6,7 @@ import { getToday, hasStoryPage, headlineLine, storyFooterLine, toCard } from '@
 import { generateStaticParams } from '@/app/news/[slug]/page';
 import sitemap from '@/app/sitemap';
 import { siteConfig } from '@/site.config';
+import { realStories, realToday } from './helpers';
 
 const stories = getStories();
 const bySlug = (slug: string) => stories.find((s) => s.slug === slug)!;
@@ -131,19 +132,19 @@ describe('built site (runs when out/ exists)', () => {
       .map((f) => f.replace(/\.html$/, ''))
       .filter((s) => !sections.has(s))
       .sort();
-    expect(pages).toEqual(
-      stories
-        .filter(hasStoryPage)
-        .map((s) => s.slug)
-        .sort(),
-    );
+    const expected = realStories()
+      .filter(hasStoryPage)
+      .map((s) => s.slug)
+      .sort();
+    // With no story pages, the route keeps one placeholder page so the static export builds.
+    expect(pages).toEqual(expected.length ? expected : ['_none']);
   });
 
   it.skipIf(!built)(
     'home: the top story headline links to the source in a new tab, with note and button',
     () => {
       const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
-      const s = bySlug(getToday()!.top[0].slug); // the real Today lead once real stories exist
+      const s = bySlug(realToday()!.top[0].slug); // the real build's Today lead
       expect(html).toContain(`href="${esc(s.sourceUrl)}" target="_blank" rel="noopener"`);
       if (s.note) expect(html).toContain(esc(s.note));
       expect(html).toContain(`Read at <!-- -->${esc(s.sourceName)}`);
@@ -151,16 +152,21 @@ describe('built site (runs when out/ exists)', () => {
     },
   );
 
-  it.skipIf(!built)("a note-only story page: quoted excerpt, Merik's note, headline-mode footer", () => {
-    const html = fs.readFileSync(
-      path.join(out, 'news', 'voice-clone-scam-calls-rise-quillguard.html'),
-      'utf8',
-    );
-    expect(html).toContain('From <!-- -->Quillguard blog');
-    expect(html).toContain('Merik<!-- -->:');
-    expect(html).toContain(
-      'Headline and excerpt from Quillguard blog. Selected by Merik, with a note. Read the source for the full story.',
-    );
-    expect(html).not.toContain('What the source says');
-  });
+  const notePage = path.join(out, 'news', 'voice-clone-scam-calls-rise-quillguard.html');
+  // A sample story: its page is built only while sample stories show (site.config `showSampleStories`).
+  it.skipIf(!fs.existsSync(notePage))(
+    "a note-only story page: quoted excerpt, Merik's note, headline-mode footer",
+    () => {
+      const html = fs.readFileSync(
+        path.join(out, 'news', 'voice-clone-scam-calls-rise-quillguard.html'),
+        'utf8',
+      );
+      expect(html).toContain('From <!-- -->Quillguard blog');
+      expect(html).toContain('Merik<!-- -->:');
+      expect(html).toContain(
+        'Headline and excerpt from Quillguard blog. Selected by Merik, with a note. Read the source for the full story.',
+      );
+      expect(html).not.toContain('What the source says');
+    },
+  );
 });

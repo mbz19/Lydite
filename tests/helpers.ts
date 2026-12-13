@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { vi } from 'vitest';
+import { getStories, storyVisible } from '@/lib/data';
+import { getToday, homePool } from '@/lib/news';
 import { CompanySchema, DealSchema, MethodSchema, StorySchema, ToolSchema } from '@/lib/schema';
 import { mergeCompanies } from '@/lib/merge';
 import { checkAll, type Dataset, type NewsMode } from '@/lib/invariants';
@@ -59,3 +62,13 @@ export function runInvariants(fixture?: Parameters<typeof buildDataset>[0], mode
     topicIds: TOPIC_IDS,
   });
 }
+
+// Unit tests show sample stories (tests/setup.ts mocks site.config); tests that read the built site (out/) compare
+// against the real config instead.
+const realCfg = await vi.importActual<typeof import('@/site.config')>('@/site.config');
+export const realConfig = realCfg.siteConfig;
+/** Whether a story renders in the real build (the unmocked site.config). */
+export const realStoryVisible = (s: { sample: boolean }) => storyVisible(s, realConfig);
+/** Stories in the real build, and its Today (home page caps applied), for tests that read out/. */
+export const realStories = () => getStories().filter(realStoryVisible);
+export const realToday = () => getToday(homePool(realStories()));

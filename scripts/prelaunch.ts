@@ -99,6 +99,8 @@ if (siteConfig.showSamples) {
   const counts: string[] = [];
   for (const f of fs.readdirSync(dataDir).filter((f) => f.endsWith('.json'))) {
     const v = JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'));
+    // Sample stories have their own switch (siteConfig.showSampleStories).
+    if (f === 'stories.json' && !siteConfig.showSampleStories) continue;
     if (Array.isArray(v)) {
       const n = v.filter((r) => r && r.sample === true).length;
       if (n) counts.push(`${f}: ${n}`);

@@ -105,10 +105,11 @@ pipeline/.venv/bin/python -m pipeline.review    # approve / reject / note / edit
 
 `run_local.sh` refuses to run off `main`, pulls with `--ff-only`, checks `pnpm schema:export` is committed, runs the
 tests, runs the pipeline, then commits **only** `pipeline/state/*.json` and `pipeline/review/queue.json` as
-`chore(pipeline): run {timestamp}` and pushes. A second run started while one is going exits at the lock.
+`chore(pipeline): run {timestamp} [skip ci]` and pushes (headline mode skips the Cloudflare rebuild: nothing on the
+site changes until you publish from review, and that push rebuilds). A second run started while one is going exits at the lock.
 
-**Schedule (launchd, 6:17 AM and 4:17 PM local time). Committed but not loaded.** Load it only when you want
-the schedule on (from the repo root):
+**Schedule (launchd, 6:17 AM and 4:17 PM local time).** Loaded on Merik's Mac since 2026-12-12. To load it
+(from the repo root), test it, check it or turn it off:
 
 ```sh
 # Load

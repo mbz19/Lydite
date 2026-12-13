@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/site.config', async (importOriginal) => {
   const mod = await importOriginal<typeof import('@/site.config')>();
-  return { siteConfig: { ...mod.siteConfig, mode: 'ai' } };
+  return { siteConfig: { ...mod.siteConfig, mode: 'ai', showSampleStories: true } };
 });
 
 const { validateAll, getStories } = await import('@/lib/data');
