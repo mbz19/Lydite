@@ -1,1 +1,563 @@
-[]
+[
+  {
+    "slug": "mortgage-and-refinance-interest-rates-today-sunday-december-13-2026-2026-12-13",
+    "headline": "Mortgage and refinance interest rates today, Sunday, December 13, 2026: Purchase and refinance rates down significantly from last week",
+    "excerpt": "Some offers on this page are from advertisers who pay us, which may affect which products we write about, but not our recommendations. See our Advertiser Disclosure .",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-sunday-december-13-2026-purchase-and-refinance-rates-down-significantly-from-last-week-110000649.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T06:00:00-05:00",
+    "topics": [
+      "loans-mortgages"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "moneyTopic": "loans-mortgages",
+    "pipeline": {
+      "item_ids": [
+        "c6db1a5680a9ac66548115ce6d8a49e5e3b520e5"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-pf",
+      "score": 83
+    }
+  },
+  {
+    "slug": "heres-the-maximum-possible-social-security-benefit-at-age-67-in-2027-2026-12-13",
+    "headline": "Here’s the Maximum Possible Social Security Benefit at Age 67 in 2027",
+    "excerpt": "An important Social Security law passed all the way back in 1983 is finally taking full effect in 2027. That year, Congress raised the full retirement age to 67 years old.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/maximum-possible-social-security-benefit-104202468.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T05:42:02-05:00",
+    "topics": [
+      "retirement"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "retirement",
+    "pipeline": {
+      "item_ids": [
+        "f4ecc25ed1a12eedf2146a9bc7d4a79ffff4e7cf"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 79
+    }
+  },
+  {
+    "slug": "working-and-claiming-social-security-in-2026-3-ways-that-could-affect-2026-12-13",
+    "headline": "Working and Claiming Social Security in 2026? 3 Ways That Could Affect You in 2027.",
+    "excerpt": "The government allows you to work and claim Social Security benefits at the same time, but doing so can have some unintended consequences for your future finances. Sometimes these consequences are good; other times, they're costly.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/working-claiming-social-security-2026-092602188.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T04:26:02-05:00",
+    "topics": [
+      "retirement"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "retirement",
+    "pipeline": {
+      "item_ids": [
+        "f8b0a7289d9325785f569407955a77b683a4bb0c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 77
+    }
+  },
+  {
+    "slug": "netapp-sees-ai-demand-driving-growth-despite-higher-storage-costs-2026-12-13",
+    "headline": "NetApp Sees AI Demand Driving Growth Despite Higher Storage Costs",
+    "excerpt": "3 AI Winners, 3 Very Different Paths to Higher Margins NetApp (NASDAQ:NTAP) is seeing broad demand for data infrastructure as customers modernize their systems for artificial intelligence, even as higher component costs push up storage prices, CEO George Kurian said…",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/netapp-sees-ai-demand-driving-111209563.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T06:12:09-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "7fb56197c72fa5999bdb0b481f4cc8f7e37b9e74"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 73
+    }
+  },
+  {
+    "slug": "palantir-billionaire-peter-thiel-buys-an-ai-index-fund-that-can-crush-2026-12-13",
+    "headline": "Palantir Billionaire Peter Thiel Buys an AI Index Fund That Can Crush the S&P 500 in 2027 (and Beyond)",
+    "excerpt": "Billionaire Peter Thiel is best known for co-founding Palantir Technologies. But he also runs the hedge fund Thiel Macro, which recently made a sizable investment in an index fund likely to benefit as the artificial intelligence boom continues.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/palantir-billionaire-peter-thiel-buys-103202161.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T05:32:02-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "efb444b25abe8a2b14d544aa672660bf37a8c8d2"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 72
+    }
+  },
+  {
+    "slug": "money20-20-worth-ai-s-plan-for-instant-unbiased-smb-credit-2026-12-13",
+    "headline": "Money20/20: Worth AI's Plan for Instant, Unbiased SMB Credit",
+    "excerpt": "Why does it take 18 days for a small business to learn its credit limit? For Sal Rehmetullah and Suneera Madhani, that wait is the problem they co-founded Worth AI to solve.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "FinTech Magazine",
+    "sourceUrl": "https://fintechmagazine.com/news/money2020-worth-ais-plan-for-instant-unbiased-smb-credit",
+    "sourceTier": 3,
+    "publishedAt": "2026-12-13T02:28:00-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "973818c583a7e38798412798bdd1d9c39bb5193c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "fintech-magazine",
+      "score": 72
+    }
+  },
+  {
+    "slug": "what-does-sk-hynix-kose-a000660-winning-another-gsa-award-say-about-2026-12-13",
+    "headline": "What Does SK Hynix (KOSE:A000660) Winning Another GSA Award Say About AI Memory?",
+    "excerpt": "SK hynix (KOSE:A000660) has received the Outstanding Asia Pacific Semiconductor Company Award from the Global Semiconductor Alliance for a second year in a row. The 2026 recognition highlights SK hynix's role in high bandwidth memory used in artificial intelligence workloads.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/does-sk-hynix-kose-a000660-100721405.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T05:07:21-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "039b1e79f3186c531e833de3c99fefd81d4a67b6"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 71
+    }
+  },
+  {
+    "slug": "5-big-analyst-ai-moves-micron-and-tesla-downgraded-2027-top-picks-2026-12-13",
+    "headline": "5 big analyst AI moves: Micron and Tesla downgraded, 2027 top picks unveiled",
+    "excerpt": "Investing.com -- Here are the biggest analyst moves in the area of artificial intelligence (AI) for this week. Our AI stock portfolio is beating the S&P 500 by 118%. Discover the stocks we're buying and the opportunities we're watching next.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/5-big-analyst-ai-moves-093002603.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T04:30:02-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "48c31734f14b44bb746f9faf04e74fc7c558b8e3"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 70
+    }
+  },
+  {
+    "slug": "what-is-apollo-global-management-apo-changing-with-its-new-ai-2026-12-13",
+    "headline": "What Is Apollo Global Management (APO) Changing With Its New AI Leadership Reset?",
+    "excerpt": "Apollo Global Management (NYSE:APO) CEO has warned about ecosystem risk in AI from reliance on a single dominant chipmaker. Management has highlighted concentrated semiconductor supply as a potential weak point for large scale AI infrastructure across the industry.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/apollo-global-management-apo-changing-090703168.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T04:07:03-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "ba6072eedd8bc85120e380c0493ea6207e807ab8"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 70
+    }
+  },
+  {
+    "slug": "nvda-amd-avgo-stocks-in-focus-as-us-closes-3-china-ai-chip-loopholes-2026-12-13",
+    "headline": "NVDA, AMD, AVGO Stocks In Focus As US Closes 3 China AI Chip Loopholes — IO Fund Flags Key Risks",
+    "excerpt": "The new rules address three ways Chinese companies have accessed advanced computing power despite U.S. restrictions. Nvidia's H100, H200 and Blackwell-class products fall within the broader category of advanced computing technology covered by U.S. export controls.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/nvda-amd-avgo-stocks-focus-083050434.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T03:30:50-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "74eed818d8891385e923a25477a3ea2a71366e07"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 69
+    }
+  },
+  {
+    "slug": "spacex-anthropic-or-nvidia-which-is-the-best-artificial-intelligence-2026-12-13",
+    "headline": "SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027?",
+    "excerpt": "Artificial intelligence (AI) made major strides this year, and competition is heating up between all of the developers to see which will be the biggest winner.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/spacex-anthropic-nvidia-best-artificial-074701272.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T02:47:01-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "anthropic"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "big-tech",
+    "pipeline": {
+      "item_ids": [
+        "76c086c458cceb9efc5dc34f86beab9f96417547"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 67
+    }
+  },
+  {
+    "slug": "chamath-palihapitiya-says-us-crackdown-on-open-source-ai-could-2026-12-13",
+    "headline": "Chamath Palihapitiya Says US Crackdown On Open-Source AI Could Trigger A ‘Global Trade War’ — ‘A Huge Disaster And Mess’",
+    "excerpt": "Palihapitiya said the most advanced frontier models offer exceptional capabilities, but those advantages matter primarily to a relatively small group of people tackling highly specialized problems.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/chamath-palihapitiya-says-us-crackdown-063542394.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T01:35:42-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "5f2c1da1e274c87083c0e19d23991ffec8624f8c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 65
+    }
+  },
+  {
+    "slug": "3-ai-stocks-with-revenue-growth-up-to-40-to-watch-2026-12-13",
+    "headline": "3 AI Stocks With Revenue Growth Up To 40% To Watch",
+    "excerpt": "The frenzy around leveraged AI products tied to SK Hynix, which surged then crashed sharply, showed how speculative bets can unravel fast once hype outpaces real earnings.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/3-ai-stocks-revenue-growth-061011028.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T01:10:11-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "00752124bcebd11fda9fe307ae5e1ab168d04b21"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 65
+    }
+  },
+  {
+    "slug": "post-quantum-encryption-is-now-urgent-3-quantum-computing-stocks-to-2026-12-13",
+    "headline": "Post-Quantum Encryption Is Now Urgent: 3 Quantum Computing Stocks to Buy for 2027",
+    "excerpt": "Quantum computing stocks got a lift earlier this month after the National Security Agency (NSA) and several tech giants urged organizations to upgrade their security systems to support stronger encryption amid rising threats from quantum computers running ever-improving artificial intelligence…",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/post-quantum-encryption-now-urgent-110502362.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T06:05:02-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "79ce040ab8dbf663993511972840df1a40228666"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 63
+    }
+  },
+  {
+    "slug": "opinion-anthropic-is-going-to-launch-a-windows-mac-os-competitor-per-2026-12-13",
+    "headline": "Opinion: Anthropic Is Going to Launch “a Windows Mac OS Competitor,” per Jason Calacanis. Microsoft and Apple Should Worry",
+    "excerpt": "Jason Calacanis said on This Week in Startups that Anthropic is going to launch email, a Slack rival and \"a Windows Mac OS competitor.\" Anthropic hasn't announced any such plan.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/opinion-anthropic-going-launch-windows-093556078.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T04:35:56-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "anthropic"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 1,
+    "sample": false,
+    "aiTopic": "big-tech",
+    "pipeline": {
+      "item_ids": [
+        "5e03390ec6ab5884d400959a5684e18ddd81b31c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 61
+    }
+  },
+  {
+    "slug": "openai-partner-aims-to-buck-data-centre-slump-with-first-uk-site-2026-12-13",
+    "headline": "OpenAI partner aims to buck data centre slump with first UK site",
+    "excerpt": "A US infrastructure giant behind one of OpenAI's biggest data centres is eyeing a multibillion-pound investment in Britain. Stack Infrastructure is lining up \"several billions\" in investment for a data centre to the north-west of London.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/articles/openai-partner-aims-buck-data-063000754.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T01:30:00-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "openai"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "research",
+    "pipeline": {
+      "item_ids": [
+        "07df9c15e76838b921b91dd5517455ad8f158e2a"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 55
+    }
+  },
+  {
+    "slug": "trump-and-xi-meet-again-as-nvidia-trade-tensions-cloud-relationship-2026-12-13",
+    "headline": "Trump and Xi meet again as Nvidia, trade tensions cloud relationship",
+    "excerpt": "DORAL, Fla. (AP) — Presidents Donald Trump and Xi Jinping are set to hold their fourth face-to-face meeting in less than seven months — a frequency both leaders point to as evidence of their commitment to finding a measure of…",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "AP News",
+    "sourceUrl": "https://apnews.com/article/trump-g20-xi-nvidia-trade-1b294e807f6d707c04d60dd84d83a0ab",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T00:06:20-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "big-tech",
+    "pipeline": {
+      "item_ids": [
+        "b63b8d89c9efea2b1400a8d32277ff9d1ed11a7b"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T111835Z-3323f3",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "ap-news",
+      "score": 53
+    }
+  }
+]
