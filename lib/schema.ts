@@ -41,7 +41,15 @@ export const NewsSection = z.enum([
   'ai-tech',
   'on-x',
 ]);
-export const AiTopic = z.enum(['models', 'policy', 'big-tech', 'agents', 'safety-security', 'research']);
+export const AiTopic = z.enum([
+  'models',
+  'policy',
+  'big-tech',
+  'startups',
+  'agents',
+  'safety-security',
+  'research',
+]);
 export const MoneyTopic = z.enum([
   'rates-savings',
   'credit-cards',

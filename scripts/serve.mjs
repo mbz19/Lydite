@@ -1,7 +1,9 @@
 // Minimal static server for `out/` with Cloudflare Pages-style clean URLs (/posts → posts.html).
+// Text responses are gzipped when the client accepts it, as Cloudflare does, so Lighthouse measures real transfer sizes.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const root = path.resolve(process.argv[2] ?? 'out');
 const port = Number(process.env.PORT ?? 4173);
@@ -21,6 +23,20 @@ const types = {
   '.pf_fragment': 'application/octet-stream',
   '.pf_filter': 'application/octet-stream',
 };
+const compressible = new Set(['.html', '.js', '.css', '.json', '.svg', '.xml', '.txt', '.wasm']);
+
+function send(req, res, status, file, body) {
+  const ext = path.extname(file);
+  const headers = { 'content-type': types[ext] ?? 'application/octet-stream' };
+  if (compressible.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) {
+    body = gzipSync(body);
+    headers['content-encoding'] = 'gzip';
+    headers.vary = 'Accept-Encoding';
+  }
+  res.writeHead(status, headers);
+  res.end(body);
+}
+
 async function isFile(p) {
   try {
     return (await stat(p)).isFile();
@@ -39,12 +55,10 @@ createServer(async (req, res) => {
   const candidates = [base, base + '.html', path.join(base, 'index.html')];
   for (const c of candidates) {
     if (await isFile(c)) {
-      res.writeHead(200, { 'content-type': types[path.extname(c)] ?? 'application/octet-stream' });
-      res.end(await readFile(c));
+      send(req, res, 200, c, await readFile(c));
       return;
     }
   }
   const nf = path.join(root, '404.html');
-  res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });
-  res.end((await isFile(nf)) ? await readFile(nf) : 'Not found');
+  send(req, res, 404, nf, (await isFile(nf)) ? await readFile(nf) : Buffer.from('Not found'));
 }).listen(port, () => console.log(`Serving ${root} at http://localhost:${port}`));

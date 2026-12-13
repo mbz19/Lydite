@@ -36,7 +36,7 @@ from .common import (
 from .dedupe import Cluster, anchors_from, cluster, match_anchor
 from .extract import Extraction, Extractor
 from .fetch import Fetcher
-from .gates import Gates, watchlist_names
+from .gates import Gates, finance_names
 from .parse import Item, parse_feed
 from .publish import QUEUE_META, build_story, finalize_queue, strip_meta
 from .rank import SOURCE_TIER_POINTS
@@ -149,7 +149,7 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
 
     watch = read_yaml(paths.watchlist) or []
     ambiguous = set(cfg["keywords"].get("ambiguous_names", []))
-    gates = Gates(cfg, sources, excluded_rules(excluded, paths), seen, watchlist_names(watch, ambiguous), now, window)
+    gates = Gates(cfg, sources, excluded_rules(excluded, paths), seen, finance_names(watch, cfg["keywords"]), now, window)
     index_doc = read_json(paths.company_index, {"companies": []})
     index = CompanyIndex(index_doc["companies"], ambiguous)
     company_slugs = {c["slug"] for c in index_doc["companies"]}
@@ -164,14 +164,13 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
     try:
         # ── Fetch + parse ───────────────────────────────────────────────────
         jobs = [(s, f) for s in active.values() for f in s["feeds"]]
-
-        def fetch_one(job):
-            s, f = job
-            r = fetcher.get(f["url"], conditional=True)
-            return s, f, r
-
+        # One request per URL: sources that share a feed (CNBC's and Yahoo's whole-site news sitemaps, filtered by
+        # path) all parse the same response. Separate conditional GETs could let the first update the HTTP cache
+        # and the second get a 304, silently losing that source's items.
+        urls = list(dict.fromkeys(f["url"] for _, f in jobs))
         with ThreadPoolExecutor(max_workers=cfg["http"]["max_concurrency"]) as pool:
-            results = list(pool.map(fetch_one, jobs))
+            responses = dict(zip(urls, pool.map(lambda u: fetcher.get(u, conditional=True), urls)))
+        results = [(s, f, responses[f["url"]]) for s, f in jobs]
         items: list[Item] = []
         for s, f, r in results:
             st = stats[s["id"]]
@@ -187,10 +186,12 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
             st.items += len(pf.items)
             items += pf.items
 
-        # Same URL in two feeds of a run: keep the first.
+        # Same URL in two feeds of a run: keep the first copy whose source's path rules accept it (several sources
+        # read one whole-site sitemap and each keeps only its own paths); else the first copy, which the gates drop.
         uniq: dict[str, Item] = {}
         for it in items:
-            uniq.setdefault(it.id, it)
+            if it.id not in uniq or (not gates.path_ok(uniq[it.id]) and gates.path_ok(it)):
+                uniq[it.id] = it
         survivors: list[Item] = []
         for it in uniq.values():
             st = stats[it.source_id]
@@ -355,11 +356,11 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
             new_entries.append(entry)
             processed.update(m.id for m in c.members)
 
-        # ── AI & Tech daily cap (≤ 5 per ET day, counting published + queued) ──
+        # ── AI & Tech daily cap (ai_tech_queued_per_day, counting published + queued) ──
         per_day = Counter(
             et_day(s["publishedAt"]) for s in stories + queue if s.get("section") == "ai-tech" and not s.get("sample")
         )
-        cap = cfg["limits"]["ai_tech_per_day"]
+        cap = cfg["limits"]["ai_tech_queued_per_day"]
         capped: list[dict] = []
         ai_new = sorted(
             (e for e in new_entries if e["section"] == "ai-tech"),
@@ -480,7 +481,7 @@ def _ai_story(client, budget, cfg, item: Item, src: dict, ex: Extraction, also, 
         "dek": story.get("dek") or None,
         "summary": story["summary"],
         "claims": story.get("claims", []),
-        "excerpt": make_excerpt(item.description_html or ex.lede),
+        "excerpt": make_excerpt(item.description_html or ex.lede, item.title),
         "classifiedBy": "llm",
         "section": section,
         "sourceLabel": source_label(item.url, src),

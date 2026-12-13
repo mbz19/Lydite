@@ -26,7 +26,7 @@ REVIEWER = "Merik"
 NOTE_MAX = 280
 SECTIONS = ["money", "fintech", "companies", "regulation", "papers", "ai-tech"]
 MONEY_TOPICS = ["rates-savings", "credit-cards", "credit-scores", "loans-mortgages", "student-loans", "taxes", "retirement", "scams-fraud"]
-AI_TOPICS = ["models", "policy", "big-tech", "agents", "safety-security", "research"]
+AI_TOPICS = ["models", "policy", "big-tech", "startups", "agents", "safety-security", "research"]
 REG_STATUSES = ["proposed", "final-rule", "guidance", "enforcement", "speech"]
 AGENCIES = ["cfpb", "sec", "fed", "occ", "fdic", "ftc", "finra", "irs", "state"]
 PROMPT = "[a]pprove [r]eject [n]ote [e]dit [s]kip [T] approve all Tier 1 [q]uit > "
@@ -52,7 +52,7 @@ class Session:
         self.approved: list[dict] = []
         self.rejected: list[dict] = []
         lim = self.cfg["limits"]
-        self.per_day_cap, self.ai_cap = lim["published_per_et_day"], lim["ai_tech_per_day"]
+        self.per_day_cap, self.ai_cap = lim["published_per_et_day"], lim["ai_tech_published_per_day"]
         real = [s for s in self.stories if not s.get("sample")]
         self.per_day = Counter(et_day(s["publishedAt"]) for s in real)
         self.ai_per_day = Counter(et_day(s["publishedAt"]) for s in real if s.get("section") == "ai-tech")

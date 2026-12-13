@@ -29,7 +29,7 @@ Merik's own AI essays need no new structure: they're Posts tagged with the `ai` 
 **§5.2 home sections.** The order becomes **Your Money → Fintech → Companies → Regulation → Papers → AI & Tech → On X → Launches**. Add this wireframe after Papers:
 ```
 AI & Tech                                                           AI & Tech →
-[ All ][ Models ][ Policy ][ Big Tech ][ Agents ][ Safety & Security ][ Research ]
+[ All ][ Models ][ Policy ][ Big Tech ][ Startups ][ Agents ][ Safety & Security ][ Research ]
 [src] Headline serif 20                  │ [src] Headline
 Dek 1 line ink-2                         │ Dek
 ↳ Why it matters for your money: one line, ink-2 italic, gold-ink "↳"
@@ -45,7 +45,7 @@ Chips filter on `aiTopic` (§6).
 **§6 Data model.**
 ```ts
 NewsSection   = 'money' | 'fintech' | 'companies' | 'regulation' | 'papers' | 'ai-tech' | 'on-x'
-AiTopic       = 'models' | 'policy' | 'big-tech' | 'agents' | 'safety-security' | 'research'
+AiTopic       = 'models' | 'policy' | 'big-tech' | 'startups' | 'agents' | 'safety-security' | 'research'   // 'startups' added 2026-12-12 (Merik)
 ```
 Add to `Story`: `aiTopic?: AiTopic`, `whyItMatters?: string /* ≤ 160 chars */`.
 Add to `lib/labels.ts`: `ai-tech` → "AI & Tech", and every `AiTopic` label ("Models", "Policy", "Big Tech", "Agents", "Safety & Security", "Research").
@@ -105,4 +105,4 @@ Add these to the revision note at the top of §8: "Revised 2026-12-09: §8.2 ste
 2. The header sub-nav shows AI & Tech in the right position at 375 and 1280 px.
 3. Phase 2 tests include the new `rank.ts` cap cases and invariant 10. All pass, and the invariant 10 fixture fails validation as intended.
 4. The build log shows 56 seed stories, including 6 `ai-tech`.
-5. `CLAUDE.md` gains one line: "AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8, and every story needs `whyItMatters`; AI news with a finance angle belongs in fintech/money."
+5. `CLAUDE.md` gains one line: "AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline; raised 2026-12-12 to ≤15/day queued and ≤10/day published), weighted 8, and every story needs `whyItMatters`; AI news with a finance angle belongs in fintech/money."

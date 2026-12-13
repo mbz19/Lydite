@@ -6,7 +6,7 @@ import pytest
 from pipeline.classify import Classifier, CompanyIndex, source_label
 from pipeline.common import REPO, load_config, read_json, read_yaml, to_et_iso, Paths
 from pipeline.dedupe import cluster, titles_match
-from pipeline.gates import Gates, looks_non_english, watchlist_names
+from pipeline.gates import Gates, finance_names, looks_non_english, watchlist_names
 from pipeline.parse import Item, canonicalize, item_id
 from pipeline.run import excluded_rules
 
@@ -26,9 +26,8 @@ def item(source_id="trade", title="Bank raises overdraft fees for checking accou
 
 @pytest.fixture
 def gates(repo):
-    amb = set(CFG["keywords"]["ambiguous_names"])
     return Gates(CFG, SOURCES, excluded_rules(TEST_SOURCES["excluded"], repo), {"seen-id": "2026-12-09T00:00:00-05:00"},
-                 watchlist_names(read_yaml(REPO / "pipeline" / "watchlist.yaml"), amb), NOW, timedelta(hours=36))
+                 finance_names(read_yaml(REPO / "pipeline" / "watchlist.yaml"), CFG["keywords"]), NOW, timedelta(hours=36))
 
 
 def test_window_and_future(gates):
@@ -189,6 +188,13 @@ def test_lane_c_only_goes_to_ai_tech(clf):
     assert out["section"] == "ai-tech" and out["aiTopic"] == "models" and "moneyTopic" not in out
 
 
+def test_startup_news_gets_the_startups_topic(clf):
+    it = item("techai", title="Zoox co-founder's new startup builds a shape-shifting delivery robot")
+    it.section_hint = "ai-tech"
+    out = clf.classify(it, SOURCES["techai"])
+    assert out["section"] == "ai-tech" and out["aiTopic"] == "startups"
+
+
 def test_bank_chatbot_maps_to_fintech(clf):
     it = item("techai", title="Big bank rolls out AI chatbot for checking account customers")
     it.section_hint = None
@@ -214,3 +220,28 @@ def test_source_labels():
     assert source_label("https://www.fdic.gov/news", {}) == "regulator"
     assert source_label("https://lab.test/news", {"role": "primary"}) == "company"
     assert source_label("https://trade.test/a", {"role": "trade"}) == "press"
+
+
+def test_sports_team_names_are_not_watchlist_companies(gates):
+    # "Rocket Money (Rocket)" made bare "Rocket" a company name, so an AP sports preview passed Lane A.
+    assert gates.check(item(title="Rockets play the Bulls, look for 8th straight win")) == "no-keyword-match"
+    assert gates.check(item(title="Rocket Money settles over savings claims")) is None
+
+
+def test_credit_bank_names_and_startups(gates):
+    # Merik, 2026-12-12: credit, bank names, startups, and tech/AI news beyond fintech.
+    assert gates.check(item(title="Lenders tighten credit for small businesses")) is None
+    # a bank's name passes a strict whole-site source on its own; a generic word alone still doesn't
+    SOURCES["small"]["strict"] = True
+    try:
+        assert gates.check(item("small", title="Wells Fargo completes acquisition of regional rival")) is None
+        assert gates.check(item("small", title="Pump maker completes acquisition of rival")) == "no-keyword-match"
+    finally:
+        SOURCES["small"].pop("strict")
+    # tech and startup news passes only from ai-tech sources, and lands in AI & Tech
+    it = item("techai", title="Robotics startup raises seed round for warehouse arms")
+    assert gates.check(it) is None and it.section_hint == "ai-tech"
+    assert gates.check(item("trade", title="Robotics startup raises seed round for warehouse arms")) == "no-keyword-match"
+    # a startup with a finance angle stays fintech
+    it = item("techai", title="Payments startup raises seed round for card issuing")
+    assert gates.check(it) is None and it.section_hint is None

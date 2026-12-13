@@ -73,3 +73,24 @@ def test_tracing_switches_source_to_sec(web, tmp_path):
 def test_paywall_words_inside_scripts_are_not_a_gate():
     html = '<html><script>var cfg={"tier":"subscriber-only"};</script><script src="https://cdn.tinypass.com/x.js"></script><h1>Video</h1><p>Short video page.</p></html>'
     assert detect_gate(html, 20, 350, "open") is None
+
+
+def test_lede_skips_the_on_page_headline(web, tmp_path):
+    # A sitemap source has no feed description, so the excerpt comes from the lede. The page's <h1> (often a longer
+    # headline than the sitemap's, with no period) must not be glued to the first paragraph. Invented text.
+    para = (
+        "The Example Agency said on Friday that it had paused data links with several state benefit systems while it "
+        "reviews a series of attacks on those systems earlier this month. "
+    )
+    html = (
+        "<html><head><title>Example Agency pauses some state data links amid attacks</title></head><body><article>"
+        "<h1>Example Agency pauses some of its computer data links with states amid a wave of attacks</h1>"
+        f"<p>{para}</p>" + "".join(f"<p>{para}</p>" for _ in range(6)) + "<h2>What comes next</h2>"
+        f"<p>{para}</p></article></body></html>"
+    )
+    web.add("https://trade.test/agency", html)
+    ex = extractor(web, tmp_path).run(mk("trade", "https://trade.test/agency", "Example Agency pauses some state data links"))
+    assert ex.status == "ok"
+    assert ex.lede.startswith("The Example Agency said on Friday")
+    assert "wave of attacks" not in ex.lede
+    assert "wave of attacks" in ex.text  # the full text (word counts, gates) still has it

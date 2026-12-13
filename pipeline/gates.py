@@ -36,6 +36,11 @@ def looks_non_english(title: str, language: str = "") -> bool:
     return es >= 3 and es > 2 * en or (es >= 2 and en == 0)
 
 
+def finance_names(watchlist: list[dict], keywords: dict) -> list[str]:
+    """Lane A names, matched case-sensitively: watchlist companies (minus ambiguous ones) plus `bank_names`."""
+    return watchlist_names(watchlist, set(keywords.get("ambiguous_names", []))) + list(keywords.get("bank_names", []))
+
+
 NOT_FINANCE_GROUPS = {"AI labs in commerce"}  # their names are Lane C (AI) terms, not a finance angle
 
 
@@ -83,6 +88,21 @@ class Gates:
         self.non_us = Matcher(usf["non_us"], case_sensitive=True)
         self.us = Matcher(usf["us"], case_sensitive=True)
 
+    def path_ok(self, item: Item) -> bool:
+        """The feed's and source's path_include/path_exclude rules. run.py also applies this before collapsing items
+        that share a URL, so sources reading one whole-site sitemap (Yahoo, CNBC) each keep their own sections."""
+        from urllib.parse import urlsplit
+
+        src = self.sources.get(item.source_id, {})
+        feed = next((f for f in src.get("feeds", []) if f.get("url") == item.feed_url), {})
+        path = urlsplit(item.url).path.lower()
+        host = urlsplit(item.url).hostname or ""
+        excl = list(feed.get("path_exclude", [])) + list(src.get("path_exclude", []))
+        incl = list(feed.get("path_include", [])) + list(src.get("path_include", []))
+        if any(path.startswith(p.lower()) or host.startswith(p.lower().strip("/") + ".") for p in excl):
+            return False
+        return not incl or any(path.startswith(p.lower()) for p in incl)
+
     def check(self, item: Item) -> str | None:
         """Return a drop_reason, or None (and annotate lanes/hints) when the item passes every gate."""
         src = self.sources.get(item.source_id, {})
@@ -100,16 +120,7 @@ class Gates:
         if not own and any(domain_matches(item.url, rule) for rule in self.excluded):
             return DROP_EXCLUDED
         # 4. Path rules (per feed, then per source)
-        feed = next((f for f in src.get("feeds", []) if f.get("url") == item.feed_url), {})
-        from urllib.parse import urlsplit
-
-        path = urlsplit(item.url).path.lower()
-        host = urlsplit(item.url).hostname or ""
-        excl = list(feed.get("path_exclude", [])) + list(src.get("path_exclude", []))
-        incl = list(feed.get("path_include", [])) + list(src.get("path_include", []))
-        if any(path.startswith(p.lower()) or host.startswith(p.lower().strip("/") + ".") for p in excl):
-            return DROP_PATH
-        if incl and not any(path.startswith(p.lower()) for p in incl):
+        if not self.path_ok(item):
             return DROP_PATH
         # 4b. Language: Lydite is English-only
         if looks_non_english(item.title, item.language):

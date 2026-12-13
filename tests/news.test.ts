@@ -5,9 +5,10 @@ import { etDateKey, latestIso } from '@/lib/dates';
 import { disclosuresFor, getToday, reviewLine, shortSummary, authorsLine } from '@/lib/news';
 import { selectTop5 } from '@/lib/rank';
 
+// Seed-day checks use the sample stories only, so real stories published later don't move "today".
 describe('News · Today on the seed data', () => {
-  const today = getToday()!;
-  const stories = getStories();
+  const stories = getStories().filter((s) => s.sample);
+  const today = getToday(stories)!;
   const latest = latestIso(stories, (s) => s.publishedAt)!;
 
   it('takes "today" from the latest publishedAt, not the clock', () => {
@@ -70,12 +71,13 @@ describe('story page lines', () => {
 
 describe('built site (runs when out/ exists)', () => {
   const html = fs.existsSync('out/index.html') ? fs.readFileSync('out/index.html', 'utf8') : null;
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;');
   it.skipIf(!html)('home renders the date header and top story from the data', () => {
-    expect(html).toContain('Tuesday, December 8th');
-    expect(html).toContain('Cloned-voice scam calls to bank customers doubled this fall');
+    const today = getToday()!;
+    expect(html).toContain(today.heading);
+    expect(html).toContain(esc(today.top[0].headline));
   });
   it.skipIf(!html)('home renders all five top stories in rank.ts order, above Rest of Today', () => {
-    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;');
     const rest = html!.indexOf('Rest of Today');
     const pos = getToday()!.top.map((s) => html!.indexOf(esc(s.headline)));
     expect(pos.every((p) => p > 0 && p < rest)).toBe(true);

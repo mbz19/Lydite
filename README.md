@@ -13,7 +13,7 @@ Needs Node 22+ and pnpm.
 pnpm install
 pnpm dev          # http://localhost:3000. Drafts and the On X section show here; search doesn't
 pnpm build        # static export to out/ + Pagefind search index
-pnpm start        # serve out/ at http://localhost:4173 (clean URLs, like Cloudflare)
+pnpm start        # serve out/ at http://localhost:4173 (clean URLs and gzip, like Cloudflare)
 ```
 
 Other commands:
@@ -31,7 +31,15 @@ Checks against a running `pnpm start` (local Chrome):
 - `node scripts/check-directory.mjs`: Directory has no layout shift, and pagination, filters, search and sort (nulls last) work.
 - `node scripts/check-search.mjs`: Pagefind finds a seed story by headline.
 - `node scripts/check-nlbar.mjs`: the newsletter bar has no dismiss button; after subscribing from it, it stays hidden on reload with no flash.
-- `scripts/lighthouse.sh <outdir> / /directory …`: Lighthouse scores.
+- `node scripts/check-responsive.mjs / /directory …`: no horizontal overflow, off-screen or clipped elements, and no
+  layout shift on load, at 375, 768 and 1280 px (`W=` to change).
+- `scripts/lighthouse.sh <outdir> / /directory …`: Lighthouse (mobile) scores. The bar is ≥ 95 in every category on
+  `/`, a post, `/directory` and a profile (BUILD_PROMPT.md §10).
+
+All of these take `BASE=http://localhost:<port>` to check another served build. The local server gzips like
+Cloudflare does; measure against it, not an uncompressed server, or Lighthouse sees 5–7× the real transfer size.
+Every seed post is a draft, so to Lighthouse a post set one to `draft: false` in a throwaway build (a
+`SHOW_DRAFTS=1` build keeps `noindex`, which caps SEO at 66).
 
 ## Content
 

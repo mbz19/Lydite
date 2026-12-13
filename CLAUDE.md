@@ -7,7 +7,7 @@ built in its own session (Python only under `pipeline/`; no UI or `app/` changes
 (§13, see "Decisions" below). `AI_TECH_ADDON.md` amended
 both spec files in place (2026-12-09); the edits are already in them.
 
-AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8, and needs `aiTopic`; AI news with a finance angle belongs in fintech/money.
+AI & Tech is capped (≤1 in Today top 5; per ET day ≤15 queued and ≤10 published, raised from 5 by Merik 2026-12-12), weighted 8, and needs `aiTopic` (seven topics, incl. `startups` for non-fintech startup news); AI news with a finance angle belongs in fintech/money.
 `HEADLINE_MODE_ADDON.md` amended both spec files in place (2026-12-10); see "Headline mode" below.
 
 ## Headline mode (`site.config.mode`, default `'headline'`)
@@ -20,7 +20,7 @@ AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8,
   under 8 words → `''` (headline only). `lib/excerpt.ts` is the reference; the pipeline's `excerpt.py` must match it.
 - **Notes are labeled as Merik's.** `note` ≤ 280 chars, needs `noteBy` + `reviewedBy` (schema). Always render with
   `MerikNote` (`components/news/StoryBits.tsx`): gold-ink "Merik:" label, Newsreader italic 16/24 ink-2
-  (`font-note`, a separate non-preloaded italic face), 2px gold left rule. Never style it like publisher text.
+  (`font-note`, a separate italic face, preloaded since phase 8), 2px gold left rule. Never style it like publisher text.
 - **Story pages only when a note or summary exists** (`hasStoryPage` in `lib/news.ts`). `generateStaticParams`,
   the sitemap and so Pagefind follow from it. Never hand-write `/news/${slug}` links: use `StoryLink` with a
   `toCard()` card (`href`/`external` from `storyHref`). Headline mode: every headline goes to the source
@@ -64,6 +64,12 @@ AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8,
   GitHub workflow stay off until Merik says otherwise**; never run both.
 - **Keys only in the environment, the macOS Keychain (`lydite-anthropic`) or the `ant` sign-in, never in a file.**
   Headline mode never reads one.
+- **Scope (Merik, 2026-12-12):** regulation, fintech, credit, banks (`keywords.bank_names`), startups (fintech or not) and
+  tech/AI news beyond fintech. Non-fintech startup news is AI & Tech with `aiTopic: 'startups'`. Merik approved OpenAI
+  corporate posts, arXiv papers, Fed research notes (→ Papers) and Yahoo stock commentary as publishable.
+  Watchlist names that are common words go in `ambiguous_names` (e.g. `Rocket`, which matched "Houston Rockets").
+- **Not fetchable:** Reuters (robots.txt disallows all bots) and CNBC (RSS host disallows bots; news sitemap stale since
+  2026-11-21). FinTech Magazine is a news sitemap; Yahoo Technology/Economy share Yahoo's sitemap, filtered by path.
 - Tests: `pipeline/.venv/bin/python -m pytest pipeline/tests -q` (no network).
 
 ## Hard rules
@@ -224,10 +230,16 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   lists. Company deals on a profile stay indexed.
   `node scripts/check-search.mjs` checks search in the served build. Topic pages list companies only for
   topics that are segments (`TOPIC_SEGMENT` in `lib/topics.ts`).
-- Phase 8 (responsive + Lighthouse + README) — done. Header switches to the desktop nav at `lg` (1024px);
-  no page overflows at 375/768/1024/1280. Lighthouse (mobile): `/` 97/100/100/100, `/directory`
-  98/100/100/100, profiles and posts 100 across. Draft posts score SEO 66 only because of their deliberate
-  `noindex`. `scripts/lighthouse.sh` reruns it. **Part A is complete; Part B and RSS_PIPELINE.md are separate sessions.**
+- Phase 8 (responsive + Lighthouse + README) — done; re-run 2026-12-12 after headline mode and the pipeline (commit
+  "phase 8"). Tested on the samples build and on a throwaway build with the top 30 queued real headlines (as if
+  approved, 2 placeholder notes, one seed post undrafted; never committed). `scripts/check-responsive.mjs` (overflow,
+  off-screen/clipped elements, load CLS at 375/768/1280): clean on every route in both builds. Lighthouse (mobile):
+  100/100/100/100 on `/`, `/posts/[slug]`, `/directory`, `/directory/stripe`, story and section pages. Fixed: (1)
+  `scripts/serve.mjs` now gzips like Cloudflare; uncompressed, home measured perf 91–92 (366 kB HTML, 52 kB gzipped).
+  (2) The note italic face is now preloaded: with compression the Today lead's note painted in the fallback italic
+  (3 lines), then rewrapped to 2 when the face loaded, a 27px shift (CLS 0.0015; `check-nlbar` caught it).
+  Header switches to the desktop nav at `lg` (1024px). Headline-only leads (empty excerpt) leave white space beside
+  the right column at 1280; left as is and flagged to Merik. **Part A is complete; Part B is a separate session.**
 - Headline mode addon (2026-12-10, commit "headline mode") — done: config `mode`, schema (`excerpt`, `note`,
   `noteBy`, `classifiedBy`; `dek`/`summary`/`claims` optional), invariants 10–12 with fixtures
   `inv11-excerpt-limit.json` and `inv12-headline-mode.json`, `lib/excerpt.ts`, News UI (Today, sections, sub-tabs,
@@ -243,6 +255,11 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   URLs, so it's empty too. A live run: ~20 s, 53 feeds, 40 queued; a second run is all 304s / 0 new. Known gap:
   title-fuzzy dedupe misses the same event under different headlines (e.g. 4 Affirm-bank items); Merik rejects
   dupes in review. 92 pytest tests (network-free), incl. a parity test running `lib/excerpt.ts`.
+- First real stories (2026-12-12): 86 approved by Merik (`reviewedBy: 'Merik'`) via the review session; 31 still queued
+  (19 over the daily caps, 12 his call). Excerpts: the lede skips the article's `<h1>` (AP pages glued their long
+  headline to the first paragraph) and both excerpt builders drop a leading copy of the headline (OCC/Fed feeds).
+  Seed-day tests read only sample stories (`getToday(stories)`), since real stories now set "today". Today on Dec 12 has
+  no Your Money story (none approved for that day), so the ≥2 quota can't be met; the lead is a Yahoo commentary piece.
 - AI & Tech addon (2026-12-09) — done across the built site: sub-nav tab, `/news/ai-tech`, home section after
   Papers (aiTopic chips, 2×3 grid, "↳ Why it matters for your money"), story-page wash box, invariant 10,
   rank cap tests, 6 seed stories (56 total), seed post 4 (draft, in prelaunch). On narrow screens the sub-nav

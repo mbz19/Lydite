@@ -8,17 +8,19 @@ Spec: `RSS_PIPELINE.md` (with BUILD_PROMPT §9/§9a). How to run and schedule it
 1. **Fetch** (`fetch.py`): every feed in `sources.yaml` with a conditional GET (`state/http_cache.json` keeps
    ETag/Last-Modified; a 304 costs nothing). robots.txt is checked before every request, ≤ 1 request/second per
    host, ≤ 8 at once, 5 MB cap, User-Agent `LyditeBot/0.1 (+https://lydite.com/about#sources; …)`.
+   Each URL is requested once per run; sources that share a whole-site sitemap (Yahoo, CNBC) each keep only
+   their own `path_include` paths.
 2. **Parse** (`parse.py`): RSS/Atom via feedparser, or a Google News sitemap when a site has no usable feed.
    URLs are canonicalized (tracking params dropped, FeedBurner resolved once); titles lose a trailing " - Site".
 3. **Gates** (`gates.py`), in order, each drop recorded with a reason: window (36h, nothing future-dated) · seen ·
    excluded domain · path rules · language (English only) · US filter (`us_filter` sources) · keyword lanes
-   (`config.yaml`: A finance, B AI, C broad AI/tech). `strict: true` sources (whole-site feeds) need a specific
+   (`config.yaml`: A finance, credit and bank names, B AI, C AI/tech/startups). `strict: true` sources (whole-site feeds) need a specific
    finance term, not just "IPO"/"fee"/"bank". `require_ai: true` sources pass only AI items.
 4. **Dedupe** (`dedupe.py`): same URL or a fuzzy title match (token_set_ratio ≥ 88) → one cluster; the
    representative is the lowest tier, then primary > trade > consumer, then earliest. Others → `alsoCoveredBy`.
    Clusters matching a story published in the last 7 days are dropped; ones matching a queued item add to its
    `alsoCoveredBy`. **Discovery-role sources (Bloomberg) are never cited:** a cluster with no free source is dropped.
-5. **Extract** (`extract.py`, top 40 by a preliminary score, ≤ 8 AI & Tech): fetch the article into `cache/`,
+5. **Extract** (`extract.py`, top 40 by a preliminary score, ≤ 20 AI & Tech): fetch the article into `cache/`,
    detect paid walls (drop; flag the source) and free-registration walls (keep, feed excerpt only), drop
    contributor/sponsored/affiliate pages, and **trace** a trade article that links exactly one primary document
    (SEC, CFPB, Fed, wires, …) about the same event: that document becomes the source. `cache/` is deleted when
@@ -28,7 +30,7 @@ Spec: `RSS_PIPELINE.md` (with BUILD_PROMPT §9/§9a). How to run and schedule it
    `schema/companies.index.json` only; never fuzzy). `classifiedBy: 'rules'`.
 7. **Publish to the queue** (`publish.py`): the publisher's own headline, a ≤ 40-word excerpt (`excerpt.py`, the
    same rules as `lib/excerpt.ts`), validated against `schema/story.schema.json` plus the rules JSON Schema can't
-   express (`storycheck.py`). AI & Tech ≤ 5 per ET day; top 40 per run by the §5.2 score (`rank.py`).
+   express (`storycheck.py`). AI & Tech ≤ 15 queued per ET day (≤ 10 published, enforced in review); top 40 per run by the §5.2 score (`rank.py`).
 8. **Review** (`review.py`, `python -m pipeline.review`): Merik approves, rejects, adds a note (≤ 280 chars), edits
    the classification, or approves all Tier 1. Approved stories go to `content/data/stories.json` with
    `reviewedBy`; ≤ 30 per ET day. It asks before any git command.

@@ -561,7 +561,7 @@ sources:
   items_7d: 0
   verify_notes: 'https://api.axios.com/feed/: robots-disallowed'
 - id: techcrunch
-  name: TechCrunch (Fintech, AI)
+  name: TechCrunch (Fintech, AI, Startups)
   publisher: TechCrunch
   tier: 2
   role: trade
@@ -578,10 +578,13 @@ sources:
   - url: https://techcrunch.com/category/artificial-intelligence/feed/
     section_hint: ai-tech
     ok: true
+  - url: https://techcrunch.com/category/startups/feed/
+    section_hint: ai-tech
+    ok: true
   us_filter: false
   status: ok
-  last_verified: '2026-12-10'
-  items_7d: 22
+  last_verified: '2026-12-12'
+  items_7d: 39
   verify_notes: 2 articles checked, open
 - id: cbs-moneywatch
   name: CBS News MoneyWatch
@@ -677,6 +680,60 @@ sources:
   strict: true
   path_include:
   - /personal-finance/
+- id: yahoo-finance-tech
+  name: Yahoo Finance Technology
+  publisher: Yahoo Finance
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - ai-tech
+  - fintech
+  segments: []
+  url: https://finance.yahoo.com/topic/tech/
+  domain: finance.yahoo.com
+  feeds:
+  - url: https://finance.yahoo.com/news-sitemap.xml
+    type: sitemap
+    section_hint: ai-tech
+    ok: true
+  us_filter: false
+  status: ok
+  last_verified: '2026-12-12'
+  items_7d: 1000
+  notes: Merik, 2026-12-12. Same whole-site news sitemap as yahoo-finance-pf (fetched once per run); only /technology/ URLs
+    pass. Lane C (tech, AI, startups) or Lane A; a finance angle moves an item to Fintech. Much of it is syndicated stock
+    commentary; dedupe prefers the original publisher.
+  strict: true
+  path_include:
+  - /technology/
+  verify_notes: 2 articles checked, open
+- id: yahoo-finance-economy
+  name: Yahoo Finance Economy
+  publisher: Yahoo Finance
+  tier: 2
+  role: consumer
+  access: open
+  sections:
+  - money
+  - fintech
+  segments: []
+  url: https://finance.yahoo.com/economy/
+  domain: finance.yahoo.com
+  feeds:
+  - url: https://finance.yahoo.com/news-sitemap.xml
+    type: sitemap
+    ok: true
+  us_filter: true
+  status: ok
+  last_verified: '2026-12-12'
+  items_7d: 1000
+  notes: Merik, 2026-12-12. Same whole-site news sitemap as yahoo-finance-pf (fetched once per run); only /economy/ URLs pass,
+    and only with a specific Lane A term (strict).
+  strict: true
+  path_include:
+  - /economy/
+  verify_notes: 2 articles checked, open
 - id: npr-business
   name: NPR (Business, Planet Money)
   publisher: NPR
@@ -1088,17 +1145,20 @@ sources:
   segments: []
   url: https://fintechmagazine.com/
   domain: fintechmagazine.com
-  feeds: []
+  feeds:
+  - url: https://fintechmagazine.com/sitemaps/news.xml
+    type: sitemap
+    ok: true
   path_exclude:
   - /interviews/
   - /magazine/
   - /whitepapers/
   - /webinars/
   us_filter: true
-  status: no-feed
-  last_verified: '2026-12-10'
-  items_7d: 0
-  verify_notes: no feed or news sitemap found
+  status: ok
+  last_verified: '2026-12-12'
+  items_7d: 4
+  verify_notes: 2 articles checked, open
 - id: fintech-global
   name: FinTech Global
   publisher: FinTech Global

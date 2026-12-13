@@ -16,7 +16,8 @@ describe('headline mode: config and seed data', () => {
   });
 
   it('has 10 headline-shaped seed stories, 4 with a note; the rest keep the AI-mode shape', () => {
-    const headline = stories.filter((s) => !s.summary);
+    const seed = stories.filter((s) => s.sample);
+    const headline = seed.filter((s) => !s.summary);
     expect(headline).toHaveLength(10);
     for (const s of headline) {
       expect(s.sample).toBe(true);
@@ -27,7 +28,7 @@ describe('headline mode: config and seed data', () => {
     const notes = headline.filter((s) => s.note);
     expect(notes).toHaveLength(4);
     for (const s of notes) expect([s.noteBy, s.reviewedBy]).toEqual(['Merik', 'Merik']);
-    const ai = stories.filter((s) => s.summary);
+    const ai = seed.filter((s) => s.summary);
     expect(ai).toHaveLength(46);
     for (const s of ai)
       expect([s.classifiedBy, Boolean(s.claims?.length), Boolean(s.dek)]).toEqual(['llm', true, true]);
@@ -44,9 +45,9 @@ describe('headline mode: config and seed data', () => {
 
 describe('headline mode: Today', () => {
   const today = getToday()!;
-  const lead = today.top[0];
 
-  it('the top story is headline-shaped, links out, and carries its excerpt as the dek and a note', () => {
+  it('the seed-day top story is headline-shaped, links out, and carries its excerpt as the dek and a note', () => {
+    const lead = getToday(stories.filter((s) => s.sample))!.top[0];
     expect(lead.slug).toBe('voice-clone-scam-calls-rise-quillguard');
     const s = bySlug(lead.slug);
     expect(lead.external).toBe(true);
@@ -142,10 +143,10 @@ describe('built site (runs when out/ exists)', () => {
     'home: the top story headline links to the source in a new tab, with note and button',
     () => {
       const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
-      const s = bySlug('voice-clone-scam-calls-rise-quillguard');
-      expect(html).toContain(`href="${s.sourceUrl}" target="_blank" rel="noopener"`);
-      expect(html).toContain(esc(s.note!));
-      expect(html).toContain('Read at <!-- -->Quillguard blog');
+      const s = bySlug(getToday()!.top[0].slug); // the real Today lead once real stories exist
+      expect(html).toContain(`href="${esc(s.sourceUrl)}" target="_blank" rel="noopener"`);
+      if (s.note) expect(html).toContain(esc(s.note));
+      expect(html).toContain(`Read at <!-- -->${esc(s.sourceName)}`);
       expect(html).not.toContain('href="/news/bramblebank-raises-savings-rate"');
     },
   );

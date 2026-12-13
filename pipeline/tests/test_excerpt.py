@@ -66,6 +66,23 @@ def test_html_entities_and_boilerplate():
     assert plain_text("By Tuesday The agency will decide.") == "By Tuesday The agency will decide."
 
 
+def test_drops_a_leading_copy_of_the_headline():
+    h = "Comptroller Statement on Modernizing the Capital Framework"
+    feed = f"{h} WASHINGTON - The Comptroller issued a statement today on the final rule for banks of all sizes."
+    assert make_excerpt(feed, h) == "WASHINGTON - The Comptroller issued a statement today on the final rule for banks of all sizes."
+    # case/punctuation-insensitive, separator dropped; a description that is only the headline → headline only
+    assert make_excerpt(f"{h.upper()}: The agency said rules for banks of all sizes take effect next year.", h) == (
+        "The agency said rules for banks of all sizes take effect next year."
+    )
+    assert make_excerpt("Fed issues enforcement actions with former employees of three banks", "Fed issues enforcement actions with former employees of three banks") == ""
+    # only a whole-headline prefix is dropped, never a partial one, and never without a headline
+    assert make_excerpt(f"{h} rules take effect next year for banks of all sizes, the agency said.", h + " Today") == (
+        f"{h} rules take effect next year for banks of all sizes, the agency said."
+    )
+    assert make_excerpt(feed) == feed
+
+
+_H = "Bank Raises Savings Rate to 4.10%"
 PARITY_CASES = [
     "The bank raised its savings rate to 4.10% from 3.85% for new and existing customers.",
     f"First sentence has {words(20)}. Second sentence has {words(20)}.",
@@ -82,14 +99,20 @@ PARITY_CASES = [
     "Continue reading the full story about savings accounts and certificates of deposit at our site…",
     "<script>var x = 1;</script><style>.a{}</style>Visible text after scripts and styles that should remain for readers.",
     "word, " * 50,
+    (f"{_H} The bank raised its savings rate to 4.10% from 3.85% for new and existing customers.", _H),
+    (f"{_H.upper()} — The bank raised its savings rate to 4.10% from 3.85% for new and existing customers.", _H),
+    (_H + " for new customers", _H),
+    ("Bank raises rates. The bank raised its savings rate to 4.10% from 3.85% for new customers.", "Bank raises rates"),
+    ("“Bank raises rates,” it said: the bank raised its savings rate to 4.10% from 3.85% for new customers.", "Bank raises rates"),
 ]
+PARITY_CASES = [c if isinstance(c, tuple) else (c, "") for c in PARITY_CASES]
 
 
 @pytest.mark.skipif(not (REPO / "node_modules" / ".bin" / "tsx").exists() or not shutil.which("node"), reason="needs node + tsx")
 def test_matches_lib_excerpt_ts():
     script = (
         "import { makeExcerpt } from './lib/excerpt';"
-        "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{console.log(JSON.stringify(JSON.parse(s).map(makeExcerpt)))});"
+        "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{console.log(JSON.stringify(JSON.parse(s).map(([r,h])=>makeExcerpt(r,h))))});"
     )
     r = subprocess.run(
         [str(REPO / "node_modules" / ".bin" / "tsx"), "--eval", script],
@@ -97,4 +120,4 @@ def test_matches_lib_excerpt_ts():
     )
     assert r.returncode == 0, r.stderr
     ts = json.loads(r.stdout.strip().splitlines()[-1])
-    assert [make_excerpt(c) for c in PARITY_CASES] == ts
+    assert [make_excerpt(r, h) for r, h in PARITY_CASES] == ts
