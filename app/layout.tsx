@@ -12,14 +12,17 @@ const newsreader = Newsreader({
   variable: '--font-newsreader',
   display: 'swap',
 });
-/** Merik's notes only (Newsreader italic 400). Not preloaded: most pages have no note. */
+/**
+ * Merik's notes only (Newsreader italic 400, 24 kB). Preloaded: notes sit in the Today lead and section lists, and
+ * without the preload a compressed page paints the note in the fallback italic first, which wraps differently and
+ * shifts everything below it when the face swaps in (phase 8).
+ */
 const newsreaderItalic = Newsreader({
   subsets: ['latin'],
   weight: '400',
   style: 'italic',
   variable: '--font-newsreader-italic',
   display: 'swap',
-  preload: false,
 });
 const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],

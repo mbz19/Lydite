@@ -20,7 +20,7 @@ AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8,
   under 8 words → `''` (headline only). `lib/excerpt.ts` is the reference; the pipeline's `excerpt.py` must match it.
 - **Notes are labeled as Merik's.** `note` ≤ 280 chars, needs `noteBy` + `reviewedBy` (schema). Always render with
   `MerikNote` (`components/news/StoryBits.tsx`): gold-ink "Merik:" label, Newsreader italic 16/24 ink-2
-  (`font-note`, a separate non-preloaded italic face), 2px gold left rule. Never style it like publisher text.
+  (`font-note`, a separate italic face, preloaded since phase 8), 2px gold left rule. Never style it like publisher text.
 - **Story pages only when a note or summary exists** (`hasStoryPage` in `lib/news.ts`). `generateStaticParams`,
   the sitemap and so Pagefind follow from it. Never hand-write `/news/${slug}` links: use `StoryLink` with a
   `toCard()` card (`href`/`external` from `storyHref`). Headline mode: every headline goes to the source
@@ -224,10 +224,16 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   lists. Company deals on a profile stay indexed.
   `node scripts/check-search.mjs` checks search in the served build. Topic pages list companies only for
   topics that are segments (`TOPIC_SEGMENT` in `lib/topics.ts`).
-- Phase 8 (responsive + Lighthouse + README) — done. Header switches to the desktop nav at `lg` (1024px);
-  no page overflows at 375/768/1024/1280. Lighthouse (mobile): `/` 97/100/100/100, `/directory`
-  98/100/100/100, profiles and posts 100 across. Draft posts score SEO 66 only because of their deliberate
-  `noindex`. `scripts/lighthouse.sh` reruns it. **Part A is complete; Part B and RSS_PIPELINE.md are separate sessions.**
+- Phase 8 (responsive + Lighthouse + README) — done; re-run 2026-12-12 after headline mode and the pipeline (commit
+  "phase 8"). Tested on the samples build and on a throwaway build with the top 30 queued real headlines (as if
+  approved, 2 placeholder notes, one seed post undrafted; never committed). `scripts/check-responsive.mjs` (overflow,
+  off-screen/clipped elements, load CLS at 375/768/1280): clean on every route in both builds. Lighthouse (mobile):
+  100/100/100/100 on `/`, `/posts/[slug]`, `/directory`, `/directory/stripe`, story and section pages. Fixed: (1)
+  `scripts/serve.mjs` now gzips like Cloudflare; uncompressed, home measured perf 91–92 (366 kB HTML, 52 kB gzipped).
+  (2) The note italic face is now preloaded: with compression the Today lead's note painted in the fallback italic
+  (3 lines), then rewrapped to 2 when the face loaded, a 27px shift (CLS 0.0015; `check-nlbar` caught it).
+  Header switches to the desktop nav at `lg` (1024px). Headline-only leads (empty excerpt) leave white space beside
+  the right column at 1280; left as is and flagged to Merik. **Part A is complete; Part B is a separate session.**
 - Headline mode addon (2026-12-10, commit "headline mode") — done: config `mode`, schema (`excerpt`, `note`,
   `noteBy`, `classifiedBy`; `dek`/`summary`/`claims` optional), invariants 10–12 with fixtures
   `inv11-excerpt-limit.json` and `inv12-headline-mode.json`, `lib/excerpt.ts`, News UI (Today, sections, sub-tabs,
