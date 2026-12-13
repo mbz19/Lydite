@@ -108,7 +108,7 @@ def trust_problem(html: str, title: str) -> str | None:
 
 
 def _extract(html: str, url: str) -> tuple[str, list[str], dict]:
-    """(plain text, outbound links in the main content, metadata)."""
+    """(plain text, outbound links in the main content, metadata; meta["lede_text"] is the text without headings)."""
     xml = trafilatura.extract(html, url=url, output_format="xml", include_links=True, with_metadata=True, favor_recall=True)
     text, links, meta = "", [], {}
     if xml:
@@ -117,6 +117,10 @@ def _extract(html: str, url: str) -> tuple[str, list[str], dict]:
             meta = {k: root.get(k) for k in ("title", "author", "date", "description") if root.get(k)}
             body = root.find("main") if root.find("main") is not None else root
             text = re.sub(r"\s+", " ", " ".join(body.itertext())).strip()
+            # The lede skips headings: trafilatura keeps the on-page <h1> (AP's long headline, with no period) as a
+            # <head>, and gluing it to the first paragraph made excerpts read "Headline The first sentence…".
+            paras = [re.sub(r"\s+", " ", " ".join(el.itertext())).strip() for el in body if el.tag != "head"]
+            meta["lede_text"] = " ".join(p for p in paras if p)
             for ref in body.iter("ref"):
                 t = ref.get("target")
                 if t:
@@ -201,7 +205,7 @@ class Extractor:
         if gate == "paid":
             return Extraction("gated-paid", "paid gate", words)
         res = Extraction("gated-registration" if gate == "registration" else "ok", gate or "", words)
-        res.lede = "" if gate else lede(text)
+        res.lede = "" if gate else lede(meta.get("lede_text") or text)
         res.text = "" if gate else text
         res.date = meta.get("date", "")
         res.primary_links = [l for l in primary_links(links, self.extra_primary) if host_of(l) != host_of(item.url)]

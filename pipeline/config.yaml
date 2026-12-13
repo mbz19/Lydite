@@ -6,7 +6,7 @@ window_hours: 36
 dedupe_hours: 48
 published_lookback_days: 7     # stories.json entries this recent are dedupe anchors (§6)
 max_candidates: 40
-max_ai_tech_candidates: 8      # of max_candidates (§7)
+max_ai_tech_candidates: 20     # of max_candidates (§7); was 8 before broad tech/startups (Merik, 2026-12-12)
 min_words_ungated: 350
 fuzzy_title_threshold: 88      # rapidfuzz token_set_ratio (§6)
 fuzzy_min_tokens: 4            # token_set_ratio scores a subset as 100; shorter titles only match exactly
@@ -34,25 +34,42 @@ keywords:
            auto loan, BNPL, buy now pay later, overdraft, fee, checking account, tax, IRS, refund, retirement,
            401(k), IRA, Social Security, scam, fraud, identity theft, payment, wallet, Zelle, Venmo, Cash App,
            Apple Pay, stablecoin, neobank, fintech, bank, banking, lending, lender, underwriting, open banking,
-           Section 1033, acquisition, funding round, Series A–F, IPO, charter, credit union, consumer finance]
+           Section 1033, acquisition, funding round, Series A–F, IPO, charter, credit union, consumer finance,
+           credit, credit report, credit bureau, credit limit, loan, personal loan]
   # Lane A terms too generic to pass an item alone from a `strict: true` source (whole-site feeds and sitemaps).
   lane_a_generic: [acquisition, funding round, Series A–F, IPO, charter, fee, tax, bank, banking, payment, lending,
-                   lender, refund, savings, retirement, wallet, fraud, interest rate, CD, consumer finance]
+                   lender, refund, savings, retirement, wallet, fraud, interest rate, CD, consumer finance, credit,
+                   loan]
+  # Banks as the news names them (Merik, 2026-12-12). Matched case-sensitively like watchlist names, so a story that
+  # names one passes Lane A even from a strict source. Not company links: those come only from the company index.
+  bank_names: [JPMorgan, JPMorgan Chase, Chase Bank, Bank of America, BofA, Citigroup, Citibank, Citi, Wells Fargo,
+               Goldman Sachs, U.S. Bank, U.S. Bancorp, Capital One, PNC, Truist, BNY, BNY Mellon, Morgan Stanley,
+               State Street, TD Bank, Fifth Third, Huntington Bank, Huntington Bancshares, BMO, First Citizens,
+               Citizens Financial, Citizens Bank, M&T Bank, American Express, Amex, KeyBank, KeyCorp, Ally Bank,
+               Ally Financial, Northern Trust, HSBC, Regions Bank, Regions Financial, Santander, Western Alliance,
+               Zions, Flagstar, Webster Bank, East West Bank, First Horizon, Valley National, SoFi, Frost Bank,
+               Comerica, Synchrony, Discover Financial, USAA, Navy Federal, PenFed, Varo, LendingClub, Axos,
+               Sallie Mae, Charles Schwab, Schwab, Marcus by Goldman Sachs, Bread Financial, Credit One]
   # Lane B: AI. Sets aiInvolved (the "AI" tag on the site). The spec's bare "model", "agent" and "algorithm" are
   # narrowed to AI phrases here: alone they tag mortgage "agents" and "business models" as AI stories.
   lane_b: [AI, A.I., artificial intelligence, machine learning, generative, generative AI, LLM, large language model,
            language model, AI model, chatbot, AI agent, agentic, deepfake, voice clone, voice cloning, cloned voice,
            algorithmic, automated decision, automated decision-making, GPT, ChatGPT, Claude, Gemini, Copilot]
-  # Lane C: broad AI/tech. Passes an item only from sources whose sections include ai-tech.
+  # Lane C: AI, tech and startups (Merik, 2026-12-12: "tech and AI in the news", beyond fintech). Passes an item only
+  # from sources whose sections include ai-tech; it lands in AI & Tech unless Lane A gives it a finance angle.
   lane_c: [model release, frontier model, open-weights, open-weight, AI policy, AI executive order, AI Act,
            AI safety, AI agent, AI model, AI chip, GPU, generative AI, large language model, LLM, artificial intelligence,
-           OpenAI, Anthropic, Google DeepMind, DeepMind, Meta AI, Microsoft AI, Mistral, xAI, Perplexity]
+           OpenAI, Anthropic, Google DeepMind, DeepMind, Meta AI, Microsoft AI, Mistral, xAI, Perplexity,
+           AI, A.I., chatbot, startup, start-up, founder, co-founder, seed round, venture capital, venture-backed,
+           Y Combinator, unicorn, Big Tech, tech giant, Silicon Valley, Apple, Google, Alphabet, Microsoft, Amazon,
+           Meta, Nvidia, Tesla, semiconductor, chipmaker, cybersecurity, data breach, ransomware, hacker, smartphone,
+           iPhone, Android, app store, antitrust, robotics, quantum computing, self-driving, robotaxi]
   # Lane C's chips/GPU terms count only with an AI term.
   lane_c_needs_ai: [GPU, AI chip]
   # Watchlist names too ambiguous to match on their own (common words). Never used for Lane A or company links.
   ambiguous_names: [X, Block, Current, Public, Bill, Zip, Wise, Toast, Bridge, Persona, Mercury, Ramp, Dave, Alloy,
                     Stash, Circle, Chime, Fidelity, Vanguard, Public.com, Apple, Amazon, Google, Meta, Microsoft,
-                    Samsung, Uber, Walmart, MX, FIS, Corpay, Lithic, Highnote, Zelle]
+                    Samsung, Uber, Walmart, MX, FIS, Corpay, Lithic, Highnote, Zelle, Rocket]  # Rocket: "Houston Rockets"
 
 us_filter:
   # Dropped (for us_filter sources) when a non-US term appears and no US term does.
@@ -82,6 +99,8 @@ classify:                      # headline mode (§8h)
   ai_topics:                   # ordered; no match → research
     - { topic: models, terms: [model release, open-weights, open-weight, frontier model, new model, releases model, launches model] }
     - { topic: policy, terms: [executive order, bill, regulation, regulator, regulatory, AI Act, legislation, lawmakers, policy] }
+    - { topic: startups, terms: [startup, start-up, founder, co-founder, seed round, Series A–F, venture capital,
+                                 venture-backed, Y Combinator, unicorn, raises, raised] }
     - { topic: big-tech, terms: [Google, Apple, Microsoft, Amazon, Meta, Nvidia, Alphabet] }
     - { topic: agents, terms: [agent, agentic, AI agent] }
     - { topic: safety-security, terms: [jailbreak, deepfake, security, safety, vulnerability, misuse] }
@@ -105,5 +124,6 @@ classify:                      # headline mode (§8h)
     enforcement: [settlement, consent order, penalty, charges, charged, lawsuit, sues, fined, cease-and-desist, enforcement action, action against, takes action, take action, judgment, complaint]
     speech: [speech, remarks, testimony, statement by, statement, issues statement, statement on]
 
-limits: { queue_per_run: 40, published_per_et_day: 30, ai_tech_per_day: 5 }
+# AI & Tech per ET day (Merik, 2026-12-12; was 5 for both): queued counts published + queued, published caps review.
+limits: { queue_per_run: 40, published_per_et_day: 30, ai_tech_queued_per_day: 15, ai_tech_published_per_day: 10 }
 x: { enabled: false }

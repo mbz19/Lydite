@@ -54,7 +54,7 @@ The AI-written path (summaries, claims, checker) **stays in the specs, switched 
 **New §8h, rule-based classification (headline mode):** all of it is deterministic, keyword-driven and unit-tested. Lists live in `config.yaml`.
 - `section`: the source's `sections` + the BUILD_PROMPT §9a mapping. Regulator domains → `regulation`. A company/deal keyword hit from a consumer source → `fintech`. A Lane C-only pass → `ai-tech`.
 - `moneyTopic`: first match from a keyword map (e.g., "credit card|APR|rewards" → credit-cards, "FICO|credit score|credit report" → credit-scores, "mortgage|refinance|auto loan|personal loan|BNPL" → loans-mortgages, "student loan|FAFSA" → student-loans, "IRS|tax|refund|W-2" → taxes, "401(k)|IRA|retirement|Social Security" → retirement, "scam|fraud|identity theft|phishing" → scams-fraud, "savings|CD|interest rate|high-yield|Fed rate" → rates-savings).
-- `aiTopic` (ai-tech): a keyword map (models / policy / big-tech / agents / safety-security / research).
+- `aiTopic` (ai-tech): a keyword map (models / policy / big-tech / startups / agents / safety-security / research).
 - `aiInvolved`: any Lane B match.
 - `consumerImpact` (0–10): a weighted keyword score, capped at 10 (e.g., fees, rates, scams, credit scores, refunds and deadlines weigh 3. A company's own product launch weighs 1). Merik can override it in review.
 - `agency` from the source domain, and `regStatus` from title terms: "proposed rule|request for comment" → proposed, "final rule" → final-rule, "guidance|advisory|bulletin" → guidance, "settlement|consent order|penalty|charges|lawsuit" → enforcement, "speech|remarks|testimony" → speech.

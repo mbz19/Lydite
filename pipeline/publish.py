@@ -33,7 +33,7 @@ def build_story(rep: Item, src: dict, cls: dict, *, lede: str, also: list[dict],
     story: dict = {
         "slug": unique_slug(rep.title, rep.published, taken_slugs),
         "headline": rep.title,
-        "excerpt": make_excerpt(raw),
+        "excerpt": make_excerpt(raw, rep.title),
         "classifiedBy": "rules",
         "section": cls["section"],
         "sourceLabel": source_label(rep.url, src),

@@ -149,9 +149,8 @@ export interface TodayData {
   rest: StoryCard[];
 }
 
-/** "Today" = stories on the ET calendar day of the latest publishedAt in the data. */
-export function getToday(): TodayData | null {
-  const all = getStories();
+/** "Today" = stories on the ET calendar day of the latest publishedAt in the data (or in `all`, for tests). */
+export function getToday(all: Story[] = getStories()): TodayData | null {
   const latest = latestIso(all, (s) => s.publishedAt);
   if (!latest) return null;
   const dayKey = etDateKey(latest);

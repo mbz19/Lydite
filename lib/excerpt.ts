@@ -2,8 +2,9 @@
  * Excerpt builder (headline mode). The pipeline's Python port (RSS_PIPELINE §8h "Excerpt builder") must
  * behave the same way; tests/excerpt.test.ts pins the rules.
  *
- * Feed description → plain text → boilerplate dropped → cut to ≤ 40 words and ≤ 320 chars, at a sentence
- * boundary where possible, otherwise at a word boundary with "…". Under 8 words → '' (headline only).
+ * Feed description → plain text → boilerplate dropped → a leading copy of the headline dropped → cut to ≤ 40 words
+ * and ≤ 320 chars, at a sentence boundary where possible, otherwise at a word boundary with "…". Under 8 words → ''
+ * (headline only).
  */
 import { EXCERPT_MAX_CHARS, EXCERPT_MAX_WORDS } from './schema';
 
@@ -62,10 +63,37 @@ export function splitSentences(text: string): string[] {
   return text.split(/(?<=[.!?]["”’)\]]*)\s+(?=["“‘(\[]?[A-Z0-9$])/).filter(Boolean);
 }
 
+const normHeadline = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+/**
+ * Some feeds start the description with the headline itself, with no period ("Comptroller Statement on X
+ * WASHINGTON - …"), so the excerpt would repeat the headline. Drops the shortest run of leading words that equals
+ * the headline (ignoring case and punctuation), then any separator after it.
+ */
+export function stripLeadingHeadline(text: string, headline: string): string {
+  const h = normHeadline(headline);
+  if (!h) return text;
+  const words = text.split(' ');
+  for (let i = 0; i < words.length; i++) {
+    const prefix = normHeadline(words.slice(0, i + 1).join(' '));
+    if (prefix === h)
+      return words
+        .slice(i + 1)
+        .join(' ')
+        .replace(/^[\s:|—–-]+/, '');
+    if (prefix.length > h.length) break;
+  }
+  return text;
+}
+
 const fits = (s: string) => countWords(s) <= EXCERPT_MAX_WORDS && s.length <= EXCERPT_MAX_CHARS;
 
-export function makeExcerpt(raw: string): string {
-  const text = plainText(raw);
+export function makeExcerpt(raw: string, headline = ''): string {
+  const text = stripLeadingHeadline(plainText(raw), headline);
   if (!text) return '';
   if (fits(text)) return countWords(text) >= EXCERPT_MIN_WORDS ? text : '';
 

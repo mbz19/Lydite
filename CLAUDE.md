@@ -7,7 +7,7 @@ built in its own session (Python only under `pipeline/`; no UI or `app/` changes
 (§13, see "Decisions" below). `AI_TECH_ADDON.md` amended
 both spec files in place (2026-12-09); the edits are already in them.
 
-AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8, and needs `aiTopic`; AI news with a finance angle belongs in fintech/money.
+AI & Tech is capped (≤1 in Today top 5; per ET day ≤15 queued and ≤10 published, raised from 5 by Merik 2026-12-12), weighted 8, and needs `aiTopic` (seven topics, incl. `startups` for non-fintech startup news); AI news with a finance angle belongs in fintech/money.
 `HEADLINE_MODE_ADDON.md` amended both spec files in place (2026-12-10); see "Headline mode" below.
 
 ## Headline mode (`site.config.mode`, default `'headline'`)
@@ -64,6 +64,12 @@ AI & Tech is capped (≤1 in Today top 5, ≤5/day in the pipeline), weighted 8,
   GitHub workflow stay off until Merik says otherwise**; never run both.
 - **Keys only in the environment, the macOS Keychain (`lydite-anthropic`) or the `ant` sign-in, never in a file.**
   Headline mode never reads one.
+- **Scope (Merik, 2026-12-12):** regulation, fintech, credit, banks (`keywords.bank_names`), startups (fintech or not) and
+  tech/AI news beyond fintech. Non-fintech startup news is AI & Tech with `aiTopic: 'startups'`. Merik approved OpenAI
+  corporate posts, arXiv papers, Fed research notes (→ Papers) and Yahoo stock commentary as publishable.
+  Watchlist names that are common words go in `ambiguous_names` (e.g. `Rocket`, which matched "Houston Rockets").
+- **Not fetchable:** Reuters (robots.txt disallows all bots) and CNBC (RSS host disallows bots; news sitemap stale since
+  2026-11-21). FinTech Magazine is a news sitemap; Yahoo Technology/Economy share Yahoo's sitemap, filtered by path.
 - Tests: `pipeline/.venv/bin/python -m pytest pipeline/tests -q` (no network).
 
 ## Hard rules
@@ -249,6 +255,11 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   URLs, so it's empty too. A live run: ~20 s, 53 feeds, 40 queued; a second run is all 304s / 0 new. Known gap:
   title-fuzzy dedupe misses the same event under different headlines (e.g. 4 Affirm-bank items); Merik rejects
   dupes in review. 92 pytest tests (network-free), incl. a parity test running `lib/excerpt.ts`.
+- First real stories (2026-12-12): 86 approved by Merik (`reviewedBy: 'Merik'`) via the review session; 31 still queued
+  (19 over the daily caps, 12 his call). Excerpts: the lede skips the article's `<h1>` (AP pages glued their long
+  headline to the first paragraph) and both excerpt builders drop a leading copy of the headline (OCC/Fed feeds).
+  Seed-day tests read only sample stories (`getToday(stories)`), since real stories now set "today". Today on Dec 12 has
+  no Your Money story (none approved for that day), so the ≥2 quota can't be met; the lead is a Yahoo commentary piece.
 - AI & Tech addon (2026-12-09) — done across the built site: sub-nav tab, `/news/ai-tech`, home section after
   Papers (aiTopic chips, 2×3 grid, "↳ Why it matters for your money"), story-page wash box, invariant 10,
   rank cap tests, 6 seed stories (56 total), seed post 4 (draft, in prelaunch). On narrow screens the sub-nav

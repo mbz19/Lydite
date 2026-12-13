@@ -1,10 +1,13 @@
 """End-to-end headline-mode runs against a fake web (§11, §12, §14.1a): no API key, no anthropic import."""
 import json
 import os
+from datetime import timedelta
 import subprocess
 import sys
 
-from pipeline.common import REPO, read_json, write_json
+import yaml
+
+from pipeline.common import REPO, read_json, to_et_iso, write_json
 from pipeline.publish import strip_meta
 from pipeline.run import run
 from pipeline.storycheck import check_story
@@ -80,6 +83,10 @@ def setup_web(web):
 
 def test_headline_run_end_to_end(repo, web, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    # Pin the AI & Tech queue cap at 5 so the fixture's 8 ai-tech candidates exercise it, whatever config.yaml says.
+    cfg = yaml.safe_load(repo.config.read_text())
+    cfg["limits"]["ai_tech_queued_per_day"] = 5
+    repo.config.write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True))
     setup_web(web)
     res = run(Args(), paths=repo, transport=web.transport, now=NOW, sleep=lambda s: None)
     assert res.exit_code == 0, res.report
@@ -194,3 +201,40 @@ print(len(read_json(Paths(Path({str(repo.root)!r})).queue)))
 def test_llm_flag_refused_in_headline_mode(repo, web):
     res = run(Args(llm=True), paths=repo, transport=web.transport, now=NOW)
     assert res.exit_code == 2 and "headline" in res.report
+
+
+def test_sources_sharing_one_sitemap_each_keep_their_paths(repo, web):
+    """Yahoo's (and CNBC's) whole-site news sitemap feeds several sources, each filtered by path. The sitemap is fetched
+    once, and every source keeps its own items (the shared URL ids must not all collapse into the first source)."""
+    sm = "https://news.test/news-sitemap.xml"
+
+    def src(sid, role, sections, path, hint=None):
+        feed = {"url": sm, "type": "sitemap"} | ({"section_hint": hint} if hint else {})
+        return {"id": sid, "name": sid, "publisher": "News Test", "tier": 2, "role": role, "access": "open", "sections": sections,
+                "segments": [], "domain": "news.test", "url": "https://news.test/", "feeds": [feed], "us_filter": False,
+                "status": "ok", "path_include": [path]}
+
+    repo.sources.write_text(yaml.safe_dump({"sources": [
+        src("news-pf", "consumer", ["money"], "/personal-finance/"),
+        src("news-tech", "trade", ["ai-tech", "fintech"], "/technology/", "ai-tech"),
+    ], "excluded": []}, sort_keys=False))
+    pub = to_et_iso(NOW - timedelta(hours=1))
+    pages = {
+        "https://news.test/personal-finance/articles/savings-rates-1.html": "Banks raise savings rates on checking accounts for savers",
+        "https://news.test/technology/articles/robotics-startup-2.html": "Robotics startup raises seed round for warehouse robots",
+    }
+    urls = "".join(
+        f"<url><loc>{u}</loc><news:news><news:publication><news:name>News Test</news:name><news:language>en</news:language>"
+        f"</news:publication><news:publication_date>{pub}</news:publication_date><news:title>{t}</news:title></news:news></url>"
+        for u, t in pages.items()
+    )
+    web.add(sm, '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">' + urls + "</urlset>", ctype="application/xml")
+    for u, t in pages.items():
+        web.add(u, article(t))
+    res = run(Args(), paths=repo, transport=web.transport, now=NOW, sleep=lambda s: None)
+    assert res.exit_code == 0, res.report
+    got = {q["headline"]: q["section"] for q in read_json(repo.queue)}
+    assert got == {"Banks raise savings rates on checking accounts for savers": "money",
+                   "Robotics startup raises seed round for warehouse robots": "ai-tech"}
+    assert sum(1 for m, u, _ in web.requests if u == sm) == 1

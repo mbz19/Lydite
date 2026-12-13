@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countWords, makeExcerpt, plainText, splitSentences } from '@/lib/excerpt';
+import { countWords, makeExcerpt, plainText, splitSentences, stripLeadingHeadline } from '@/lib/excerpt';
 
 const words = (n: number, w = 'word') => Array.from({ length: n }, () => w).join(' ');
 
@@ -21,6 +21,16 @@ describe('excerpt builder (headline mode)', () => {
       'It costs $1.4 billion.',
       'Done.',
     ]);
+  });
+
+  it('drops a leading copy of the headline (feeds that open the description with it)', () => {
+    const h = 'Comptroller Statement on Modernizing the Capital Framework';
+    const body = 'The Comptroller issued a statement today on the final rule for banks of all sizes.';
+    expect(makeExcerpt(`${h} WASHINGTON - ${body}`, h)).toBe(`WASHINGTON - ${body}`);
+    expect(makeExcerpt(`${h.toUpperCase()}: ${body}`, h)).toBe(body);
+    expect(makeExcerpt(h, h)).toBe('');
+    expect(stripLeadingHeadline(`${h} rules take effect`, `${h} Today`)).toBe(`${h} rules take effect`);
+    expect(makeExcerpt(`${h} ${body}`)).toBe(`${h} ${body}`.split(/(?<=\.)\s/)[0]);
   });
 
   it('falls back to a word boundary with "…" when the first sentence is too long', () => {

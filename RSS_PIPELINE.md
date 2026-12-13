@@ -96,9 +96,9 @@ Each dropped item records a `drop_reason` for the report.
 4. **Path rules:** per-feed `path_include`/`path_exclude`. Seed them with: CNBC excludes `/select/` and `/pro/`, Axios excludes Pro paths, CoinDesk/The Block exclude research/pro paths.
 5. **US filter** (sources with `us_filter: true`): drop when the title or excerpt names a non-US market or regulator (UK, FCA, EU, ECB, India, RBI, etc.) and has no US term (US, federal, CFPB, SEC, a US state, an American company from the watchlist). Ambiguous items pass through, and the LLM filter decides.
 6. **Keyword lanes** (lists in `config.yaml`, matched case-insensitively on title + excerpt with word boundaries):
-   - **Lane A, personal finance & fintech:** credit card, credit score, FICO, APR, interest rate, savings, CD, mortgage, refinance, student loan, auto loan, BNPL, buy now pay later, overdraft, fees, checking account, tax, IRS, refund, retirement, 401(k), IRA, Social Security, scam, fraud, identity theft, payments, wallet, Zelle, Venmo, Cash App, Apple Pay, stablecoin, neobank, fintech, bank, lending, underwriting, open banking, Section 1033, acquisition, funding round, Series A–F, IPO, charter, plus every company name in the watchlist.
+   - **Lane A, personal finance & fintech:** credit (and credit report, credit bureau, loan), credit card, credit score, FICO, APR, interest rate, savings, CD, mortgage, refinance, student loan, auto loan, BNPL, buy now pay later, overdraft, fees, checking account, tax, IRS, refund, retirement, 401(k), IRA, Social Security, scam, fraud, identity theft, payments, wallet, Zelle, Venmo, Cash App, Apple Pay, stablecoin, neobank, fintech, bank, lending, underwriting, open banking, Section 1033, acquisition, funding round, Series A–F, IPO, charter, plus every company name in the watchlist and the bank names in `keywords.bank_names` (as the news writes them: JPMorgan, Wells Fargo, Citi, SoFi, …; Merik, 2026-12-12), all matched case-sensitively.
    - **Lane B, AI:** AI, artificial intelligence, machine learning, generative, LLM, chatbot, agent, agentic, model, deepfake, voice clone, algorithm, automated decision.
-   - **Lane C, broad AI/tech:** model release, frontier model, open-weights, AI policy, AI executive order, AI Act (US context), AI safety, chips/GPU (only with an AI term), AI agent, plus the AI lab names in BUILD_PROMPT §9a.
+   - **Lane C, AI, tech and startups:** model release, frontier model, open-weights, AI policy, AI executive order, AI Act (US context), AI safety, chips/GPU (only with an AI term), AI agent, plus the AI lab names in BUILD_PROMPT §9a. Widened 2026-12-12 (Merik: "tech and AI in the news", beyond fintech) with AI, startup terms (startup, founder, seed round, venture capital, Y Combinator, unicorn) and general tech terms (Big Tech names, semiconductor, cybersecurity, data breach, robotics, …).
    - **Pass rule:** Lane A match, **or** a `primary` source with section money/regulation, **or** a **Lane C match from a source whose `sections` include `ai-tech`**. Items that pass only through Lane C get `section_hint: ai-tech`. A Lane B match sets `ai_hint: true`.
 
 ---
@@ -114,7 +114,7 @@ Each dropped item records a `drop_reason` for the report.
 ## 7. Extraction and tracing (`extract.py`)
 
 Runs in **both modes**: in headline mode it's still how trust checks (contributor/sponsored/affiliate), paid-gate detection and primary-link tracing happen, and it supplies the lede when a feed has no description. Article text is never stored past the run.
-Only items that survive §5–6, capped at `max_candidates` (default 40) by a preliminary score: `tier points + keyword hits + recency`. At most **8** of them may be `ai-tech`, chosen by preliminary score.
+Only items that survive §5–6, capped at `max_candidates` (default 40) by a preliminary score: `tier points + keyword hits + recency`. At most **20** of them may be `ai-tech` (`max_ai_tech_candidates`; 8 before 2026-12-12), chosen by preliminary score.
 - Check robots.txt, then fetch the article HTML and extract text plus metadata (author, date) with `trafilatura`.
 - **Gate detection:** if the extracted text is under 350 words **and** the page shows paywall or registration markers (e.g., "subscribe to continue", "sign in to read", known paywall script hosts), set `access: gated`. A paid gate → drop the item, and flag the source for a `verify_sources.py` re-check. A free-registration gate → keep the item with the **feed excerpt only** (the writer must say less).
 - **Trust checks:** drop the item if the byline area marks it as "Contributor" (Forbes) or "Sponsored"/"Partner content", or if the page is an affiliate review (e.g., has a "best X cards" listicle structure with affiliate disclosure).
@@ -144,7 +144,7 @@ Everything here is deterministic, keyword-driven and unit-tested. The keyword li
 - **`section`:** the source's `sections` + the BUILD_PROMPT §9a section mapping. Regulator domains → `regulation`. A company/deal keyword hit (`classify.company_deal`: acquisition, acquire, funding round, Series A–F, raises, IPO, charter, partnership, launches) from a `consumer` source → `fintech`. An item that passed §5 only through Lane C → `ai-tech`.
 - **`moneyTopic`:** the first match from an ordered keyword map:
   `credit card|APR|rewards` → credit-cards · `FICO|credit score|credit report` → credit-scores · `mortgage|refinance|auto loan|personal loan|BNPL` → loans-mortgages · `student loan|FAFSA` → student-loans · `IRS|tax|refund|W-2` → taxes · `401(k)|IRA|retirement|Social Security` → retirement · `scam|fraud|identity theft|phishing` → scams-fraud · `savings|CD|interest rate|high-yield|Fed rate` → rates-savings.
-- **`aiTopic`** (ai-tech only): a keyword map to models / policy / big-tech / agents / safety-security / research (e.g. `model release|open-weights|frontier model` → models; `executive order|bill|regulat|AI Act` → policy; a Big Tech company name → big-tech; `agent|agentic` → agents; `jailbreak|deepfake|security|safety` → safety-security; `paper|preprint|study|researchers` → research). No match → `research`.
+- **`aiTopic`** (ai-tech only): a keyword map to models / policy / startups / big-tech / agents / safety-security / research (e.g. `model release|open-weights|frontier model` → models; `executive order|bill|regulat|AI Act` → policy; `startup|founder|seed round|Series A–F|venture capital|raises` → startups; a Big Tech company name → big-tech; `agent|agentic` → agents; `jailbreak|deepfake|security|safety` → safety-security; `paper|preprint|study|researchers` → research). No match → `research`.
 - **`aiInvolved`:** any Lane B match.
 - **`consumerImpact`** (0–10): a weighted keyword score, capped at 10. Fees, rates, scams, credit scores, refunds and deadlines weigh 3 each; a company's own product launch weighs 1. Weights live in `config.yaml`. Merik can override it in review.
 - **`agency`** from the source domain (consumerfinance.gov → cfpb, sec.gov → sec, federalreserve.gov → fed, occ.gov → occ, fdic.gov → fdic, ftc.gov → ftc, finra.org → finra, irs.gov → irs, a state regulator → `state` + `agencyName`).
@@ -153,7 +153,7 @@ Everything here is deterministic, keyword-driven and unit-tested. The keyword li
 
 **Excerpt builder (`excerpt.py`).** Take the feed's description, or the extracted lede (§7) if the description is empty. Strip HTML and entities, drop boilerplate ("The post … appeared first on …", "Read more", a leading byline followed by a separator), and cut to ≤ 40 words and ≤ 320 chars: at a sentence boundary where possible (a decimal like "4.10%" is not a boundary), otherwise at a word boundary with "…". Under 8 words → `''` (the item shows its headline only). It must give the same output as `lib/excerpt.ts`; port the cases in `tests/excerpt.test.ts` to pytest.
 
-**Daily limits.** Queue at most **40** candidates per run, and publish at most **30** stories per ET day (re-featuring an already-published story only to add a note doesn't count). The AI & Tech cap (≤ 5/day) still applies.
+**Daily limits.** Queue at most **40** candidates per run, and publish at most **30** stories per ET day (re-featuring an already-published story only to add a note doesn't count). AI & Tech has its own caps per ET day (Merik, 2026-12-12; ≤ 5/day before): at most **15** queued (published + queued) and **10** published.
 
 **Headline.** The publisher's own title (§4 normalization only: unescaped, whitespace-collapsed, trailing " - Site Name" removed). Never rewritten.
 
@@ -201,7 +201,7 @@ classify:                      # headline mode (§8h)
   company_deal: [acquisition, acquire, funding round, raises, Series A, ..., IPO, charter, partnership]
   impact_weights: { fees: 3, rates: 3, scams: 3, credit_scores: 3, refunds: 3, deadlines: 3, product_launch: 1 }
   reg_status: { proposed: [proposed rule, request for comment], final-rule: [final rule], ... }
-limits: { queue_per_run: 40, published_per_et_day: 30, ai_tech_per_day: 5 }
+limits: { queue_per_run: 40, published_per_et_day: 30, ai_tech_queued_per_day: 15, ai_tech_published_per_day: 10 }
 x: { enabled: false }
 ```
 If any price is `TODO`, `llm.enabled: true` refuses to run and says why.

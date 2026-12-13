@@ -224,7 +224,7 @@ Two columns. The badge comes from `venue` (`arxiv` → arXiv, `ssrn` → SSRN, `
 
 ```
 AI & Tech                                                           AI & Tech →
-[ All ][ Models ][ Policy ][ Big Tech ][ Agents ][ Safety & Security ][ Research ]
+[ All ][ Models ][ Policy ][ Big Tech ][ Startups ][ Agents ][ Safety & Security ][ Research ]
 [src] Headline serif 20                  │ [src] Headline
 Dek 1 line ink-2                         │ Dek
 ↳ Why it matters for your money: one line, ink-2 italic, gold-ink "↳"
@@ -358,7 +358,7 @@ Segment       = 'lending' | 'payments' | 'wealth' | 'banking' | 'fraud-risk' | '
 DealType      = 'funding' | 'acquisition' | 'merger' | 'ipo' | 'partnership' | 'charter-license'
 NewsSection   = 'money' | 'fintech' | 'companies' | 'regulation' | 'papers' | 'ai-tech' | 'on-x'
 MoneyTopic    = 'rates-savings' | 'credit-cards' | 'credit-scores' | 'loans-mortgages' | 'student-loans' | 'taxes' | 'retirement' | 'scams-fraud'
-AiTopic       = 'models' | 'policy' | 'big-tech' | 'agents' | 'safety-security' | 'research'
+AiTopic       = 'models' | 'policy' | 'big-tech' | 'startups' | 'agents' | 'safety-security' | 'research'   // 'startups' added 2026-12-12 (Merik)
 MethodStatus  = 'standard' | 'emerging' | 'debated'
 ClassifiedBy  = 'rules' | 'llm' | 'manual'
 

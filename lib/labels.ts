@@ -107,6 +107,7 @@ export const AI_TOPIC_LABELS: Record<AiTopic, string> = {
   models: 'Models',
   policy: 'Policy',
   'big-tech': 'Big Tech',
+  startups: 'Startups',
   agents: 'Agents',
   'safety-security': 'Safety & Security',
   research: 'Research',

@@ -1,7 +1,8 @@
 """Excerpt builder (RSS_PIPELINE §8h). A line-for-line port of lib/excerpt.ts: same input, same output.
 
-Feed description → plain text → boilerplate dropped → cut to ≤ 40 words and ≤ 320 chars, at a sentence boundary
-where possible, otherwise at a word boundary with "…". Under 8 words → '' (headline only).
+Feed description → plain text → boilerplate dropped → a leading copy of the headline dropped → cut to ≤ 40 words and
+≤ 320 chars, at a sentence boundary where possible, otherwise at a word boundary with "…". Under 8 words → ''
+(headline only).
 
 Parity notes: JS `\\w`/`\\b` are ASCII, so the boilerplate patterns use re.ASCII; JS `.length` counts UTF-16 code
 units, so lengths here do too (js_len). Python's `re` has no variable-width lookbehind, so split_sentences scans
@@ -90,12 +91,31 @@ def split_sentences(text: str) -> list[str]:
     return [p for p in parts if p]
 
 
+def _norm_headline(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def strip_leading_headline(text: str, headline: str) -> str:
+    """Drop the shortest run of leading words equal to the headline (case and punctuation ignored), then a separator."""
+    h = _norm_headline(headline)
+    if not h:
+        return text
+    words = text.split(" ")
+    for i in range(len(words)):
+        prefix = _norm_headline(" ".join(words[: i + 1]))
+        if prefix == h:
+            return re.sub(r"^[\s:|—–-]+", "", " ".join(words[i + 1 :]))
+        if js_len(prefix) > js_len(h):
+            break
+    return text
+
+
 def _fits(s: str) -> bool:
     return count_words(s) <= EXCERPT_MAX_WORDS and js_len(s) <= EXCERPT_MAX_CHARS
 
 
-def make_excerpt(raw: str) -> str:
-    text = plain_text(raw or "")
+def make_excerpt(raw: str, headline: str = "") -> str:
+    text = strip_leading_headline(plain_text(raw or ""), headline)
     if not text:
         return ""
     if _fits(text):
