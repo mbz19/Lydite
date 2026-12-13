@@ -1,1 +1,762 @@
-[]
+[
+  {
+    "slug": "kuwait-international-bank-gets-central-bank-approval-for-ai-deployment-2026-12-13",
+    "headline": "Kuwait International Bank Gets Central Bank Approval for AI Deployment",
+    "excerpt": "Kuwait International Bank (KIB) said it has secured regulatory approval to deploy three artificial intelligence solutions from Microsoft across its operations. The move comes as the Islamic lender steps up efforts to automate internal processes and develop AI-powered banking services.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/329553-kuwait-international-bank-gets-central-bank-approval-for-ai-deployment/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T15:19:59-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "2c998491456f55adf986d5cc8f3f44febf3c82de"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "crowdfund-insider",
+      "score": 85
+    }
+  },
+  {
+    "slug": "iranian-central-bank-seeks-to-end-lenders-reliance-on-overdrafts-2026-12-13",
+    "headline": "Iranian central bank seeks to end lenders' reliance on overdrafts",
+    "excerpt": "The Central Bank of Iran (CBI) plans to cut commercial banks' overdrafts to zero, forcing lenders to rely on the interbank market for short-term funding and giving the regulator greater control over monetary policy, IBENA reported on December 13.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/iranian-central-bank-seeks-end-195119710.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T14:51:19-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "8cc7f2141add75ed0d765f2fb2083fe0f83f5b2e"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 82
+    }
+  },
+  {
+    "slug": "blockchain-based-bank-n3xt-bets-on-full-reserve-banking-as-ai-2026-12-13",
+    "headline": "Blockchain-based bank N3XT bets on full-reserve banking as AI threatens to speed up bank runs",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "CoinDesk",
+    "sourceUrl": "https://www.coindesk.com/business/2026/12/13/blockchain-based-bank-n3xt-bets-on-full-reserve-banking-as-ai-threatens-to-speed-up-bank-runs",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T12:56:09-05:00",
+    "topics": [],
+    "segments": [
+      "crypto"
+    ],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "fbc10acd9bb98fbc057bfbaff96a6c2ef8f04205"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [
+        "extract:fetch-error"
+      ],
+      "traced_from": null,
+      "source_id": "coindesk",
+      "score": 81
+    }
+  },
+  {
+    "slug": "alphabet-vs-meta-platforms-which-artificial-intelligence-stock-is-a-2026-12-13",
+    "headline": "Alphabet vs. Meta Platforms: Which Artificial Intelligence Stock Is a Better Buy for 2027?",
+    "excerpt": "Alphabet (NASDAQ:GOOGL) (NASDAQ:GOOG) and Meta Platforms (NASDAQ:META), two of the world's biggest advertising businesses, are pouring billions of dollars into artificial intelligence. The question Wall Street wonders is which will enjoy a greater return on that investment.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/alphabet-vs-meta-platforms-artificial-163341034.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T11:33:41-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "5886cc9afcc62dc5b89a1ecd74aade6c2ca7a56c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 79
+    }
+  },
+  {
+    "slug": "wall-street-sell-off-stock-market-drops-sharply-amid-sticky-inflation-2026-12-13",
+    "headline": "Wall Street Sell-Off : Stock Market Drops Sharply Amid Sticky Inflation and Fed Rate Hike Concerns",
+    "excerpt": "Financial markets experienced a severe downturn on Thursday as mounting anxiety over persistent inflation and aggressive central bank policies rattled investor confidence.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/329018-wall-street-sell-off-stock-market-drops-sharply-amid-sticky-inflation-and-fed-rate-hike-concerns/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T15:05:52-05:00",
+    "topics": [
+      "rates-savings"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 3,
+    "sample": false,
+    "moneyTopic": "rates-savings",
+    "pipeline": {
+      "item_ids": [
+        "a9ea5e32bbbc7f8d4f1af9496ee39034e2e498fe"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "crowdfund-insider",
+      "score": 78
+    }
+  },
+  {
+    "slug": "goldman-sachs-may-hire-10-fewer-junior-bankers-its-president-says-ai-2026-12-13",
+    "headline": "Goldman Sachs May Hire 10% Fewer Junior Bankers. Its President Says AI Agents ‘Will Be Our Robots’",
+    "excerpt": "Goldman Sachs (GS) is weighing a cut of at least 10% to junior banker hiring as AI lifts productivity, sparing trading and avoiding layoffs.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/goldman-sachs-may-hire-10-154836118.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T10:48:36-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "39237fb1c221555e6eb62d3064a8d481b4bda963"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 77
+    }
+  },
+  {
+    "slug": "an-ai-debt-bust-could-make-the-mortgage-crisis-of-2008-look-small-2026-12-13",
+    "headline": "An AI Debt Bust “Could Make the Mortgage Crisis of 2008 Look Small,” Warns Sen. Adam Schiff. Hyperscalers Should Listen",
+    "excerpt": "Sen. Adam Schiff warned an AI bust could dwarf the 2008 mortgage crisis as he pushes a resolution against AI bailouts. Oracle's total debt more than doubled to $167 billion.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/ai-debt-bust-could-mortgage-122118184.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T07:21:18-05:00",
+    "topics": [
+      "loans-mortgages"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "loans-mortgages",
+    "pipeline": {
+      "item_ids": [
+        "f17e7573706cdc600e698679705b6522f531d0e8"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 77
+    }
+  },
+  {
+    "slug": "critical-ledger-firmware-update-urged-over-bitcoin-taproot-private-2026-12-13",
+    "headline": "Critical Ledger Firmware Update Urged Over Bitcoin Taproot Private Key Vulnerability",
+    "excerpt": "Cybersecurity researchers and cryptocurrency developers are issuing urgent warnings to Ledger hardware wallet owners, advising them to immediately update their devices due to a suspected vulnerability affecting Bitcoin Taproot addresses.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/329052-critical-ledger-firmware-update-urged-over-bitcoin-taproot-private-key-vulnerability/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T15:09:01-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "e71b0dbfb5873629956064b7e3311ca38ce1e96c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "crowdfund-insider",
+      "score": 75
+    }
+  },
+  {
+    "slug": "credit-card-bills-might-go-up-for-millions-unwelcome-news-2026-12-13",
+    "headline": "Credit card bills might go up for millions: ‘Unwelcome news’",
+    "excerpt": "The Federal Reserve raised interest rates to combat inflation by a quarter of a percentage point, meaning they now sit in a range of 4.00 percent to 4.25 percent.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/credit-card-bills-might-millions-170118736.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T12:01:18-05:00",
+    "topics": [
+      "credit-cards"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "credit-cards",
+    "alsoCoveredBy": [
+      {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/economy/policy/articles/credit-card-bills-might-millions-170118884.html"
+      }
+    ],
+    "pipeline": {
+      "item_ids": [
+        "3c809225408d19103bc00a7c04df1e42ff436d60",
+        "cdf2a58108b1ea6ef81b9da076fddea852318cfb"
+      ],
+      "cluster_size": 2,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 74
+    }
+  },
+  {
+    "slug": "opinion-ai-business-will-move-to-the-bigger-companies-per-alex-2026-12-13",
+    "headline": "Opinion: AI Business Will “Move to the Bigger Companies,” per Alex Kantrowitz. Amazon, Alphabet and Microsoft Take the Spoils",
+    "excerpt": "Nscale paused the campus behind its $45 billion Anthropic deal until it lines up financing, and neocloud stocks like CoreWeave fell.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/opinion-ai-business-move-bigger-132104130.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T08:21:04-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "1ab3e13ed528250f1d3acd591b6b19efcd6853b9"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 73
+    }
+  },
+  {
+    "slug": "social-security-s-2027-trump-bump-led-cola-is-a-double-edged-sword-2026-12-13",
+    "headline": "Social Security's 2027 Trump Bump-Led COLA Is a Double-Edged Sword That Arguably Does More Harm Than Good",
+    "excerpt": "In November, more than 55 million retired workers brought home an average Social Security check totaling $2,093.06.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/social-securitys-2027-trump-bump-142101309.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T09:21:01-05:00",
+    "topics": [
+      "retirement"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "retirement",
+    "pipeline": {
+      "item_ids": [
+        "f4b465c9a232c9689cf8c2d1c40ec55496d0ec5b"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 70
+    }
+  },
+  {
+    "slug": "president-trump-s-big-beautiful-bill-pushed-social-security-benefit-2026-12-13",
+    "headline": "President Trump's \"Big, Beautiful Bill\" Pushed Social Security Benefit Cuts Closer to 2032. Here's What That Could Cost the Average Retiree Every Year.",
+    "excerpt": "President Trump's signature tax legislation is the One Big Beautiful Bill Act (OBBBA), which was signed into law in July 2025. The OBBBA included many tax provisions, but one of the most notable was the tax break for seniors.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/president-trumps-big-beautiful-bill-130102262.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T08:01:02-05:00",
+    "topics": [
+      "retirement"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "retirement",
+    "pipeline": {
+      "item_ids": [
+        "456d3d2897f12cf627e2fbe4942252762b7c3009"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 68
+    }
+  },
+  {
+    "slug": "banks-scramble-to-block-a-credit-card-rate-cap-as-washington-eyes-a-2026-12-13",
+    "headline": "Banks scramble to block a credit card rate cap as Washington eyes a crackdown",
+    "excerpt": "NEW YORK (AP) — The nation's banks are rallying to stop Washington from capping the interest rate on credit cards.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/banks-scramble-block-credit-card-125156848.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T07:51:56-05:00",
+    "topics": [
+      "credit-cards"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "credit-cards",
+    "alsoCoveredBy": [
+      {
+        "name": "ABC News",
+        "url": "https://abcnews.com/Business/wireStory/banks-scramble-block-credit-card-rate-cap-washington-138883956"
+      },
+      {
+        "name": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/economy/banks-scramble-to-block-a-credit-card-rate-cap-as-washington-eyes-a-crackdown"
+      }
+    ],
+    "pipeline": {
+      "item_ids": [
+        "0c165c5a17288dc6228a1fc832a1a6492f2852e1",
+        "484ac6aa1c8124e5971c35339c57120b9b4a1398",
+        "99b72fbbbae6ebdc815b288c99f666b569e44747"
+      ],
+      "cluster_size": 3,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 68
+    }
+  },
+  {
+    "slug": "why-dont-we-audit-the-federal-reserve-texas-buys-500m-in-gold-to-2026-12-13",
+    "headline": "'Why don’t we audit the Federal Reserve?': Texas buys $500M in gold to hedge against a 'debased' dollar. Are you ready?",
+    "excerpt": "Moneywise and Yahoo Finance LLC may earn commission or revenue through links in the content below. Texas is putting nearly $500 million into gold as the state's chief financial officer questions the future of America's currency. On Dec.",
+    "classifiedBy": "rules",
+    "section": "money",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/economy/policy/articles/why-don-t-audit-federal-123000273.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T07:30:00-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "02d491782717cb2208038209271250435c57a74c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-economy",
+      "score": 67
+    }
+  },
+  {
+    "slug": "the-most-important-number-in-ai-is-now-anthropics-revenue-per-a-top-2026-12-13",
+    "headline": "“The Most Important Number” in AI Is Now Anthropic’s Revenue, per a Top VC. That’s Good News for Amazon",
+    "excerpt": "Anthropic (ANT) is expected to more than quadruple its annual revenue between 2026 and 2028 as competition with OpenAI intensifies. Amazon (AMZN) benefits from Anthropic through its substantial investment exposure and more than $100 billion in additional AWS commitments.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/most-important-number-ai-now-154801338.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T10:48:01-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "anthropic"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "big-tech",
+    "pipeline": {
+      "item_ids": [
+        "a0eab3a85faf0d44e5fc0c157d9d5ecc69ba1c5a"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 65
+    }
+  },
+  {
+    "slug": "ai-demand-comes-from-a-handful-of-entities-operating-on-unshakable-2026-12-13",
+    "headline": "AI Demand Comes From “a Handful of Entities Operating on Unshakable Conviction,” per François Chollet. That’s Good News for Nvidia",
+    "excerpt": "AI researcher François Chollet says AI chip demand comes from a handful of buyers betting on AGI, and one CEO says five frontier model builders drive more than 80% of AI workloads.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/ai-demand-comes-handful-entities-152117106.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T10:21:17-05:00",
+    "topics": [],
+    "segments": [
+      "wealth"
+    ],
+    "companies": [
+      "yc-conviction"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "big-tech",
+    "pipeline": {
+      "item_ids": [
+        "cb16a55181b538fe4d7a71cd6b175b8ee26f2eed"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 65
+    }
+  },
+  {
+    "slug": "anthropic-has-committed-at-least-121-3-billion-to-google-cloud-thats-2026-12-13",
+    "headline": "Anthropic Has Committed at Least $121.3 Billion to Google Cloud. That’s Great News for Alphabet",
+    "excerpt": "In its IPO filing, Anthropic commits to spend at least $121.3 billion on Google Cloud through July 2033. Alphabet makes money from Anthropic's growth whether businesses pick Anthropic's Claude or Google's own Gemini.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/anthropic-committed-least-121-3-130720344.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T08:07:20-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "anthropic"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "bf45b3193b867caaa48c60610865537de9e8d76b"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 63
+    }
+  },
+  {
+    "slug": "how-a-cap-on-credit-cards-would-impact-borrowers-and-rewards-programs-2026-12-13",
+    "headline": "How a cap on credit cards would impact borrowers and rewards programs",
+    "excerpt": "NEW YORK (AP) — A proposed cap on credit card interest rates could save the average American family hundreds of dollars a year, but such a cap could also result in an unknown number of Americans losing access to credit…",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "AP News",
+    "sourceUrl": "https://apnews.com/article/credit-card-cap-usury-banks-ed28e222911c17207a1cf1be9c39b9d9",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T07:53:24-05:00",
+    "topics": [
+      "credit-cards"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "credit-cards",
+    "alsoCoveredBy": [
+      {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/economy/policy/articles/cap-credit-cards-impact-borrowers-125324936.html"
+      }
+    ],
+    "pipeline": {
+      "item_ids": [
+        "99797fd7286aa7cc3971af48d02a943481213abe",
+        "d879c7e3fad15d77f4c1dfd38b49a7b9ab90c58f"
+      ],
+      "cluster_size": 2,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "ap-news",
+      "score": 63
+    }
+  },
+  {
+    "slug": "banks-scramble-to-block-a-credit-card-rate-cap-favored-by-trump-and-2026-12-13",
+    "headline": "Banks scramble to block a credit card rate cap favored by Trump and many Democrats",
+    "excerpt": "NEW YORK (AP) — The nation’s banks are rallying to stop Washington from capping the interest rate on credit cards.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "AP News",
+    "sourceUrl": "https://apnews.com/article/credit-cards-interest-cap-trump-warren-banks-70c16aff57f7fe9a91bbcb9ffe288f40",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T07:51:56-05:00",
+    "topics": [
+      "credit-cards"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "moneyTopic": "credit-cards",
+    "pipeline": {
+      "item_ids": [
+        "c98d0193d0e56f06b35b0ee34d954b38024e270c"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "ap-news",
+      "score": 63
+    }
+  },
+  {
+    "slug": "broadcoms-mystery-ai-chip-customer-perhaps-the-fifth-is-xai-per-2026-12-13",
+    "headline": "Broadcom’s Mystery AI Chip Customer: “Perhaps the Fifth Is xAI,” per Susquehanna. That’s a Warning for Nvidia",
+    "excerpt": "Broadcom says it works with all five top US AI labs, and a Susquehanna analyst guessed that the unnamed one is SpaceX's xAI.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/broadcom-mystery-ai-chip-customer-133536411.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T08:35:36-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "big-tech",
+    "pipeline": {
+      "item_ids": [
+        "ce475ca09cef5b182ecc5dd8974da53ece4f5f50"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 62
+    }
+  },
+  {
+    "slug": "what-openai-s-revenue-shortfall-means-for-amazon-and-alphabet-2026-12-13",
+    "headline": "What OpenAI's Revenue Shortfall Means for Amazon and Alphabet",
+    "excerpt": "Neil Patel, The Motley Fool 5 min read For most of the artificial intelligence (AI) boom, OpenAI's growth looked unstoppable. Now the ChatGPT maker appears to be stalling at an awkward moment.",
+    "classifiedBy": "rules",
+    "section": "fintech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/openais-revenue-shortfall-means-amazon-122501961.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T07:25:01-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "openai"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "pipeline": {
+      "item_ids": [
+        "0f66de8eee7dcd085b9e31bd7911406eaa070f05"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 62
+    }
+  },
+  {
+    "slug": "anthropics-dario-amodei-has-achieved-regulatory-capture-of-washington-2026-12-13",
+    "headline": "Anthropic’s Dario Amodei “Has Achieved Regulatory Capture of Washington,” Says David Sacks. Anthropic Can Afford the Rules. Startups Can’t",
+    "excerpt": "David Sacks attacked Anthropic's proposed AI rules on All-In, which would cover frontier developers with more than $500 million of AI revenue or $1 billion a year of AI research spending.",
+    "classifiedBy": "rules",
+    "section": "ai-tech",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/anthropic-dario-amodei-achieved-regulatory-155008033.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-13T10:50:08-05:00",
+    "topics": [],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "anthropic"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "policy",
+    "pipeline": {
+      "item_ids": [
+        "f6f2f4e8768b715bffae6d903c55ce699ed48c5e"
+      ],
+      "cluster_size": 1,
+      "cost_usd": 0.0,
+      "model_ids": [],
+      "run_id": "20261213T211714Z-28e1b7",
+      "flags": [],
+      "traced_from": null,
+      "source_id": "yahoo-finance-tech",
+      "score": 56
+    }
+  }
+]
