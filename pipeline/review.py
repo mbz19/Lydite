@@ -92,6 +92,19 @@ class Session:
 
     # ── actions ─────────────────────────────────────────────────────────────
     def approve(self, e: dict) -> bool:
+        if e["section"] == "regulation" and not (e.get("agency") and e.get("regStatus")):
+            # The site needs both (the Regulation section's agency chips and status label); the keyword rules leave
+            # regStatus empty when no status word matches, so ask here instead of refusing.
+            self.say("  Regulation stories need an agency and a status. Enter leaves it empty (the story stays queued).")
+            for k, opts in (("agency", AGENCIES), ("regStatus", REG_STATUSES)):
+                if not e.get(k):
+                    self._set(e, k, self._choose(k, None, opts))
+            if not (e.get("agency") and e.get("regStatus")):
+                return self._keep(e, "regulation stories need an agency and a regStatus (or [e]dit to change section)")
+            e["classifiedBy"] = "manual"
+            flags = e.get(QUEUE_META, {}).get("flags", [])
+            if "needs-regStatus" in flags:
+                flags.remove("needs-regStatus")
         story = strip_meta(e)
         story["reviewedBy"] = REVIEWER
         if story.get("note"):

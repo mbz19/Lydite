@@ -73,9 +73,10 @@ def test_commit_only_with_yes(repo):
 def test_regulation_needs_reg_status(repo):
     write_json(repo.queue, [entry("e", "regulation", 1, 0, agency="cfpb", topics=["regulation"])])
     git = []
-    s, out = session(repo, ["a", "e", "", "", "0", "", "enforcement", "a", "n"], git)
+    # a → asked for the status, Enter leaves it empty → stays queued; then [e]dit sets it and a approves.
+    s, out = session(repo, ["a", "", "e", "", "", "0", "", "enforcement", "a", "n"], git)
     s.run()
-    assert "regulation stories need regStatus" in out.getvalue()
+    assert "regulation stories need an agency and a regStatus" in out.getvalue()
     (story,) = read_json(repo.stories)
     assert story["regStatus"] == "enforcement" and story["classifiedBy"] == "manual"
 
@@ -104,3 +105,14 @@ def test_eof_saves(repo):
     s, out = session(repo, ["a"], [])  # then EOF
     assert s.run() == 0
     assert len(read_json(repo.stories)) == 1 and len(read_json(repo.queue)) == 5
+
+
+def test_approve_asks_for_a_missing_regulation_status(repo):
+    write_json(repo.queue, [entry("g", "regulation", 1, 5, agency="sec"), entry("h", "regulation", 1, 4, agency="fdic")])
+    s, out = session(repo, ["a", "guidance", "a", "", "q"], [])
+    s.run()
+    stories = read_json(repo.stories)
+    assert [(x["slug"], x["regStatus"], x["classifiedBy"]) for x in stories] == [("g-story", "guidance", "manual")]
+    assert "need an agency and a status" in out.getvalue()
+    left = read_json(repo.queue)
+    assert [x["slug"] for x in left] == ["h-story"] and "regStatus" in left[0]["pipeline"]["review_error"]
