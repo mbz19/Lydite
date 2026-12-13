@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { withBase } from '@/lib/basePath';
 
 interface PagefindResultData {
   url: string;
@@ -17,7 +18,7 @@ let pagefindPromise: Promise<Pagefind | null> | null = null;
 /** Loads /pagefind/pagefind.js at runtime. It only exists in the built site (`pnpm build`). */
 function loadPagefind(): Promise<Pagefind | null> {
   if (!pagefindPromise) {
-    const url = '/pagefind/pagefind.js';
+    const url = withBase('/pagefind/pagefind.js');
     // A runtime import the bundler must not try to resolve.
     const dynamicImport = new Function('u', 'return import(u)') as (u: string) => Promise<Pagefind>;
     pagefindPromise = dynamicImport(url)
@@ -124,7 +125,7 @@ export function SearchBox({ mobile = false }: { mobile?: boolean }) {
               {state.items.map((r) => (
                 <li key={r.url} className="border-rule border-b last:border-0">
                   <a
-                    href={r.url.replace(/\.html$/, '').replace(/\/index$/, '/')}
+                    href={withBase(r.url.replace(/\.html$/, '').replace(/\/index$/, '/'))}
                     className="hover:bg-wash block rounded-[2px] px-2 py-2.5"
                   >
                     <span className="block font-serif text-[17px] leading-6">{r.meta.title ?? r.url}</span>

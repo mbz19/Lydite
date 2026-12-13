@@ -53,7 +53,20 @@ Every seed post is a draft, so to Lighthouse a post set one to `draft: false` in
   SAMPLE chip. Real companies come only from the watchlist, YC and Federal Reserve imports, with no
   figures added.
 
-## Deploy to Cloudflare Pages
+## Deploy to GitHub Pages (current)
+
+`.github/workflows/pages.yml` builds and publishes the site to https://mbz19.github.io/Lydite/ on every push to
+`main` (or run it by hand from the Actions tab). One-time setup: make the repo public, then **Settings → Pages →
+Source: GitHub Actions**.
+
+That build sets `NEXT_PUBLIC_BASE_PATH=/Lydite` (the site lives in a subfolder there) and
+`NEXT_PUBLIC_SITE_URL=https://mbz19.github.io/Lydite` (canonical links, sitemap, RSS). Without them, as on
+Cloudflare or locally, the site is served from the domain root. To preview the GitHub Pages build locally:
+`NEXT_PUBLIC_BASE_PATH=/Lydite pnpm build`, but `pnpm start` serves only root builds, so rebuild plainly afterwards.
+
+## Deploy to Cloudflare Pages (option)
+
+Both can run at once; Cloudflare needs no env vars.
 
 1. Push the repo to GitHub, then in Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**.
 2. Build settings:

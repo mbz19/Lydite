@@ -4,6 +4,8 @@ import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 
 const nextConfig: NextConfig = {
   output: 'export',
+  // GitHub Pages serves the site under /Lydite (see lib/basePath.ts); Cloudflare and local builds leave it unset.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   images: { unoptimized: true },
   trailingSlash: false,
   reactStrictMode: true,

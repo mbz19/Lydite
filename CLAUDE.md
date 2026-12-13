@@ -86,6 +86,9 @@ AI & Tech is capped (≤1 in Today top 5; ≤15 queued per ET day; ≤10 per day
   figures arrive only via `companies.manual.json` with footnotes. Funding is never summed from deals.
 - **Static export only.** `output: 'export'`, Cloudflare Pages free tier. No server actions, middleware,
   route handlers that need a server, Vercel APIs, or the Next image optimizer (`images.unoptimized`).
+- **Base path.** The GitHub Pages build serves the site under `/Lydite` (`NEXT_PUBLIC_BASE_PATH`, see
+  `lib/basePath.ts`); Cloudflare and local builds use the root. `<Link>`, `/_next` and icons get it from Next.
+  Any root-relative URL written by hand (raw `<a href>`, `<img src>`, `fetch`, runtime imports) must use `withBase()`.
 - **Dates come from data, never the wall clock.** "Today" = the ET calendar day of the latest
   `publishedAt` (see `lib/dates.ts`). Never call `new Date()` during render. Only exception: footer year
   (`lib/buildInfo.ts`).

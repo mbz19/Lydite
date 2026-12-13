@@ -8,7 +8,8 @@ export const siteConfig = {
   description:
     'Lydite covers personal finance and fintech news for Americans, with a close eye on how AI is changing both: the companies building it, the regulators policing it, the research behind it, and what it means for your money.',
   // TODO: set the production domain before launch.
-  url: 'https://lydite.com',
+  // The GitHub Pages build overrides this with NEXT_PUBLIC_SITE_URL (canonical links, sitemap, RSS point there).
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://lydite.com',
   author: 'Merik',
   locale: 'en_US',
   // TODO: confirm the feedback address before launch.

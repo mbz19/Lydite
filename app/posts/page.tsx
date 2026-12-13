@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { withBase } from '@/lib/basePath';
 import Link from 'next/link';
 import { Container, DraftChip, PageTitle } from '@/components/ui';
 import { getPosts } from '@/lib/data';
@@ -31,7 +32,7 @@ export default function PostsPage() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={f.cover}
+                      src={withBase(f.cover)}
                       alt=""
                       width={1200}
                       height={750}

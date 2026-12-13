@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { withBase } from '@/lib/basePath';
 import { Logo } from './Logo';
 import { MAIN_NAV } from '@/lib/nav';
 import { siteConfig } from '@/site.config';
@@ -32,7 +33,7 @@ export function SiteFooter() {
           <p className="font-medium">RSS</p>
           <ul className="mt-2 space-y-2">
             <li>
-              <a href="/rss.xml" className="text-ink-2 hover:text-gold-ink">
+              <a href={withBase('/rss.xml')} className="text-ink-2 hover:text-gold-ink">
                 Posts feed
               </a>
             </li>

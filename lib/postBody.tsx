@@ -13,6 +13,7 @@ import rehypeStringify from 'rehype-stringify';
 import { visit, SKIP } from 'unist-util-visit';
 import type { Root, Element } from 'hast';
 import type { Post } from './data';
+import { withBase } from './basePath';
 
 const ALLOWED_TAGS = [
   'p',
@@ -98,8 +99,12 @@ const components = {
     /^https?:\/\//.test(href) ? (
       <a href={href} target="_blank" rel="noopener noreferrer" {...props} />
     ) : (
-      <a href={href} {...props} />
+      <a href={withBase(href)} {...props} />
     ),
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+  img: ({ src, ...props }: React.ComponentProps<'img'>) => (
+    <img src={typeof src === 'string' ? withBase(src) : src} {...props} />
+  ),
 };
 
 export async function renderPostBody(post: Post): Promise<React.ReactNode> {

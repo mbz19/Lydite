@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { withBase } from '@/lib/basePath';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DirectoryRow } from '@/lib/directory';
 import { compareNullsLast } from '@/lib/format';
@@ -87,7 +88,7 @@ export function DirectoryTable({
   const loading = useRef<Promise<void> | null>(null);
   const ensure = () => {
     if (!loading.current) {
-      loading.current = fetch('/data/directory.json')
+      loading.current = fetch(withBase('/data/directory.json'))
         .then((r) => r.json() as Promise<DirectoryRow[]>)
         .then((rows) => setAll(rows))
         .catch(() => {
