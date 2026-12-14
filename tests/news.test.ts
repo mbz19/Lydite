@@ -33,18 +33,19 @@ describe('News · Today on the seed data', () => {
     expect(today.top.map((s) => s.slug)).toEqual(selectTop5(day, latest).map((s) => s.slug));
   });
 
-  it('meets the quota (≥2 Your Money, ≥1 Fintech) — the seed day needs a swap to get there', () => {
+  it('meets the Your Money quota (≥2); the infra quota is skipped on a seed day without infra stories', () => {
+    // Phase 1 of the AI-infrastructure pivot renamed fintech → money; sample infra seeds arrive in Phase 2.
+    const day = stories.filter((s) => etDateKey(s.publishedAt) === today.dayKey);
     expect(today.top.filter((s) => s.section === 'money').length).toBeGreaterThanOrEqual(2);
-    expect(today.top.filter((s) => s.section === 'fintech').length).toBeGreaterThanOrEqual(1);
-    expect(today.top.map((s) => s.slug)).toContain('halcyon-pay-raises-series-c');
-    expect(today.top.map((s) => s.slug)).not.toContain('northwind-small-mortgage-cash-flow');
+    expect(day.some((s) => s.section === 'infra')).toBe(false);
+    expect(today.top).toHaveLength(5);
   });
 
-  it('keeps AI & Tech capped: ≤1 in the top 5, ≤3 in Rest of Today (the seed day has 2)', () => {
+  it('keeps Models & Labs capped: ≤1 in the top 5, ≤3 in Rest of Today (the seed day has 2)', () => {
     const day = stories.filter((s) => etDateKey(s.publishedAt) === today.dayKey);
-    expect(day.filter((s) => s.section === 'ai-tech').length).toBeGreaterThanOrEqual(2);
-    expect(today.top.filter((s) => s.section === 'ai-tech').length).toBeLessThanOrEqual(1);
-    expect(today.rest.filter((s) => s.section === 'ai-tech').length).toBeLessThanOrEqual(3);
+    expect(day.filter((s) => s.section === 'models').length).toBeGreaterThanOrEqual(2);
+    expect(today.top.filter((s) => s.section === 'models').length).toBeLessThanOrEqual(1);
+    expect(today.rest.filter((s) => s.section === 'models').length).toBeLessThanOrEqual(3);
   });
 
   it('has at least 14 stories on the latest day', () => {
@@ -113,28 +114,27 @@ describe('home page caps (site.config `home`) vs. section pages', () => {
     ...base,
     slug: `cap-${day}-${i}`,
     section,
-    aiTopic: section === 'ai-tech' ? 'models' : undefined,
     publishedAt: `${day}T${String(10 + (i % 12)).padStart(2, '0')}:${String(i).padStart(2, '0')}:00Z`,
     consumerImpact: i % 10,
   });
-  // Dec 12: 14 AI & Tech + 15 others (AI & Tech cap binds). Dec 11: 40 money/fintech (daily cap binds).
+  // Dec 12: 14 Models & Labs + 15 others (models cap binds). Dec 11: 40 money/regulation (daily cap binds).
   const dec12 = [
-    ...Array.from({ length: 14 }, (_, i) => mk(i, 'ai-tech', '2026-12-12')),
-    ...Array.from({ length: 15 }, (_, i) => mk(20 + i, i % 2 ? 'fintech' : 'money', '2026-12-12')),
+    ...Array.from({ length: 14 }, (_, i) => mk(i, 'models', '2026-12-12')),
+    ...Array.from({ length: 15 }, (_, i) => mk(20 + i, i % 2 ? 'regulation' : 'money', '2026-12-12')),
   ];
-  const dec11 = Array.from({ length: 40 }, (_, i) => mk(i, i % 2 ? 'fintech' : 'money', '2026-12-11'));
+  const dec11 = Array.from({ length: 40 }, (_, i) => mk(i, i % 2 ? 'regulation' : 'money', '2026-12-11'));
   const all = [...dec12, ...dec11];
-  const pool = homePool(all, { storiesPerDay: 30, aiTechPerDay: 10 });
+  const pool = homePool(all, { storiesPerDay: 30, modelsPerDay: 10 });
   const on = (d: string) => pool.filter((s) => s.publishedAt.startsWith(d));
   const slugs = (xs: { slug: string }[]) => xs.map((s) => s.slug).sort();
 
-  it('keeps at most 10 AI & Tech a day on the home page: the 10 best-ranked', () => {
-    const ai = on('2026-12-12').filter((s) => s.section === 'ai-tech');
+  it('keeps at most 10 Models & Labs a day on the home page: the 10 best-ranked', () => {
+    const ai = on('2026-12-12').filter((s) => s.section === 'models');
     const ranked = rankStories(
       dec12,
       latestIso(dec12, (s) => s.publishedAt)!,
     );
-    expect(slugs(ai)).toEqual(slugs(ranked.filter((s) => s.section === 'ai-tech').slice(0, 10)));
+    expect(slugs(ai)).toEqual(slugs(ranked.filter((s) => s.section === 'models').slice(0, 10)));
     expect(on('2026-12-12')).toHaveLength(25); // the 15 others all fit
   });
 
@@ -151,15 +151,15 @@ describe('home page caps (site.config `home`) vs. section pages', () => {
   });
 
   it('section pages are not capped: they list every story of the section', () => {
-    expect(storiesNewestFirst('ai-tech', all)).toHaveLength(14);
-    expect(storiesNewestFirst('ai-tech', pool)).toHaveLength(10);
+    expect(storiesNewestFirst('models', all)).toHaveLength(14);
+    expect(storiesNewestFirst('models', pool)).toHaveLength(10);
     // The default pool (used by /news/[section], topics and profiles) is every visible story.
     expect(storiesNewestFirst().length).toBe(getStories().length);
   });
 
   it("Today's own limits still apply inside the capped pool", () => {
     const t = getToday(pool)!;
-    expect(t.top.filter((s) => s.section === 'ai-tech').length).toBeLessThanOrEqual(1);
-    expect(t.rest.filter((s) => s.section === 'ai-tech').length).toBeLessThanOrEqual(3);
+    expect(t.top.filter((s) => s.section === 'models').length).toBeLessThanOrEqual(1);
+    expect(t.rest.filter((s) => s.section === 'models').length).toBeLessThanOrEqual(3);
   });
 });

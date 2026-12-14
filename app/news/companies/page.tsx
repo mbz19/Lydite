@@ -1,17 +1,10 @@
-import type { Metadata } from 'next';
-import { SectionPage } from '@/components/news/SectionPage';
+import { MovedPage, movedMetadata } from '@/components/MovedPage';
 
-export const metadata: Metadata = {
-  title: 'Companies',
-  description: 'Company announcements from banks, fintechs and big tech.',
-};
+// Retired 2026-12-14 (AI-infrastructure pivot): company news is on each company's Directory profile.
+export const metadata = movedMetadata('Companies', '/directory');
 
-export default function CompaniesNewsPage() {
+export default function CompaniesMoved() {
   return (
-    <SectionPage
-      section="companies"
-      title="Companies"
-      intro="Announcements from banks, fintechs and big tech, from their own newsrooms."
-    />
+    <MovedPage title="Companies" to="/directory" toLabel="in the Directory, on each company's profile" />
   );
 }

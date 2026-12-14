@@ -67,12 +67,11 @@
     "section": {
       "type": "string",
       "enum": [
-        "money",
-        "fintech",
-        "companies",
-        "regulation",
+        "infra",
+        "models",
         "papers",
-        "ai-tech",
+        "money",
+        "regulation",
         "on-x"
       ]
     },
@@ -127,6 +126,12 @@
       "items": {
         "type": "string",
         "enum": [
+          "data-centers",
+          "chips",
+          "power-grid",
+          "capex-financing",
+          "neoclouds",
+          "policy",
           "aml",
           "banking",
           "blockchain",
@@ -192,7 +197,10 @@
         "final-rule",
         "guidance",
         "enforcement",
-        "speech"
+        "speech",
+        "decision",
+        "data-release",
+        "research"
       ]
     },
     "agency": {
@@ -206,6 +214,15 @@
         "ftc",
         "finra",
         "irs",
+        "treasury",
+        "bls",
+        "bea",
+        "ferc",
+        "doe",
+        "eia",
+        "nrc",
+        "bis",
+        "epa",
         "state"
       ]
     },
@@ -258,13 +275,12 @@
     "aiTopic": {
       "type": "string",
       "enum": [
-        "models",
-        "policy",
-        "big-tech",
-        "startups",
-        "agents",
-        "safety-security",
-        "research"
+        "data-centers",
+        "chips",
+        "power-grid",
+        "capex-financing",
+        "neoclouds",
+        "policy"
       ]
     },
     "whyItMatters": {

@@ -49,14 +49,14 @@ def check_story(story: dict, schema_path: Path, *, mode: str, stage: str = "publ
         if missing:
             errs.append(f"unknown company slugs: {', '.join(missing)} (invariant 7)")
     # Invariant 10
-    if s.get("section") == "ai-tech" and not s.get("aiTopic"):
-        errs.append("ai-tech story needs aiTopic (invariant 10)")
-    if s.get("aiTopic") and s.get("section") != "ai-tech":
-        errs.append("aiTopic only on ai-tech stories (invariant 10)")
+    if s.get("section") == "infra" and not s.get("aiTopic"):
+        errs.append("infra story needs aiTopic (invariant 10)")
+    if s.get("aiTopic") and s.get("section") != "infra":
+        errs.append("aiTopic only on infra stories (invariant 10)")
     if s.get("whyItMatters") and len(s["whyItMatters"]) > 160:
         errs.append("whyItMatters over 160 chars (invariant 10)")
-    if mode == "ai" and s.get("summary") and s.get("section") == "ai-tech" and not s.get("whyItMatters"):
-        errs.append("AI-mode ai-tech story with a summary needs whyItMatters (invariant 10)")
+    if mode == "ai" and s.get("summary") and s.get("section") == "models" and not s.get("whyItMatters"):
+        errs.append("AI-mode models story with a summary needs whyItMatters (invariant 10)")
     # Invariant 11
     ex = s.get("excerpt", "")
     if not s.get("sample") and (count_words(ex) > EXCERPT_MAX_WORDS or js_len(ex) > EXCERPT_MAX_CHARS):

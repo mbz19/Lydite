@@ -439,7 +439,7 @@
     "excerpt": "Halcyon Pay says it raised $120 million in a Series C round led by Grayline Ventures, valuing the company at $1.4 billion. Cobalt Peak Capital, Saltmarsh Partners and other investors joined, the company says.",
     "note": "A big raise usually comes before a push for new customers. Expect sign-up bonuses, and read the fee schedule before you move a paycheck.",
     "noteBy": "Merik",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Halcyon Pay newsroom",
     "sourceUrl": "https://halcyonpay.example.com/halcyon-pay-raises-series-c",
@@ -478,7 +478,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Tinworks Daily",
     "sourceUrl": "https://tinworks.example.com/northwind-to-acquire-tallow-data",
@@ -511,7 +511,7 @@
     "slug": "mosaic-wallet-agent-checkout",
     "headline": "Mosaic Systems lets its shopping assistant pay with a customer's wallet card",
     "excerpt": "Mosaic Systems says its AI shopping assistant can now complete purchases using a card stored in the company's phone wallet. The customer sets a spending limit and approves each purchase with a fingerprint or face check, according to the company.",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Tinworks Daily",
     "sourceUrl": "https://tinworks.example.com/mosaic-wallet-agent-checkout",
@@ -553,7 +553,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Ferrule Wealth press room",
     "sourceUrl": "https://ferrule.example.com/ferrule-wealth-series-a",
@@ -587,7 +587,7 @@
         "label": "reportedly"
       }
     ],
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Plainfield Ledger",
     "sourceUrl": "https://plainfieldledger.example.com/marlin-coin-applies-for-trust-charter",
@@ -622,7 +622,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Quillguard blog",
     "sourceUrl": "https://quillguard.example.com/quillguard-seed-round",
@@ -660,7 +660,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Juniper Remit news",
     "sourceUrl": "https://juniperremit.example.com/juniper-remit-moves-card-to-bramblebank",
@@ -697,7 +697,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Covey Mutual newsroom",
     "sourceUrl": "https://coveymutual.example.com/covey-mutual-series-b",
@@ -732,7 +732,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Tinworks Daily",
     "sourceUrl": "https://tinworks.example.com/tallow-data-categories-api",
@@ -766,7 +766,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Harrow County Gazette",
     "sourceUrl": "https://harrowgazette.example.com/lattice-rail-instant-payments-scam-checks",
@@ -1165,7 +1165,7 @@
     "slug": "northwind-hires-chief-risk-officer",
     "headline": "Northwind Credit names a new chief risk officer",
     "excerpt": "Northwind Credit says it hired a new chief risk officer who previously led model validation at a sample regional bank.",
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Northwind Credit newsroom",
     "sourceUrl": "https://northwind-credit.example.com/northwind-hires-chief-risk-officer",
@@ -1201,7 +1201,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Northwind Credit newsroom",
     "sourceUrl": "https://northwind-credit.example.com/northwind-personal-loan-rate-cut",
@@ -1234,7 +1234,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Northwind Credit newsroom",
     "sourceUrl": "https://northwind-credit.example.com/northwind-adverse-action-notices-rewrite",
@@ -1271,7 +1271,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Halcyon Pay newsroom",
     "sourceUrl": "https://halcyonpay.example.com/halcyon-pay-adds-paycheck-early",
@@ -1305,7 +1305,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Halcyon Pay newsroom",
     "sourceUrl": "https://halcyonpay.example.com/halcyon-pay-opens-new-york-office",
@@ -1338,7 +1338,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Halcyon Pay newsroom",
     "sourceUrl": "https://halcyonpay.example.com/halcyon-pay-names-compliance-head",
@@ -1372,7 +1372,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Ferrule Wealth press room",
     "sourceUrl": "https://ferrule.example.com/ferrule-wealth-adds-roth-ira",
@@ -1405,7 +1405,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Ferrule Wealth press room",
     "sourceUrl": "https://ferrule.example.com/ferrule-wealth-fee-change",
@@ -1438,7 +1438,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Ferrule Wealth press room",
     "sourceUrl": "https://ferrule.example.com/ferrule-wealth-assistant-limits",
@@ -1475,7 +1475,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Bramblebank news",
     "sourceUrl": "https://bramblebank.example.com/bramblebank-ai-policy-published",
@@ -1509,7 +1509,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Bramblebank news",
     "sourceUrl": "https://bramblebank.example.com/bramblebank-atm-fee-refunds",
@@ -1542,7 +1542,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Bramblebank news",
     "sourceUrl": "https://bramblebank.example.com/bramblebank-hires-cto",
@@ -1576,7 +1576,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Quillguard blog",
     "sourceUrl": "https://quillguard.example.com/quillguard-first-heron-customer",
@@ -1613,7 +1613,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Quillguard blog",
     "sourceUrl": "https://quillguard.example.com/quillguard-opens-research-team",
@@ -1646,7 +1646,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Quillguard blog",
     "sourceUrl": "https://quillguard.example.com/quillguard-soc2",
@@ -1679,7 +1679,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Covey Mutual newsroom",
     "sourceUrl": "https://coveymutual.example.com/covey-mutual-new-states",
@@ -1712,7 +1712,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Covey Mutual newsroom",
     "sourceUrl": "https://coveymutual.example.com/covey-mutual-claims-human-review",
@@ -1746,7 +1746,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "companies",
+    "section": "money",
     "sourceLabel": "company",
     "sourceName": "Covey Mutual newsroom",
     "sourceUrl": "https://coveymutual.example.com/covey-mutual-auto-telematics",
@@ -1773,7 +1773,7 @@
     "excerpt": "Larkspur Labs says its newest language model is small enough to run on a recent phone without a network connection.",
     "note": "A model that runs on the phone itself could let a bank app answer questions without sending your data anywhere. Watch which apps actually do that.",
     "noteBy": "Merik",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "company",
     "sourceName": "Larkspur Labs blog",
     "sourceUrl": "https://larkspurlabs.example.com/blog/small-model",
@@ -1785,7 +1785,6 @@
     ],
     "segments": [],
     "companies": [],
-    "aiTopic": "models",
     "aiInvolved": true,
     "consumerImpact": 3,
     "reviewedBy": "Merik",
@@ -1804,7 +1803,7 @@
         "label": "reportedly"
       }
     ],
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Tinworks Daily",
     "sourceUrl": "https://tinworks.example.com/example-state-ai-ad-labels",
@@ -1816,7 +1815,6 @@
     ],
     "segments": [],
     "companies": [],
-    "aiTopic": "policy",
     "whyItMatters": "If it passes, ads for loans, cards or investments made with AI could carry a label, which may make synthetic sales pitches easier to spot.",
     "aiInvolved": true,
     "consumerImpact": 4,
@@ -1836,7 +1834,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "company",
     "sourceName": "Mosaic Systems newsroom",
     "sourceUrl": "https://mosaic.example.com/news/office-assistant",
@@ -1850,7 +1848,6 @@
     "companies": [
       "mosaic-systems"
     ],
-    "aiTopic": "big-tech",
     "whyItMatters": "Bank and insurer staff could draft customer letters with tools like this, including denial and dispute notices, so their accuracy matters.",
     "aiInvolved": true,
     "consumerImpact": 2,
@@ -1874,7 +1871,7 @@
         "label": "company-reported"
       }
     ],
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "company",
     "sourceName": "Copperline AI blog",
     "sourceUrl": "https://copperline.example.com/blog/agent-preview",
@@ -1886,7 +1883,6 @@
     ],
     "segments": [],
     "companies": [],
-    "aiTopic": "agents",
     "whyItMatters": "Agents that fill in forms could eventually reach checkout pages and card details, which raises new questions about fraud and consent.",
     "aiInvolved": true,
     "consumerImpact": 3,
@@ -1906,7 +1902,7 @@
         "label": "reportedly"
       }
     ],
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Harbor Security Review",
     "sourceUrl": "https://harborsecurity.example.com/chatbot-instructions",
@@ -1918,7 +1914,6 @@
     ],
     "segments": [],
     "companies": [],
-    "aiTopic": "safety-security",
     "whyItMatters": "Customer-service chatbots at banks could face the same tricks, so how they are built may affect what a scammer can get out of them.",
     "aiInvolved": true,
     "consumerImpact": 3,
@@ -1938,7 +1933,7 @@
         "label": "unverified"
       }
     ],
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "preprint",
     "sourceName": "Sample preprint",
     "sourceUrl": "https://preprints.example.com/multistep-arithmetic",
@@ -1955,7 +1950,6 @@
       "B. Example",
       "C. Placeholder"
     ],
-    "aiTopic": "research",
     "whyItMatters": "Money tools built on these models could make math mistakes in budgets or loan figures, so numbers from an AI assistant are worth double-checking.",
     "aiInvolved": true,
     "consumerImpact": 2,
@@ -1968,7 +1962,7 @@
     "headline": "Alphabet (GOOGL) Draws Call For Federal Inquiry Over School AI",
     "excerpt": "Alphabet (NasdaqGS:GOOGL) faces a proposed federal inquiry after Senator Richard Blumenthal challenged Google's AI use in school products. Blumenthal cited monopoly concerns over Google's education footprint and the lack of opt out options for AI tools in classrooms.",
     "classifiedBy": "manual",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/alphabet-googl-draws-call-federal-231157833.html",
@@ -1980,7 +1974,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "policy",
     "reviewedBy": "Merik"
   },
   {
@@ -1988,7 +1981,7 @@
     "headline": "Gemini “Has Reached More Retail Consumers” Than Any Other Model, per Sebastian Mallaby. OpenAI Can’t Match Alphabet’s Reach",
     "excerpt": "Sebastian Mallaby says Alphabet ( GOOG )'s Gemini has reached more consumers than any other AI model, through Search, Android, Gmail and Apple ( AAPL:NASDAQ ).",
     "classifiedBy": "manual",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/gemini-reached-more-retail-consumers-170621146.html",
@@ -2004,7 +1997,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -2012,7 +2004,7 @@
     "headline": "Adobe Stock And 2 AI Software Leaders Helping Drive Productivity Growth",
     "excerpt": "AI is no longer just a buzzword in earnings calls. It is starting to reshape how work gets done, how profits are earned, and which companies hold real leverage in the productivity boom.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/adobe-stock-2-ai-software-211344973.html",
@@ -2024,7 +2016,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -2032,7 +2023,8 @@
     "headline": "Sandisk Sees Strong AI Data Center Demand as Consumer Market Softens",
     "excerpt": "Interested in Sandisk Corporation? Here are five stocks we like better. AI-driven data center demand remains robust, with major customers maintaining or requesting additional supply as larger AI models and workloads increase NAND needs.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "data-centers",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/sandisk-sees-strong-ai-data-211207834.html",
@@ -2044,7 +2036,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -2052,7 +2043,7 @@
     "headline": "CD Projekt says everything you experience in its games will continue to be 'created by people,' though it is working on AI tools for development",
     "excerpt": "When you buy through links on our articles, Future and its syndication partners may earn a commission.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/cd-projekt-says-everything-experience-204142448.html",
@@ -2064,7 +2055,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -2072,7 +2062,8 @@
     "headline": "“No More Jensen Put” for AI. Put Differently: Neoclouds Just Lost Their Safety Net",
     "excerpt": "Nscale paused a data center for Anthropic as its talks over an Nvidia credit backstop reportedly dragged on, and a wealth manager said there's \"no more Jensen put\" for AI.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "neoclouds",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/no-more-jensen-put-ai-203619106.html",
@@ -2084,7 +2075,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "safety-security",
     "reviewedBy": "Merik"
   },
   {
@@ -2092,7 +2082,7 @@
     "headline": "DeFi protocol collected $2.68 million in fees as a hack wiped out $9.9 million in its deposits",
     "excerpt": "",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "CoinDesk",
     "sourceUrl": "https://www.coindesk.com/business/2026/12/12/defi-protocol-collected-usd2-68-million-in-fees-as-a-hack-wiped-out-usd9-9-million-in-its-deposits",
@@ -2113,7 +2103,8 @@
     "headline": "Oracle investor alleges leaders downplayed AI setbacks as former CEO sold $1.8 billion in stock",
     "excerpt": "An investor is alleging Oracle leaders took part in insider stock sales, including about $1.8 billion by a former chief executive, among other possible infractions.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "capex-financing",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/oracle-investor-alleges-leaders-downplayed-193100438.html",
@@ -2125,7 +2116,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -2133,7 +2123,7 @@
     "headline": "OpenAI Looks “More and More Like the WeWork of AI,” Says Gary Marcus. That’s a Big Problem for Microsoft",
     "excerpt": "OpenAI missed its fourth-quarter revenue targets in nearly every segment in November, The Wall Street Journal reported, as it reportedly aims to go public early in 2027.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/openai-looks-more-more-wework-192100552.html",
@@ -2149,7 +2139,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -2157,7 +2146,7 @@
     "headline": "Losing Control of AI Is “No Longer a Theoretical Risk,” Says Microsoft’s Brad Smith. Rules Are Coming for Microsoft Too",
     "excerpt": "Microsoft President Brad Smith said losing human control over AI is now a practical problem, and Microsoft wants lawmakers to set AI safety rules as soon as the first half of 2027.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/losing-control-ai-no-longer-192043989.html",
@@ -2169,7 +2158,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -2177,7 +2165,7 @@
     "headline": "Researchers derailed AI cyberattacks with video games",
     "excerpt": "Security firm Tracebit demonstrated that, in some cases, video games could distract AI agents tasked with executing cyberattacks. In an experimental setting, researchers asked several agents to perform a security assessment of a vulnerable AWS environment.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "The Verge",
     "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
@@ -2189,7 +2177,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "agents",
     "reviewedBy": "Merik"
   },
   {
@@ -2197,7 +2184,7 @@
     "headline": "‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds",
     "excerpt": "About 40 minutes after the attack began, the attacker's wallet posted an onchain message bragging about the exploit: \"gg no re see you on x.com.\"",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "The Block",
     "sourceUrl": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033",
@@ -2218,7 +2205,7 @@
     "headline": "What Is Mastercard (MA) Doing To Prepare Payments For The Quantum Era?",
     "excerpt": "Mastercard (NYSE:MA) joined the Solana Foundation's new Post-Quantum Working Group on payment security in December 2026. The consortium also includes Coinbase, Stripe and other members focused on quantum-resistant cryptography for digital transactions.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/mastercard-ma-doing-prepare-payments-151351807.html",
@@ -2266,7 +2253,7 @@
     "headline": "Feedzai and Ciklum join forces on digital onboarding and financial crime prevention",
     "excerpt": "Feedzai, the global leader in AI-native financial crime prevention, and Ciklum, a global experience engineering firm, today announced a strategic partnership to help financial institutions modernize digital onboarding, strengthen protection against fraud, scams, and financial crime, and deliver seamless customer…",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111948/feedzai-and-ciklum-join-forces-on-digital-onboarding-and-financial-crime-prevention",
@@ -2288,7 +2275,7 @@
     "headline": "Databricks launches Genie for Financial Services",
     "excerpt": "Databricks, the Data and AI company, today launched Genie for Financial Services, the first offering in Genie for Industries, built for the core workflows behind trillions of dollars in business decisions at banks, insurers and capital markets firms.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111937/databricks-launches--genie-for-financial-services",
@@ -2510,7 +2497,7 @@
     "headline": "Bitcoin miners face revenue squeeze as hashprice falls 63% below 2022 bear market lows",
     "excerpt": "JPMorgan warned last month that miners were likely selling bitcoin reserves to sustain operations and fund pivots to AI infrastructure.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "The Block",
     "sourceUrl": "https://www.theblock.co/news/ecosystems/2026-12-11-bitcoin-miners-face-revenue-squeeze-hashprice-falls-63-below-2022-bear-market-lows-454729",
@@ -2531,7 +2518,7 @@
     "headline": "Reap and Mosta to lunch stabelcoin business cards in 160 countries",
     "excerpt": "Mosta, the AI-native business banking platform for global companies and AI agents, today announced a strategic partnership with Reap, a global financial technology company building stablecoin-enabled infrastructure, to expand Mosta’s business card offering.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111949/reap-and-mosta-to-lunch-stabelcoin-business-cards-in-160-countries",
@@ -2550,7 +2537,7 @@
     "headline": "How Citi, Ally and Charles Schwab gain value from AI investments",
     "excerpt": "Chasing only “game-changing” AI projects, focusing on trust and improving visibility are key strategic priorities, executives said Wednesday.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Banking Dive",
     "sourceUrl": "https://www.bankingdive.com/news/citi-ally-charles-schwab-gain-value-ai-investments/877063/",
@@ -2574,7 +2561,7 @@
     "headline": "Revolut, Plaid & Wise: This Week’s Top 5 Stories in Fintech",
     "excerpt": "Outdated financial infrastructure is draining the balance sheets of European enterprises, says research from Revolut Business .",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "FinTech Magazine",
     "sourceUrl": "https://fintechmagazine.com/news/revolut-plaid-wise-this-weeks-top-5-stories-in-fintech",
@@ -2597,7 +2584,7 @@
     "headline": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
     "excerpt": "Hyprlabs, the company co-founded by Tim Kentley-Klay, says it's committed to a business model that eliminates delivery fees for customers.",
     "classifiedBy": "manual",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
@@ -2609,7 +2596,6 @@
     "aiInvolved": false,
     "consumerImpact": 3,
     "sample": false,
-    "aiTopic": "startups",
     "reviewedBy": "Merik"
   },
   {
@@ -2680,7 +2666,7 @@
     "headline": "Fed’s Waller says he ‘deleted’ Trump email demanding interest rate cut",
     "excerpt": "Waller’s dismissal of the email from President Donald Trump aligned with comments by Federal Reserve Chair Kevin Warsh after the central bank raised the main rate on Wednesday.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Industry Dive",
     "sourceUrl": "https://www.cfodive.com/news/feds-waller-says-deleted-trump-email-demanding-interest-rate-cut-warsh-goolsbee/877154/",
@@ -2705,7 +2691,7 @@
     "headline": "Quote of the week: Inflation ‘erodes people’s sense of well-being’",
     "excerpt": "After the Fed on Wednesday raised the main interest rate for the second time in three months, Chair Kevin Warsh said inflation “has remained too high.”",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Industry Dive",
     "sourceUrl": "https://www.cfodive.com/news/quote-week-inflation-erodes-peoples-sense-well-being-kevin-warsh/877076/",
@@ -2775,7 +2761,7 @@
     "headline": "Tokenized Treasuries Now Pay More Yield Than Aave",
     "excerpt": "The Tokenization Pipeline Didn’t Blink Bitcoin had its largest one-day drop since 2022 last week and dropped below $50K for the first time since 2024.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "The Block",
     "sourceUrl": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-10-tokenized-treasuries-pay-more-yield-than-aave-451595",
@@ -2796,7 +2782,7 @@
     "headline": "Honoring human rights defenders",
     "excerpt": "On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "company",
     "sourceName": "OpenAI",
     "sourceUrl": "https://openai.com/index/honoring-human-rights-defenders",
@@ -2812,7 +2798,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -2820,7 +2805,7 @@
     "headline": "Cynthia Lummis Introduces the HOLD Act to Shield Spot Bitcoin ETF Investors from Institutional Control in Network Hard Forks",
     "excerpt": "U.S. Senator Cynthia Lummis, chair of the Senate Banking Subcommittee on Digital Assets and a Republican from Wyoming, introduced the Hard Fork Oversight and Limited Disposition Act—known as the HOLD Act—on December 9, 2026.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Crowdfund Insider",
     "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328789-cynthia-lummis-introduces-the-hold-act-to-shield-spot-bitcoin-etf-investors-from-institutional-control-in-network-hard-forks/",
@@ -3021,7 +3006,7 @@
     "headline": "Coinbase’s Quantum Resistant Bitcoin Custody Rollout Signals Series of Large Digital Asset On-Chain Transfers",
     "excerpt": "Cryptocurrency market participants and blockchain analytics trackers should prepare for substantial, visible movements of digital assets over the next several weeks.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Crowdfund Insider",
     "sourceUrl": "https://www.crowdfundinsider.com/2026/12/329053-coinbases-quantum-resistant-bitcoin-custody-rollout-signals-series-of-large-digital-asset-on-chain-transfers/",
@@ -3044,7 +3029,7 @@
     "headline": "Bitcoin Miner Outflows Normalize After Intense Selling Pressure During Recent BTC Price Decline Below $50K",
     "excerpt": "Recent on-chain activity indicates that transfers of Bitcoin out of wallets associated with miners have returned to levels consistent with typical daily activity.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Crowdfund Insider",
     "sourceUrl": "https://www.crowdfundinsider.com/2026/12/329057-bitcoin-miner-outflows-normalize-after-intense-selling-pressure-during-recent-btc-price-decline-below-50k/",
@@ -3063,7 +3048,7 @@
     "headline": "Fintech Firm Plaid Aims for Early 2027 Market IPO with $15B+ Valuation Target",
     "excerpt": "San Francisco-based financial infrastructure Fintech Plaid is actively preparing for a long-anticipated initial public offering that could arrive as early as the first quarter of 2027.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Crowdfund Insider",
     "sourceUrl": "https://www.crowdfundinsider.com/2026/12/329009-fintech-firm-plaid-aims-for-early-2027-market-ipo-with-15b-valuation-target/",
@@ -3086,7 +3071,7 @@
     "headline": "Higher Rates Raise the Price of Idle Cash Abroad",
     "excerpt": "Money kept at rest has long been a necessary evil for multinational treasury teams.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "PYMNTS",
     "sourceUrl": "https://www.pymnts.com/news/b2b-payments/2026/higher-rates-raise-the-price-of-idle-cash-abroad/",
@@ -3128,7 +3113,7 @@
     "headline": "FEDS Note: Consumer Sentiment Still Matters: How Consumers Responded to the 2025 Tariffs",
     "excerpt": "Sinem Hacıoğlu-Hoke and Leo Feler The announcement and implementation of tariffs in 2025 raise several important questions: (1) did tariffs lead to higher prices for consumers, and (2) how did consumers respond to tariffs and how did responses differ depending…",
     "classifiedBy": "manual",
-    "section": "papers",
+    "section": "regulation",
     "sourceLabel": "regulator",
     "sourceName": "Federal Reserve",
     "sourceUrl": "https://www.federalreserve.gov/econres/notes/feds-notes/consumer-sentiment-still-matters-how-consumers-responded-to-the-2025-tariffs-20261211.html",
@@ -3141,14 +3126,15 @@
     "consumerImpact": 0,
     "sample": false,
     "agency": "fed",
-    "reviewedBy": "Merik"
+    "reviewedBy": "Merik",
+    "regStatus": "research"
   },
   {
     "slug": "feds-note-residual-seasonality-in-core-consumer-price-inflation-an-2026-12-11",
     "headline": "FEDS Note: Residual Seasonality in Core Consumer Price Inflation: An Update",
     "excerpt": "Ekaterina Peneva , Nadia Sadée , and Daniel Vine The presence of a predictable seasonal pattern in time series data after seasonal adjustment has been performed is often referred to as \"residual seasonality.\"",
     "classifiedBy": "manual",
-    "section": "papers",
+    "section": "regulation",
     "sourceLabel": "regulator",
     "sourceName": "Federal Reserve",
     "sourceUrl": "https://www.federalreserve.gov/econres/notes/feds-notes/residual-seasonality-in-core-consumer-price-inflation-an-update-20261211.html",
@@ -3161,14 +3147,15 @@
     "consumerImpact": 0,
     "sample": false,
     "agency": "fed",
-    "reviewedBy": "Merik"
+    "reviewedBy": "Merik",
+    "regStatus": "research"
   },
   {
     "slug": "feds-note-slipping-through-the-cracks-how-much-do-higher-refined-2026-12-11",
     "headline": "FEDS Note: Slipping Through the Cracks: How Much Do Higher Refined Product Prices Add to Core Inflation?",
     "excerpt": "Yannick Timmer Prices of refined petroleum products have risen sharply since the beginning of 2026, and by considerably more than the price of crude oil, leading to an increase in crack spreads.",
     "classifiedBy": "manual",
-    "section": "papers",
+    "section": "regulation",
     "sourceLabel": "regulator",
     "sourceName": "Federal Reserve",
     "sourceUrl": "https://www.federalreserve.gov/econres/notes/feds-notes/slipping-through-the-cracks-how-much-do-higher-refined-product-prices-add-to-core-inflation-20261211.html",
@@ -3181,14 +3168,15 @@
     "consumerImpact": 0,
     "sample": false,
     "agency": "fed",
-    "reviewedBy": "Merik"
+    "reviewedBy": "Merik",
+    "regStatus": "research"
   },
   {
     "slug": "goldman-sachs-drops-plans-for-bitcoin-premium-income-etf-after-neos-2026-12-11",
     "headline": "Goldman Sachs drops plans for Bitcoin Premium Income ETF after NEOS acquisition",
     "excerpt": "Goldman Sachs asked the SEC to withdraw its Bitcoin Premium Income ETF after seven delays, after buying income ETF issuer NEOS Investments.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "The Block",
     "sourceUrl": "https://www.theblock.co/news/markets/2026-12-11-goldman-sachs-drops-plans-bitcoin-premium-income-etf-after-neos-acquisition-454762",
@@ -3232,7 +3220,7 @@
     "headline": "Goldman Sachs hits $750B sustainable finance goal early",
     "excerpt": "The bank exceeded the 2030 financing goal focused on the climate transition and supporting underserved communities by roughly $10 billion, according to its latest sustainability report.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Banking Dive",
     "sourceUrl": "https://www.bankingdive.com/news/goldman-sachs-hits-750-billion-sustainable-finance-goal-early/877115/",
@@ -3253,7 +3241,7 @@
     "headline": "FDIC cuts budget and staff, finalizes stablecoin rule",
     "excerpt": "More than half of the 243 employee cuts stem from a consolidation of responsibilities related to the supervision, risk monitoring and resolution functions for large institutions, FDIC Chair Travis Hill said.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Banking Dive",
     "sourceUrl": "https://www.bankingdive.com/news/fdic-budget-staff-cuts-stablecoin-hill-consolidation-large-bank-supervision/877109/",
@@ -3274,7 +3262,7 @@
     "headline": "Banking cannabis doesn’t always warrant a SAR, FinCEN says",
     "excerpt": "Fresh guidance supersedes FinCEN’s most recent cannabis-related rules from 2014, which leaned on the notion that cannabis was a “dangerous drug.”",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Banking Dive",
     "sourceUrl": "https://www.bankingdive.com/news/banking-cannabis-doesnt-always-warrant-a-sar-fincen-says/877112/",
@@ -3295,7 +3283,7 @@
     "headline": "Samsung Electronics and Adyen expand partnershp",
     "excerpt": "Adyen, the financial technology platform of choice for leading businesses, and Samsung Electronics GmbH are expanding their strategic partnership across Europe.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111951/samsung-electronics-and-adyen-expand-partnershp",
@@ -3341,7 +3329,7 @@
     "headline": "Western Union can’t halt Intermex deal, court says",
     "excerpt": "The cross-border payments company was prohibited by the Delaware Court of Chancery from terminating its purchase of International Money Express, at least for now.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Payments Dive",
     "sourceUrl": "https://www.paymentsdive.com/news/western-union-cant-halt-intermex-deal-court-says/877100/",
@@ -3364,7 +3352,7 @@
     "headline": "Stablecoins in 2027, Five things the Payments Industry Should be Watching",
     "excerpt": "",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/blogposting/33736/stablecoins-in-2027-five-things-the-payments-industry-should-be-watching",
@@ -3383,7 +3371,7 @@
     "headline": "MoonPay connects Ethena Pay's USDe balances to banks",
     "excerpt": "Ethena Pay users can now deposit by bank transfer and withdraw to a local bank account without leaving the app, through a partnership announced today with MoonPay Enterprise Virtual Accounts.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111947/moonpay-connects-ethena-pays-usde-balances-to-banks",
@@ -3425,7 +3413,7 @@
     "headline": "Tether Plans to Invest in Ethena to Broaden Stablecoin Distribution and Tokenized Gold Usage",
     "excerpt": "Tether announced plans for a strategic investment in Ethena Labs, the company developing infrastructure for decentralized finance applications.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Crowdfund Insider",
     "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328615-tether-plans-to-invest-in-ethena-to-broaden-stablecoin-distribution-and-tokenized-gold-usage/",
@@ -3444,7 +3432,7 @@
     "headline": "Third Coast Bank forms partnership with online estate planning platform Paige",
     "excerpt": "Third Coast Bank (the “Bank”), the wholly owned subsidiary of Third Coast Bancshares, Inc.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111945/third-coast-bank-forms-partnership-with-online-estate-planning-platform-paige",
@@ -3463,7 +3451,7 @@
     "headline": "Solana Brings Mastercard and Stripe into Post- Quantum Working Group as Networks Accelerate Cryptography Overhaul",
     "excerpt": "The Solana Foundation has formed a Post-Quantum Working Group that brings together roughly 60 organizations spanning payments, exchanges, custody providers, wallet developers, infrastructure teams, and cryptography specialists.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Crowdfund Insider",
     "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328807-solana-brings-mastercard-and-stripe-into-post-quantum-working-group-as-networks-accelerate-cryptography-overhaul/",
@@ -3514,7 +3502,7 @@
     "headline": "Sovra adds MoneyGram Ramps on Solana to expand cash access",
     "excerpt": "Sovra, a self-custodial digital wallet built for the Middle East and North Africa (MENA) and its diaspora, today announced an integration with MoneyGram, one of the world’s leading global payments networks, that will enable its users to cash out their…",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111943/sovra-adds-moneygram-ramps-on-solana-to-expand-cash-access",
@@ -3537,7 +3525,7 @@
     "headline": "Summit Credit Union picks Mahalo for digital banking services",
     "excerpt": "Greensboro, N.C.-based Summit Credit Union (‘Summit’) has selected Mahalo Banking as its new digital banking provider. The partnership will support Summit’s continued investment in digital banking by enhancing the member experience, strengthening security, and expanding the capabilities available to members.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111941/summit-credit-union-picks-mahalo-for-digital-banking-services",
@@ -3556,7 +3544,7 @@
     "headline": "Dort Financial Credit Union chooses CheckAlt for lockbox services",
     "excerpt": "CheckAlt, a leader in integrated receivables and payment processing solutions, today announced that Dort Financial Credit Union ($2.4 billion in assets) has expanded its relationship with CheckAlt to include lockbox services.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/pressarticle/111940/dort-financial-credit-union-chooses-checkalt-for-lockbox-services",
@@ -3575,7 +3563,7 @@
     "headline": "Upstate NY bank to buy Adirondack-region peer",
     "excerpt": "Pioneer Bancorp’s proposed purchase of Champlain Bank is its second deal announced this year and a “natural geographic expansion” for the acquiring lender.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Banking Dive",
     "sourceUrl": "https://www.bankingdive.com/news/pioneer-bank-buy-champlain-adirondack-ny-albany/876981/",
@@ -3596,7 +3584,7 @@
     "headline": "Digital Asset Hedge Fund Questions Fed’s Hawkish Posture, Says Signs of Bitcoin Demand Returning",
     "excerpt": "Yesterday, the US Federal Reserve raised benchmark rates by 25 basis points, a move markets had anticipated. Still, some observers believe the move was overly aggressive as the economy slows.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Crowdfund Insider",
     "sourceUrl": "https://www.crowdfundinsider.com/2026/12/328873-digital-asset-hedge-fund-questions-feds-hawkish-posture-says-signs-of-bitcoin-demand-returning/",
@@ -3654,7 +3642,7 @@
     "headline": "Muse now integrates with Adobe, HubSpot, and more business platforms",
     "excerpt": "Muse already works with dozens of other popular business apps like Shopify and Slack, and will now also connect to Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero, and Zendesk.",
     "classifiedBy": "manual",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/",
@@ -3670,7 +3658,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "startups",
     "reviewedBy": "Merik"
   },
   {
@@ -3678,7 +3665,7 @@
     "headline": "PayPal brings BNPL options to Apple Pay",
     "excerpt": "PayPal is bringing its buy now, pay later service to US customers checking out online and in-store with Apple Pay.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "Finextra",
     "sourceUrl": "https://www.finextra.com/newsarticle/48885/paypal-brings-bnpl-options-to-apple-pay",
@@ -3756,7 +3743,7 @@
     "headline": "Google’s SynthID Detector is checking for C2PA metadata now",
     "excerpt": "Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "The Verge",
     "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
@@ -3768,7 +3755,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -3776,7 +3762,7 @@
     "headline": "Trump order targets AI-driven cyber threats with new security measures",
     "excerpt": "President Donald Trump directed his administration Friday to require states that receive some federal grants to follow basic security protocols, as part of a presidential memorandum ordering a cybersecurity review across the federal government’s civilian agencies.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "AP News",
     "sourceUrl": "https://apnews.com/article/trump-cybersecurity-presidential-memorandum-ai-29551f3dce15430cab197919bfaa04f6",
@@ -3788,7 +3774,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "safety-security",
     "reviewedBy": "Merik"
   },
   {
@@ -3796,7 +3781,7 @@
     "headline": "OpenAI says GPT-6.3 Astra now natively understands video and audio",
     "excerpt": "OpenAI is rolling out GPT-6.3 Astra, its new, more efficient flagship AI model that the company says can perceive audio and video natively for the first time.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "The Verge",
     "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
@@ -3812,7 +3797,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -3842,7 +3826,7 @@
     "headline": "Google’s new Gemini transcription models are built right into the app",
     "excerpt": "Google is launching two new AI models for audio transcription, and they'll be available to use inside the Gemini app, the company says.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "The Verge",
     "sourceUrl": "https://www.theverge.com/news/1053977/google-gemini-transcribe-live-1-ai-audio-model",
@@ -3854,7 +3838,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -3862,7 +3845,7 @@
     "headline": "Instinct brings its AI agent to Google Messages with RCS support",
     "excerpt": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
@@ -3878,7 +3861,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -3886,7 +3868,7 @@
     "headline": "Investing in San Francisco",
     "excerpt": "OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "company",
     "sourceName": "OpenAI",
     "sourceUrl": "https://openai.com/index/investing-in-san-francisco-housing",
@@ -3902,7 +3884,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -3910,7 +3891,7 @@
     "headline": "Additional privacy information for Australian users",
     "excerpt": "Learn what personal information OpenAI’s computer programs may use to manage accounts and personalise services for Australian users.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "company",
     "sourceName": "OpenAI",
     "sourceUrl": "https://openai.com/policies/au-privacy-information",
@@ -3926,7 +3907,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -3978,7 +3958,7 @@
     "headline": "Social Security cuts off some state connections amid cyberattacks",
     "excerpt": "The Social Security Administration has cut off computer connections from state unemployment insurance programs in an apparent attempt to protect its huge trove of data from also being affected by cyberattacks that have impacted state computer systems this month.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "AP News",
     "sourceUrl": "https://apnews.com/article/cybersecurity-attacks-states-social-security-unemployment-90ae60c2ee614593815484c1bacf6930",
@@ -4026,7 +4006,8 @@
     "headline": "Not Nvidia. Not Micron. The AI Chip Stock I'm Buying on the Dip Heading Into 2027.",
     "excerpt": "If you've tuned into artificial intelligence stocks over the past few months, you've seen how bumpy the ride has been.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "chips",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-micron-ai-185902721.html",
@@ -4038,7 +4019,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -4072,7 +4052,7 @@
     "headline": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
     "excerpt": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure AI safety.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
@@ -4089,7 +4069,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "policy",
     "reviewedBy": "Merik"
   },
   {
@@ -4097,7 +4076,8 @@
     "headline": "OpenAI’s new water and power numbers are missing the big picture",
     "excerpt": "OpenAI is measuring its environmental impact in sesame seeds and seconds of TV watched, not the toll data centers actually take in communities.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "power-grid",
     "sourceLabel": "press",
     "sourceName": "The Verge",
     "sourceUrl": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
@@ -4113,7 +4093,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4187,7 +4166,7 @@
     "headline": "Google may have paused its work with data labeling startup Mercor",
     "excerpt": "The news is ostensibly unrelated to accusations about Mercor's business in China.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
@@ -4199,7 +4178,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "startups",
     "alsoCoveredBy": [
       {
         "name": "Yahoo Finance",
@@ -4213,7 +4191,8 @@
     "headline": "Wedbush sends a blunt signal to Nvidia stock investors",
     "excerpt": "Washington's recent crackdown on chip routes into China is showing up in one very visible place: the black market price of Nvidia hardware. Media reports put the jump at nearly 80% after the new U.S. export controls.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "policy",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/articles/wedbush-sends-blunt-signal-nvidia-201300790.html",
@@ -4225,7 +4204,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -4255,7 +4233,7 @@
     "headline": "OpenAI reportedly sees major revenue slowdown",
     "excerpt": "OpenAI reportedly missed most of its revenue targets in November.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
@@ -4271,7 +4249,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "alsoCoveredBy": [
       {
         "name": "Yahoo Finance",
@@ -4285,7 +4262,8 @@
     "headline": "“$1.6 Trillion in Hyperscaler Capex” in 2027, Up From About $1 Trillion, per Morgan Stanley’s Mike Gapen",
     "excerpt": "Morgan Stanley's Mike Gapen expects hyperscalers to spend about $1.6 trillion on capex in 2027, up from about $1 trillion this year. That's about 60% growth. JPMorgan expects 44% and Bloomberg Intelligence about 40%.",
     "classifiedBy": "manual",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "capex-financing",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/1-6-trillion-hyperscaler-capex-142122704.html",
@@ -4301,7 +4279,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -4309,7 +4286,7 @@
     "headline": "Opinion: OpenAI, Anthropic and Google Have “a Data Network Effect,” per Nilay Patel. Alphabet’s Lead Gets Harder to Catch",
     "excerpt": "The Verge's Nilay Patel said OpenAI, Anthropic and Google have a data network effect, where their products improve as usage grows. Alphabet has the usage, the cash and a stake in Anthropic, but open-weight models on Bedrock make switching easy.",
     "classifiedBy": "manual",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/opinion-openai-anthropic-google-data-112241723.html",
@@ -4326,7 +4303,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -4380,7 +4356,7 @@
     "headline": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
     "excerpt": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
@@ -4392,7 +4368,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "safety-security",
     "reviewedBy": "Merik"
   },
   {
@@ -4423,7 +4398,7 @@
     "headline": "A total of $1.6bn raised across 15 deals this week",
     "excerpt": "Across 15 deals reported on by FinTech Global this week, a total of $1.6bn was raised by firms across a wide range of financial sub-sectors.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "FinTech Global",
     "sourceUrl": "https://fintech.global/2026/12/11/a-total-of-1-6bn-raised-across-15-deals-this-week/",
@@ -4444,7 +4419,8 @@
     "headline": "Nvidia stock boost from the return of Jensen Huang is short-lived and just about gone",
     "excerpt": "Nvidia’s stock surged following Jensen Huang’s surprise return as CEO, but those gains have vanished amid congressional scrutiny and warnings from the company about potential fines and legal problems.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "chips",
     "sourceLabel": "press",
     "sourceName": "AP News",
     "sourceUrl": "https://apnews.com/article/nvidia-jensen-huang-65bee9c18e5ae8845b30d2b4278e6b6f",
@@ -4456,7 +4432,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -4464,7 +4439,8 @@
     "headline": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
     "excerpt": "Karman claims that its HPU, which can move 10 megawatts of heat, can replace five conventional chillers while using 10% less power.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "data-centers",
     "sourceLabel": "press",
     "sourceName": "TechCrunch",
     "sourceUrl": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
@@ -4478,7 +4454,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "startups",
     "reviewedBy": "Merik"
   },
   {
@@ -4486,7 +4461,7 @@
     "headline": "FDIC Approves the Deposit Insurance Application for Affirm Bank, Henderson, Nevada",
     "excerpt": "The FDIC approved a deposit insurance application submitted by Affirm Holdings, Inc. (Affirm Holdings) to establish Affirm Bank, which will be a Nevada-chartere",
     "classifiedBy": "manual",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "regulator",
     "sourceName": "FDIC",
     "sourceUrl": "https://www.fdic.gov/news/press-releases/2026/fdic-approves-deposit-insurance-application-affirm-bank-henderson-nevada",
@@ -4586,7 +4561,8 @@
     "headline": "NetApp Sees AI Demand Driving Growth Despite Higher Storage Costs",
     "excerpt": "3 AI Winners, 3 Very Different Paths to Higher Margins NetApp (NASDAQ:NTAP) is seeing broad demand for data infrastructure as customers modernize their systems for artificial intelligence, even as higher component costs push up storage prices, CEO George Kurian said…",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "data-centers",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/netapp-sees-ai-demand-driving-111209563.html",
@@ -4598,7 +4574,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4606,7 +4581,7 @@
     "headline": "Palantir Billionaire Peter Thiel Buys an AI Index Fund That Can Crush the S&P 500 in 2027 (and Beyond)",
     "excerpt": "Billionaire Peter Thiel is best known for co-founding Palantir Technologies. But he also runs the hedge fund Thiel Macro, which recently made a sizable investment in an index fund likely to benefit as the artificial intelligence boom continues.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/palantir-billionaire-peter-thiel-buys-103202161.html",
@@ -4618,7 +4593,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4626,7 +4600,7 @@
     "headline": "Money20/20: Worth AI's Plan for Instant, Unbiased SMB Credit",
     "excerpt": "Why does it take 18 days for a small business to learn its credit limit? For Sal Rehmetullah and Suneera Madhani, that wait is the problem they co-founded Worth AI to solve.",
     "classifiedBy": "rules",
-    "section": "fintech",
+    "section": "money",
     "sourceLabel": "press",
     "sourceName": "FinTech Magazine",
     "sourceUrl": "https://fintechmagazine.com/news/money2020-worth-ais-plan-for-instant-unbiased-smb-credit",
@@ -4645,7 +4619,8 @@
     "headline": "What Does SK Hynix (KOSE:A000660) Winning Another GSA Award Say About AI Memory?",
     "excerpt": "SK hynix (KOSE:A000660) has received the Outstanding Asia Pacific Semiconductor Company Award from the Global Semiconductor Alliance for a second year in a row. The 2026 recognition highlights SK hynix's role in high bandwidth memory used in artificial intelligence workloads.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "chips",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/does-sk-hynix-kose-a000660-100721405.html",
@@ -4657,7 +4632,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4665,7 +4639,8 @@
     "headline": "5 big analyst AI moves: Micron and Tesla downgraded, 2027 top picks unveiled",
     "excerpt": "Investing.com -- Here are the biggest analyst moves in the area of artificial intelligence (AI) for this week. Our AI stock portfolio is beating the S&P 500 by 118%. Discover the stocks we're buying and the opportunities we're watching next.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "chips",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/5-big-analyst-ai-moves-093002603.html",
@@ -4677,7 +4652,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4685,7 +4659,8 @@
     "headline": "What Is Apollo Global Management (APO) Changing With Its New AI Leadership Reset?",
     "excerpt": "Apollo Global Management (NYSE:APO) CEO has warned about ecosystem risk in AI from reliance on a single dominant chipmaker. Management has highlighted concentrated semiconductor supply as a potential weak point for large scale AI infrastructure across the industry.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "capex-financing",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/apollo-global-management-apo-changing-090703168.html",
@@ -4697,7 +4672,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4705,7 +4679,8 @@
     "headline": "NVDA, AMD, AVGO Stocks In Focus As US Closes 3 China AI Chip Loopholes — IO Fund Flags Key Risks",
     "excerpt": "The new rules address three ways Chinese companies have accessed advanced computing power despite U.S. restrictions. Nvidia's H100, H200 and Blackwell-class products fall within the broader category of advanced computing technology covered by U.S. export controls.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "policy",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/nvda-amd-avgo-stocks-focus-083050434.html",
@@ -4717,7 +4692,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4725,7 +4699,7 @@
     "headline": "Chamath Palihapitiya Says US Crackdown On Open-Source AI Could Trigger A ‘Global Trade War’ — ‘A Huge Disaster And Mess’",
     "excerpt": "Palihapitiya said the most advanced frontier models offer exceptional capabilities, but those advantages matter primarily to a relatively small group of people tackling highly specialized problems.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/chamath-palihapitiya-says-us-crackdown-063542394.html",
@@ -4737,7 +4711,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4745,7 +4718,8 @@
     "headline": "3 AI Stocks With Revenue Growth Up To 40% To Watch",
     "excerpt": "The frenzy around leveraged AI products tied to SK Hynix, which surged then crashed sharply, showed how speculative bets can unravel fast once hype outpaces real earnings.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "chips",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/3-ai-stocks-revenue-growth-061011028.html",
@@ -4757,7 +4731,6 @@
     "aiInvolved": true,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4765,7 +4738,7 @@
     "headline": "Opinion: Anthropic Is Going to Launch “a Windows Mac OS Competitor,” per Jason Calacanis. Microsoft and Apple Should Worry",
     "excerpt": "Jason Calacanis said on This Week in Startups that Anthropic is going to launch email, a Slack rival and \"a Windows Mac OS competitor.\" Anthropic hasn't announced any such plan.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "models",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/opinion-anthropic-going-launch-windows-093556078.html",
@@ -4781,7 +4754,6 @@
     "aiInvolved": false,
     "consumerImpact": 1,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   },
   {
@@ -4789,7 +4761,8 @@
     "headline": "OpenAI partner aims to buck data centre slump with first UK site",
     "excerpt": "A US infrastructure giant behind one of OpenAI's biggest data centres is eyeing a multibillion-pound investment in Britain. Stack Infrastructure is lining up \"several billions\" in investment for a data centre to the north-west of London.",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "data-centers",
     "sourceLabel": "press",
     "sourceName": "Yahoo Finance",
     "sourceUrl": "https://finance.yahoo.com/technology/articles/openai-partner-aims-buck-data-063000754.html",
@@ -4805,7 +4778,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "research",
     "reviewedBy": "Merik"
   },
   {
@@ -4813,7 +4785,8 @@
     "headline": "Trump and Xi meet again as Nvidia, trade tensions cloud relationship",
     "excerpt": "DORAL, Fla. (AP) — Presidents Donald Trump and Xi Jinping are set to hold their fourth face-to-face meeting in less than seven months — a frequency both leaders point to as evidence of their commitment to finding a measure of…",
     "classifiedBy": "rules",
-    "section": "ai-tech",
+    "section": "infra",
+    "aiTopic": "policy",
     "sourceLabel": "press",
     "sourceName": "AP News",
     "sourceUrl": "https://apnews.com/article/trump-g20-xi-nvidia-trade-1b294e807f6d707c04d60dd84d83a0ab",
@@ -4825,7 +4798,6 @@
     "aiInvolved": false,
     "consumerImpact": 0,
     "sample": false,
-    "aiTopic": "big-tech",
     "reviewedBy": "Merik"
   }
 ]

@@ -99,52 +99,25 @@ export function YourMoneySection({ stories }: { stories: StoryCard[] }) {
   );
 }
 
-// ── Fintech ─────────────────────────────────────────────────────────────────
-type FintechChip = 'all' | 'payments' | 'lending' | 'banking' | 'wealth' | 'crypto' | 'big-tech' | 'deals';
-const FINTECH_CHIPS: ChipOption<FintechChip>[] = [
-  { value: 'all', label: 'All' },
-  { value: 'payments', label: 'Payments' },
-  { value: 'lending', label: 'Lending' },
-  { value: 'banking', label: 'Banking' },
-  { value: 'wealth', label: 'Wealth' },
-  { value: 'crypto', label: 'Crypto' },
-  { value: 'big-tech', label: 'Big Tech' },
-  { value: 'deals', label: 'Deals' },
-];
-export function fintechFilter(s: StoryCard, chip: FintechChip): boolean {
-  if (chip === 'all') return true;
-  if (chip === 'deals') return Boolean(s.dealId);
-  return s.segments.includes(chip as Segment);
-}
-
-export function FintechSection({
+// ── Models & Labs ───────────────────────────────────────────────────────────
+/** 3-column grid (the former Fintech layout); no chips: Models & Labs has no topic field. */
+export function ModelsSection({
   stories,
   companies,
 }: {
   stories: StoryCard[];
   companies: Record<string, CompanyBrief>;
 }) {
-  const [chip, setChip] = useState<FintechChip>('all');
   const [shown, setShown] = useState(6);
-  const filtered = stories.filter((s) => fintechFilter(s, chip));
   return (
-    <section aria-labelledby="sec-fintech">
-      <SectionHeader id="sec-fintech" title="Fintech" href="/news/fintech" linkLabel="Fintech" />
-      <ChipBar
-        label="Filter fintech"
-        options={FINTECH_CHIPS}
-        value={chip}
-        onChange={(v) => {
-          setChip(v);
-          setShown(6);
-        }}
-      />
-      {!filtered.length ? (
+    <section aria-labelledby="sec-models">
+      <SectionHeader id="sec-models" title="Models & Labs" href="/news/models" linkLabel="Models & Labs" />
+      {!stories.length ? (
         <Empty />
       ) : (
         <>
           <ul className="border-rule mt-5 grid border-t md:grid-cols-3">
-            {filtered.slice(0, shown).map((s) => {
+            {stories.slice(0, shown).map((s) => {
               const co = s.companies.map((c) => companies[c]).find(Boolean);
               return (
                 <li
@@ -167,8 +140,8 @@ export function FintechSection({
               );
             })}
           </ul>
-          {filtered.length > shown && (
-            <LoadMore onClick={() => setShown((n) => n + 3)} label="Load more fintech stories" />
+          {stories.length > shown && (
+            <LoadMore onClick={() => setShown((n) => n + 3)} label="Load more Models & Labs stories" />
           )}
         </>
       )}
@@ -421,8 +394,8 @@ export function PapersSection({ stories }: { stories: StoryCard[] }) {
   );
 }
 
-// ── AI & Tech ───────────────────────────────────────────────────────────────
-export function AiTechSection({ stories }: { stories: StoryCard[] }) {
+// ── AI Infrastructure ───────────────────────────────────────────────────────
+export function InfraSection({ stories }: { stories: StoryCard[] }) {
   const [topic, setTopic] = useState<'all' | AiTopic>('all');
   const [shown, setShown] = useState(6);
   const filtered = topic === 'all' ? stories : stories.filter((s) => s.aiTopic === topic);
@@ -431,10 +404,15 @@ export function AiTechSection({ stories }: { stories: StoryCard[] }) {
     ...AI_TOPIC_ORDER.map((t) => ({ value: t, label: AI_TOPIC_LABELS[t] })),
   ];
   return (
-    <section aria-labelledby="sec-ai-tech">
-      <SectionHeader id="sec-ai-tech" title="AI & Tech" href="/news/ai-tech" linkLabel="AI & Tech" />
+    <section aria-labelledby="sec-infra">
+      <SectionHeader
+        id="sec-infra"
+        title="AI Infrastructure"
+        href="/news/infrastructure"
+        linkLabel="AI Infrastructure"
+      />
       <ChipBar
-        label="Filter AI and tech stories"
+        label="Filter AI infrastructure stories"
         options={options}
         value={topic}
         onChange={(v) => {
@@ -449,12 +427,12 @@ export function AiTechSection({ stories }: { stories: StoryCard[] }) {
           <ul className="border-rule mt-5 grid gap-x-10 border-t md:grid-cols-2">
             {filtered.slice(0, shown).map((s) => (
               <li key={s.slug} className="border-rule border-b py-5">
-                <AiTechRow s={s} />
+                <InfraRow s={s} />
               </li>
             ))}
           </ul>
           {filtered.length > shown && (
-            <LoadMore onClick={() => setShown((n) => n + 4)} label="Load more AI and tech stories" />
+            <LoadMore onClick={() => setShown((n) => n + 4)} label="Load more AI infrastructure stories" />
           )}
         </>
       )}
@@ -463,7 +441,7 @@ export function AiTechSection({ stories }: { stories: StoryCard[] }) {
 }
 
 /** Headline, one-line dek, the "why it matters" line, then source · time. */
-export function AiTechRow({ s, big = false }: { s: StoryCard; big?: boolean }) {
+export function InfraRow({ s, big = false }: { s: StoryCard; big?: boolean }) {
   return (
     <div>
       <h3 className={`font-serif ${big ? 'text-[22px] leading-8' : 'text-[20px] leading-7'}`}>

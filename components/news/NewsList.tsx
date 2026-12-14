@@ -5,7 +5,7 @@ import type { StoryCard } from '@/lib/news';
 import { ChipBar, LoadMore, type ChipOption } from '../ChipBar';
 import { SampleChip } from '../ui';
 import { LabelRow, MerikNote, StoryLink } from './StoryBits';
-import { AiTechRow, PaperRow, RegRow, fintechFilter } from './HomeSections';
+import { InfraRow, PaperRow, RegRow } from './HomeSections';
 import {
   AGENCY_CHIPS,
   AI_TOPIC_LABELS,
@@ -17,7 +17,7 @@ import {
   STAGE_ORDER,
 } from '@/lib/labels';
 
-export type ListKind = 'money' | 'fintech' | 'regulation' | 'companies' | 'papers' | 'ai-tech';
+export type ListKind = 'infra' | 'models' | 'papers' | 'money' | 'regulation';
 
 function chipOptions(
   kind: ListKind,
@@ -36,26 +36,6 @@ function chipOptions(
           })),
         ],
         test: (s, v) => s.moneyTopic === v,
-      };
-    case 'fintech':
-      return {
-        options: (
-          ['all', 'payments', 'lending', 'banking', 'wealth', 'crypto', 'big-tech', 'deals'] as const
-        ).map((v) => ({
-          value: v,
-          label: {
-            all: 'All',
-            payments: 'Payments',
-            lending: 'Lending',
-            banking: 'Banking',
-            wealth: 'Wealth',
-            crypto: 'Crypto',
-            'big-tech': 'Big Tech',
-            deals: 'Deals',
-          }[v],
-          count: count((s) => fintechFilter(s, v)),
-        })),
-        test: (s, v) => fintechFilter(s, v as Parameters<typeof fintechFilter>[1]),
       };
     case 'regulation':
       return {
@@ -81,7 +61,7 @@ function chipOptions(
         ],
         test: (s, v) => s.stages.includes(v as (typeof STAGE_ORDER)[number]),
       };
-    case 'ai-tech':
+    case 'infra':
       return {
         options: [
           { value: 'all', label: 'All', count: items.length },
@@ -145,8 +125,8 @@ export function NewsList({
                   <RegRow s={s} big />
                 ) : kind === 'papers' ? (
                   <PaperRow s={s} />
-                ) : kind === 'ai-tech' ? (
-                  <AiTechRow s={s} big />
+                ) : kind === 'infra' || kind === 'models' ? (
+                  <InfraRow s={s} big />
                 ) : (
                   <>
                     <h3 className="font-serif text-[22px] leading-8">

@@ -20,7 +20,7 @@ from pathlib import Path
 
 import httpx
 
-from .classify import Classifier, CompanyIndex
+from .classify import Classifier, CompanyIndex, site_section
 from .common import (
     Paths,
     et_day,
@@ -356,14 +356,14 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
             new_entries.append(entry)
             processed.update(m.id for m in c.members)
 
-        # ── AI & Tech daily cap (ai_tech_queued_per_day, counting published + queued) ──
+        # ── Models & Labs daily cap (ai_tech_queued_per_day, counting published + queued; renamed in Phase 4) ──
         per_day = Counter(
-            et_day(s["publishedAt"]) for s in stories + queue if s.get("section") == "ai-tech" and not s.get("sample")
+            et_day(s["publishedAt"]) for s in stories + queue if s.get("section") == "models" and not s.get("sample")
         )
         cap = cfg["limits"]["ai_tech_queued_per_day"]
         capped: list[dict] = []
         ai_new = sorted(
-            (e for e in new_entries if e["section"] == "ai-tech"),
+            (e for e in new_entries if e["section"] == "models"),
             key=lambda e: (-e["consumerImpact"], e["sourceTier"], e["publishedAt"]),
         )
         for e in ai_new:
@@ -458,7 +458,7 @@ def _ai_story(client, budget, cfg, item: Item, src: dict, ex: Extraction, also, 
         if not f.get("keep") or not f.get("usRelevant"):
             lines.append(f"filter drop: {item.title[:70]} ({f.get('reason', '')})")
             return None, ["llm-filter"], budget.spent - before, [models["filter"]]
-        section = f.get("section") or classifier.classify(item, src)["section"]
+        section = site_section(f.get("section") or classifier.classify(item, src)["section"])
         story = None
         for attempt in range(2):
             draft = run_writer(client, budget, models["writer"], payload, text, excerpt_only=excerpt_only, section=section)
@@ -499,10 +499,10 @@ def _ai_story(client, budget, cfg, item: Item, src: dict, ex: Extraction, also, 
     for k_out, k_in in (("moneyTopic", "moneyTopic"), ("regStatus", "regStatus"), ("agency", "agency")):
         if f.get(k_in):
             out[k_out] = f[k_in]
-    if section == "ai-tech":
-        out["aiTopic"] = f.get("aiTopic") or "research"
-        if story.get("whyItMatters"):
-            out["whyItMatters"] = story["whyItMatters"]
+    if section == "infra" and f.get("aiTopic"):
+        out["aiTopic"] = f["aiTopic"]
+    if section == "models" and story.get("whyItMatters"):
+        out["whyItMatters"] = story["whyItMatters"]
     if story.get("partlyVerified"):
         out["partlyVerified"] = story["partlyVerified"]
     if also:

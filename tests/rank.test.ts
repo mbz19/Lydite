@@ -45,8 +45,8 @@ describe('score', () => {
 });
 
 describe('selectTop5', () => {
-  it('swaps in Your Money and Fintech stories to meet the quotas', () => {
-    // Regulation outscores everything via consumer impact; the day has money and fintech candidates.
+  it('swaps in Your Money and AI Infrastructure stories to meet the quotas', () => {
+    // Regulation outscores everything via consumer impact; the day has money and infra candidates.
     const day = [
       s('regulation', { slug: 'r1', consumerImpact: 10, aiInvolved: true }),
       s('regulation', { slug: 'r2', consumerImpact: 10, aiInvolved: true }),
@@ -55,8 +55,8 @@ describe('selectTop5', () => {
       s('regulation', { slug: 'r5', consumerImpact: 10, aiInvolved: true }),
       s('money', { slug: 'm1', consumerImpact: 0 }),
       s('money', { slug: 'm2', consumerImpact: 0, publishedAt: '2026-12-08T10:00:00-05:00' }),
-      s('fintech', { slug: 'f1', consumerImpact: 0 }),
-      s('companies', { slug: 'c1' }),
+      s('infra', { slug: 'f1', consumerImpact: 0 }),
+      s('papers', { slug: 'c1' }),
     ];
     const top = selectTop5(day, LATEST).map((x) => x.slug);
     expect(top).toHaveLength(5);
@@ -73,7 +73,7 @@ describe('selectTop5', () => {
       s('papers', { slug: 'p' }),
       s('money', { slug: 'm1', consumerImpact: 9 }),
       s('money', { slug: 'm2' }),
-      s('fintech', { slug: 'f' }),
+      s('infra', { slug: 'f' }),
       s('regulation', { slug: 'r' }),
     ];
     const top = selectTop5(day, LATEST);
@@ -93,55 +93,55 @@ describe('selectTop5', () => {
     expect(top.map((x) => x.slug)).toEqual(['a', 'b', 'c']);
   });
 
-  it('handles a day with no Fintech story without looping', () => {
+  it('handles a day with no AI Infrastructure story without looping', () => {
     const early = '2026-12-08T14:00:00-05:00';
     const day = [
       s('regulation', { slug: 'r1', consumerImpact: 10, aiInvolved: true }), // 95
       s('regulation', { slug: 'r2', consumerImpact: 10, aiInvolved: true }),
       s('regulation', { slug: 'r3', consumerImpact: 10, aiInvolved: true }),
-      s('companies', { slug: 'c1', consumerImpact: 10, aiInvolved: true }), // 90
+      s('papers', { slug: 'c1', consumerImpact: 10, aiInvolved: true }), // 85
       s('papers', { slug: 'p1', consumerImpact: 10, aiInvolved: true }), // 85
       s('money', { slug: 'm1', consumerImpact: 0, publishedAt: early }), // 82
       s('money', { slug: 'm2', consumerImpact: 0, publishedAt: early }),
       s('money', { slug: 'm3', consumerImpact: 0, publishedAt: early }),
     ];
     const top = selectTop5(day, LATEST).map((x) => x.slug);
-    // Papers and Companies (lowest, no quota) are swapped out; there is no Fintech to swap in.
+    // Papers (lowest, no quota) are swapped out; there is no AI Infrastructure story to swap in.
     expect(top).toEqual(['r1', 'r2', 'r3', 'm1', 'm2']);
   });
 
-  it('swaps out a surplus Your Money story when Fintech is missing', () => {
+  it('swaps out a surplus Your Money story when AI Infrastructure is missing', () => {
     const day = [
       s('money', { slug: 'm1', consumerImpact: 10 }),
       s('money', { slug: 'm2', consumerImpact: 9 }),
       s('money', { slug: 'm3', consumerImpact: 8 }),
       s('money', { slug: 'm4', consumerImpact: 7 }),
       s('money', { slug: 'm5', consumerImpact: 6 }),
-      s('fintech', { slug: 'f1', consumerImpact: 0 }),
+      s('infra', { slug: 'f1', consumerImpact: 0 }),
     ];
     const top = selectTop5(day, LATEST).map((x) => x.slug);
     expect(top).toEqual(['m1', 'm2', 'm3', 'm4', 'f1']);
   });
 
   it('returns fewer than five on a thin day', () => {
-    expect(selectTop5([s('money'), s('fintech')], LATEST)).toHaveLength(2);
+    expect(selectTop5([s('money'), s('infra')], LATEST)).toHaveLength(2);
   });
 });
 
-describe('AI & Tech', () => {
-  it('weighs ai-tech at 8 (between papers 5 and companies 10)', () => {
-    expect(scoreParts(s('ai-tech'), LATEST).sectionWeight).toBe(8);
+describe('Models & Labs', () => {
+  it('weighs models at 8 (between papers 5 and regulation 15)', () => {
+    expect(scoreParts(s('models'), LATEST).sectionWeight).toBe(8);
   });
 
-  it('caps slots 1–5 at one ai-tech story, keeping the highest-scoring one', () => {
+  it('caps slots 1–5 at one models story, keeping the highest-scoring one', () => {
     const day = [
-      s('ai-tech', { slug: 'ai1', rank: 100 }),
-      s('ai-tech', { slug: 'ai2', rank: 99 }),
-      s('ai-tech', { slug: 'ai3', rank: 98 }),
+      s('models', { slug: 'ai1', rank: 100 }),
+      s('models', { slug: 'ai2', rank: 99 }),
+      s('models', { slug: 'ai3', rank: 98 }),
       s('money', { slug: 'm1', rank: 90 }),
       s('money', { slug: 'm2', rank: 89 }),
-      s('fintech', { slug: 'f1', rank: 88 }),
-      s('companies', { slug: 'c1', rank: 50 }),
+      s('infra', { slug: 'f1', rank: 88 }),
+      s('papers', { slug: 'c1', rank: 50 }),
       s('regulation', { slug: 'r1', rank: 40 }),
     ];
     const top = selectTop5(day, LATEST).map((x) => x.slug);
@@ -150,39 +150,39 @@ describe('AI & Tech', () => {
 
   it('applies the cap after the quota swap, and the quotas still hold', () => {
     const day = [
-      s('ai-tech', { slug: 'ai1', rank: 100 }),
-      s('ai-tech', { slug: 'ai2', rank: 99 }),
-      s('companies', { slug: 'c1', rank: 95 }),
-      s('companies', { slug: 'c2', rank: 94 }),
-      s('companies', { slug: 'c3', rank: 93 }),
+      s('models', { slug: 'ai1', rank: 100 }),
+      s('models', { slug: 'ai2', rank: 99 }),
+      s('papers', { slug: 'c1', rank: 95 }),
+      s('papers', { slug: 'c2', rank: 94 }),
+      s('papers', { slug: 'c3', rank: 93 }),
       s('money', { slug: 'm1', rank: 50 }),
       s('money', { slug: 'm2', rank: 49 }),
-      s('fintech', { slug: 'f1', rank: 40 }),
+      s('infra', { slug: 'f1', rank: 40 }),
     ];
     const top = selectTop5(day, LATEST);
     expect(top.map((x) => x.slug)).toEqual(['ai1', 'c1', 'm1', 'm2', 'f1']);
-    expect(top.filter((x) => x.section === 'ai-tech')).toHaveLength(1);
+    expect(top.filter((x) => x.section === 'models')).toHaveLength(1);
     expect(top.filter((x) => x.section === 'money')).toHaveLength(2);
-    expect(top.filter((x) => x.section === 'fintech')).toHaveLength(1);
+    expect(top.filter((x) => x.section === 'infra')).toHaveLength(1);
   });
 
-  it('keeps extra ai-tech stories when there is nothing else to swap in (no loop)', () => {
+  it('keeps extra models stories when there is nothing else to swap in (no loop)', () => {
     const day = [
-      s('ai-tech', { slug: 'ai1', rank: 100 }),
-      s('ai-tech', { slug: 'ai2', rank: 99 }),
+      s('models', { slug: 'ai1', rank: 100 }),
+      s('models', { slug: 'ai2', rank: 99 }),
       s('money', { slug: 'm1', rank: 50 }),
     ];
     expect(selectTop5(day, LATEST).map((x) => x.slug)).toEqual(['ai1', 'ai2', 'm1']);
   });
 
-  it('one ai-tech story in the top 5 is left alone', () => {
+  it('one models story in the top 5 is left alone', () => {
     const day = [
-      s('ai-tech', { slug: 'ai1', rank: 100 }),
+      s('models', { slug: 'ai1', rank: 100 }),
       s('money', { slug: 'm1', rank: 90 }),
       s('money', { slug: 'm2', rank: 89 }),
-      s('fintech', { slug: 'f1', rank: 88 }),
-      s('companies', { slug: 'c1', rank: 87 }),
-      s('companies', { slug: 'c2', rank: 10 }),
+      s('infra', { slug: 'f1', rank: 88 }),
+      s('papers', { slug: 'c1', rank: 87 }),
+      s('papers', { slug: 'c2', rank: 10 }),
     ];
     expect(selectTop5(day, LATEST).map((x) => x.slug)).toEqual(['ai1', 'm1', 'm2', 'f1', 'c1']);
   });

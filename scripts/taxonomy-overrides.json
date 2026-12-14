@@ -1,0 +1,27 @@
+{
+  "_note": "Per-slug corrections for scripts/migrate-taxonomy.mjs; they win over the keyword rules. Only section, aiTopic and (for moves to Regulation) regStatus. Approved by Merik 2026-12-14.",
+  "what-is-apollo-global-management-apo-changing-with-its-new-ai-2026-12-13": {
+    "section": "infra",
+    "aiTopic": "capex-financing"
+  },
+  "oracle-investor-alleges-leaders-downplayed-ai-setbacks-as-former-ceo-2026-12-12": {
+    "section": "infra",
+    "aiTopic": "capex-financing"
+  },
+  "anthropic-has-committed-at-least-121-3-billion-to-google-cloud-thats-2026-12-13": {
+    "section": "infra",
+    "aiTopic": "capex-financing"
+  },
+  "feds-note-consumer-sentiment-still-matters-how-consumers-responded-to-2026-12-11": {
+    "section": "regulation",
+    "regStatus": "research"
+  },
+  "feds-note-residual-seasonality-in-core-consumer-price-inflation-an-2026-12-11": {
+    "section": "regulation",
+    "regStatus": "research"
+  },
+  "feds-note-slipping-through-the-cracks-how-much-do-higher-refined-2026-12-11": {
+    "section": "regulation",
+    "regStatus": "research"
+  }
+}

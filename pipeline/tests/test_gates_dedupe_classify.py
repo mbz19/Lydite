@@ -176,30 +176,39 @@ def test_regulation_item_without_status_is_flagged(clf):
     assert out["section"] == "regulation" and "regStatus" not in out and "needs-regStatus" in out["flags"]
 
 
-def test_consumer_source_deal_goes_to_fintech(clf):
-    assert clf.classify(item("cnbc-pf", title="Neobank raises Series C to expand savings accounts"), SOURCES["cnbc-pf"])["section"] == "fintech"
+def test_consumer_source_deal_goes_to_money(clf):
+    # Fintech folded into Your Money (AI-infrastructure pivot, 2026-12-14): a source tagged fintech still writes money.
+    assert clf.classify(item("cnbc-pf", title="Neobank raises Series C to expand savings accounts"), SOURCES["cnbc-pf"])["section"] == "money"
     assert clf.classify(item("cnbc-pf", title="How to pick a savings account"), SOURCES["cnbc-pf"])["section"] == "money"
 
 
-def test_lane_c_only_goes_to_ai_tech(clf):
+def test_lane_c_only_goes_to_models(clf):
+    # The old ai-tech hint now writes Models & Labs, with no aiTopic (aiTopic is infra-only).
     it = item("lab", title="Example Lab announces frontier model release")
     it.section_hint = "ai-tech"
     out = clf.classify(it, SOURCES["lab"])
-    assert out["section"] == "ai-tech" and out["aiTopic"] == "models" and "moneyTopic" not in out
+    assert out["section"] == "models" and "aiTopic" not in out and "moneyTopic" not in out
 
 
-def test_startup_news_gets_the_startups_topic(clf):
+def test_startup_news_goes_to_models_without_a_topic(clf):
     it = item("techai", title="Zoox co-founder's new startup builds a shape-shifting delivery robot")
     it.section_hint = "ai-tech"
     out = clf.classify(it, SOURCES["techai"])
-    assert out["section"] == "ai-tech" and out["aiTopic"] == "startups"
+    assert out["section"] == "models" and "aiTopic" not in out
 
 
-def test_bank_chatbot_maps_to_fintech(clf):
+def test_site_section_maps_retired_sections():
+    from pipeline.classify import site_section
+
+    assert [site_section(s) for s in ("fintech", "companies", "ai-tech", "money", "regulation", "papers")] == [
+        "money", "money", "models", "money", "regulation", "papers"]
+
+
+def test_bank_chatbot_maps_to_money(clf):
     it = item("techai", title="Big bank rolls out AI chatbot for checking account customers")
     it.section_hint = None
     out = clf.classify(it, SOURCES["techai"])
-    assert out["section"] == "fintech" and out["aiInvolved"] is True and "aiTopic" not in out
+    assert out["section"] == "money" and out["aiInvolved"] is True and "aiTopic" not in out
 
 
 def test_company_match_exact_alias_only(clf):

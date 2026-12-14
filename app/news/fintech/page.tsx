@@ -1,17 +1,8 @@
-import type { Metadata } from 'next';
-import { SectionPage } from '@/components/news/SectionPage';
+import { MovedPage, movedMetadata } from '@/components/MovedPage';
 
-export const metadata: Metadata = {
-  title: 'Fintech',
-  description: 'Fintech industry news from free newsrooms and trade press.',
-};
+// Retired 2026-12-14 (AI-infrastructure pivot): fintech stories now live in Your Money.
+export const metadata = movedMetadata('Fintech', '/news/money');
 
-export default function FintechPage() {
-  return (
-    <SectionPage
-      section="fintech"
-      title="Fintech"
-      intro="Fintech industry news from free newsrooms and trade press."
-    />
-  );
+export default function FintechMoved() {
+  return <MovedPage title="Fintech" to="/news/money" toLabel="part of Your Money" />;
 }

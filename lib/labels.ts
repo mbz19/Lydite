@@ -70,26 +70,47 @@ export const REG_STATUS_LABELS: Record<RegStatus, string> = {
   guidance: 'Guidance',
   enforcement: 'Enforcement',
   speech: 'Speech',
+  decision: 'Decision',
+  'data-release': 'Data release',
+  research: 'Research',
 };
 
 export const SECTION_LABELS: Record<NewsSection, string> = {
-  money: 'Your Money',
-  fintech: 'Fintech',
-  companies: 'Companies',
-  regulation: 'Regulation',
+  infra: 'AI Infrastructure',
+  models: 'Models & Labs',
   papers: 'Papers',
-  'ai-tech': 'AI & Tech',
+  money: 'Your Money',
+  regulation: 'Regulation',
   'on-x': 'On X',
 };
 export const SECTION_PATHS: Record<NewsSection, string> = {
-  money: '/news/money',
-  fintech: '/news/fintech',
-  companies: '/news/companies',
-  regulation: '/news/regulation',
+  infra: '/news/infrastructure',
+  models: '/news/models',
   papers: '/news/papers',
-  'ai-tech': '/news/ai-tech',
+  money: '/news/money',
+  regulation: '/news/regulation',
   'on-x': '/news/on-x',
 };
+/**
+ * Retired section URLs (AI-infrastructure pivot, 2026-12-14) and where they now forward. Each one builds a small
+ * noindex page that redirects (GitHub Pages has no server redirects), so no published URL breaks.
+ */
+export const LEGACY_SECTION_PATHS: Record<string, string> = {
+  '/news/fintech': '/news/money',
+  '/news/ai-tech': '/news/models',
+  '/news/companies': '/directory',
+};
+/** Which desk a section belongs to: the AI-infrastructure beat or Personal Finance. */
+export type Desk = 'ai' | 'pf';
+export const SECTION_DESK: Record<NewsSection, Desk> = {
+  infra: 'ai',
+  models: 'ai',
+  papers: 'ai',
+  money: 'pf',
+  regulation: 'pf',
+  'on-x': 'ai',
+};
+export const deskOf = (section: NewsSection): Desk => SECTION_DESK[section];
 
 export const MONEY_TOPIC_LABELS: Record<MoneyTopic, string> = {
   'rates-savings': 'Rates & Savings',
@@ -103,14 +124,14 @@ export const MONEY_TOPIC_LABELS: Record<MoneyTopic, string> = {
 };
 export const MONEY_TOPIC_ORDER = Object.keys(MONEY_TOPIC_LABELS) as MoneyTopic[];
 
+/** AI-infrastructure topics (the `aiTopic` field). */
 export const AI_TOPIC_LABELS: Record<AiTopic, string> = {
-  models: 'Models',
+  'data-centers': 'Data Centers',
+  chips: 'Chips',
+  'power-grid': 'Power & Grid',
+  'capex-financing': 'Capex & Financing',
+  neoclouds: 'Neoclouds',
   policy: 'Policy',
-  'big-tech': 'Big Tech',
-  startups: 'Startups',
-  agents: 'Agents',
-  'safety-security': 'Safety & Security',
-  research: 'Research',
 };
 export const AI_TOPIC_ORDER = Object.keys(AI_TOPIC_LABELS) as AiTopic[];
 
@@ -123,6 +144,15 @@ export const AGENCY_LABELS: Record<Agency, string> = {
   ftc: 'FTC',
   finra: 'FINRA',
   irs: 'IRS',
+  treasury: 'Treasury',
+  bls: 'BLS',
+  bea: 'BEA',
+  ferc: 'FERC',
+  doe: 'DOE',
+  eia: 'EIA',
+  nrc: 'NRC',
+  bis: 'Commerce (BIS)',
+  epa: 'EPA',
   state: 'States',
 };
 /** Regulation chips (§5.2). FINRA and IRS stories appear under All. */

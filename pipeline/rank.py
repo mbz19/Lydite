@@ -9,7 +9,7 @@ from __future__ import annotations
 from .common import parse_iso
 
 SOURCE_TIER_POINTS = {1: 20, 2: 15, 3: 8}
-SECTION_WEIGHT = {"money": 25, "fintech": 20, "regulation": 15, "companies": 10, "ai-tech": 8, "papers": 5, "on-x": 0}
+SECTION_WEIGHT = {"money": 25, "infra": 20, "regulation": 15, "models": 8, "papers": 5, "on-x": 0}  # lib/rank.ts
 AI_BONUS = 10
 
 

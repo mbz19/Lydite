@@ -18,6 +18,7 @@ import { EXCERPT_MAX_CHARS, EXCERPT_MAX_WORDS } from './schema';
 import { countWords } from './excerpt';
 import { computeTier, sumPoints } from './tier';
 import { normalizeDomain } from './merge';
+import { LEGACY_SECTION_PATHS, SECTION_PATHS } from './labels';
 
 export interface Dataset {
   stories: Story[];
@@ -46,7 +47,12 @@ export interface InvariantConfig {
   topicIds: readonly string[];
 }
 
-const RESERVED_STORY_SLUGS = new Set(['money', 'fintech', 'companies', 'regulation', 'papers', 'on-x']);
+/** Story slugs that would collide with a /news section page, current or retired (it was missing 'ai-tech'). */
+const RESERVED_STORY_SLUGS = new Set(
+  [...Object.values(SECTION_PATHS), ...Object.keys(LEGACY_SECTION_PATHS)].map((p) =>
+    p.replace(/^\/news\//, ''),
+  ),
+);
 
 export function isExampleUrl(url: string): boolean {
   const host = normalizeDomain(url);
@@ -279,26 +285,26 @@ export function checkDealSourcing(d: Dataset, excluded: ExcludedDomains): string
 }
 
 /**
- * 10. AI & Tech completeness. aiTopic is required on every ai-tech story and only there. whyItMatters is
- * required in AI mode, on AI-written stories (those with a summary), so switching modes never invalidates
- * headline-mode stories already published. In headline mode a story's note fills that slot instead.
+ * 10. Topic completeness (AI-infrastructure pivot, 2026-12-14; was "AI & Tech completeness").
+ * aiTopic (an infrastructure topic) is required on every `infra` story and allowed only there. whyItMatters is
+ * ≤ 160 chars wherever it appears, and required in AI mode on AI-written `models` stories (those with a summary),
+ * the successor of `ai-tech`, so switching modes never invalidates headline-mode stories already published.
  */
 export const WHY_IT_MATTERS_MAX = 160;
 export function checkAiTech(d: Dataset, mode: NewsMode = 'headline'): string[] {
   const errs: string[] = [];
   for (const s of d.stories) {
-    if (s.section === 'ai-tech') {
-      if (!s.aiTopic) errs.push(`[10 ai-tech] story ${s.slug} is in AI & Tech but has no aiTopic`);
-      const why = s.whyItMatters?.trim() ?? '';
-      if (!why && mode === 'ai' && s.summary)
-        errs.push(`[10 ai-tech] story ${s.slug} is in AI & Tech but has no whyItMatters`);
-      else if (why.length > WHY_IT_MATTERS_MAX)
-        errs.push(
-          `[10 ai-tech] story ${s.slug} whyItMatters is ${why.length} chars (max ${WHY_IT_MATTERS_MAX})`,
-        );
-    } else if (s.aiTopic) {
-      errs.push(`[10 ai-tech] story ${s.slug} sets aiTopic but its section is ${s.section}, not ai-tech`);
-    }
+    if (s.section === 'infra' && !s.aiTopic)
+      errs.push(`[10 topics] story ${s.slug} is in AI Infrastructure but has no aiTopic`);
+    if (s.section !== 'infra' && s.aiTopic)
+      errs.push(`[10 topics] story ${s.slug} sets aiTopic but its section is ${s.section}, not infra`);
+    const why = s.whyItMatters?.trim() ?? '';
+    if (why.length > WHY_IT_MATTERS_MAX)
+      errs.push(
+        `[10 topics] story ${s.slug} whyItMatters is ${why.length} chars (max ${WHY_IT_MATTERS_MAX})`,
+      );
+    else if (!why && mode === 'ai' && s.section === 'models' && s.summary)
+      errs.push(`[10 topics] story ${s.slug} is an AI-written Models & Labs story but has no whyItMatters`);
   }
   return errs;
 }

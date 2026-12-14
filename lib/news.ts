@@ -4,7 +4,7 @@
  */
 import { getCompany, getMethods, getStories } from './data';
 import { etDateKey, formatLongDay, formatShortET, formatTimeET, latestIso } from './dates';
-import { AI_TECH_CAROUSEL_CAP, selectTop5, rankStories } from './rank';
+import { MODELS_CAROUSEL_CAP, selectTop5, rankStories } from './rank';
 import type { ClaimLabel, MethodStage, NewsSection, Story } from './schema';
 import { siteConfig } from '@/site.config';
 
@@ -149,7 +149,7 @@ export interface TodayData {
 
 /**
  * The home page's stories: per ET day, the `siteConfig.home.storiesPerDay` highest-ranked (rank.ts score against that
- * day's latest story, editor `rank` overrides included), with at most `aiTechPerDay` AI & Tech. Section pages, topics
+ * day's latest story, editor `rank` overrides included), with at most `modelsPerDay` Models & Labs. Section pages, topics
  * and profiles use every story.
  */
 export function homePool(all: Story[] = getStories(), caps = siteConfig.home): Story[] {
@@ -168,8 +168,8 @@ export function homePool(all: Story[] = getStories(), caps = siteConfig.home): S
     for (const { slug, section } of rankStories(day, latest)) {
       const s = bySlug.get(slug)!;
       if (n >= caps.storiesPerDay) break;
-      if (section === 'ai-tech' && ai >= caps.aiTechPerDay) continue;
-      if (section === 'ai-tech') ai++;
+      if (section === 'models' && ai >= caps.modelsPerDay) continue;
+      if (section === 'models') ai++;
       n++;
       out.push(s);
     }
@@ -185,12 +185,12 @@ export function getToday(all: Story[] = homePool()): TodayData | null {
   const day = all.filter((s) => etDateKey(s.publishedAt) === dayKey && s.section !== 'on-x');
   const top = selectTop5(day, latest);
   const topSlugs = new Set(top.map((s) => s.slug));
-  let aiTech = 0;
+  let models = 0;
   const rest = day
     .filter((s) => !topSlugs.has(s.slug))
     .sort(byNewest)
-    // Carousel: at most AI_TECH_CAROUSEL_CAP AI & Tech stories (the newest ones).
-    .filter((s) => s.section !== 'ai-tech' || ++aiTech <= AI_TECH_CAROUSEL_CAP);
+    // Carousel: at most MODELS_CAROUSEL_CAP Models & Labs stories (the newest ones).
+    .filter((s) => s.section !== 'models' || ++models <= MODELS_CAROUSEL_CAP);
   return {
     dayKey,
     heading: formatLongDay(dayKey),

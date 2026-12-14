@@ -19,7 +19,7 @@ describe('§12 invariants', () => {
       7: 'inv7-references.json',
       8: 'inv8-merge-safety.json',
       9: 'inv9-deal-sourcing.json',
-      10: 'inv10-ai-tech.json',
+      10: 'inv10-topics.json',
       11: 'inv11-excerpt-limit.json',
       12: 'inv12-headline-mode.json',
     }[n]!;
@@ -73,34 +73,35 @@ describe('§12 invariants', () => {
     expect(news.some((e) => e.startsWith('[9 '))).toBe(false);
   });
 
-  it('invariant 10 checks aiTopic, whyItMatters (present, ≤ 160 chars) and aiTopic outside AI & Tech', () => {
-    const aiStory = {
-      slug: 'base-story',
-      section: 'ai-tech',
-      aiTopic: 'models',
-      whyItMatters: 'Banking apps could get new features.',
-      dealId: null,
-    };
-    expect(runInvariants({ patch: { stories: [aiStory] } }).filter((e) => e.startsWith('[10 '))).toEqual([]);
-    const tooLong = runInvariants({ patch: { stories: [{ ...aiStory, whyItMatters: 'x'.repeat(161) }] } });
-    expect(tooLong).toContain('[10 ai-tech] story base-story whyItMatters is 161 chars (max 160)');
-    const noTopic = runInvariants({ patch: { stories: [{ ...aiStory, aiTopic: null }] } });
-    expect(noTopic).toContain('[10 ai-tech] story base-story is in AI & Tech but has no aiTopic');
-    const blank = runInvariants({ patch: { stories: [{ ...aiStory, whyItMatters: '   ' }] } }, 'ai');
-    expect(blank).toContain('[10 ai-tech] story base-story is in AI & Tech but has no whyItMatters');
+  it('invariant 10: aiTopic is required on AI Infrastructure stories and allowed only there', () => {
+    const infra = { slug: 'base-story', section: 'infra', aiTopic: 'chips', dealId: null };
+    expect(runInvariants({ patch: { stories: [infra] } }).filter((e) => e.startsWith('[10 '))).toEqual([]);
+    const noTopic = runInvariants({ patch: { stories: [{ ...infra, aiTopic: null }] } });
+    expect(noTopic).toContain('[10 topics] story base-story is in AI Infrastructure but has no aiTopic');
     const stray = runInvariants({ patch: { stories: [{ slug: 'base-story', aiTopic: 'policy' }] } });
-    expect(stray).toContain(
-      '[10 ai-tech] story base-story sets aiTopic but its section is money, not ai-tech',
+    expect(stray).toContain('[10 topics] story base-story sets aiTopic but its section is money, not infra');
+    const models = runInvariants({
+      patch: { stories: [{ slug: 'base-story', section: 'models', aiTopic: 'chips', dealId: null }] },
+    });
+    expect(models).toContain(
+      '[10 topics] story base-story sets aiTopic but its section is models, not infra',
     );
   });
 
-  it('invariant 10: whyItMatters is required only in AI mode, and only on AI-written stories', () => {
-    const aiStory = { slug: 'base-story', section: 'ai-tech', aiTopic: 'models', dealId: null };
-    const err = '[10 ai-tech] story base-story is in AI & Tech but has no whyItMatters';
-    expect(runInvariants({ patch: { stories: [aiStory] } }, 'headline')).not.toContain(err);
-    expect(runInvariants({ patch: { stories: [aiStory] } }, 'ai')).toContain(err);
+  it('invariant 10: whyItMatters is ≤ 160 chars anywhere, and required only in AI mode on AI-written Models & Labs stories', () => {
+    const tooLong = runInvariants({
+      patch: { stories: [{ slug: 'base-story', whyItMatters: 'x'.repeat(161) }] },
+    });
+    expect(tooLong).toContain('[10 topics] story base-story whyItMatters is 161 chars (max 160)');
+    const models = { slug: 'base-story', section: 'models', dealId: null };
+    const err = '[10 topics] story base-story is an AI-written Models & Labs story but has no whyItMatters';
+    expect(runInvariants({ patch: { stories: [models] } }, 'headline')).not.toContain(err);
+    expect(runInvariants({ patch: { stories: [models] } }, 'ai')).toContain(err);
+    expect(
+      runInvariants({ patch: { stories: [{ ...models, whyItMatters: 'Labs may need more chips.' }] } }, 'ai'),
+    ).not.toContain(err);
     // A headline-shaped story (no summary) stays valid after switching to AI mode.
-    const headlineShaped = { ...aiStory, dek: null, summary: null, claims: null, classifiedBy: 'rules' };
+    const headlineShaped = { ...models, dek: null, summary: null, claims: null, classifiedBy: 'rules' };
     expect(runInvariants({ patch: { stories: [headlineShaped] } }, 'ai')).toEqual([]);
   });
 

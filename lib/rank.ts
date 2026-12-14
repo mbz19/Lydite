@@ -10,21 +10,24 @@ import type { NewsSection, Story } from './schema';
 import { hoursBetween } from './dates';
 
 export const SOURCE_TIER_POINTS: Record<1 | 2 | 3, number> = { 1: 20, 2: 15, 3: 8 };
+/**
+ * Phase 1 of the AI-infrastructure pivot is a rename only: infra takes fintech's weight and quota slot, models
+ * takes ai-tech's weight and cap. Phase 2 sets the real numbers.
+ */
 export const SECTION_WEIGHT: Record<NewsSection, number> = {
   money: 25,
-  fintech: 20,
+  infra: 20,
   regulation: 15,
-  companies: 10,
-  'ai-tech': 8,
+  models: 8,
   papers: 5,
   'on-x': 0,
 };
 export const AI_BONUS = 10;
-export const QUOTA = { money: 2, fintech: 1 } as const;
-/** At most this many AI & Tech stories in Today's slots 1–5 (applied after the quota swap). */
-export const AI_TECH_TOP_CAP = 1;
-/** At most this many AI & Tech stories in the "Rest of Today" carousel. */
-export const AI_TECH_CAROUSEL_CAP = 3;
+export const QUOTA = { money: 2, infra: 1 } as const;
+/** At most this many Models & Labs stories in Today's slots 1–5 (applied after the quota swap). */
+export const MODELS_TOP_CAP = 1;
+/** At most this many Models & Labs stories in the "Rest of Today" carousel. */
+export const MODELS_CAROUSEL_CAP = 3;
 
 export type RankInput = Pick<
   Story,
@@ -78,10 +81,9 @@ export function rankStories<T extends RankInput>(stories: T[], latestIso: string
 
 /**
  * Select Today's slots 1–5 from the day's stories.
- * Take the 5 highest scores. While fewer than 2 Your Money (or fewer than 1 Fintech) stories are in, and the
- * day has more, swap out the lowest-scoring story that doesn't satisfy a quota for the highest-scoring story
- * that does. Then cap AI & Tech at 1: swap the lowest-scoring extras for the next-highest non-AI & Tech
- * stories. Then sort the 5 by score. Slot 1 is the top story.
+ * Take the 5 highest scores. While fewer than 2 Your Money (or fewer than 1 AI Infrastructure) stories are in, and
+ * the day has more, swap out the lowest-scoring story that doesn't satisfy a quota for the highest-scoring story
+ * that does. Then cap Models & Labs at 1: swap the lowest-scoring extras for the next-highest other stories. Then sort the 5 by score. Slot 1 is the top story.
  */
 export function selectTop5<T extends RankInput>(
   dayStories: T[],
@@ -96,12 +98,12 @@ export function selectTop5<T extends RankInput>(
 
   for (;;) {
     const needMoney = count('money') < QUOTA.money;
-    const needFintech = count('fintech') < QUOTA.fintech;
-    if (!needMoney && !needFintech) break;
+    const needInfra = count('infra') < QUOTA.infra;
+    if (!needMoney && !needInfra) break;
 
     // Highest-scoring candidate that fills an unmet quota (rest is already sorted best-first).
     const candIdx = rest.findIndex(
-      (s) => (needMoney && s.section === 'money') || (needFintech && s.section === 'fintech'),
+      (s) => (needMoney && s.section === 'money') || (needInfra && s.section === 'infra'),
     );
     if (candIdx === -1) break;
 
@@ -111,7 +113,7 @@ export function selectTop5<T extends RankInput>(
       const s = top[i];
       const satisfiesQuota =
         (s.section === 'money' && count('money') <= QUOTA.money) ||
-        (s.section === 'fintech' && count('fintech') <= QUOTA.fintech);
+        (s.section === 'infra' && count('infra') <= QUOTA.infra);
       if (!satisfiesQuota) {
         victimIdx = i;
         break;
@@ -126,13 +128,13 @@ export function selectTop5<T extends RankInput>(
     top.sort(compareRanked);
   }
 
-  // AI & Tech cap. Replacing an ai-tech story never removes a money/fintech story, so quotas still hold.
-  while (count('ai-tech') > AI_TECH_TOP_CAP) {
-    const candIdx = rest.findIndex((s) => s.section !== 'ai-tech');
+  // Models & Labs cap. Replacing a models story never removes a money/infra story, so quotas still hold.
+  while (count('models') > MODELS_TOP_CAP) {
+    const candIdx = rest.findIndex((s) => s.section !== 'models');
     if (candIdx === -1) break;
     let victimIdx = -1;
     for (let i = top.length - 1; i >= 0; i--) {
-      if (top[i].section === 'ai-tech') {
+      if (top[i].section === 'models') {
         victimIdx = i;
         break;
       }

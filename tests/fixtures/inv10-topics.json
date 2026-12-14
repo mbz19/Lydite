@@ -1,0 +1,7 @@
+{
+  "_invariant": 10,
+  "_breaks": "an AI Infrastructure story without aiTopic",
+  "patch": {
+    "stories": [{ "slug": "base-story", "section": "infra", "dealId": null }]
+  }
+}

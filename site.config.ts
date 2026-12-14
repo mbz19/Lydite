@@ -46,11 +46,12 @@ export const siteConfig = {
 
   /**
    * Home page caps per ET day (Merik, 2026-12-12): the home page (Today and its section blocks) shows at most
-   * `storiesPerDay` stories a day, the highest-ranked, of which at most `aiTechPerDay` are AI & Tech. Section pages
-   * (/news/…), topics and profiles show every published story. Today's own limits (≤1 AI & Tech in the top 5, ≤3 in
-   * Rest of Today) still apply.
+   * `storiesPerDay` stories a day, the highest-ranked, of which at most `modelsPerDay` are Models & Labs (the cap
+   * that was `aiTechPerDay` before the AI-infrastructure pivot; Phase 2 revisits it). Section pages (/news/…), topics
+   * and profiles show every published story. Today's own limits (≤1 Models & Labs in the top 5, ≤3 in Rest of
+   * Today) still apply.
    */
-  home: { storiesPerDay: 30, aiTechPerDay: 10 },
+  home: { storiesPerDay: 30, modelsPerDay: 10 },
 
   /** Stories and company profiles whose companies intersect `companySlugs` show `text`. */
   disclosures: [

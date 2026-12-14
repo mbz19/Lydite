@@ -7,6 +7,7 @@ import { generateStaticParams } from '@/app/news/[slug]/page';
 import sitemap from '@/app/sitemap';
 import { siteConfig } from '@/site.config';
 import { realStories, realToday } from './helpers';
+import { LEGACY_SECTION_PATHS, SECTION_PATHS } from '@/lib/labels';
 
 const stories = getStories();
 const bySlug = (slug: string) => stories.find((s) => s.slug === slug)!;
@@ -125,7 +126,12 @@ describe('built site (runs when out/ exists)', () => {
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;');
 
   it.skipIf(!built)('out/news holds a page for exactly the note-or-summary stories', () => {
-    const sections = new Set(['money', 'fintech', 'regulation', 'companies', 'papers', 'ai-tech', 'on-x']);
+    // Section pages, current and retired (forwarding pages), are not story pages.
+    const sections = new Set(
+      [...Object.values(SECTION_PATHS), ...Object.keys(LEGACY_SECTION_PATHS)].map((p) =>
+        p.replace('/news/', ''),
+      ),
+    );
     const pages = fs
       .readdirSync(path.join(out, 'news'))
       .filter((f) => f.endsWith('.html'))

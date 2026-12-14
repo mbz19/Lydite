@@ -1,7 +1,7 @@
 import {
-  AiTechSection,
   CompaniesSection,
-  FintechSection,
+  InfraSection,
+  ModelsSection,
   PapersSection,
   RegulationSection,
   YourMoneySection,
@@ -20,13 +20,13 @@ export default function HomePage() {
   const pool = homePool();
   const today = getToday(pool);
   const money = storiesNewestFirst('money', pool).map(toCard);
-  const fintech = storiesNewestFirst('fintech', pool).map(toCard);
+  const infra = storiesNewestFirst('infra', pool).map(toCard);
   const regulation = storiesNewestFirst('regulation', pool).map(toCard);
   const papers = storiesNewestFirst('papers', pool).map(toCard);
-  const aiTech = storiesNewestFirst('ai-tech', pool).map(toCard);
+  const models = storiesNewestFirst('models', pool).map(toCard);
   const launches = getLaunches();
   const briefs = companyBriefs([
-    ...fintech.flatMap((s) => s.companies),
+    ...models.flatMap((s) => s.companies),
     ...launches.map((l) => l.companySlug),
   ]);
 
@@ -42,11 +42,11 @@ export default function HomePage() {
       )}
       <div className="mt-24 space-y-24">
         <YourMoneySection stories={money} />
-        <FintechSection stories={fintech} companies={briefs} />
+        <InfraSection stories={infra} />
         <CompaniesSection columns={companyColumns(3, pool)} />
         <RegulationSection stories={regulation} />
         <PapersSection stories={papers} />
-        <AiTechSection stories={aiTech} />
+        <ModelsSection stories={models} companies={briefs} />
         {showOnX() && (
           <OnXSection posts={getXPosts()} links={getSharedLinks()} enabled={siteConfig.x.enabled} />
         )}

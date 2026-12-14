@@ -7,7 +7,29 @@ built in its own session (Python only under `pipeline/`; no UI or `app/` changes
 (§13, see "Decisions" below). `AI_TECH_ADDON.md` amended
 both spec files in place (2026-12-09); the edits are already in them.
 
-AI & Tech is capped (≤1 in Today top 5; ≤15 queued per ET day; ≤10 per day on the home page), weighted 8, and needs `aiTopic` (seven topics, incl. `startups` for non-fintech startup news); AI news with a finance angle belongs in fintech/money.
+## AI-infrastructure pivot (branch `pivot-ai-infra`, from 2026-12-14; phases in Merik's pivot brief)
+
+Lydite is pivoting to **AI infrastructure** (data centers, chips, power and grid, capex and financing, neoclouds,
+policy), US-focused (global supply chain allowed), with **Personal Finance** (Your Money + Regulation) as the second desk.
+- **Sections** (`NewsSection`): `infra` (AI Infrastructure, `/news/infrastructure`), `models` (Models & Labs,
+  `/news/models`; was `ai-tech`), `papers`, `money` (Your Money; absorbed `fintech` and `companies`, consumer-impact
+  focus), `regulation` (anything governmental about money: Fed decisions, CPI/data releases, credit-card rules, FEDS
+  Notes), `on-x`. Desk (`deskOf` in `lib/labels.ts`): infra/models/papers/on-x → `ai`; money/regulation → `pf`.
+- **`aiTopic`** is infra-only: data-centers, chips, power-grid, capex-financing, neoclouds, policy (data-center
+  policy: FERC, permitting, export controls, utility tariffs). Each is also a TopicId. Old fintech topic ids stay so
+  their `/topics/` URLs keep working.
+- **Retired URLs** forward via static noindex pages (`components/MovedPage.tsx`, `LEGACY_SECTION_PATHS`):
+  `/news/fintech` → `/news/money`, `/news/ai-tech` → `/news/models`, `/news/companies` → `/directory`. GitHub Pages
+  has no server redirects; never delete a published URL, add a forwarding page instead.
+- `RegStatus` added `decision`, `data-release`, `research`; `Agency` added treasury, bls, bea, ferc, doe, eia, nrc, bis, epa.
+- **Migration:** `node scripts/migrate-taxonomy.mjs [--dry-run]` changes only `section`/`aiTopic` (and an override's
+  `regStatus`) in `stories.json` and `queue.json`; idempotent; per-slug decisions in `scripts/taxonomy-overrides.json`
+  (approved by Merik 2026-12-14). **Rerun it right before merging the branch** (main keeps getting stories).
+- Phase 1 ranking is a rename only (infra 20 + ≥1 quota; models 8 + ≤1 top-5 cap, ≤3 carousel, ≤10/day home pool;
+  money 25 + ≥2 quota). Phase 2 sets the real numbers (≥3 infra, ≤1 personal finance proposed).
+- **Deals** will cover AI infrastructure only; **Launches** and the Companies news tab are retired (Merik, 2026-12-14).
+- The pipeline still tags sources with the old sections; `classify.site_section()` maps them (fintech/companies →
+  money, ai-tech → models). Nothing is classified `infra` until Phase 4.
 `HEADLINE_MODE_ADDON.md` amended both spec files in place (2026-12-10); see "Headline mode" below.
 
 ## Headline mode (`site.config.mode`, default `'headline'`)
@@ -71,6 +93,11 @@ AI & Tech is capped (≤1 in Today top 5; ≤15 queued per ET day; ≤10 per day
   Watchlist names that are common words go in `ambiguous_names` (e.g. `Rocket`, which matched "Houston Rockets").
 - **Not fetchable:** Reuters (robots.txt disallows all bots) and CNBC (RSS host disallows bots; news sitemap stale since
   2026-11-21). FinTech Magazine is a news sitemap; Yahoo Technology/Economy share Yahoo's sitemap, filtered by path.
+- **Regular XML sitemaps (Merik, 2026-12-14):** allowed for broker research that has no feed or news sitemap (JLL,
+  CBRE, Colliers): read the sitemap's `<lastmod>`, keep only new URLs under the insights path that match data-center/AI
+  terms, fetch each new page once for its title. robots.txt still wins. Built in Phase 4. Checked and not fetchable:
+  WSJ (paywalled; robots.txt disallows its feeds, so not even discovery), Reuters, The Register, The Next Platform,
+  Eaton (robots.txt), HPCwire (bot challenge), Cushman & Wakefield (robots.txt; manual adds only), CNBC Tech.
 - Tests: `pipeline/.venv/bin/python -m pytest pipeline/tests -q` (no network).
 
 ## Hard rules
@@ -128,8 +155,8 @@ Active nav/sub-tab: ink text + 2px gold underline offset 10px (`.nav-link`).
 7. Referential integrity: companies, companySlug, counterpartySlug, dealId, methods, topic ids resolve.
 8. No unaliased website-domain collisions between company records (`content/data/aliases.json`).
 9. No deal `sourceUrl` on an excluded domain (`content/excluded-domains.json`), and no `x-post` deal source.
-10. `section: 'ai-tech'` ⇒ `aiTopic` set; `aiTopic` only on ai-tech stories; `whyItMatters` ≤ 160 chars, and required
-    only in AI mode on stories with a `summary`.
+10. `section: 'infra'` ⇒ `aiTopic` set; `aiTopic` only on infra stories; `whyItMatters` ≤ 160 chars on any story, and
+    required only in AI mode on `models` stories with a `summary` (approved by Merik, 2026-12-14; was `ai-tech`).
 11. Non-sample `excerpt` ≤ 40 words and ≤ 320 chars.
 12. Headline mode: non-sample stories carry no AI-mode fields and aren't `classifiedBy: 'llm'`.
 
@@ -274,6 +301,9 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   headline to the first paragraph) and both excerpt builders drop a leading copy of the headline (OCC/Fed feeds).
   Seed-day tests read only sample stories (`getToday(stories)`), since real stories now set "today". Today on Dec 12 has
   no Your Money story (none approved for that day), so the ≥2 quota can't be met; the lead is a Yahoo commentary piece.
+- **AI-infrastructure pivot, Phase 0 (audit) and Phase 1 (taxonomy, schema, migration) — done 2026-12-14** on branch
+  `pivot-ai-infra` (commit "phase 1"). 126 approved stories migrated (infra 17, models 25, money 54, regulation 13,
+  papers 17); no field but section/aiTopic (and regStatus on the 3 FEDS Notes) changed. Next: Phase 2 (ranking, home).
 - AI & Tech addon (2026-12-09) — done across the built site: sub-nav tab, `/news/ai-tech`, home section after
   Papers (aiTopic chips, 2×3 grid, "↳ Why it matters for your money"), story-page wash box, invariant 10,
   rank cap tests, 6 seed stories (56 total), seed post 4 (draft, in prelaunch). On narrow screens the sub-nav

@@ -22,9 +22,9 @@ def entry(key, section, tier, impact=0, **kw):
 
 def queue():
     return [
-        entry("a", "money", 1, 9), entry("b", "fintech", 2, 0), entry("c", "money", 2, 2),
-        entry("d", "fintech", 3, 0), entry("e", "regulation", 1, 0, agency="cfpb", topics=["regulation"]),
-        entry("f", "companies", 1, 0),
+        entry("a", "money", 1, 9), entry("b", "infra", 2, 0, aiTopic="chips"), entry("c", "money", 2, 2),
+        entry("d", "infra", 3, 0, aiTopic="power-grid"), entry("e", "regulation", 1, 0, agency="cfpb", topics=["regulation"]),
+        entry("f", "models", 1, 0),
     ]  # score order: a, c, b, e, f, d
 
 

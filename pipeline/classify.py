@@ -119,10 +119,10 @@ class Classifier:
     def classify(self, item: Item, src: dict) -> dict:
         text = f"{item.title} {item.excerpt}"
         agency, agency_name = agency_for(item.url, src)
-        section = self.section(item, src, text, agency)
+        section = site_section(self.section(item, src, text, agency))
         out: dict = {"section": section, "classifiedBy": "rules", "flags": []}
-        if section == "ai-tech":
-            out["aiTopic"] = self.ai_topic(text)
+        if section in ("infra", "models"):
+            pass  # aiTopic is infra-only; the infra lane and topic rules arrive in Phase 4
         else:
             mt = self.money_topic(text)
             if mt:
@@ -168,6 +168,17 @@ class Classifier:
             topics.append("funding")
         out["topics"] = topics
         return out
+
+
+# AI-infrastructure pivot (2026-12-14): sources.yaml still tags sources with the old section names until Phase 4
+# reworks it. Everything the pipeline writes uses the site's sections (lib/schema.ts NewsSection).
+SITE_SECTIONS = ("infra", "models", "papers", "money", "regulation", "on-x")
+LEGACY_SECTIONS = {"fintech": "money", "companies": "money", "ai-tech": "models"}
+
+
+def site_section(section: str) -> str:
+    """Map a source-tag section (possibly a retired one) to a site section."""
+    return LEGACY_SECTIONS.get(section, section)
 
 
 def source_label(url: str, src: dict) -> str:

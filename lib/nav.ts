@@ -1,3 +1,5 @@
+import { SECTION_LABELS, SECTION_PATHS } from './labels';
+
 export interface NavItem {
   href: string;
   label: string;
@@ -13,16 +15,18 @@ export const MAIN_NAV: NavItem[] = [
   { href: '/about', label: 'About' },
 ];
 
-/** News sub-nav order (§5.2): personal finance and fintech lead. */
+/**
+ * News sub-nav order: AI infrastructure leads (pivot, 2026-12-14). Personal Finance (Your Money, Regulation) stays
+ * here until Phase 6 gives it its own nav item and sub-tabs.
+ */
 export const NEWS_SUBNAV: NavItem[] = [
   { href: '/', label: 'Today' },
-  { href: '/news/money', label: 'Your Money' },
-  { href: '/news/fintech', label: 'Fintech' },
-  { href: '/news/regulation', label: 'Regulation' },
-  { href: '/news/companies', label: 'Companies' },
-  { href: '/news/papers', label: 'Papers' },
-  { href: '/news/ai-tech', label: 'AI & Tech' },
-  { href: '/news/on-x', label: 'On X' },
+  { href: SECTION_PATHS.infra, label: SECTION_LABELS.infra },
+  { href: SECTION_PATHS.models, label: SECTION_LABELS.models },
+  { href: SECTION_PATHS.papers, label: SECTION_LABELS.papers },
+  { href: SECTION_PATHS.money, label: SECTION_LABELS.money },
+  { href: SECTION_PATHS.regulation, label: SECTION_LABELS.regulation },
+  { href: SECTION_PATHS['on-x'], label: SECTION_LABELS['on-x'] },
 ];
 
 export const NEWS_SECTION_PATHS = NEWS_SUBNAV.map((n) => n.href);

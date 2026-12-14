@@ -112,7 +112,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
 
         {story.note && (
           <div className="mt-6">
-            {story.section === 'ai-tech' && (
+            {story.section === 'models' && (
               <p className="text-gold-ink mb-2 text-[12px] leading-4 font-semibold tracking-[0.08em] uppercase">
                 Why it matters for your money
               </p>

@@ -3,21 +3,16 @@ import { siteConfig } from '@/site.config';
 import { TOPICS } from '@/content/topics';
 import { getCompanies, getMethods, getPosts, getStories } from '@/lib/data';
 import { hasStoryPage } from '@/lib/news';
+import { NEWS_SUBNAV } from '@/lib/nav';
 
 export const dynamic = 'force-static';
 
 /** Every public page. Drafts are excluded because getPosts() hides them in production. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${siteConfig.url}${p}`;
+  // Section pages come from the sub-nav; retired section URLs (LEGACY_SECTION_PATHS) forward and are left out.
   const fixed = [
-    '/',
-    '/news/money',
-    '/news/fintech',
-    '/news/regulation',
-    '/news/companies',
-    '/news/papers',
-    '/news/ai-tech',
-    '/news/on-x',
+    ...NEWS_SUBNAV.map((n) => n.href),
     '/posts',
     '/deals',
     '/directory',

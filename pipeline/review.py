@@ -23,11 +23,11 @@ from .storycheck import check_story
 
 REVIEWER = "Merik"
 NOTE_MAX = 280
-SECTIONS = ["money", "fintech", "companies", "regulation", "papers", "ai-tech"]
+SECTIONS = ["infra", "models", "papers", "money", "regulation"]
 MONEY_TOPICS = ["rates-savings", "credit-cards", "credit-scores", "loans-mortgages", "student-loans", "taxes", "retirement", "scams-fraud"]
-AI_TOPICS = ["models", "policy", "big-tech", "startups", "agents", "safety-security", "research"]
-REG_STATUSES = ["proposed", "final-rule", "guidance", "enforcement", "speech"]
-AGENCIES = ["cfpb", "sec", "fed", "occ", "fdic", "ftc", "finra", "irs", "state"]
+AI_TOPICS = ["data-centers", "chips", "power-grid", "capex-financing", "neoclouds", "policy"]  # infra only
+REG_STATUSES = ["proposed", "final-rule", "guidance", "enforcement", "speech", "decision", "data-release", "research"]
+AGENCIES = ["cfpb", "sec", "fed", "occ", "fdic", "ftc", "finra", "irs", "treasury", "bls", "bea", "ferc", "doe", "eia", "nrc", "bis", "epa", "state"]
 PROMPT = "[a]pprove [r]eject [n]ote [e]dit [s]kip [T] approve all Tier 1 [q]uit > "
 
 
@@ -73,7 +73,7 @@ class Session:
         self.say(f"  {e['excerpt'] or '(no excerpt: headline only)'}")
         self.say(f"  {e['sourceUrl']}")
         topics = [f"moneyTopic={e.get('moneyTopic', '–')}"]
-        if e["section"] == "ai-tech":
+        if e["section"] == "infra":
             topics.append(f"aiTopic={e.get('aiTopic', '–')}")
         for k in ("agency", "regStatus"):
             if e.get(k) or e["section"] == "regulation":
@@ -165,8 +165,8 @@ class Session:
         e["section"] = self._choose("section", e["section"], SECTIONS, allow_clear=False)
         mt = self._choose("moneyTopic", e.get("moneyTopic"), MONEY_TOPICS)
         self._set(e, "moneyTopic", mt)
-        if e["section"] == "ai-tech":
-            self._set(e, "aiTopic", self._choose("aiTopic", e.get("aiTopic") or "research", AI_TOPICS, allow_clear=False))
+        if e["section"] == "infra":
+            self._set(e, "aiTopic", self._choose("aiTopic", e.get("aiTopic") or "chips", AI_TOPICS, allow_clear=False))
         else:
             e.pop("aiTopic", None)
         while True:

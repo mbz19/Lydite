@@ -16,7 +16,20 @@ export const SourceLabel = z.enum([
   'x-post',
 ]);
 export const ClaimLabel = z.enum(['filed', 'company-reported', 'reportedly', 'unverified']);
-export const RegStatus = z.enum(['proposed', 'final-rule', 'guidance', 'enforcement', 'speech']);
+/**
+ * Added 2026-12-14: 'decision' (an FOMC rate decision, a FERC order), 'data-release' (CPI, jobs, EIA data) and
+ * 'research' (agency staff research such as Fed FEDS Notes, which moved from Papers to Regulation; Merik).
+ */
+export const RegStatus = z.enum([
+  'proposed',
+  'final-rule',
+  'guidance',
+  'enforcement',
+  'speech',
+  'decision',
+  'data-release',
+  'research',
+]);
 export const Segment = z.enum([
   'lending',
   'payments',
@@ -32,23 +45,19 @@ export const Segment = z.enum([
 ]);
 export const DealType = z.enum(['funding', 'acquisition', 'merger', 'ipo', 'partnership', 'charter-license']);
 export const DealStatus = z.enum(['announced', 'pending-approval', 'closed', 'terminated']);
-export const NewsSection = z.enum([
-  'money',
-  'fintech',
-  'companies',
-  'regulation',
-  'papers',
-  'ai-tech',
-  'on-x',
-]);
+/**
+ * AI-infrastructure pivot (2026-12-14): `infra` is new; `models` replaces `ai-tech`; Your Money (`money`) absorbs
+ * `fintech` and `companies`. Old ids live on only as forwarding pages (LEGACY_SECTION_PATHS in lib/labels.ts).
+ */
+export const NewsSection = z.enum(['infra', 'models', 'papers', 'money', 'regulation', 'on-x']);
+/** AI-infrastructure topics. Required on `infra` stories and only there (invariant 10). */
 export const AiTopic = z.enum([
-  'models',
+  'data-centers',
+  'chips',
+  'power-grid',
+  'capex-financing',
+  'neoclouds',
   'policy',
-  'big-tech',
-  'startups',
-  'agents',
-  'safety-security',
-  'research',
 ]);
 export const MoneyTopic = z.enum([
   'rates-savings',
@@ -63,7 +72,27 @@ export const MoneyTopic = z.enum([
 export const ClassifiedBy = z.enum(['rules', 'llm', 'manual']);
 export const MethodStatus = z.enum(['standard', 'emerging', 'debated']);
 export const MethodStage = z.enum(['score', 'watch', 'advise', 'move', 'prove']);
-export const Agency = z.enum(['cfpb', 'sec', 'fed', 'occ', 'fdic', 'ftc', 'finra', 'irs', 'state']);
+/** Financial regulators, plus energy/infrastructure agencies and statistics offices (added 2026-12-14). */
+export const Agency = z.enum([
+  'cfpb',
+  'sec',
+  'fed',
+  'occ',
+  'fdic',
+  'ftc',
+  'finra',
+  'irs',
+  'treasury',
+  'bls',
+  'bea',
+  'ferc',
+  'doe',
+  'eia',
+  'nrc',
+  'bis',
+  'epa',
+  'state',
+]);
 export const Venue = z.enum(['arxiv', 'ssrn', 'journal']);
 export const FigureField = z.enum([
   'fundingTotal',
@@ -158,9 +187,9 @@ export const StorySchema = z
     dealId: z.string().optional(),
     partlyVerified: z.strictObject({ detail: z.string().min(1) }).optional(),
     moneyTopic: MoneyTopic.optional(),
-    /** AI & Tech only (invariant 10). */
+    /** AI Infrastructure only (invariant 10). */
     aiTopic: AiTopic.optional(),
-    /** AI & Tech: one line on why it matters for your money, ≤ 160 chars (invariant 10). */
+    /** Models & Labs (AI mode): one line on why it matters, ≤ 160 chars (invariant 10). */
     whyItMatters: z.string().optional(),
     aiInvolved: z.boolean(),
     consumerImpact: z.number().int().min(0).max(10),

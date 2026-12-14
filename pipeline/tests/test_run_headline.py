@@ -105,9 +105,9 @@ def test_headline_run_end_to_end(repo, web, monkeypatch):
     assert not any("bloomberg.com" in json.dumps(q) for q in queue)
     assert "Dollar climbs as Treasury yields rise in late trading" not in heads
     assert "Fintech lender raises Series B to expand cash-flow underwriting" in heads
-    # AI & Tech cap: 8 ai-tech candidates exist (7 + lab), only 5 queue
-    ai = [q for q in queue if q["section"] == "ai-tech"]
-    assert len(ai) == 5 and all(q.get("aiTopic") for q in ai)
+    # Models & Labs cap (the old AI & Tech cap): 8 candidates exist (7 + lab), only 5 queue; aiTopic is infra-only
+    ai = [q for q in queue if q["section"] == "models"]
+    assert len(ai) == 5 and not any(q.get("aiTopic") for q in ai)
     assert "ai-tech-cap" in res.report
     # every entry: headline-mode shape, valid
     idx = {c["slug"] for c in read_json(repo.company_index)["companies"]}
@@ -236,5 +236,5 @@ def test_sources_sharing_one_sitemap_each_keep_their_paths(repo, web):
     assert res.exit_code == 0, res.report
     got = {q["headline"]: q["section"] for q in read_json(repo.queue)}
     assert got == {"Banks raise savings rates on checking accounts for savers": "money",
-                   "Robotics startup raises seed round for warehouse robots": "ai-tech"}
+                   "Robotics startup raises seed round for warehouse robots": "models"}
     assert sum(1 for m, u, _ in web.requests if u == sm) == 1
