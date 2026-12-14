@@ -62,6 +62,13 @@ fi
 # 5. Tests (no network). Nothing is fetched or committed if they fail.
 python -m pytest pipeline/tests -q -p no:cacheprovider
 
+# 5b. Contact email for the User-Agent (SEC requires one). It lives in gitignored pipeline/config.local.yaml or
+# LYDITE_CONTACT_EMAIL, never in config.yaml.
+if ! python -c 'import sys; from pipeline.common import Paths, load_config; sys.exit(0 if load_config(Paths()).get("contact_email") else 1)'; then
+  echo "No contact_email: put it in pipeline/config.local.yaml (gitignored) or set LYDITE_CONTACT_EMAIL."
+  exit 1
+fi
+
 # 6. Credentials: only when this run will call Claude (mode: ai and llm.enabled, or --llm in AI mode).
 read -r MODE LLM_ENABLED < <(python - <<'PY'
 import yaml

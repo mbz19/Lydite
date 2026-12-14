@@ -40,6 +40,10 @@ class Paths:
         return self.pipeline / "watchlist.yaml"
 
     @property
+    def watchlist_infra(self) -> Path:
+        return self.pipeline / "watchlist_infra.yaml"
+
+    @property
     def state(self) -> Path:
         return self.pipeline / "state"
 
@@ -94,7 +98,15 @@ def read_yaml(path: Path) -> Any:
 
 
 def load_config(paths: Paths) -> dict:
-    return read_yaml(paths.config)
+    """config.yaml, then pipeline/config.local.yaml (gitignored, for private values such as contact_email) laid over
+    it key by key, then LYDITE_CONTACT_EMAIL if set."""
+    cfg = read_yaml(paths.config)
+    local = paths.pipeline / "config.local.yaml"
+    if local.exists():
+        cfg.update(read_yaml(local) or {})
+    if os.environ.get("LYDITE_CONTACT_EMAIL"):
+        cfg["contact_email"] = os.environ["LYDITE_CONTACT_EMAIL"]
+    return cfg
 
 
 # ── Time ────────────────────────────────────────────────────────────────────

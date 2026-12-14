@@ -58,6 +58,7 @@ class Extraction:
     traced_from: str = ""
     text: str = ""  # in memory only, for AI mode; never written anywhere
     date: str = ""  # page date (trafilatura), used when the feed item had none
+    title: str = ""  # the page's own title (plain-sitemap items take their headline from it)
 
 
 def detect_gate(html: str, words: int, min_words: int, source_access: str) -> str | None:
@@ -95,7 +96,12 @@ def _header_window(html: str) -> str:
     return re.sub(r"<a\b[^>]*>[\s\S]*?</a>", " ", window, flags=re.I)
 
 
+SPONSORED_TITLE_RX = re.compile(r"^\s*(?:Sponsored(?:\s+(?:content|post))?|Partner\s+content|Paid\s+post|Advertorial)\s*[:|–—-]", re.I)
+
+
 def trust_problem(html: str, title: str) -> str | None:
+    if SPONSORED_TITLE_RX.search(title or ""):
+        return "sponsored"  # DCD's "Sponsored: …" posts carry no sponsored markup on the page
     head = _header_window(html)
     if CONTRIBUTOR_RX.search(head) or re.search(r'"authorType"\s*:\s*"contributor"', html[:300_000], re.I):
         return "contributor"
@@ -185,6 +191,8 @@ class Extractor:
         return best
 
     def run(self, item: Item) -> Extraction:
+        if item.filing:
+            return Extraction("ok", "filing: not fetched")  # EDGAR: headline-only, filing text is never read
         r = self.f.get(item.url)
         if r.error == "robots-disallowed":
             return Extraction("robots", "robots.txt disallows the article")
@@ -208,6 +216,7 @@ class Extractor:
         res.lede = "" if gate else lede(meta.get("lede_text") or text)
         res.text = "" if gate else text
         res.date = meta.get("date", "")
+        res.title = meta.get("title", "")
         res.primary_links = [l for l in primary_links(links, self.extra_primary) if host_of(l) != host_of(item.url)]
         if item.role in ("trade", "consumer") and len(res.primary_links) == 1:
             res.traced = self._trace(item, res.primary_links[0])

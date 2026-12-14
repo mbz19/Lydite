@@ -83,9 +83,9 @@ def setup_web(web):
 
 def test_headline_run_end_to_end(repo, web, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    # Pin the AI & Tech queue cap at 5 so the fixture's 8 ai-tech candidates exercise it, whatever config.yaml says.
+    # Pin the Models & Labs queue cap at 5 so the fixture's models candidates exercise it, whatever config.yaml says.
     cfg = yaml.safe_load(repo.config.read_text())
-    cfg["limits"]["ai_tech_queued_per_day"] = 5
+    cfg["limits"]["models_queued_per_day"] = 5
     repo.config.write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True))
     setup_web(web)
     res = run(Args(), paths=repo, transport=web.transport, now=NOW, sleep=lambda s: None)
@@ -104,11 +104,13 @@ def test_headline_run_end_to_end(repo, web, monkeypatch):
     # Bloomberg: discovery only, never cited; the unmatched item is dropped
     assert not any("bloomberg.com" in json.dumps(q) for q in queue)
     assert "Dollar climbs as Treasury yields rise in late trading" not in heads
-    assert "Fintech lender raises Series B to expand cash-flow underwriting" in heads
+    # Your Money is consumer-focused (pivot Phase 4): a B2B lender's funding round has no consumer angle → dropped
+    assert "Fintech lender raises Series B to expand cash-flow underwriting" not in heads
+    assert "no-consumer-angle" in res.report
     # Models & Labs cap (the old AI & Tech cap): 8 candidates exist (7 + lab), only 5 queue; aiTopic is infra-only
     ai = [q for q in queue if q["section"] == "models"]
     assert len(ai) == 5 and not any(q.get("aiTopic") for q in ai)
-    assert "ai-tech-cap" in res.report
+    assert "models-cap" in res.report
     # every entry: headline-mode shape, valid
     idx = {c["slug"] for c in read_json(repo.company_index)["companies"]}
     for q in queue:

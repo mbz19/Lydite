@@ -22,7 +22,8 @@ ROBOTS_AGENT = "LyditeBot"
 
 
 def user_agent(contact_email: str) -> str:
-    return f"LyditeBot/0.1 (+https://lydite.com/about#sources; {contact_email})"
+    contact = f"; {contact_email}" if contact_email else ""
+    return f"LyditeBot/0.1 (+https://lydite.com/about#sources{contact})"
 
 
 @dataclass
@@ -60,6 +61,7 @@ class Fetcher:
         timeout_s: float = 20,
         retries: int = 2,
         per_host_interval_s: float = 1.0,
+        host_intervals_s: dict[str, float] | None = None,
         max_bytes: int = 5_000_000,
         robots_ttl_hours: float = 24,
         transport: httpx.BaseTransport | None = None,
@@ -76,6 +78,8 @@ class Fetcher:
         self.robots_cache = robots_cache if robots_cache is not None else {}
         self.retries = retries
         self.interval = per_host_interval_s
+        # e.g. {"sec.gov": 0.2}: SEC's rate cap. Keys are normalized like host_of() (no "www.").
+        self.host_intervals = {host_of("https://" + h): float(v) for h, v in (host_intervals_s or {}).items()}
         self.max_bytes = max_bytes
         self.robots_ttl = robots_ttl_hours * 3600
         self.sleep = sleep
@@ -95,7 +99,7 @@ class Fetcher:
         lock.acquire()
         last = self._host_last.get(host)
         if last is not None:
-            gap = self.interval - (time.monotonic() - last)
+            gap = self.host_intervals.get(host, self.interval) - (time.monotonic() - last)
             if gap > 0:
                 self.sleep(gap)
         return lock
@@ -105,6 +109,10 @@ class Fetcher:
         from urllib.parse import urlsplit
 
         parts = urlsplit(url)
+        if parts.scheme not in ("http", "https") or not parts.netloc:
+            rp = urllib.robotparser.RobotFileParser()
+            rp.disallow_all = True  # not an absolute web URL (e.g. a relative Sitemap: line): never fetch it
+            return rp
         origin = f"{parts.scheme}://{parts.netloc}"
         if origin in self._robots:
             return self._robots[origin]
@@ -187,7 +195,7 @@ class Fetcher:
                     hdrs = {k.lower(): v for k, v in resp.headers.items()}
                     final = str(resp.url)
                     encoding = resp.encoding or "utf-8"
-            except httpx.HTTPError as e:
+            except (httpx.HTTPError, httpx.InvalidURL) as e:
                 ms = int((time.monotonic() - t0) * 1000)
                 self._host_last[host] = time.monotonic()
                 lock.release()

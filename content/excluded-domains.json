@@ -26,7 +26,11 @@
     { "domain": "cnbc.com/select", "name": "CNBC Select", "reason": "affiliate reviews (trust)" },
     { "domain": "forbes.com/advisor", "name": "Forbes Advisor", "reason": "affiliate reviews (trust)" },
     { "domain": "nerdwallet.com", "name": "NerdWallet reviews", "reason": "affiliate reviews (trust)" },
-    { "domain": "bankrate.com", "name": "Bankrate reviews", "reason": "affiliate reviews (trust)" }
+    { "domain": "bankrate.com", "name": "Bankrate reviews", "reason": "affiliate reviews (trust)" },
+    { "domain": "asia.nikkei.com", "name": "Nikkei Asia", "reason": "paid subscription (widely known; not checked by verify_sources)" },
+    { "domain": "digitimes.com", "name": "DigiTimes", "reason": "paid subscription (widely known; not checked by verify_sources)" },
+    { "domain": "eenews.net", "name": "E&E News", "reason": "paid subscription (widely known; not checked by verify_sources)" },
+    { "domain": "semianalysis.com", "name": "SemiAnalysis", "reason": "paid subscription (widely known; not checked by verify_sources)" }
   ],
   "discoveryDomains": ["sbtaylor.substack.com", "fintechbusinessweekly.substack.com"]
 }

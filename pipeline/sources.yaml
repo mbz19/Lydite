@@ -71,7 +71,7 @@ sources:
   role: primary
   access: open
   sections:
-  - companies
+  - infra
   segments: []
   url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent
   domain: sec.gov/cgi-bin
@@ -247,7 +247,7 @@ sources:
   items_7d: 0
   verify_notes: '2 articles checked, open; https://libertystreeteconomics.newyorkfed.org/feed/: stale: newest item 2026-11-24'
 - id: arxiv
-  name: arXiv q-fin + cs.AI/cs.LG (keyword-filtered)
+  name: arXiv q-fin, cs.AI, cs.LG, cs.AR, cs.DC (keyword-filtered)
   publisher: arXiv
   tier: 1
   role: primary
@@ -264,10 +264,18 @@ sources:
     ok: true
   - url: https://rss.arxiv.org/rss/cs.LG
     ok: true
+  - url: https://rss.arxiv.org/rss/cs.AR
+    topics:
+    - chips
+    ok: true
+  - url: https://rss.arxiv.org/rss/cs.DC
+    topics:
+    - data-centers
+    ok: true
   us_filter: false
   status: ok
-  last_verified: '2026-12-10'
-  items_7d: 822
+  last_verified: '2026-12-14'
+  items_7d: 849
   verify_notes: 2 articles checked, open
 - id: press-wires
   name: Business Wire / PR Newswire / GlobeNewswire (financial services)
@@ -276,7 +284,7 @@ sources:
   role: primary
   access: open
   sections:
-  - companies
+  - money
   segments: []
   url: https://www.prnewswire.com/news-releases/financial-services-latest-news/
   domain: prnewswire.com
@@ -299,7 +307,7 @@ sources:
   role: primary
   access: open
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://openai.com/news/
   domain: openai.com
@@ -319,7 +327,7 @@ sources:
   role: primary
   access: open
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://www.anthropic.com/news
   domain: anthropic.com
@@ -337,7 +345,7 @@ sources:
   role: primary
   access: open
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://blog.google/technology/ai/
   domain: blog.google
@@ -359,7 +367,7 @@ sources:
   role: primary
   access: open
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://ai.meta.com/blog/
   domain: ai.meta.com
@@ -377,7 +385,7 @@ sources:
   role: primary
   access: open
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://blogs.microsoft.com/ai/
   domain: blogs.microsoft.com
@@ -399,7 +407,7 @@ sources:
   role: primary
   access: open
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://mistral.ai/news
   domain: mistral.ai
@@ -420,7 +428,7 @@ sources:
   role: primary
   access: open
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://www.nist.gov/news-events/news
   domain: nist.gov
@@ -442,7 +450,7 @@ sources:
   role: primary
   access: open
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://www.whitehouse.gov/ostp/
   domain: whitehouse.gov
@@ -464,9 +472,8 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
   - money
-  - ai-tech
+  - models
   segments: []
   url: https://apnews.com/business
   domain: apnews.com
@@ -491,7 +498,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments: []
   url: https://www.cnbc.com/fintech/
   domain: cnbc.com
@@ -545,7 +552,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments: []
   url: https://www.axios.com/
   domain: axios.com
@@ -567,8 +574,8 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
-  - ai-tech
+  - money
+  - models
   segments: []
   url: https://techcrunch.com/category/fintech/
   domain: techcrunch.com
@@ -576,10 +583,10 @@ sources:
   - url: https://techcrunch.com/category/fintech/feed/
     ok: true
   - url: https://techcrunch.com/category/artificial-intelligence/feed/
-    section_hint: ai-tech
+    section_hint: models
     ok: true
   - url: https://techcrunch.com/category/startups/feed/
-    section_hint: ai-tech
+    section_hint: models
     ok: true
   us_filter: false
   status: ok
@@ -687,15 +694,15 @@ sources:
   role: trade
   access: open
   sections:
-  - ai-tech
-  - fintech
+  - models
+  - money
   segments: []
   url: https://finance.yahoo.com/topic/tech/
   domain: finance.yahoo.com
   feeds:
   - url: https://finance.yahoo.com/news-sitemap.xml
     type: sitemap
-    section_hint: ai-tech
+    section_hint: models
     ok: true
   us_filter: false
   status: ok
@@ -716,7 +723,6 @@ sources:
   access: open
   sections:
   - money
-  - fintech
   segments: []
   url: https://finance.yahoo.com/economy/
   domain: finance.yahoo.com
@@ -804,7 +810,7 @@ sources:
   role: trade
   access: verify
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://arstechnica.com/ai/
   domain: arstechnica.com
@@ -812,7 +818,7 @@ sources:
   - url: https://feeds.arstechnica.com/arstechnica/tech-policy
     ok: true
   - url: https://arstechnica.com/ai/feed/
-    section_hint: ai-tech
+    section_hint: models
     ok: true
   us_filter: false
   status: ok
@@ -826,7 +832,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments:
   - banking
   url: https://www.bankingdive.com/topic/fintech/
@@ -846,7 +852,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments:
   - payments
   url: https://www.paymentsdive.com/
@@ -866,7 +872,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments:
   - payments
   url: https://www.retaildive.com/topic/payments/
@@ -888,7 +894,7 @@ sources:
   role: trade
   access: free-registration
   sections:
-  - fintech
+  - money
   segments: []
   url: https://www.finextra.com/
   domain: finextra.com
@@ -907,7 +913,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments: []
   url: https://www.fintechfutures.com/
   domain: fintechfutures.com
@@ -926,7 +932,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments:
   - banking
   url: https://thefinancialbrand.com/
@@ -947,7 +953,7 @@ sources:
   role: trade
   access: free-registration
   sections:
-  - fintech
+  - money
   segments: []
   url: https://www.pymnts.com/
   domain: pymnts.com
@@ -966,7 +972,7 @@ sources:
   role: trade
   access: verify
   sections:
-  - fintech
+  - money
   segments:
   - banking
   url: https://www.bai.org/banking-strategies/
@@ -984,7 +990,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments:
   - banking
   url: https://www.bankingexchange.com/
@@ -1005,7 +1011,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments: []
   url: https://www.crowdfundinsider.com/
   domain: crowdfundinsider.com
@@ -1025,7 +1031,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments:
   - crypto
   url: https://www.coindesk.com/
@@ -1052,7 +1058,7 @@ sources:
   role: trade
   access: open
   sections:
-  - fintech
+  - money
   segments:
   - crypto
   url: https://www.theblock.co/
@@ -1076,13 +1082,13 @@ sources:
   role: trade
   access: verify
   sections:
-  - ai-tech
+  - models
   segments: []
   url: https://www.theverge.com/ai-artificial-intelligence
   domain: theverge.com
   feeds:
   - url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
-    section_hint: ai-tech
+    section_hint: models
     ok: true
   us_filter: false
   status: ok
@@ -1122,7 +1128,7 @@ sources:
   role: trade
   access: verify
   sections:
-  - fintech
+  - money
   segments: []
   url: https://tearsheet.co/
   domain: tearsheet.co
@@ -1141,7 +1147,7 @@ sources:
   role: trade
   access: verify
   sections:
-  - fintech
+  - money
   segments: []
   url: https://fintechmagazine.com/
   domain: fintechmagazine.com
@@ -1166,7 +1172,7 @@ sources:
   role: trade
   access: verify
   sections:
-  - fintech
+  - money
   segments: []
   url: https://fintech.global/
   domain: fintech.global
@@ -1187,7 +1193,9 @@ sources:
   role: discovery
   access: paid
   sections:
-  - fintech
+  - infra
+  - models
+  - money
   segments: []
   url: https://www.bloomberg.com/
   domain: bloomberg.com
@@ -1204,7 +1212,7 @@ sources:
     only if a free source in the same cluster covers it (that source is cited). Paywalled, so bloomberg.com stays in `excluded`
     for linking. Reuters was also requested but its robots.txt disallows all bots, so it is not fetched.'
   status: ok
-  last_verified: '2026-12-10'
+  last_verified: '2026-12-14'
   items_7d: 60
   verify_notes: 'discovery only: never linked, paywall not checked'
 - id: brainfood
@@ -1214,7 +1222,7 @@ sources:
   role: discovery
   access: open
   sections:
-  - fintech
+  - money
   segments: []
   url: https://www.fintechbrainfood.com/
   domain: fintechbrainfood.com
@@ -1235,7 +1243,7 @@ sources:
   role: discovery
   access: open
   sections:
-  - fintech
+  - money
   segments: []
   url: https://fintechbusinessweekly.substack.com/
   domain: fintechbusinessweekly.substack.com
@@ -1267,6 +1275,993 @@ sources:
   items_7d: 0
   notes: Playbook definitions only. Never ingested as news.
   verify_notes: 'reference only: never ingested'
+- id: datacenterdynamics
+  name: Data Center Dynamics
+  publisher: DCD
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.datacenterdynamics.com/en/
+  domain: datacenterdynamics.com
+  feeds:
+  - url: https://www.datacenterdynamics.com/en/rss/
+    ok: true
+  us_filter: true
+  notes: 'Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Global coverage: non-US items stay only with a supply-chain
+    term or a watchlist company.'
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 20
+  verify_notes: 2 articles checked, open
+- id: datacentremagazine
+  name: Data Centre Magazine
+  publisher: Data Centre Magazine
+  tier: 3
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://datacentremagazine.com/
+  domain: datacentremagazine.com
+  feeds:
+  - url: https://datacentremagazine.com/sitemaps/news.xml
+    type: sitemap
+    ok: true
+  us_filter: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). UK-based; news sitemap.
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 5
+  verify_notes: 2 articles checked, open
+- id: datacenterfrontier
+  name: Data Center Frontier
+  publisher: Data Center Frontier
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.datacenterfrontier.com/
+  domain: datacenterfrontier.com
+  feeds:
+  - url: https://www.datacenterfrontier.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D
+    ok: true
+  us_filter: false
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 6
+  verify_notes: '2 articles checked, open; discovered https://www.datacenterfrontier.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D;
+    https://www.datacenterfrontier.com/rss: HTTP 404'
+- id: datacenterknowledge
+  name: Data Center Knowledge
+  publisher: Data Center Knowledge
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.datacenterknowledge.com/
+  domain: datacenterknowledge.com
+  feeds:
+  - url: https://www.datacenterknowledge.com/rss.xml
+    ok: true
+  us_filter: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: bisnow
+  name: Bisnow (data center coverage)
+  publisher: Bisnow
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.bisnow.com/
+  domain: bisnow.com
+  feeds:
+  - url: https://www.bisnow.com/feed/
+    ok: true
+  us_filter: false
+  strict: true
+  notes: 'Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Commercial real estate broadly: strict, so only strong
+    infra terms pass.'
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 8
+  verify_notes: 2 articles checked, open
+- id: tomshardware
+  name: Tom's Hardware (tech industry)
+  publisher: Tom's Hardware
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  - models
+  segments: []
+  url: https://www.tomshardware.com/
+  domain: tomshardware.com
+  feeds:
+  - url: https://www.tomshardware.com/feeds/all
+    ok: true
+  us_filter: false
+  strict: true
+  path_exclude:
+  - /video-games/
+  - /best-picks/
+  - /deals/
+  - /how-to/
+  - /reviews/
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Strict, and consumer reviews/deals paths are excluded.
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 50
+  verify_notes: 2 articles checked, open
+- id: semiengineering
+  name: Semiconductor Engineering
+  publisher: Semiconductor Engineering
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://semiengineering.com/
+  domain: semiengineering.com
+  feeds:
+  - url: https://semiengineering.com/feed/
+    ok: true
+  us_filter: false
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: eetimes
+  name: EE Times
+  publisher: EE Times
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.eetimes.com/
+  domain: eetimes.com
+  feeds:
+  - url: https://www.eetimes.com/feed/
+    ok: true
+  us_filter: true
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: servethehome
+  name: ServeTheHome
+  publisher: ServeTheHome
+  tier: 3
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.servethehome.com/
+  domain: servethehome.com
+  feeds:
+  - url: https://www.servethehome.com/feed/
+    ok: true
+  us_filter: false
+  strict: true
+  notes: 'Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Many hardware reviews: strict.'
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 6
+  verify_notes: 2 articles checked, open
+- id: utilitydive
+  name: Utility Dive
+  publisher: Utility Dive
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.utilitydive.com/
+  domain: utilitydive.com
+  feeds:
+  - url: https://www.utilitydive.com/feeds/news/
+    ok: true
+  us_filter: false
+  strict: true
+  notes: 'Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Strict: utility news passes only with a strong infra
+    term (data center, large load, PPA…).'
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: canarymedia
+  name: Canary Media
+  publisher: Canary Media
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.canarymedia.com/
+  domain: canarymedia.com
+  feeds:
+  - url: https://www.canarymedia.com/rss
+    ok: true
+  us_filter: false
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 16
+  verify_notes: 2 articles checked, open
+- id: latitudemedia
+  name: Latitude Media
+  publisher: Latitude Media
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.latitudemedia.com/
+  domain: latitudemedia.com
+  feeds:
+  - url: https://www.latitudemedia.com/feed/
+    ok: true
+  us_filter: false
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: heatmap
+  name: Heatmap
+  publisher: Heatmap News
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://heatmap.news/
+  domain: heatmap.news
+  feeds:
+  - url: https://heatmap.news/feeds/feed.rss
+    ok: true
+  us_filter: false
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 21
+  verify_notes: '2 articles checked, open; discovered https://heatmap.news/feeds/feed.rss; https://heatmap.news/rss: HTTP
+    404'
+- id: powermag
+  name: POWER Magazine
+  publisher: POWER Magazine
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.powermag.com/
+  domain: powermag.com
+  feeds:
+  - url: https://www.powermag.com/feed/
+    ok: true
+  us_filter: false
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 10
+  verify_notes: 2 articles checked, open
+- id: doe-newsroom
+  name: Department of Energy newsroom
+  publisher: U.S. Department of Energy
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.energy.gov/newsroom
+  domain: energy.gov
+  feeds:
+  - url: https://www.energy.gov/newsroom/rss/
+    ok: true
+  us_filter: false
+  strict: true
+  agency: doe
+  notes: 'Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Strict: AI, data center, grid and nuclear items only.'
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 3
+  verify_notes: 2 articles checked, open
+- id: eia-press
+  name: EIA press releases
+  publisher: U.S. Energy Information Administration
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.eia.gov/pressroom/
+  domain: eia.gov
+  feeds:
+  - url: https://www.eia.gov/rss/press_rss.xml
+    ok: true
+  us_filter: false
+  strict: true
+  agency: eia
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 1
+  verify_notes: 0 articles checked, open
+- id: ferc-news
+  name: FERC news
+  publisher: FERC
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.ferc.gov/news-events/news
+  domain: ferc.gov
+  feeds: []
+  us_filter: false
+  agency: ferc
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). No feed found in the Phase 0 check; verify_sources tries
+    discovery.
+  status: no-feed
+  last_verified: '2026-12-14'
+  items_7d: 0
+  verify_notes: no feed or news sitemap found
+- id: nrc-news
+  name: NRC news releases
+  publisher: U.S. Nuclear Regulatory Commission
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.nrc.gov/reading-rm/doc-collections/news/
+  domain: nrc.gov
+  feeds:
+  - url: https://www.nrc.gov/public-involve/rss?feed=news
+    ok: null
+    check: not checked
+  us_filter: false
+  strict: true
+  agency: nrc
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Feed returned 403 in the Phase 0 check.
+  status: blocked
+  last_verified: '2026-12-14'
+  items_7d: 0
+  verify_notes: robots.txt disallows LyditeBot
+- id: press-wires-infra
+  name: PR Newswire (energy; computers & electronics)
+  publisher: Press release
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.prnewswire.com/news-releases/energy-latest-news/
+  domain: prnewswire.com
+  feeds:
+  - url: https://www.prnewswire.com/rss/energy-latest-news/energy-latest-news-list.rss
+    ok: true
+  - url: https://www.prnewswire.com/rss/computer-electronics-latest-news/computer-electronics-latest-news-list.rss
+    ok: true
+  us_filter: true
+  strict: true
+  notes: 'Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Strict: only items with a strong infra term or an `alone`
+    watchlist name.'
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 40
+  verify_notes: 2 articles checked, open
+- id: jll-insights
+  name: JLL research (US insights)
+  publisher: JLL
+  tier: 2
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.jll.com/en-us/insights
+  domain: jll.com
+  feeds:
+  - url: https://www.jll.com/en-us/sitemap.xml
+    type: sitemap-plain
+    path_include:
+    - /en-us/insights/
+    ok: true
+  us_filter: false
+  strict: true
+  notes: 'Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Regular XML sitemap (Merik allowed, 2026-12-14): new
+    /insights/ pages with a strong infra term in the URL; the headline is the page title.'
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 7
+  verify_notes: 2 articles checked, open
+- id: cbre-insights
+  name: CBRE research (briefs and reports)
+  publisher: CBRE
+  tier: 2
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.cbre.com/insights
+  domain: cbre.com
+  feeds:
+  - url: https://www.cbre.com/shared-sitemap/brief.xml
+    type: sitemap-plain
+    path_include:
+    - /insights/
+    ok: true
+  - url: https://www.cbre.com/shared-sitemap/books.xml
+    type: sitemap-plain
+    path_include:
+    - /insights/
+    ok: true
+  us_filter: false
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Regular XML sitemaps (Merik allowed, 2026-12-14).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 2
+  verify_notes: 2 articles checked, open
+- id: colliers-research
+  name: Colliers research
+  publisher: Colliers
+  tier: 2
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.colliers.com/en/research
+  domain: colliers.com
+  feeds:
+  - url: https://www.colliers.com/en/sitemap?type=content
+    type: sitemap-plain
+    path_include:
+    - /en/research/
+    ok: null
+    check: not checked
+  us_filter: false
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14). Regular XML sitemap (Merik allowed, 2026-12-14).
+  status: blocked
+  last_verified: '2026-12-14'
+  items_7d: 0
+  verify_notes: robots.txt disallows LyditeBot
+- id: newmark-news
+  name: Newmark news
+  publisher: Newmark
+  tier: 2
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.nmrk.com/
+  domain: nmrk.com
+  feeds:
+  - url: https://www.nmrk.com/rss/
+    ok: false
+    check: bot challenge (no bypass)
+  us_filter: false
+  strict: true
+  notes: Added in the AI-infrastructure pivot (Phase 4, 2026-12-14).
+  status: blocked
+  last_verified: '2026-12-14'
+  items_7d: 0
+  verify_notes: 'https://www.nmrk.com/rss/: bot challenge (no bypass)'
+- id: sec-edgar-companies
+  name: SEC EDGAR filings of AI-infrastructure companies
+  publisher: SEC EDGAR
+  tier: 1
+  role: primary
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.sec.gov/edgar/search/
+  domain: sec.gov/Archives
+  keyword_gate: false
+  max_age_days: 120
+  us_filter: false
+  notes: 'Generated by `python -m pipeline.edgar_feeds` from watchlist_infra.yaml (edit that file, not these feeds). Filings
+    only: form, date, link and 8-K item names; no filing text is read or committed.'
+  feeds:
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MSFT&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Microsoft
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: MICROSOFT CORP (0000789019)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GOOGL&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Alphabet
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: Alphabet Inc. (0001652044); stale: newest item 2026-11-24'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMZN&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Amazon
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: AMAZON COM INC (0001018724); stale: newest item 2026-12-04'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=META&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Meta Platforms
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: Meta Platforms, Inc. (0001326801)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ORCL&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Oracle
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: ORACLE CORP (0001341439)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IBM&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: IBM
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: INTERNATIONAL BUSINESS MACHINES CORP (0000051143); stale: newest item 2026-11-19'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVDA&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Nvidia
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: NVIDIA CORP (0001045810)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMD&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: AMD
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: ADVANCED MICRO DEVICES INC (0000002488)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AVGO&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Broadcom
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Broadcom Inc. (0001730168)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MRVL&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Marvell Technology
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Marvell Technology, Inc. (0001835632)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=INTC&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Intel
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: INTEL CORP (0000050863); stale: newest item 2026-10-29'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MU&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Micron Technology
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: MICRON TECHNOLOGY INC (0000723125); stale: newest item 2026-11-05'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TSM&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Taiwan Semiconductor
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD (0001046179)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ASML&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: ASML
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: ASML HOLDING NV (0000937966); stale: newest item 2026-10-14'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMAT&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Applied Materials
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: APPLIED MATERIALS INC /DE (0000006951)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LRCX&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Lam Research
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: LAM RESEARCH CORP (0000707549); stale: newest item 2026-11-05'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=KLAC&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: KLA
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: KLA CORP (0000319201); stale: newest item 2026-11-06'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CRDO&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Credo Technology
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Credo Technology Group Holding Ltd (0001807794); stale: newest item 2026-12-02'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=COHR&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Coherent
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: COHERENT CORP. (0000820318); stale: newest item 2026-12-07'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LITE&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Lumentum
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Lumentum Holdings Inc. (0001633978); stale: newest item 2026-11-23'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CIEN&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Ciena
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: CIENA CORP (0000936395)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GLW&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Corning
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: CORNING INC /NY (0000024741); stale: newest item 2026-12-02'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ANET&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Arista Networks
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Arista Networks, Inc. (0001596532); stale: newest item 2026-11-03'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SMCI&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Super Micro Computer
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Super Micro Computer, Inc. (0001375365); stale: newest item 2026-11-05'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DELL&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Dell Technologies
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Dell Technologies Inc. (0001571996)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HPE&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Hewlett Packard Enterprise
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Hewlett Packard Enterprise Co (0001645590)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=JBL&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Jabil
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: JABIL INC (0000898293); stale: newest item 2026-10-23'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMKR&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Amkor Technology
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: AMKOR TECHNOLOGY, INC. (0001047127); stale: newest item 2026-10-27'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SNPS&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Synopsys
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: SYNOPSYS INC (0000883241)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CDNS&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Cadence Design Systems
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: CADENCE DESIGN SYSTEMS INC (0000813672); stale: newest item 2026-10-27'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RMBS&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Rambus
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: RAMBUS INC (0000917273); stale: newest item 2026-10-26'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FN&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Fabrinet
+    ai_topic: chips
+    ok: true
+    check: 'EDGAR: Fabrinet (0001408710)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VRT&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Vertiv
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: Vertiv Holdings Co (0001674101); stale: newest item 2026-11-13'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ETN&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Eaton
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: Eaton Corp plc (0001551182); stale: newest item 2026-11-03'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BE&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Bloom Energy
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: Bloom Energy Corp (0001664703); stale: newest item 2026-10-22'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PWR&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Quanta Services
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: QUANTA SERVICES, INC. (0001050915); stale: newest item 2026-10-29'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MOD&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Modine Manufacturing
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: MODEXUS SOLUTIONS, INC. (0000067347)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVT&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: nVent Electric
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: nVent Electric plc (0001720635); stale: newest item 2026-10-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HUBB&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Hubbell
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: HUBBELL INC (0000048898); stale: newest item 2026-12-04'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=POWL&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Powell Industries
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: POWELL INDUSTRIES INC (0000080420); stale: newest item 2026-11-17'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CAT&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Caterpillar
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: CATERPILLAR INC (0000018230); stale: newest item 2026-11-04'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CMI&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Cummins
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: CUMMINS INC (0000026172); stale: newest item 2026-11-05'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CEG&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Constellation Energy
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: Constellation Energy Corp (0001868275)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VST&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Vistra
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: Vistra Corp. (0001692819); stale: newest item 2026-11-16'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NRG&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: NRG Energy
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: NRG ENERGY, INC. (0001013871); stale: newest item 2026-12-04'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=D&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Dominion Energy
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: DOMINION ENERGY, INC (0000715957)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AEP&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: American Electric Power
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: AMERICAN ELECTRIC POWER CO INC (0000004904)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SO&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Southern Company
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: SOUTHERN CO (0000092122); stale: newest item 2026-11-17'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DUK&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Duke Energy
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: Duke Energy CORP (0001326160)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ETR&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Entergy
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: ENTERGY CORP /DE/ (0000065984); stale: newest item 2026-11-02'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NEE&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: NextEra Energy
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: NEXTERA ENERGY INC (0000753308); stale: newest item 2026-12-04'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EXC&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Exelon
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: EXELON CORP (0001109357); stale: newest item 2026-10-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PPL&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: PPL
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: PPL Corp (0000922224); stale: newest item 2026-11-06'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=WMB&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Williams Companies
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: WILLIAMS COMPANIES, INC. (0000107263); stale: newest item 2026-11-02'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SMR&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: NuScale Power
+    ai_topic: power-grid
+    ok: true
+    check: 'EDGAR: NUSCALE POWER Corp (0001822966); stale: newest item 2026-11-05'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IREN&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: IREN
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: IREN Ltd (0001878848); stale: newest item 2026-12-01'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=APLD&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Applied Digital
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: Applied Digital Corp. (0001144879)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CIFR&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Cipher Mining
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: Cipher Digital Inc. (0001819989); stale: newest item 2026-11-02'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=WULF&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: TeraWulf
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: TERAWULF INC. (0001083301)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CORZ&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Core Scientific
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: Core Scientific, Inc./tx (0001839341); stale: newest item 2026-11-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GLXY&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Galaxy Digital
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: Galaxy Digital Inc. (0001859392); stale: newest item 2026-11-09'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RIOT&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Riot Platforms
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: Riot Platforms, Inc. (0001167419); stale: newest item 2026-11-04'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MARA&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: MARA Holdings
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: MARA Holdings, Inc. (0001507605); stale: newest item 2026-11-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EQIX&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Equinix
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: EQUINIX INC (0001101239)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DLR&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Digital Realty Trust
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: DIGITAL REALTY TRUST, INC. (0001297996)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IRM&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Iron Mountain
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: IRON MOUNTAIN INC (0001020569); stale: newest item 2026-12-02'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMT&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: American Tower
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: AMERICAN TOWER CORP /MA/ (0001053507); stale: newest item 2026-12-04'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DBRG&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: DigitalBridge
+    ai_topic: data-centers
+    ok: true
+    check: 'EDGAR: DigitalBridge Group, Inc. (0001679688); stale: newest item 2026-09-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BX&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Blackstone
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: Blackstone Inc. (0001393818); stale: newest item 2026-11-06'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=OWL&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Blue Owl Capital
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: BLUE OWL CAPITAL INC. (0001823945); stale: newest item 2026-10-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=KKR&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: KKR
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: KKR & Co. Inc. (0001404912)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=APO&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Apollo Global Management
+    ai_topic: capex-financing
+    ok: true
+    check: 'EDGAR: Apollo Global Management, Inc. (0001858681)'
+  forms:
+  - 10-K
+  - 10-K/A
+  - 10-Q
+  - 8-K
+  - 8-K/A
+  - 20-F
+  - 6-K
+  - 40-F
+  - S-1
+  - S-1/A
+  - F-1
+  - 424B1
+  - 424B2
+  - 424B3
+  - 424B4
+  - 424B5
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 31
+  verify_notes: '2 articles checked, open; https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GOOGL&type=&dateb=&owner=include&count=100&output=atom:
+    EDGAR: Alphabet Inc. (0001652044); stale: newest item 2026-11-24; https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMZN&type=&dateb=&owner=include&count=100&output=atom:
+    EDGAR: AMAZON COM INC (0001018724); stale: newest item 2026-12-04; http'
 excluded:
 - name: Wall Street Journal
   domain: wsj.com
@@ -1342,3 +2337,15 @@ excluded:
   domain: finainews.com
   reason: paywalled (verify_sources 2026-12-10)
   flag: 'moved automatically: tell Merik'
+- name: Nikkei Asia
+  domain: asia.nikkei.com
+  reason: paid subscription (widely known; not checked by verify_sources)
+- name: DigiTimes
+  domain: digitimes.com
+  reason: paid subscription (widely known; not checked by verify_sources)
+- name: E&E News
+  domain: eenews.net
+  reason: paid subscription (widely known; not checked by verify_sources)
+- name: SemiAnalysis
+  domain: semianalysis.com
+  reason: paid subscription (widely known; not checked by verify_sources)

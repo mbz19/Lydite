@@ -192,3 +192,4 @@ next-env.d.ts
 pipeline/cache/
 pipeline/out/
 pipeline/.venv/
+pipeline/config.local.yaml

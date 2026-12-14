@@ -22,7 +22,20 @@ AGENCY_DOMAINS = [
     ("ftc.gov", "ftc"),
     ("finra.org", "finra"),
     ("irs.gov", "irs"),
+    ("treasury.gov", "treasury"),
+    ("bls.gov", "bls"),
+    ("bea.gov", "bea"),
+    ("ferc.gov", "ferc"),
+    ("energy.gov", "doe"),
+    ("eia.gov", "eia"),
+    ("nrc.gov", "nrc"),
+    ("bis.gov", "bis"),
+    ("bis.doc.gov", "bis"),
+    ("epa.gov", "epa"),
 ]
+# Energy and trade agencies: their items are AI Infrastructure (topic policy, or power-grid for EIA data), not
+# Personal Finance Regulation (CLAUDE.md: Regulation = anything governmental about money).
+ENERGY_AGENCIES = {"ferc", "doe", "eia", "nrc", "bis", "epa"}
 REGULATOR_LABEL_DOMAINS = [d for d, _ in AGENCY_DOMAINS]
 
 
@@ -70,10 +83,17 @@ class CompanyIndex:
 
 
 class Classifier:
-    def __init__(self, config: dict, index: CompanyIndex):
+    def __init__(self, config: dict, index: CompanyIndex, watchlist_infra: list[dict] | None = None):
         c = config["classify"]
         self.money = [(t["topic"], Matcher(t["terms"])) for t in c["money_topics"]]
         self.ai = [(t["topic"], Matcher(t["terms"])) for t in c["ai_topics"]]
+        self.category_topics = dict(c.get("category_topics", {}))
+        self.money_needs_consumer_angle = bool(c.get("money_needs_consumer_angle"))
+        # Company → aiTopic for its own news: the first watchlist_infra name in the text sets the topic when no rule does.
+        self.company_topics = [
+            (Matcher(w.get("match") or [w["name"]], case_sensitive=True), w.get("ai_topic") or self.category_topics.get(w.get("category", ""), ""))
+            for w in (watchlist_infra or [])
+        ]
         self.deal = Matcher(c["company_deal"])
         self.funding = Matcher(c.get("funding_terms", []))
         self.impact = [(g, Matcher(terms), int(c["impact_weights"].get(g, 0))) for g, terms in c["impact_groups"].items()]
@@ -84,8 +104,17 @@ class Classifier:
     def money_topic(self, text: str) -> str | None:
         return next((t for t, m in self.money if m.any(text)), None)
 
-    def ai_topic(self, text: str) -> str:
-        return next((t for t, m in self.ai if m.any(text)), "research")
+    def ai_topic(self, text: str, feed: dict | None = None, agency: str | None = None) -> str:
+        """Infra topic: the feed's own (EDGAR: the company's category) → energy agency → keyword rules → the first
+        named watchlist company's category → data-centers."""
+        if feed and feed.get("ai_topic"):
+            return feed["ai_topic"]
+        if agency in ENERGY_AGENCIES:
+            return "power-grid" if agency == "eia" else "policy"
+        rule = next((t for t, m in self.ai if m.any(text)), None)
+        if rule:
+            return rule
+        return next((t for m, t in self.company_topics if t and m.any(text)), "data-centers")
 
     def consumer_impact(self, text: str) -> int:
         return min(10, sum(w for _, m, w in self.impact if m.any(text)))
@@ -94,36 +123,40 @@ class Classifier:
         return next((s for s, m in self.reg if m.any(title)), None)
 
     def section(self, item: Item, src: dict, text: str, agency: str | None) -> str:
-        sections = src.get("sections") or ["fintech"]
+        sections = [site_section(s) for s in (src.get("sections") or ["money"])]
         role = src.get("role", "trade")
-        if item.section_hint == "ai-tech":
-            return "ai-tech"
-        if item.section_hint and item.section_hint in sections:
-            return item.section_hint
+        if item.filing:
+            return "infra"
+        if agency in ENERGY_AGENCIES:
+            return "infra"
+        hint = site_section(item.section_hint) if item.section_hint else None  # an old queue's "ai-tech" → models
+        if hint in ("infra", "models"):
+            return hint
+        if hint and hint in sections:
+            return hint
         if sections == ["money"] and role == "primary":
             return "money"  # consumer-alert regulators (CFPB blog, FTC alerts, IRS): Your Money, not Regulation
         if agency and "regulation" in sections:
             return "regulation"
         if "papers" in sections:
             return "papers"
-        if role == "consumer":
-            return "fintech" if self.deal.any(text) else "money"
-        if role == "trade":
-            return "fintech"
-        first = next((s for s in sections if s != "ai-tech"), None)
+        if role in ("consumer", "trade"):
+            return "money"
+        first = next((s for s in sections if s not in ("models", "infra")), None)
         if first:
             return first
-        # A primary ai-tech source (AI lab blog) whose item passed through Lane A has a finance angle (§9a rule).
-        return "fintech"
+        # A primary models source (AI lab blog) whose item passed through Lane A has a finance angle (§9a rule).
+        return "money"
 
     def classify(self, item: Item, src: dict) -> dict:
         text = f"{item.title} {item.excerpt}"
         agency, agency_name = agency_for(item.url, src)
         section = site_section(self.section(item, src, text, agency))
         out: dict = {"section": section, "classifiedBy": "rules", "flags": []}
-        if section in ("infra", "models"):
-            pass  # aiTopic is infra-only; the infra lane and topic rules arrive in Phase 4
-        else:
+        feed = next((f for f in src.get("feeds", []) if f.get("url") == item.feed_url), {})
+        if section == "infra":
+            out["aiTopic"] = self.ai_topic(text, feed, agency)
+        elif section != "models":
             mt = self.money_topic(text)
             if mt:
                 out["moneyTopic"] = mt
@@ -133,7 +166,6 @@ class Classifier:
                 out["agencyName"] = agency_name or src.get("publisher", "")
         rs = self.reg_status(item.title)
         if not rs:  # a feed can carry a default, e.g. SEC litigation releases → enforcement
-            feed = next((f for f in src.get("feeds", []) if f.get("url") == item.feed_url), {})
             rs = feed.get("reg_status")
         if section == "regulation":
             if rs:
@@ -160,18 +192,25 @@ class Classifier:
                 segs.append(s)
         out["segments"] = segs
         topics = []
+        if out.get("aiTopic"):
+            topics.append(out["aiTopic"])  # every infra topic is also a /topics/ page
         if out.get("moneyTopic"):
             topics.append(out["moneyTopic"])
         if section == "regulation":
             topics.append("regulation")
-        if self.funding.any(text):
+        if self.funding.any(text) and section != "infra":
             topics.append("funding")
+        for t_ in feed.get("topics", []):  # e.g. arXiv cs.AR → chips, so Papers can filter by desk
+            if t_ not in topics:
+                topics.append(t_)
         out["topics"] = topics
+        if section == "money" and self.money_needs_consumer_angle and not out.get("moneyTopic") and out["consumerImpact"] == 0:
+            out["flags"].append("no-consumer-angle")
         return out
 
 
-# AI-infrastructure pivot (2026-12-14): sources.yaml still tags sources with the old section names until Phase 4
-# reworks it. Everything the pipeline writes uses the site's sections (lib/schema.ts NewsSection).
+# AI-infrastructure pivot (2026-12-14): sources.yaml uses the site's sections since Phase 4; the old names still map,
+# so an old registry or queue entry can't write a retired section (lib/schema.ts NewsSection).
 SITE_SECTIONS = ("infra", "models", "papers", "money", "regulation", "on-x")
 LEGACY_SECTIONS = {"fintech": "money", "companies": "money", "ai-tech": "models"}
 

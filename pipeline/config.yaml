@@ -1,12 +1,13 @@
 # Lydite pipeline config (RSS_PIPELINE.md §10). Lists are matched case-insensitively on title + feed text, with
 # word boundaries; an alphabetic term also matches its plural (-s/-es), so "fee" matches "fees".
 mode: headline                 # headline | ai — mirrors site.config.mode; headline needs no API key. Ask before switching.
-contact_email: "feedback@lydite.com"   # TODO: confirm (same as site.config feedbackEmail). Sent in the User-Agent.
+contact_email: ""             # Never set here (the repo is public). Put it in pipeline/config.local.yaml (gitignored) or
+                               # LYDITE_CONTACT_EMAIL. Sent in the User-Agent; SEC requires a contact.
 window_hours: 36
 dedupe_hours: 48
 published_lookback_days: 7     # stories.json entries this recent are dedupe anchors (§6)
-max_candidates: 40
-max_ai_tech_candidates: 20     # of max_candidates (§7); was 8 before broad tech/startups (Merik, 2026-12-12)
+max_candidates: 60             # articles fetched per run; 40 until the infra sources (Phase 4)
+max_models_candidates: 20      # of max_candidates (§7), Models & Labs items; was max_ai_tech_candidates
 min_words_ungated: 350
 fuzzy_title_threshold: 88      # rapidfuzz token_set_ratio (§6)
 fuzzy_min_tokens: 4            # token_set_ratio scores a subset as 100; shorter titles only match exactly
@@ -16,6 +17,8 @@ http:
   timeout_s: 20
   retries: 2
   per_host_interval_s: 1.0
+  host_intervals_s:             # per-host overrides of per_host_interval_s
+    sec.gov: 0.2               # SEC fair access allows 10 requests/second; Merik's brief caps EDGAR at 5
   max_concurrency: 8
   max_bytes: 5000000
   robots_ttl_hours: 24
@@ -56,16 +59,37 @@ keywords:
            language model, AI model, chatbot, AI agent, agentic, deepfake, voice clone, voice cloning, cloned voice,
            algorithmic, automated decision, automated decision-making, GPT, ChatGPT, Claude, Gemini, Copilot]
   # Lane C: AI, tech and startups (Merik, 2026-12-12: "tech and AI in the news", beyond fintech). Passes an item only
-  # from sources whose sections include ai-tech; it lands in AI & Tech unless Lane A gives it a finance angle.
+  # from sources whose sections include models; it lands in Models & Labs unless Lane A gives it a finance angle
+  # (or Lane I puts it in AI Infrastructure). Chip terms moved to Lane I in the pivot.
   lane_c: [model release, frontier model, open-weights, open-weight, AI policy, AI executive order, AI Act,
-           AI safety, AI agent, AI model, AI chip, GPU, generative AI, large language model, LLM, artificial intelligence,
+           AI safety, AI agent, AI model, generative AI, large language model, LLM, artificial intelligence,
            OpenAI, Anthropic, Google DeepMind, DeepMind, Meta AI, Microsoft AI, Mistral, xAI, Perplexity,
            AI, A.I., chatbot, startup, start-up, founder, co-founder, seed round, venture capital, venture-backed,
            Y Combinator, unicorn, Big Tech, tech giant, Silicon Valley, Apple, Google, Alphabet, Microsoft, Amazon,
-           Meta, Nvidia, Tesla, semiconductor, chipmaker, cybersecurity, data breach, ransomware, hacker, smartphone,
+           Meta, Tesla, cybersecurity, data breach, ransomware, hacker, smartphone,
            iPhone, Android, app store, antitrust, robotics, quantum computing, self-driving, robotaxi]
-  # Lane C's chips/GPU terms count only with an AI term.
-  lane_c_needs_ai: [GPU, AI chip]
+  lane_c_needs_ai: []
+  # Lane I: AI infrastructure (pivot Phase 4, 2026-12-14). A hit sends the item to AI Infrastructure, ahead of Lanes
+  # A and C. Strong terms pass an item from any ingested source; `lane_i_generic` terms pass it only from a source
+  # whose sections include infra and that isn't `strict`; `lane_i_needs_ai` terms count only with a Lane B (AI) term
+  # or another Lane I term. Company names come from watchlist_infra.yaml (`alone: true` names count as strong).
+  lane_i: [data center, data centre, datacenter, data-center, hyperscale, hyperscaler, colocation, AI factory,
+           AI supercomputer, supercomputer, GPU cluster, AI cluster, AI infrastructure, AI campus, compute capacity,
+           gigawatt, gigawatts, power purchase agreement, large load, large-load, small modular reactor,
+           behind-the-meter, liquid cooling, immersion cooling, semiconductor, chipmaker, AI chip, AI accelerator,
+           GPU, TPU, HBM, high-bandwidth memory, memory chip, DRAM, foundry, wafer, CoWoS, advanced packaging, EUV,
+           lithography, co-packaged optics, InfiniBand, neocloud, GPU cloud, export control, export controls,
+           Entity List, CHIPS Act, Stargate, FERC, PJM, ERCOT, interconnection queue,
+           # generic (see lane_i_generic)
+           chip, chips, accelerator, NAND, capex, capital expenditure, capital spending, megawatt, MW, GW, nuclear,
+           reactor, grid, transmission, interconnection, utility, utilities, power plant, natural gas, gas turbine,
+           turbine, fuel cell, cooling, fiber, optical, electricity, power demand, load growth, MISO, CAISO, SPP,
+           NYISO, servers, cloud capacity, AI spending]
+  lane_i_generic: [chip, chips, accelerator, NAND, capex, capital expenditure, capital spending, megawatt, MW, GW,
+                   nuclear, reactor, grid, transmission, interconnection, utility, utilities, power plant,
+                   natural gas, gas turbine, turbine, fuel cell, cooling, fiber, optical, electricity, power demand,
+                   load growth, MISO, CAISO, SPP, NYISO, servers, cloud capacity, AI spending, supercomputer]
+  lane_i_needs_ai: [GPU, TPU, supercomputer]
   # Watchlist names too ambiguous to match on their own (common words). Never used for Lane A or company links.
   ambiguous_names: [X, Block, Current, Public, Bill, Zip, Wise, Toast, Bridge, Persona, Mercury, Ramp, Dave, Alloy,
                     Stash, Circle, Chime, Fidelity, Vanguard, Public.com, Apple, Amazon, Google, Meta, Microsoft,
@@ -77,9 +101,17 @@ us_filter:
            Europe, European, ECB, Eurozone, Germany, German, France, French, Spain, Italy, Netherlands, Ireland,
            Nordic, Sweden, India, Indian, RBI, SEBI, UPI, China, Chinese, PBOC, Hong Kong, Singapore, MAS, Japan,
            Australia, Australian, ASIC, APRA, Canada, Canadian, OSFI, Brazil, Mexico, Nigeria, Kenya, Africa,
-           UAE, Dubai, Saudi, Middle East, Asia, APAC, LATAM, Latin America, Switzerland, Swiss]
+           UAE, Dubai, Saudi, Middle East, Asia, APAC, LATAM, Latin America, Switzerland, Swiss, Malaysia, Johor,
+           Indonesia, Thailand, Vietnam, Philippines, Norway, Norwegian, Denmark, Danish, Finland, Poland, Portugal,
+           Chile, South Africa, New Zealand, Qatar, Kuwait, Oman, Egypt, Turkey, Israel, Korea, Korean, Taiwan,
+           Taiwanese, Scotland, Wales, Frankfurt, Amsterdam, Dublin, Paris, Madrid, Milan, Mumbai, Sydney, Melbourne,
+           Tokyo, Osaka, Seoul, Jakarta, Bangkok, Riyadh, Abu Dhabi, Doha, Toronto, Montreal, Quebec, Alberta]
+  # Global supply chain (Merik, 2026-12-14: "US-focused, doesn't have to be US only"): an item that names a
+  # watchlist_infra company or one of these terms is kept even when only non-US places appear.
+  supply_chain: [semiconductor, chipmaker, foundry, wafer, lithography, EUV, HBM, high-bandwidth memory, memory chip,
+                 DRAM, AI chip, GPU, export control, export controls, Entity List, rare earth, CoWoS, advanced packaging]
   us: [US, U.S., USA, United States, America, American, federal, Fed, Federal Reserve, CFPB, SEC, FTC, OCC, FDIC,
-       FINRA, IRS, Treasury, Congress, Senate, White House, Wall Street, Nasdaq, NYSE,
+       FINRA, IRS, Treasury, Congress, Senate, White House, Wall Street, Nasdaq, NYSE, FERC, DOE, NRC, PJM, ERCOT,
        Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii,
        Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan,
        Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, New York,
@@ -96,15 +128,34 @@ classify:                      # headline mode (§8h)
     - { topic: retirement, terms: [401(k), IRA, retirement, Social Security, pension] }
     - { topic: scams-fraud, terms: [scam, fraud, identity theft, phishing, scammer, impostor] }
     - { topic: rates-savings, terms: [savings, CD, interest rate, high-yield, Fed rate, rate cut, rate hike, deposit rate] }
-  ai_topics:                   # ordered; no match → research
-    - { topic: models, terms: [model release, open-weights, open-weight, frontier model, new model, releases model, launches model] }
-    - { topic: policy, terms: [executive order, bill, regulation, regulator, regulatory, AI Act, legislation, lawmakers, policy] }
-    - { topic: startups, terms: [startup, start-up, founder, co-founder, seed round, Series A–F, venture capital,
-                                 venture-backed, Y Combinator, unicorn, raises, raised] }
-    - { topic: big-tech, terms: [Google, Apple, Microsoft, Amazon, Meta, Nvidia, Alphabet] }
-    - { topic: agents, terms: [agent, agentic, AI agent] }
-    - { topic: safety-security, terms: [jailbreak, deepfake, security, safety, vulnerability, misuse] }
-    - { topic: research, terms: [paper, preprint, study, researchers, benchmark] }
+  # AI Infrastructure topics (aiTopic, infra stories only). Ordered; first match wins; no match → data-centers.
+  # A feed's `ai_topic` (EDGAR feeds: the company's category) comes first; an energy agency's item → policy.
+  ai_topics:
+    - { topic: policy, terms: [export control, export controls, Entity List, CHIPS Act, tariff, permitting, permit,
+                               executive order, legislation, lawmakers, Congress, moratorium, zoning, ruling,
+                               rulemaking, rate case, commission approves, regulators, ban, sanctions] }
+    - { topic: neoclouds, terms: [neocloud, GPU cloud, CoreWeave, Nebius, Lambda Labs, Crusoe, Together AI, Vultr,
+                                  Nscale, Fluidstack, Voltage Park, TensorWave, Firmus, Lancium] }
+    - { topic: power-grid, terms: [power purchase agreement, PPA, nuclear, reactor, small modular reactor, gas turbine,
+                                   turbine, natural gas, power plant, grid, transmission, interconnection, utility,
+                                   utilities, electricity, PJM, ERCOT, MISO, CAISO, fuel cell, battery storage,
+                                   geothermal, fusion, solar, wind farm, load growth, power demand] }
+    - { topic: chips, terms: [chip, chips, chipmaker, semiconductor, GPU, TPU, AI accelerator, accelerator, HBM, memory chip,
+                              DRAM, NAND, foundry, wafer, fab, lithography, EUV, advanced packaging, CoWoS, co-packaged
+                              optics, InfiniBand, Nvidia, NVIDIA, AMD, Broadcom, Marvell, Micron, TSMC, ASML, Intel,
+                              SK Hynix, Samsung] }
+    - { topic: capex-financing, terms: [capex, capital expenditure, capital spending, financing, debt, bond, loan,
+                                        credit facility, private credit, funding round, Series A–F, raises, raised,
+                                        IPO, joint venture, acquisition, acquire, acquires, invest, investment,
+                                        lease, leases, valuation] }
+  # EDGAR filings and watchlist companies: category → aiTopic (watchlist_infra.yaml `ai_topic` overrides).
+  category_topics: { HYP: capex-financing, CHIP: chips, EQUIP: power-grid, UTIL: power-grid, NEO: neoclouds,
+                     MINER: data-centers, REIT: data-centers, OPER: data-centers, CAP: capex-financing,
+                     LAB: capex-financing, S-CHIP: chips, S-POWER: power-grid, S-COOL: data-centers,
+                     S-INFER: data-centers }
+  # Your Money is consumer-focused (Merik, 2026-12-14): a money item needs a moneyTopic or a consumer-impact term,
+  # else it is dropped as "no-consumer-angle" (B2B fintech, bank deals, crypto markets).
+  money_needs_consumer_angle: true
   company_deal: [acquisition, acquire, acquires, acquired, funding round, Series A–F, raises, raised, IPO, charter,
                  partnership, partners with, launches, merger, merge]
   funding_terms: [funding round, Series A–F, raises, raised, seed round]   # adds the "funding" topic
@@ -125,6 +176,13 @@ classify:                      # headline mode (§8h)
     speech: [speech, remarks, testimony, statement by, statement, issues statement, statement on]
 
 # Queue caps only (Merik, 2026-12-12). Publishing has no daily cap: the home page caps itself per day (site.config.ts
-# `home`: 30 stories, 10 AI & Tech) and section pages show everything. ai_tech_queued_per_day counts published + queued.
-limits: { queue_per_run: 40, ai_tech_queued_per_day: 15 }
+# `home`) and section pages show everything. models_queued_per_day counts published + queued Models & Labs items.
+limits: { queue_per_run: 40, models_queued_per_day: 15 }
+
+# EDGAR filings (pivot Phase 4). Per-company Atom feeds, generated into sources.yaml (source `sec-edgar-companies`)
+# from watchlist_infra.yaml by `python -m pipeline.edgar_feeds`. Only these forms are kept; titles, form type, date and
+# link only, never filing text. Requests to www.sec.gov are capped by http.host_intervals_s.
+edgar:
+  forms: [10-K, 10-K/A, 10-Q, 8-K, 8-K/A, 20-F, 6-K, 40-F, S-1, S-1/A, F-1, 424B1, 424B2, 424B3, 424B4, 424B5]
+  feed_url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=&dateb=&owner=include&count=100&output=atom"
 x: { enabled: false }

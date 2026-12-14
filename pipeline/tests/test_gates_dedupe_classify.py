@@ -67,10 +67,10 @@ def test_language(gates):
 
 def test_keyword_lanes(gates):
     assert gates.check(item(title="City council approves new park")) == "no-keyword-match"
-    # Lane C only, from a source with ai-tech → section_hint ai-tech
+    # Lane C only, from a source with models (the registry may still say ai-tech) → section_hint models
     it = item("lab", title="Example Lab announces frontier model release with open-weights")
-    assert gates.check(it) is None and it.section_hint == "ai-tech" and it.ai_hint is False
-    # AI item about a bank's chatbot: Lane A + B → not ai-tech
+    assert gates.check(it) is None and it.section_hint == "models" and it.ai_hint is False
+    # AI item about a bank's chatbot: Lane A + B → not models
     it = item("techai", title="Big bank rolls out AI chatbot for checking account customers")
     assert gates.check(it) is None and it.section_hint is None and it.ai_hint is True
     # Lane C from a source without ai-tech doesn't pass
@@ -247,9 +247,9 @@ def test_credit_bank_names_and_startups(gates):
         assert gates.check(item("small", title="Pump maker completes acquisition of rival")) == "no-keyword-match"
     finally:
         SOURCES["small"].pop("strict")
-    # tech and startup news passes only from ai-tech sources, and lands in AI & Tech
+    # tech and startup news passes only from models (ai-tech) sources, and lands in Models & Labs
     it = item("techai", title="Robotics startup raises seed round for warehouse arms")
-    assert gates.check(it) is None and it.section_hint == "ai-tech"
+    assert gates.check(it) is None and it.section_hint == "models"
     assert gates.check(item("trade", title="Robotics startup raises seed round for warehouse arms")) == "no-keyword-match"
     # a startup with a finance angle stays fintech
     it = item("techai", title="Payments startup raises seed round for card issuing")

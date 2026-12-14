@@ -40,8 +40,24 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   `why-lydite` is retired; the other 3 seed drafts stay (prelaunch flags them). No stock-holdings line in §8.6 yet.
 - **Deals** will cover AI infrastructure only; **Launches** (data, schema, component) and the home Companies block are
   removed; the Companies news tab is retired (Merik, 2026-12-14).
-- The pipeline still tags sources with the old sections; `classify.site_section()` maps them (fintech/companies →
-  money, ai-tech → models). Nothing is classified `infra` until Phase 4.
+- **Pipeline (Phase 4):** `sources.yaml` uses the site sections (old names still map via `classify.site_section()`).
+  **Lane I** (`config.yaml` `lane_i`, `lane_i_generic`, `lane_i_needs_ai`) sends an item to AI Infrastructure ahead of
+  Lanes A/C; generic terms count only from a non-`strict` infra source. Company names come from
+  `pipeline/watchlist_infra.yaml` (pipeline-only, Merik's unverified appendix list; `alone: true` names pass alone).
+  aiTopic: feed `ai_topic` → energy agency (ferc/doe/eia/nrc/bis/epa → infra, policy; EIA → power-grid) → ordered
+  `classify.ai_topics` → the named company's category → data-centers. Papers keep feed `topics` (arXiv cs.AR → chips,
+  cs.DC → data-centers). The US filter keeps non-US items naming a supply-chain term or a watchlist company. Your Money
+  items need a moneyTopic or consumer-impact term (`no-consumer-angle` drop). Candidates are ordered with the site's
+  section weights; `max_candidates` 60. Window drops are no longer written to seen.json.
+- **EDGAR:** `python -m pipeline.edgar_feeds [--dry-run]` writes source `sec-edgar-companies` (one Atom feed per
+  `sec: edgar` watchlist entry, by `cik` or ticker); forms in `config.yaml` `edgar.forms`; headline "{name} files
+  {form}: {8-K item names}", no excerpt, never fetched. User-Agent carries Merik's contact email
+  (from gitignored `pipeline/config.local.yaml` or `LYDITE_CONTACT_EMAIL`, never `config.yaml` or any committed file: the repo is public; run_local.sh refuses to run without it); `http.host_intervals_s` caps sec.gov at 5 req/s. 11 entries are
+  `sec: pending` (ticker doesn't resolve, or resolves to a pre-merger entity): they need CIKs (Phase 5, SEC ticker JSON
+  is ask-first). Check verify_sources' "EDGAR: <name>" note matches the company after any change.
+- **Regular sitemaps** (`type: sitemap-plain`, Merik allowed 2026-12-14) for JLL and CBRE research: only `path_include`
+  URLs with a lastmod; the headline is the page's own title (from extraction), never the URL slug. Colliers' robots.txt
+  answers 403 (blocked), Newmark has a bot challenge, Cushman & Wakefield disallows bots: none are fetched.
 `HEADLINE_MODE_ADDON.md` amended both spec files in place (2026-12-10); see "Headline mode" below.
 
 ## Headline mode (`site.config.mode`, default `'headline'`)
@@ -82,7 +98,7 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   excerpt in `pipeline/review/queue.json`; Merik publishes with `python -m pipeline.review` (human review is the
   only way a news story reaches `stories.json`). `mode: ai` and `llm.enabled: true` are **ask-first**; even then
   every call goes through the `daily_spend_cap_usd` (0.25) budget and the prices must be filled in.
-- **Free sources only; RSS/Atom/news sitemaps only; robots.txt always wins.** No listing-page scraping, headless
+- **Free sources only; RSS/Atom/news sitemaps (plus EDGAR Atom and the approved broker sitemaps) only; robots.txt always wins.** No listing-page scraping, headless
   browsers, paywall bypassing or Google News RSS. Paid/metered outlets are in `sources.yaml` `excluded` and
   `content/excluded-domains.json` (keep both in step); `verify_sources.py` moves a newly paywalled source there.
 - **Bloomberg is discovery only** (Merik, 2026-12-10): headlines help find stories, but a Bloomberg item is never

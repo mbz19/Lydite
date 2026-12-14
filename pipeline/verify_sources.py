@@ -62,13 +62,18 @@ def validate_feed(f: Fetcher, src: dict, feed: dict, now: datetime) -> tuple[boo
     if pf.bozo and not pf.items:
         return False, f"bozo: {pf.bozo_error[:60]}", 0, []
     dated = [i for i in pf.items if not i.published_inferred]
-    recent30 = [i for i in dated if now - parse_iso(i.published) <= timedelta(days=30)]
+    # EDGAR feeds: a company can go a quarter between kept forms; others must have something in 30 days.
+    max_age = int(feed.get("max_age_days") or src.get("max_age_days") or 30)
+    recent30 = [i for i in dated if now - parse_iso(i.published) <= timedelta(days=max_age)]
+    edgar_note = f"EDGAR: {pf.title}" if feed.get("type") == "edgar" and pf.title else ""
+    if feed.get("type") == "edgar" and not pf.title:
+        return False, "EDGAR: ticker not found (needs a CIK)", 0, []
     if not recent30 and not (pf.items and not dated):
-        return False, f"no item in 30 days ({len(pf.items)} items)", 0, []
+        return False, f"no item in {max_age} days ({len(pf.items)} items)" + (f"; {edgar_note}" if edgar_note else ""), 0, []
     if not pf.items:
         return False, "empty", 0, []
     n7 = sum(1 for i in dated if now - parse_iso(i.published) <= timedelta(days=7))
-    note = "minor bozo" if pf.bozo else ""
+    note = "; ".join(x for x in ("minor bozo" if pf.bozo else "", edgar_note) if x)
     if dated and n7 == 0:
         newest = max(i.published for i in dated)[:10]
         note = (note + f"; stale: newest item {newest}").strip("; ")
@@ -96,7 +101,7 @@ def discover(f: Fetcher, page_url: str) -> list[dict]:
     # News sitemaps the site itself lists in robots.txt, then the usual names.
     f.allowed(root)  # loads robots.txt into the cache
     robots_text = (f.robots_cache.get(root.rstrip("/"), {}) or {}).get("text", "")
-    listed = [m.strip() for m in re.findall(r"(?im)^\s*sitemap:\s*(\S+)", robots_text) if "news" in m.lower()]
+    listed = [urljoin(root, m.strip()) for m in re.findall(r"(?im)^\s*sitemap:\s*(\S+)", robots_text) if "news" in m.lower()]
     out += [{"url": u, "type": "sitemap"} for u in listed]
     out += [{"url": urljoin(root, p), "type": "sitemap"} for p in SITEMAP_PATHS]
     seen, uniq = set(), []
@@ -246,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_config(paths)
     robots = read_json(paths.out / "robots.json", {}) or {}
     h = cfg["http"]
-    f = Fetcher(cfg["contact_email"], robots_cache=robots, timeout_s=h["timeout_s"], retries=h["retries"], per_host_interval_s=h["per_host_interval_s"], max_bytes=h["max_bytes"], robots_ttl_hours=h["robots_ttl_hours"])
+    f = Fetcher(cfg["contact_email"], robots_cache=robots, timeout_s=h["timeout_s"], retries=h["retries"], per_host_interval_s=h["per_host_interval_s"], host_intervals_s=h.get("host_intervals_s"), max_bytes=h["max_bytes"], robots_ttl_hours=h["robots_ttl_hours"])
     try:
         rows = verify_all(paths, f, only=set(args.sources.split(",")) if args.sources else None, write=not args.dry_run)
     finally:

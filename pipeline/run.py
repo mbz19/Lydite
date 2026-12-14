@@ -36,10 +36,10 @@ from .common import (
 from .dedupe import Cluster, anchors_from, cluster, match_anchor
 from .extract import Extraction, Extractor
 from .fetch import Fetcher
-from .gates import Gates, finance_names
-from .parse import Item, parse_feed
+from .gates import Gates, finance_names, infra_names
+from .parse import Item, normalize_title, parse_feed
 from .publish import QUEUE_META, build_story, finalize_queue, strip_meta
-from .rank import SOURCE_TIER_POINTS
+from .rank import SECTION_WEIGHT, SOURCE_TIER_POINTS
 
 SKIP_STATUSES = {"no-feed", "blocked", "paywalled", "excluded"}
 
@@ -82,10 +82,14 @@ def ingestible(src: dict) -> bool:
     return src.get("ingest", True) and src.get("status", "ok") not in SKIP_STATUSES and bool(src.get("feeds"))
 
 
-def prelim_score(item: Item, now: datetime, window: timedelta) -> float:
+def prelim_score(item: Item, now: datetime, window: timedelta, sources: dict | None = None) -> float:
+    """Extraction order (§7): tier + keyword hits + recency + the site's section weight (lib/rank.ts), so AI
+    Infrastructure candidates come before a flood of papers or whole-site feeds."""
     age_h = max(0.0, (now - parse_iso(item.published)).total_seconds() / 3600)
     recency = 40 * max(0.0, 1 - age_h / (window.total_seconds() / 3600))
-    return SOURCE_TIER_POINTS.get(item.tier, 8) + len(item.keyword_hits) + recency
+    sections = (sources or {}).get(item.source_id, {}).get("sections", [])
+    section = item.section_hint or ("infra" if item.filing else "papers" if sections == ["papers"] else "money")
+    return SOURCE_TIER_POINTS.get(item.tier, 8) + len(item.keyword_hits) + recency + SECTION_WEIGHT.get(section, 10)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -149,11 +153,12 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
 
     watch = read_yaml(paths.watchlist) or []
     ambiguous = set(cfg["keywords"].get("ambiguous_names", []))
-    gates = Gates(cfg, sources, excluded_rules(excluded, paths), seen, finance_names(watch, cfg["keywords"]), now, window)
+    watch_infra = (read_yaml(paths.watchlist_infra) or []) if paths.watchlist_infra.exists() else []
+    gates = Gates(cfg, sources, excluded_rules(excluded, paths), seen, finance_names(watch, cfg["keywords"]), now, window, infra_names(watch_infra))
     index_doc = read_json(paths.company_index, {"companies": []})
     index = CompanyIndex(index_doc["companies"], ambiguous)
     company_slugs = {c["slug"] for c in index_doc["companies"]}
-    classifier = Classifier(cfg, index)
+    classifier = Classifier(cfg, index, watch_infra)
 
     fetcher = Fetcher(cfg["contact_email"], http_cache, robots_cache, transport=transport, **_http_kw(cfg, sleep))
     stats: dict[str, SourceStats] = defaultdict(SourceStats)
@@ -201,7 +206,9 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
             if reason:
                 st.dropped[reason] += 1
                 drops.append((it, reason))
-                if reason != "seen":
+                if reason not in ("seen", "window"):
+                    # Window drops aren't remembered: they are dropped again by date every run, and remembering them
+                    # would churn thousands of sitemap and EDGAR ids through seen.json.
                     processed.add(it.id)
             else:
                 survivors.append(it)
@@ -245,12 +252,12 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
                         a.ref.setdefault("alsoCoveredBy", []).append({"name": _name(sources, m.source_id), "url": m.url})
                         have.add(m.url)
 
-        # ── Candidates for extraction (§7): top max_cand by preliminary score, ≤ 8 ai-tech ──
-        live.sort(key=lambda c: -prelim_score(c.rep, now, window))
+        # ── Candidates for extraction (§7): top max_cand by preliminary score, ≤ max_models_candidates Models & Labs ──
+        live.sort(key=lambda c: -prelim_score(c.rep, now, window, sources))
         chosen, ai_n, deferred = [], 0, []
         for c in live:
-            is_ai = c.rep.section_hint == "ai-tech"
-            if len(chosen) >= max_cand or (is_ai and ai_n >= cfg["max_ai_tech_candidates"]):
+            is_ai = c.rep.section_hint == "models"
+            if len(chosen) >= max_cand or (is_ai and ai_n >= cfg["max_models_candidates"]):
                 deferred.append(c)  # not processed: may return in a later run
                 continue
             chosen.append(c)
@@ -283,6 +290,15 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
                     if ex2.status not in ("gated-paid", "trust"):
                         extracted.append((c2, ex2))
                 continue
+            if rep.title_from_url:
+                # Plain-sitemap item (broker research): its headline is the page's own title, never the URL slug.
+                page_title = normalize_title(ex.title, [_name(sources, rep.source_id), sources.get(rep.source_id, {}).get("publisher", "")])
+                if not page_title:
+                    stats[rep.source_id].dropped["no-title"] += 1
+                    drops.append((rep, "no-title"))
+                    processed.update(m.id for m in c.members)
+                    continue
+                rep.title, rep.title_from_url = page_title, False
             extracted.append((c, ex))
 
         # Merge clusters that share a traced primary document, or where one's rep *is* that document.
@@ -333,6 +349,13 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
             also = [x for x in Cluster(c.members).also_covered_by({k: _name(sources, k) for k in sources}) if x["url"] != primary_item.url]
             if not use_llm:
                 cls = classifier.classify(primary_item, src)
+                if "no-consumer-angle" in cls["flags"]:
+                    # Your Money is consumer-focused: B2B fintech, bank deals and crypto markets don't queue.
+                    for m in c.members:
+                        stats[m.source_id].dropped["no-consumer-angle"] += 1
+                        drops.append((m, "no-consumer-angle"))
+                        processed.add(m.id)
+                    continue
                 story = build_story(primary_item, src, cls, lede=ex.lede, also=also, taken_slugs=taken, excerpt_only_feed=ex.status == "gated-registration")
                 flags = cls["flags"] + ([f"extract:{ex.status}"] if ex.status not in ("ok",) else [])
                 cost, models = 0.0, []
@@ -356,11 +379,11 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
             new_entries.append(entry)
             processed.update(m.id for m in c.members)
 
-        # ── Models & Labs daily cap (ai_tech_queued_per_day, counting published + queued; renamed in Phase 4) ──
+        # ── Models & Labs daily cap (models_queued_per_day, counting published + queued) ──
         per_day = Counter(
             et_day(s["publishedAt"]) for s in stories + queue if s.get("section") == "models" and not s.get("sample")
         )
-        cap = cfg["limits"]["ai_tech_queued_per_day"]
+        cap = cfg["limits"]["models_queued_per_day"]
         capped: list[dict] = []
         ai_new = sorted(
             (e for e in new_entries if e["section"] == "models"),
@@ -373,7 +396,7 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
             else:
                 per_day[d] += 1
         for e in capped:
-            stats[_sid_of(e, sources)].dropped["ai-tech-cap"] += 1
+            stats[_sid_of(e, sources)].dropped["models-cap"] += 1
         new_entries = [e for e in new_entries if all(e is not x for x in capped)]
 
         kept, invalid, cut = finalize_queue(
@@ -426,7 +449,7 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
 
 def _http_kw(cfg: dict, sleep) -> dict:
     h = cfg["http"]
-    kw = dict(timeout_s=h["timeout_s"], retries=h["retries"], per_host_interval_s=h["per_host_interval_s"], max_bytes=h["max_bytes"], robots_ttl_hours=h["robots_ttl_hours"])
+    kw = dict(timeout_s=h["timeout_s"], retries=h["retries"], per_host_interval_s=h["per_host_interval_s"], host_intervals_s=h.get("host_intervals_s"), max_bytes=h["max_bytes"], robots_ttl_hours=h["robots_ttl_hours"])
     if sleep is not None:
         kw["sleep"] = sleep
     return kw
@@ -547,7 +570,7 @@ def render_report(*, run_id, mode, now, args, sources, active, stats, clusters, 
         + ", ".join(f"{k[6:]} {v}" for k, v in tot.items() if k.startswith("trust-")) + f" · traced to a primary source {traced}"
     )
     L.append(f"- Dedupe vs site: already-published {tot.get('already-published', 0)}, already-queued {tot.get('already-queued', 0)}")
-    L.append(f"- Caps: ai-tech-cap {tot.get('ai-tech-cap', 0)}, queue-cap {tot.get('queue-cap', 0)} · invalid {len(invalid)}")
+    L.append(f"- Caps: models-cap {tot.get('models-cap', 0)}, queue-cap {tot.get('queue-cap', 0)} · invalid {len(invalid)}")
     if budget is not None:
         L.append(f"- LLM calls {budget.calls}, spend today ${budget.spent:.4f} (cap ${budget.cap_usd:.2f}), skipped {len(budget.skipped)}")
     else:

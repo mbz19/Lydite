@@ -41,6 +41,17 @@ def finance_names(watchlist: list[dict], keywords: dict) -> list[str]:
     return watchlist_names(watchlist, set(keywords.get("ambiguous_names", []))) + list(keywords.get("bank_names", []))
 
 
+def infra_names(watchlist_infra: list[dict]) -> tuple[list[str], list[str]]:
+    """(strong, weak) Lane I names from watchlist_infra.yaml: `alone: true` names pass an item by themselves; the rest
+    count only next to an infra term (Microsoft, a utility, an investor)."""
+    strong: list[str] = []
+    weak: list[str] = []
+    for w in watchlist_infra:
+        for n in w.get("match") or [w["name"]]:
+            (strong if w.get("alone") else weak).append(n)
+    return sorted(set(strong)), sorted(set(weak) - set(strong))
+
+
 NOT_FINANCE_GROUPS = {"AI labs in commerce"}  # their names are Lane C (AI) terms, not a finance angle
 
 
@@ -73,6 +84,7 @@ class Gates:
     watchlist: list[str]
     now: datetime
     window: timedelta
+    infra: tuple[list[str], list[str]] = ([], [])  # infra_names(watchlist_infra.yaml)
 
     def __post_init__(self) -> None:
         kw = self.config["keywords"]
@@ -84,9 +96,37 @@ class Gates:
         self.lane_b = Matcher(kw["lane_b"])
         self.lane_c = Matcher(kw["lane_c"])
         self.lane_c_needs_ai = set(kw.get("lane_c_needs_ai", []))
+        self.lane_i = Matcher(kw.get("lane_i", []))
+        self.lane_i_generic = set(expand_terms(kw.get("lane_i_generic", [])))
+        self.lane_i_needs_ai = set(expand_terms(kw.get("lane_i_needs_ai", [])))
+        self.infra_strong = Matcher(self.infra[0], case_sensitive=True)
+        self.infra_weak = Matcher(self.infra[1], case_sensitive=True)
         usf = self.config["us_filter"]
         self.non_us = Matcher(usf["non_us"], case_sensitive=True)
         self.us = Matcher(usf["us"], case_sensitive=True)
+        self.supply_chain = Matcher(usf.get("supply_chain", []))
+
+    def lane_i_hits(self, text: str, src: dict, ai: bool) -> list[str]:
+        """Lane I (AI infrastructure). Strong terms and `alone` names pass anywhere; generic terms and other names pass
+        only from a non-strict infra source, or next to a strong term; needs-AI terms count with an AI term (or
+        another infra term)."""
+        terms = self.lane_i.hits(text)
+        strong = [t for t in terms if t not in self.lane_i_generic and t not in self.lane_i_needs_ai]
+        needs_ai = [t for t in terms if t in self.lane_i_needs_ai]
+        generic = [t for t in terms if t in self.lane_i_generic]
+        names_strong = self.infra_strong.hits(text)
+        names_weak = self.infra_weak.hits(text)
+        if needs_ai and (ai or strong or generic or names_strong):
+            strong += needs_ai
+        strong += names_strong
+        weak = generic + names_weak
+        if strong:
+            return sorted(set(strong + weak))
+        if weak and "infra" in src.get("sections", []) and not src.get("strict"):
+            return sorted(set(weak))
+        if names_weak and generic:  # "Microsoft" + "nuclear": a named company with an infra term
+            return sorted(set(weak))
+        return []
 
     def path_ok(self, item: Item) -> bool:
         """The feed's and source's path_include/path_exclude rules. run.py also applies this before collapsing items
@@ -127,7 +167,13 @@ class Gates:
             return DROP_LANGUAGE
         text = f"{item.title} {item.excerpt}"
         # 5. US filter
-        if src.get("us_filter") and self.non_us.any(text) and not (self.us.any(text) or self.lane_a_names.any(text)):
+        if src.get("us_filter") and self.non_us.any(text) and not (
+            self.us.any(text)
+            or self.lane_a_names.any(text)
+            or self.supply_chain.any(text)
+            or self.infra_strong.any(text)
+            or self.infra_weak.any(text)
+        ):
             return DROP_NON_US
         # 6. Keyword lanes
         a = self.lane_a.hits(text) + self.lane_a_names.hits(text)
@@ -135,19 +181,30 @@ class Gates:
             a = []  # whole-site feeds: generic business words alone ("IPO", "fee", "bank") aren't enough
         b = self.lane_b.hits(text)
         c = [t for t in self.lane_c.hits(text) if t not in self.lane_c_needs_ai or b]
-        sections = src.get("sections", [])
+        i = self.lane_i_hits(text, src, bool(b))
+        from .classify import site_section
+
+        sections = [site_section(s) for s in src.get("sections", [])]  # retired names (fintech, ai-tech) still map
+        if item.section_hint:
+            item.section_hint = site_section(item.section_hint)
         primary_reg = src.get("role") == "primary" and bool({"money", "regulation"} & set(sections))
-        c_ok = bool(c) and ("ai-tech" in sections or item.section_hint == "ai-tech")
-        if src.get("require_ai") and not (b or c):
+        c_ok = bool(c) and ("models" in sections or item.section_hint == "models")
+        if src.get("require_ai") and not (b or c or i):
             return DROP_NO_KEYWORD  # broad primary sources (White House, NIST): AI items only
-        item.lanes = [n for n, hit in (("A", a), ("B", b), ("C", c)) if hit]
-        item.keyword_hits = sorted(set(a + b + c))
+        item.lanes = [n for n, hit in (("A", a), ("B", b), ("C", c), ("I", i)) if hit]
+        item.keyword_hits = sorted(set(a + b + c + i))
         item.ai_hint = bool(b)
+        if item.filing or src.get("keyword_gate") is False:
+            return None  # EDGAR filings of watchlist companies: the company is the filter
+        if i:
+            if "papers" not in sections:  # a paper with an infra angle (arXiv cs.AR, cs.DC) stays in Papers
+                item.section_hint = "infra"  # AI infrastructure leads: ahead of a finance (A) or tech (C) angle
+            return None
         if a or primary_reg:
-            if a and item.section_hint == "ai-tech":
-                item.section_hint = None  # finance angle: the §9a mapping rule moves it out of ai-tech
+            if a and item.section_hint == "models":
+                item.section_hint = None  # finance angle: the §9a mapping rule moves it out of models
             return None
         if c_ok:
-            item.section_hint = "ai-tech"
+            item.section_hint = "models"
             return None
         return DROP_NO_KEYWORD

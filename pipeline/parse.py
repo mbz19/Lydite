@@ -60,6 +60,10 @@ class Item:
     lanes: list[str] = field(default_factory=list)
     keyword_hits: list[str] = field(default_factory=list)
     language: str = ""
+    # Plain sitemaps carry no title: the URL slug stands in until extraction reads the page's own title (run.py).
+    title_from_url: bool = False
+    # EDGAR filings: no excerpt and no article fetch (filing text is never used or committed).
+    filing: bool = False
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -142,6 +146,10 @@ def parse_feed(
 ) -> ParsedFeed:
     if feed.get("type") == "sitemap":
         return parse_news_sitemap(content, source=source, feed=feed, fetched_at=fetched_at, resolve=resolve)
+    if feed.get("type") == "sitemap-plain":
+        return parse_plain_sitemap(content, source=source, feed=feed, fetched_at=fetched_at)
+    if feed.get("type") == "edgar":
+        return parse_edgar_atom(content, source=source, feed=feed, fetched_at=fetched_at)
     d = feedparser.parse(content)
     feed_lang = (d.feed.get("language") or "").lower()
     names = [source.get("name", ""), source.get("publisher", ""), d.feed.get("title", "")]
@@ -224,3 +232,94 @@ def parse_news_sitemap(content: bytes, *, source: dict, feed: dict, fetched_at: 
             )
         )
     return ParsedFeed(items, False, "", "", bool(items) or root.tag.endswith("urlset"))
+
+
+def _slug_title(url: str) -> str:
+    """'/en-us/insights/why-every-data-center-retrofit-should-start' → 'Why every data center retrofit should start'."""
+    slug = urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
+    slug = re.sub(r"\.(?:html?|aspx?)$", "", slug)
+    words = re.sub(r"[-_]+", " ", slug).strip()
+    return words[:1].upper() + words[1:]
+
+
+def parse_plain_sitemap(content: bytes, *, source: dict, feed: dict, fetched_at: datetime) -> ParsedFeed:
+    """A regular XML sitemap (<url><loc/><lastmod/></url>), for research pages with no feed (JLL, CBRE, Colliers;
+    Merik allowed these 2026-12-14). Only URLs under the feed's `path_include` with a <lastmod> are items; the date is
+    the lastmod and the title comes from the URL until extraction reads the page's own <title>."""
+    try:
+        root = ET_XML.fromstring(content)
+    except ET_XML.ParseError as e:
+        return ParsedFeed([], True, f"ParseError: {e}", "", False)
+    incl = [p.lower() for p in feed.get("path_include", [])]
+    local = lambda el: el.tag.rsplit("}", 1)[-1]  # CBRE and Colliers declare the namespace as https://, others http://
+    items = []
+    for u in (el for el in root if local(el) == "url"):
+        kids = {local(k): (k.text or "").strip() for k in u}
+        loc, mod = kids.get("loc", ""), kids.get("lastmod", "")
+        if not loc or not mod:
+            continue
+        path = urlsplit(loc).path.lower()
+        if incl and not any(path.startswith(p) for p in incl):
+            continue
+        try:
+            dt = datetime.fromisoformat(mod.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(hour=12, tzinfo=timezone.utc) if len(mod) == 10 else dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        url = canonicalize(loc)
+        title = _slug_title(url)
+        if len(title.split()) < 3:
+            continue
+        items.append(
+            Item(
+                id=item_id(url), source_id=source["id"], tier=int(source.get("tier", 3)), role=source.get("role", "trade"),
+                title=title, url=url, excerpt="", published=to_et_iso(dt), published_inferred=False, feed_url=feed["url"],
+                section_hint=feed.get("section_hint"), title_from_url=True,
+            )
+        )
+    return ParsedFeed(items, False, "", "", root.tag.endswith("urlset"))
+
+
+_EDGAR_ITEM = re.compile(r"Item\s+(\d+\.\d+):\s*([^<]+?)(?=\s*(?:<br|Item\s+\d+\.\d+:|$))", re.I)
+
+
+def parse_edgar_atom(content: bytes, *, source: dict, feed: dict, fetched_at: datetime) -> ParsedFeed:
+    """An EDGAR company Atom feed (browse-edgar ?action=getcompany&output=atom). Keeps the forms in feed['forms'].
+    Headline: "{company} files {form}: {description}", with 8-K item numbers from the entry summary when present.
+    Nothing from the filing itself is read: the item has no excerpt and is never fetched (`filing`)."""
+    d = feedparser.parse(content)
+    forms = set(feed.get("forms") or source.get("forms") or [])
+    company = feed.get("company") or re.sub(r"\s*\(\d+\)\s*$", "", d.feed.get("title", "")).strip()
+    items = []
+    for e in d.entries:
+        form = next((t.get("term") for t in e.get("tags", []) if t.get("term")), "")
+        if not form or (forms and form not in forms and not any(form.startswith(f) for f in forms if f.endswith("B"))):
+            continue
+        link = e.get("link") or ""
+        if not link:
+            continue
+        raw = html.unescape(e.get("title", ""))
+        desc = re.sub(r"\s+", " ", raw.split(" - ", 1)[1] if " - " in raw else "").strip()
+        desc = re.sub(r"\s*\[[^\]]*\]", "", desc).strip()
+        summary = html.unescape(e.get("summary", ""))
+        # 8-K items, minus 9.01 (exhibits, on nearly every 8-K); each name cut at its first ";".
+        items_ = [
+            f"{plain_text(x).split(';')[0].strip().rstrip('.')} (Item {n})"
+            for n, x in _EDGAR_ITEM.findall(summary)
+            if n != "9.01"
+        ]
+        what = "; ".join(items_[:2]) + ("; …" if len(items_) > 2 else "") if items_ else desc
+        title = f"{company} files {form}" + (f": {what}" if what else "")
+        dt = _dt_from_struct(e.get("updated_parsed")) or _dt_from_struct(e.get("published_parsed"))
+        url = canonicalize(link)
+        items.append(
+            Item(
+                id=item_id(url), source_id=source["id"], tier=int(source.get("tier", 1)), role=source.get("role", "primary"),
+                title=title[:300], url=url, excerpt="", published=to_et_iso(dt or fetched_at), published_inferred=dt is None,
+                categories=[form], feed_url=feed["url"], section_hint=feed.get("section_hint"), filing=True,
+            )
+        )
+    bozo_exc = d.get("bozo_exception") if d.get("bozo") else None
+    is_feed = bool(d.get("version")) or bool(d.entries)
+    return ParsedFeed(items, bool(d.get("bozo")), f"{type(bozo_exc).__name__}: {bozo_exc}" if bozo_exc else "", d.feed.get("title", ""), is_feed)

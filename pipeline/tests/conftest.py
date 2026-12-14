@@ -63,6 +63,7 @@ def repo(tmp_path: Path) -> Paths:
     (tmp_path / "content" / "data").mkdir(parents=True)
     shutil.copy(REPO / "pipeline" / "config.yaml", p.config)
     shutil.copy(REPO / "pipeline" / "watchlist.yaml", p.watchlist)
+    shutil.copy(REPO / "pipeline" / "watchlist_infra.yaml", p.watchlist_infra)
     shutil.copy(REPO / "pipeline" / "schema" / "story.schema.json", p.schema)
     shutil.copy(REPO / "pipeline" / "schema" / "companies.index.json", p.company_index)
     shutil.copy(REPO / "content" / "excluded-domains.json", p.excluded_domains)
