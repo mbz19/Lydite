@@ -13,7 +13,6 @@ import {
   ConsumerAlertSchema,
   DealSchema,
   ExcludedDomainsSchema,
-  LaunchSchema,
   MethodSchema,
   PostFrontmatterSchema,
   SharedLinkSchema,
@@ -25,7 +24,6 @@ import {
   type Company,
   type ConsumerAlert,
   type Deal,
-  type Launch,
   type Method,
   type PostFrontmatter,
   type SharedLink,
@@ -214,7 +212,6 @@ function load(): Loaded {
   const banks = loadBanks(bankFile);
   const methods = parseArray('methods.json', MethodSchema);
   const tools = parseArray('tools.json', ToolSchema);
-  const launches = parseArray('launches.json', LaunchSchema);
   const xposts = parseArray('xposts.json', XPostSchema);
   const sharedLinks = parseArray('shared-links.json', SharedLinkSchema);
   const alerts = parseArray('alerts.json', ConsumerAlertSchema);
@@ -234,7 +231,6 @@ function load(): Loaded {
     companies: merged.companies,
     methods,
     tools,
-    launches,
     xposts,
     sharedLinks,
     alerts,
@@ -251,11 +247,11 @@ function load(): Loaded {
 
   const bySource = (src: string) => rawCompanies.filter((c) => sourceOf(c) === src && !c.sample).length;
   const report = [
-    `stories ${stories.length} · deals ${deals.length} · companies ${merged.companies.length} (from ${rawCompanies.length} records) · methods ${methods.length} · tools ${tools.length} · launches ${launches.length} · x posts ${xposts.length} · shared links ${sharedLinks.length} · alerts ${alerts.length} · posts ${posts.length}`,
+    `stories ${stories.length} · deals ${deals.length} · companies ${merged.companies.length} (from ${rawCompanies.length} records) · methods ${methods.length} · tools ${tools.length} · x posts ${xposts.length} · shared links ${sharedLinks.length} · alerts ${alerts.length} · posts ${posts.length}`,
     `stories by section: ${NewsSection.options.map((sec) => `${sec} ${stories.filter((x) => x.section === sec).length}`).join(' · ')}`,
     `news mode ${siteConfig.mode}: headline-shaped ${stories.filter((x) => !x.summary).length} · AI-written ${stories.filter((x) => x.summary).length} · with a note ${stories.filter((x) => x.note).length} · story pages ${stories.filter((x) => x.note || x.summary).length}`,
     `company records by source: sample ${sampleCompanies.length} · manual ${manual.length} · watchlist ${watchlist.length} · yc-directory ${yc.length} · ${bankFile} ${banks.length} (fed-lbr ${bySource('fed-lbr')}, fdic ${bySource('fdic')}, manual ${banks.filter((b) => b.source === 'manual').length})`,
-    `sample records: ${[...stories, ...deals, ...sampleCompanies, ...tools, ...launches, ...xposts, ...sharedLinks, ...alerts].filter((r) => r.sample).length}`,
+    `sample records: ${[...stories, ...deals, ...sampleCompanies, ...tools, ...xposts, ...sharedLinks, ...alerts].filter((r) => r.sample).length}`,
   ];
 
   cache = { ...dataset, posts, report, mergeLog: merged.log };
@@ -297,8 +293,6 @@ export function getCompany(slug: string): Company | undefined {
 export const getMethods = (): Method[] => load().methods;
 export const getMethod = (slug: string) => getMethods().find((m) => m.slug === slug);
 export const getTools = (): Tool[] => visible(load().tools);
-export const getLaunches = (): Launch[] =>
-  visible(load().launches).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 export const getXPosts = (): XPost[] =>
   visible(load().xposts).sort((a, b) => Date.parse(b.postedAt) - Date.parse(a.postedAt));
 export const getSharedLinks = (): SharedLink[] =>

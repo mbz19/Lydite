@@ -25,9 +25,16 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
 - **Migration:** `node scripts/migrate-taxonomy.mjs [--dry-run]` changes only `section`/`aiTopic` (and an override's
   `regStatus`) in `stories.json` and `queue.json`; idempotent; per-slug decisions in `scripts/taxonomy-overrides.json`
   (approved by Merik 2026-12-14). **Rerun it right before merging the branch** (main keeps getting stories).
-- Phase 1 ranking is a rename only (infra 20 + ≥1 quota; models 8 + ≤1 top-5 cap, ≤3 carousel, ≤10/day home pool;
-  money 25 + ≥2 quota). Phase 2 sets the real numbers (≥3 infra, ≤1 personal finance proposed).
-- **Deals** will cover AI infrastructure only; **Launches** and the Companies news tab are retired (Merik, 2026-12-14).
+- **Ranking (Phase 2)** lives in `lib/rank.ts`, mirrored in `pipeline/rank.py` (`pipeline/tests/test_rank.py` checks
+  parity through tsx). Weights infra 30, models 15, regulation 12, money 10, papers 8; `AI_BONUS` only on Personal
+  Finance stories. Groups (`groupOf`): infra, models, pf (= `pf` desk), other. `TOP5_RULES`: ≥3 infra (when the day
+  has them), then ≤1 pf and ≤1 models (an extra stays when nothing else can replace it). `CAROUSEL_CAPS`: models 3,
+  pf 2. Home pool (`site.config.home`): 30/day, ≤10 models, ≤8 pf; the Personal Finance home block shows 5.
+- **Home page:** Today → AI Infrastructure → Models & Labs → Papers → Personal Finance (one block, All / Your Money /
+  Regulation chips) → On X. Papers chips are by desk (AI Infrastructure / Personal Finance, from `topics`), hidden
+  while empty. "Why it matters for your money" is now "Why it matters". Six fictional infra seed stories exist.
+- **Deals** will cover AI infrastructure only; **Launches** (data, schema, component) and the home Companies block are
+  removed; the Companies news tab is retired (Merik, 2026-12-14).
 - The pipeline still tags sources with the old sections; `classify.site_section()` maps them (fintech/companies →
   money, ai-tech → models). Nothing is classified `infra` until Phase 4.
 `HEADLINE_MODE_ADDON.md` amended both spec files in place (2026-12-10); see "Headline mode" below.

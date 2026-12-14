@@ -1,34 +1,30 @@
 import {
-  CompaniesSection,
   InfraSection,
   ModelsSection,
   PapersSection,
-  RegulationSection,
-  YourMoneySection,
+  PersonalFinanceSection,
 } from '@/components/news/HomeSections';
-import { LaunchesSection } from '@/components/news/LaunchesSection';
 import { OnXSection } from '@/components/news/OnXSection';
 import { RestOfToday } from '@/components/news/RestOfToday';
 import { TodayTop } from '@/components/news/TodayTop';
 import { Container } from '@/components/ui';
-import { getLaunches, getSharedLinks, getXPosts, showOnX } from '@/lib/data';
-import { companyBriefs, companyColumns, getToday, homePool, storiesNewestFirst, toCard } from '@/lib/news';
+import { getSharedLinks, getXPosts, showOnX } from '@/lib/data';
+import { deskOf } from '@/lib/labels';
+import { companyBriefs, getToday, homePool, storiesNewestFirst, toCard } from '@/lib/news';
 import { siteConfig } from '@/site.config';
 
 export default function HomePage() {
   // The home page is capped per day (siteConfig.home); the section pages under /news show every story.
   const pool = homePool();
   const today = getToday(pool);
-  const money = storiesNewestFirst('money', pool).map(toCard);
   const infra = storiesNewestFirst('infra', pool).map(toCard);
-  const regulation = storiesNewestFirst('regulation', pool).map(toCard);
-  const papers = storiesNewestFirst('papers', pool).map(toCard);
   const models = storiesNewestFirst('models', pool).map(toCard);
-  const launches = getLaunches();
-  const briefs = companyBriefs([
-    ...models.flatMap((s) => s.companies),
-    ...launches.map((l) => l.companySlug),
-  ]);
+  const papers = storiesNewestFirst('papers', pool).map(toCard);
+  // Personal Finance (Your Money + Regulation), newest first; the block shows siteConfig.home.personalFinanceBlock.
+  const pf = storiesNewestFirst(undefined, pool)
+    .filter((s) => s.section !== 'on-x' && deskOf(s.section) === 'pf')
+    .map(toCard);
+  const briefs = companyBriefs(models.flatMap((s) => s.companies));
 
   return (
     <Container>
@@ -41,16 +37,13 @@ export default function HomePage() {
         <p className="text-ink-3 py-16">No stories yet.</p>
       )}
       <div className="mt-24 space-y-24">
-        <YourMoneySection stories={money} />
         <InfraSection stories={infra} />
-        <CompaniesSection columns={companyColumns(3, pool)} />
-        <RegulationSection stories={regulation} />
-        <PapersSection stories={papers} />
         <ModelsSection stories={models} companies={briefs} />
+        <PapersSection stories={papers} />
+        <PersonalFinanceSection stories={pf} limit={siteConfig.home.personalFinanceBlock} />
         {showOnX() && (
           <OnXSection posts={getXPosts()} links={getSharedLinks()} enabled={siteConfig.x.enabled} />
         )}
-        <LaunchesSection launches={launches} companies={briefs} />
       </div>
     </Container>
   );

@@ -8,26 +8,41 @@
  */
 import type { NewsSection, Story } from './schema';
 import { hoursBetween } from './dates';
+import { deskOf } from './labels';
 
 export const SOURCE_TIER_POINTS: Record<1 | 2 | 3, number> = { 1: 20, 2: 15, 3: 8 };
 /**
- * Phase 1 of the AI-infrastructure pivot is a rename only: infra takes fintech's weight and quota slot, models
- * takes ai-tech's weight and cap. Phase 2 sets the real numbers.
+ * Section weights (AI-infrastructure pivot, Phase 2, 2026-12-14). AI Infrastructure leads; Personal Finance stays
+ * visible but light. consumerImpact (0–10) still lifts consumer stories, so money/regulation sit below models.
  */
 export const SECTION_WEIGHT: Record<NewsSection, number> = {
-  money: 25,
-  infra: 20,
-  regulation: 15,
-  models: 8,
-  papers: 5,
+  infra: 30,
+  models: 15,
+  regulation: 12,
+  money: 10,
+  papers: 8,
   'on-x': 0,
 };
+/** An AI angle lifts a Personal Finance story only: on the AI desk every story is about AI, so it would add nothing. */
 export const AI_BONUS = 10;
-export const QUOTA = { money: 2, infra: 1 } as const;
-/** At most this many Models & Labs stories in Today's slots 1–5 (applied after the quota swap). */
-export const MODELS_TOP_CAP = 1;
-/** At most this many Models & Labs stories in the "Rest of Today" carousel. */
-export const MODELS_CAROUSEL_CAP = 3;
+
+/** Groups that Today's limits apply to. Personal Finance = the `pf` desk (Your Money + Regulation). */
+export type RankGroup = 'infra' | 'models' | 'pf' | 'other';
+export function groupOf(section: NewsSection): RankGroup {
+  if (section === 'infra' || section === 'models') return section;
+  return deskOf(section) === 'pf' ? 'pf' : 'other';
+}
+
+/**
+ * Today's slots 1–5: at least `min` AI Infrastructure stories when the day has them; at most `max` of the capped
+ * groups when the day has something else to put in. Applied in that order (quota, then caps).
+ */
+export const TOP5_RULES = {
+  min: { infra: 3 } as Partial<Record<RankGroup, number>>,
+  max: { pf: 1, models: 1 } as Partial<Record<RankGroup, number>>,
+};
+/** "Rest of Today" carousel caps (the newest stories of each capped group are kept). */
+export const CAROUSEL_CAPS: Partial<Record<RankGroup, number>> = { models: 3, pf: 2 };
 
 export type RankInput = Pick<
   Story,
@@ -51,7 +66,7 @@ export function scoreParts(s: RankInput, latestIso: string): ScoreParts {
     recency,
     sourceTier: SOURCE_TIER_POINTS[s.sourceTier],
     sectionWeight: SECTION_WEIGHT[s.section],
-    aiBonus: s.aiInvolved ? AI_BONUS : 0,
+    aiBonus: s.aiInvolved && deskOf(s.section) === 'pf' ? AI_BONUS : 0,
     consumerImpact: s.consumerImpact,
   };
   const computed =
@@ -81,69 +96,57 @@ export function rankStories<T extends RankInput>(stories: T[], latestIso: string
 
 /**
  * Select Today's slots 1–5 from the day's stories.
- * Take the 5 highest scores. While fewer than 2 Your Money (or fewer than 1 AI Infrastructure) stories are in, and
- * the day has more, swap out the lowest-scoring story that doesn't satisfy a quota for the highest-scoring story
- * that does. Then cap Models & Labs at 1: swap the lowest-scoring extras for the next-highest other stories. Then sort the 5 by score. Slot 1 is the top story.
+ * 1. Take the 5 highest scores.
+ * 2. Quota: while fewer than TOP5_RULES.min.infra AI Infrastructure stories are in and the day has more, swap the
+ *    lowest-scoring non-infra story for the highest-scoring infra story left.
+ * 3. Caps: while a capped group (Personal Finance, Models & Labs) is over its max, swap its lowest-scoring story for
+ *    the highest-scoring story left that belongs to no full group. Caps never remove an infra story, so the quota
+ *    still holds. With nothing to swap in, the extra stays (a thin day still fills its slots).
+ * 4. Sort the 5 by score (ties: newer first, then slug). Slot 1 is the top story.
  */
 export function selectTop5<T extends RankInput>(
   dayStories: T[],
   latestIso: string,
   size = 5,
+  rules = TOP5_RULES,
 ): (T & { score: number })[] {
   const ranked = rankStories(dayStories, latestIso);
   const top = ranked.slice(0, size);
   const rest = ranked.slice(size);
-
-  const count = (sec: NewsSection) => top.filter((s) => s.section === sec).length;
-
-  for (;;) {
-    const needMoney = count('money') < QUOTA.money;
-    const needInfra = count('infra') < QUOTA.infra;
-    if (!needMoney && !needInfra) break;
-
-    // Highest-scoring candidate that fills an unmet quota (rest is already sorted best-first).
-    const candIdx = rest.findIndex(
-      (s) => (needMoney && s.section === 'money') || (needInfra && s.section === 'infra'),
-    );
-    if (candIdx === -1) break;
-
-    // Lowest-scoring story in the top whose removal doesn't break a quota it currently satisfies.
-    let victimIdx = -1;
-    for (let i = top.length - 1; i >= 0; i--) {
-      const s = top[i];
-      const satisfiesQuota =
-        (s.section === 'money' && count('money') <= QUOTA.money) ||
-        (s.section === 'infra' && count('infra') <= QUOTA.infra);
-      if (!satisfiesQuota) {
-        victimIdx = i;
-        break;
-      }
-    }
-    if (victimIdx === -1) break;
-
+  const count = (g: RankGroup) => top.filter((s) => groupOf(s.section) === g).length;
+  const swap = (victimIdx: number, candIdx: number) => {
     const [cand] = rest.splice(candIdx, 1);
     const [victim] = top.splice(victimIdx, 1, cand);
     rest.push(victim);
     rest.sort(compareRanked);
     top.sort(compareRanked);
+  };
+  const lowestIn = (test: (g: RankGroup) => boolean) => {
+    for (let i = top.length - 1; i >= 0; i--) if (test(groupOf(top[i].section))) return i;
+    return -1;
+  };
+
+  // 2. Quota.
+  for (const [g, min] of Object.entries(rules.min) as [RankGroup, number][]) {
+    while (count(g) < min) {
+      const candIdx = rest.findIndex((s) => groupOf(s.section) === g);
+      const victimIdx = lowestIn((x) => x !== g && !(x in rules.min));
+      if (candIdx === -1 || victimIdx === -1) break;
+      swap(victimIdx, candIdx);
+    }
   }
 
-  // Models & Labs cap. Replacing a models story never removes a money/infra story, so quotas still hold.
-  while (count('models') > MODELS_TOP_CAP) {
-    const candIdx = rest.findIndex((s) => s.section !== 'models');
-    if (candIdx === -1) break;
-    let victimIdx = -1;
-    for (let i = top.length - 1; i >= 0; i--) {
-      if (top[i].section === 'models') {
-        victimIdx = i;
-        break;
-      }
+  // 3. Caps.
+  const full = (g: RankGroup) => g in rules.max && count(g) >= (rules.max[g] as number);
+  for (const [g, max] of Object.entries(rules.max) as [RankGroup, number][]) {
+    while (count(g) > max) {
+      const candIdx = rest.findIndex((s) => groupOf(s.section) !== g && !full(groupOf(s.section)));
+      if (candIdx === -1) break;
+      swap(
+        lowestIn((x) => x === g),
+        candIdx,
+      );
     }
-    const [cand] = rest.splice(candIdx, 1);
-    const [victim] = top.splice(victimIdx, 1, cand);
-    rest.push(victim);
-    rest.sort(compareRanked);
-    top.sort(compareRanked);
   }
 
   return top.sort(compareRanked);

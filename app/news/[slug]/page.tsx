@@ -68,7 +68,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
         {story.whyItMatters && !story.note && (
           <div className="border-rule bg-wash mt-5 rounded-[4px] border px-4 py-3">
             <p className="text-gold-ink text-[12px] leading-4 font-semibold tracking-[0.08em] uppercase">
-              Why it matters for your money
+              Why it matters
             </p>
             <p className="mt-1 text-[16px] leading-[26px]">{story.whyItMatters}</p>
           </div>
@@ -114,7 +114,7 @@ export default async function StoryPage({ params }: { params: Promise<{ slug: st
           <div className="mt-6">
             {story.section === 'models' && (
               <p className="text-gold-ink mb-2 text-[12px] leading-4 font-semibold tracking-[0.08em] uppercase">
-                Why it matters for your money
+                Why it matters
               </p>
             )}
             <MerikNote note={card.note} noteBy={card.noteBy} />

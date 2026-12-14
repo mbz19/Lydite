@@ -4,7 +4,7 @@
  */
 import { getCompany, getMethods, getStories } from './data';
 import { etDateKey, formatLongDay, formatShortET, formatTimeET, latestIso } from './dates';
-import { MODELS_CAROUSEL_CAP, selectTop5, rankStories } from './rank';
+import { CAROUSEL_CAPS, groupOf, selectTop5, rankStories, type RankGroup } from './rank';
 import type { ClaimLabel, MethodStage, NewsSection, Story } from './schema';
 import { siteConfig } from '@/site.config';
 
@@ -57,6 +57,7 @@ export interface StoryCard {
   aiTopic: Story['aiTopic'] | null;
   whyItMatters: string | null;
   segments: Story['segments'];
+  topics: Story['topics'];
   companies: string[];
   dealId: string | null;
   regStatus: Story['regStatus'] | null;
@@ -117,6 +118,7 @@ export function toCard(s: Story): StoryCard {
     // The "why it matters" slot: Merik's note when present (rendered as his note), else the AI line.
     whyItMatters: s.note ? null : (s.whyItMatters ?? null),
     segments: s.segments,
+    topics: s.topics,
     companies: s.companies,
     dealId: s.dealId ?? null,
     regStatus: s.regStatus ?? null,
@@ -149,10 +151,16 @@ export interface TodayData {
 
 /**
  * The home page's stories: per ET day, the `siteConfig.home.storiesPerDay` highest-ranked (rank.ts score against that
- * day's latest story, editor `rank` overrides included), with at most `modelsPerDay` Models & Labs. Section pages, topics
+ * day's latest story, editor `rank` overrides included), with at most `modelsPerDay` Models & Labs and
+ * `personalFinancePerDay` Personal Finance (Your Money + Regulation). Section pages, topics
  * and profiles use every story.
  */
-export function homePool(all: Story[] = getStories(), caps = siteConfig.home): Story[] {
+export interface HomeCaps {
+  storiesPerDay: number;
+  modelsPerDay: number;
+  personalFinancePerDay: number;
+}
+export function homePool(all: Story[] = getStories(), caps: HomeCaps = siteConfig.home): Story[] {
   const byDay = new Map<string, Story[]>();
   for (const s of all) {
     const k = etDateKey(s.publishedAt);
@@ -163,13 +171,18 @@ export function homePool(all: Story[] = getStories(), caps = siteConfig.home): S
     // rankStories returns copies with a score; keep the original records (callers compare and serialize them).
     const latest = latestIso(day, (s) => s.publishedAt)!;
     let n = 0;
-    let ai = 0;
+    const per: Partial<Record<RankGroup, number>> = {};
+    const cap: Partial<Record<RankGroup, number>> = {
+      models: caps.modelsPerDay,
+      pf: caps.personalFinancePerDay,
+    };
     const bySlug = new Map(day.map((s) => [s.slug, s]));
     for (const { slug, section } of rankStories(day, latest)) {
       const s = bySlug.get(slug)!;
       if (n >= caps.storiesPerDay) break;
-      if (section === 'models' && ai >= caps.modelsPerDay) continue;
-      if (section === 'models') ai++;
+      const g = groupOf(section);
+      if (cap[g] !== undefined && (per[g] ?? 0) >= cap[g]!) continue;
+      per[g] = (per[g] ?? 0) + 1;
       n++;
       out.push(s);
     }
@@ -185,12 +198,18 @@ export function getToday(all: Story[] = homePool()): TodayData | null {
   const day = all.filter((s) => etDateKey(s.publishedAt) === dayKey && s.section !== 'on-x');
   const top = selectTop5(day, latest);
   const topSlugs = new Set(top.map((s) => s.slug));
-  let models = 0;
+  const seen: Partial<Record<RankGroup, number>> = {};
   const rest = day
     .filter((s) => !topSlugs.has(s.slug))
     .sort(byNewest)
-    // Carousel: at most MODELS_CAROUSEL_CAP Models & Labs stories (the newest ones).
-    .filter((s) => s.section !== 'models' || ++models <= MODELS_CAROUSEL_CAP);
+    // Carousel: at most CAROUSEL_CAPS[group] stories of each capped group (the newest ones).
+    .filter((s) => {
+      const g = groupOf(s.section);
+      const capN = CAROUSEL_CAPS[g];
+      if (capN === undefined) return true;
+      seen[g] = (seen[g] ?? 0) + 1;
+      return seen[g]! <= capN;
+    });
   return {
     dayKey,
     heading: formatLongDay(dayKey),
@@ -269,31 +288,6 @@ export function companyBrief(slug: string): CompanyBrief | null {
   const c = getCompany(slug);
   if (!c) return null;
   return { slug: c.slug, name: c.name, initials: initials(c.name), segments: c.segment, sample: c.sample };
-}
-
-/** Companies with the most recent stories (via Story.companies), each with its latest stories. */
-export function companyColumns(
-  perCompany = 3,
-  pool: Story[] = getStories(),
-): { company: CompanyBrief; stories: StoryCard[] }[] {
-  const stories = storiesNewestFirst(undefined, pool);
-  const order: string[] = [];
-  const map = new Map<string, Story[]>();
-  for (const s of stories) {
-    for (const slug of s.companies) {
-      const c = getCompany(slug);
-      if (!c) continue;
-      if (!map.has(c.slug)) {
-        map.set(c.slug, []);
-        order.push(c.slug);
-      }
-      map.get(c.slug)!.push(s);
-    }
-  }
-  return order.map((slug) => ({
-    company: companyBrief(slug)!,
-    stories: map.get(slug)!.slice(0, perCompany).map(toCard),
-  }));
 }
 
 /** Brief records for every company referenced by the given slugs. */

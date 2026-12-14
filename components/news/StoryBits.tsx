@@ -158,7 +158,7 @@ export function StoryPanel({ s, showNote = true }: { s: StoryCard; showNote?: bo
 }
 
 /**
- * AI & Tech "↳ Why it matters for your money" slot: Merik's note when present (rendered as his note),
+ * "↳ Why it matters" slot (AI Infrastructure and Models & Labs rows): Merik's note when present (rendered as his note),
  * else the AI-written line (AI mode and AI-shaped samples). Omitted when neither exists.
  */
 export function WhyItMatters({ s, className = '' }: { s: StoryCard; className?: string }) {
@@ -169,7 +169,7 @@ export function WhyItMatters({ s, className = '' }: { s: StoryCard; className?: 
           <span aria-hidden="true" className="text-gold-ink not-italic">
             ↳
           </span>
-          <span className="font-medium">Why it matters for your money:</span>
+          <span className="font-medium">Why it matters:</span>
         </p>
         <MerikNote note={s.note} noteBy={s.noteBy} className="mt-1 ml-[18px]" />
       </div>
@@ -181,7 +181,7 @@ export function WhyItMatters({ s, className = '' }: { s: StoryCard; className?: 
         ↳
       </span>
       <span>
-        <span className="font-medium">Why it matters for your money:</span> {s.whyItMatters}
+        <span className="font-medium">Why it matters:</span> {s.whyItMatters}
       </span>
     </p>
   );

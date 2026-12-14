@@ -22,10 +22,10 @@ def entry(key, section, tier, impact=0, **kw):
 
 def queue():
     return [
-        entry("a", "money", 1, 9), entry("b", "infra", 2, 0, aiTopic="chips"), entry("c", "money", 2, 2),
-        entry("d", "infra", 3, 0, aiTopic="power-grid"), entry("e", "regulation", 1, 0, agency="cfpb", topics=["regulation"]),
-        entry("f", "models", 1, 0),
-    ]  # score order: a, c, b, e, f, d
+        entry("a", "money", 1, 9, rank=90), entry("b", "infra", 2, 0, aiTopic="chips", rank=80), entry("c", "money", 2, 2, rank=85),
+        entry("d", "infra", 3, 0, aiTopic="power-grid", rank=40), entry("e", "regulation", 1, 0, agency="cfpb", topics=["regulation"], rank=60),
+        entry("f", "models", 1, 0, rank=50),
+    ]  # review order a, c, b, e, f, d, pinned with `rank` so the CLI flow doesn't move when section weights change
 
 
 def session(repo, script, git_calls):

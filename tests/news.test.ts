@@ -33,11 +33,13 @@ describe('News · Today on the seed data', () => {
     expect(today.top.map((s) => s.slug)).toEqual(selectTop5(day, latest).map((s) => s.slug));
   });
 
-  it('meets the Your Money quota (≥2); the infra quota is skipped on a seed day without infra stories', () => {
-    // Phase 1 of the AI-infrastructure pivot renamed fintech → money; sample infra seeds arrive in Phase 2.
+  it('leads with AI Infrastructure: ≥3 infra and ≤1 Personal Finance in the top 5', () => {
     const day = stories.filter((s) => etDateKey(s.publishedAt) === today.dayKey);
-    expect(today.top.filter((s) => s.section === 'money').length).toBeGreaterThanOrEqual(2);
-    expect(day.some((s) => s.section === 'infra')).toBe(false);
+    expect(day.filter((s) => s.section === 'infra').length).toBeGreaterThanOrEqual(3);
+    expect(today.top.filter((s) => s.section === 'infra').length).toBeGreaterThanOrEqual(3);
+    expect(
+      today.top.filter((s) => s.section === 'money' || s.section === 'regulation').length,
+    ).toBeLessThanOrEqual(1);
     expect(today.top).toHaveLength(5);
   });
 
@@ -48,8 +50,11 @@ describe('News · Today on the seed data', () => {
     expect(today.rest.filter((s) => s.section === 'models').length).toBeLessThanOrEqual(3);
   });
 
-  it('has at least 14 stories on the latest day', () => {
-    expect(today.top.length + today.rest.length).toBeGreaterThanOrEqual(14);
+  it('Rest of Today keeps at most 2 Personal Finance stories and still has at least 10 stories', () => {
+    expect(
+      today.rest.filter((s) => s.section === 'money' || s.section === 'regulation').length,
+    ).toBeLessThanOrEqual(2);
+    expect(today.top.length + today.rest.length).toBeGreaterThanOrEqual(10);
   });
 });
 
@@ -124,7 +129,8 @@ describe('home page caps (site.config `home`) vs. section pages', () => {
   ];
   const dec11 = Array.from({ length: 40 }, (_, i) => mk(i, i % 2 ? 'regulation' : 'money', '2026-12-11'));
   const all = [...dec12, ...dec11];
-  const pool = homePool(all, { storiesPerDay: 30, modelsPerDay: 10 });
+  // Personal Finance cap set high here so the daily and models caps are tested alone; it has its own test below.
+  const pool = homePool(all, { storiesPerDay: 30, modelsPerDay: 10, personalFinancePerDay: 100 });
   const on = (d: string) => pool.filter((s) => s.publishedAt.startsWith(d));
   const slugs = (xs: { slug: string }[]) => xs.map((s) => s.slug).sort();
 
@@ -155,6 +161,16 @@ describe('home page caps (site.config `home`) vs. section pages', () => {
     expect(storiesNewestFirst('models', pool)).toHaveLength(10);
     // The default pool (used by /news/[section], topics and profiles) is every visible story.
     expect(storiesNewestFirst().length).toBe(getStories().length);
+  });
+
+  it('keeps at most `personalFinancePerDay` Your Money + Regulation stories a day: the best-ranked', () => {
+    const capped = homePool(all, { storiesPerDay: 30, modelsPerDay: 10, personalFinancePerDay: 8 });
+    const pf = capped.filter((s) => s.publishedAt.startsWith('2026-12-11'));
+    const ranked = rankStories(
+      dec11,
+      latestIso(dec11, (s) => s.publishedAt)!,
+    );
+    expect(slugs(pf)).toEqual(slugs(ranked.slice(0, 8)));
   });
 
   it("Today's own limits still apply inside the capped pool", () => {

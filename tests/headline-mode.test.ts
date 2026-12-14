@@ -17,10 +17,10 @@ describe('headline mode: config and seed data', () => {
     expect(siteConfig.mode).toBe('headline');
   });
 
-  it('has 10 headline-shaped seed stories, 4 with a note; the rest keep the AI-mode shape', () => {
+  it('has 16 headline-shaped seed stories, 5 with a note; the rest keep the AI-mode shape', () => {
     const seed = stories.filter((s) => s.sample);
     const headline = seed.filter((s) => !s.summary);
-    expect(headline).toHaveLength(10);
+    expect(headline).toHaveLength(16); // 10 original + 6 AI Infrastructure seeds (pivot Phase 2)
     for (const s of headline) {
       expect(s.sample).toBe(true);
       expect(s.claims ?? s.dek ?? s.whyItMatters ?? s.partlyVerified).toBeUndefined();
@@ -28,7 +28,7 @@ describe('headline mode: config and seed data', () => {
       expect(s.excerpt.length).toBeGreaterThan(0);
     }
     const notes = headline.filter((s) => s.note);
-    expect(notes).toHaveLength(4);
+    expect(notes).toHaveLength(5);
     for (const s of notes) expect([s.noteBy, s.reviewedBy]).toEqual(['Merik', 'Merik']);
     const ai = seed.filter((s) => s.summary);
     expect(ai).toHaveLength(46);
@@ -50,7 +50,7 @@ describe('headline mode: Today', () => {
 
   it('the seed-day top story is headline-shaped, links out, and carries its excerpt as the dek and a note', () => {
     const lead = getToday(stories.filter((s) => s.sample))!.top[0];
-    expect(lead.slug).toBe('voice-clone-scam-calls-rise-quillguard');
+    expect(lead.slug).toBe('granitepeak-campus-300mw-texas');
     const s = bySlug(lead.slug);
     expect(lead.external).toBe(true);
     expect(lead.href).toBe(s.sourceUrl);
@@ -70,7 +70,7 @@ describe('headline mode: Today', () => {
     for (const c of today.top) expect(c.short).toBe(bySlug(c.slug).excerpt);
   });
 
-  it('AI & Tech: a note fills the "why it matters" slot; otherwise the AI line stays (samples only)', () => {
+  it('Models & Labs: a note fills the "why it matters" slot; otherwise the AI line stays (samples only)', () => {
     const noted = toCard(bySlug('larkspur-labs-small-model-phones'));
     expect(noted.note).toBeTruthy();
     expect(noted.whyItMatters).toBeNull();
@@ -85,8 +85,8 @@ describe('story pages exist only for a note or a summary', () => {
     .map((s) => s.slug)
     .sort();
 
-  it('50 seed stories get pages (46 AI-shaped + 4 notes); 6 headline-only stories do not', () => {
-    expect(withPage).toHaveLength(50);
+  it('51 seed stories get pages (46 AI-shaped + 5 notes); 11 headline-only stories do not', () => {
+    expect(withPage).toHaveLength(51);
     expect(hasStoryPage(bySlug('bramblebank-raises-savings-rate'))).toBe(false);
     expect(hasStoryPage(bySlug('halcyon-pay-raises-series-c'))).toBe(true);
   });

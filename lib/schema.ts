@@ -105,7 +105,6 @@ export const FigureField = z.enum([
 export const TopicIdSchema = z.enum(TOPIC_IDS);
 export const CompanySource = z.enum(['yc-directory', 'watchlist', 'fed-lbr', 'fdic', 'manual']);
 export const Tier = z.enum(['S', 'A', 'B', 'C', 'D']);
-export const LaunchType = z.enum(['feature', 'app', 'api', 'model', 'policy']);
 
 export type SourceLabel = z.infer<typeof SourceLabel>;
 export type ClaimLabel = z.infer<typeof ClaimLabel>;
@@ -124,7 +123,6 @@ export type Venue = z.infer<typeof Venue>;
 export type FigureField = z.infer<typeof FigureField>;
 export type CompanySource = z.infer<typeof CompanySource>;
 export type Tier = z.infer<typeof Tier>;
-export type LaunchType = z.infer<typeof LaunchType>;
 
 // ── Primitives ──────────────────────────────────────────────────────────────
 /** ISO 8601 date-time with an explicit offset, e.g. 2026-12-08T15:07:00-05:00. */
@@ -306,7 +304,7 @@ export const WatchlistRowSchema = z.looseObject({
   website: z.string().nullable().optional(),
 });
 
-// ── Method, Tool, Launch, XPost, SharedLink ────────────────────────────────
+// ── Method, Tool, XPost, SharedLink ─────────────────────────────────────────
 export const MethodSchema = z.strictObject({
   slug: Slug,
   name: z.string(),
@@ -336,18 +334,6 @@ export const ToolSchema = z.strictObject({
   sample: z.boolean(),
 });
 export type Tool = z.infer<typeof ToolSchema>;
-
-export const LaunchSchema = z.strictObject({
-  slug: Slug,
-  type: LaunchType,
-  headline: z.string(),
-  companySlug: z.string(),
-  date: IsoDate,
-  sourceUrl: Url,
-  sourceLabel: SourceLabel,
-  sample: z.boolean(),
-});
-export type Launch = z.infer<typeof LaunchSchema>;
 
 export const XPostSchema = z.strictObject({
   id: z.string(),

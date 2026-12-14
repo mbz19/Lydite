@@ -5,7 +5,7 @@ import type { StoryCard } from '@/lib/news';
 import { ChipBar, LoadMore, type ChipOption } from '../ChipBar';
 import { SampleChip } from '../ui';
 import { LabelRow, MerikNote, StoryLink } from './StoryBits';
-import { InfraRow, PaperRow, RegRow } from './HomeSections';
+import { InfraRow, PaperRow, RegRow, paperIn, type PaperTab } from './HomeSections';
 import {
   AGENCY_CHIPS,
   AI_TOPIC_LABELS,
@@ -13,8 +13,7 @@ import {
   AGENCY_LABELS,
   MONEY_TOPIC_LABELS,
   MONEY_TOPIC_ORDER,
-  STAGE_LABELS,
-  STAGE_ORDER,
+  SECTION_LABELS,
 } from '@/lib/labels';
 
 export type ListKind = 'infra' | 'models' | 'papers' | 'money' | 'regulation';
@@ -50,16 +49,18 @@ function chipOptions(
         test: (s, v) => s.agency === v,
       };
     case 'papers':
+      // Same desk chips as the home Papers block; empty chips are hidden.
       return {
-        options: [
-          { value: 'all', label: 'All', count: items.length },
-          ...STAGE_ORDER.map((st) => ({
-            value: st,
-            label: STAGE_LABELS[st].paperChip,
-            count: count((s) => s.stages.includes(st)),
-          })),
-        ],
-        test: (s, v) => s.stages.includes(v as (typeof STAGE_ORDER)[number]),
+        options: (
+          [
+            { value: 'all', label: 'All' },
+            { value: 'infra', label: SECTION_LABELS.infra },
+            { value: 'pf', label: 'Personal Finance' },
+          ] as ChipOption<PaperTab>[]
+        )
+          .map((o) => ({ ...o, count: count((s) => paperIn(s, o.value)) }))
+          .filter((o) => o.value === 'all' || o.count > 0),
+        test: (s, v) => paperIn(s, v as PaperTab),
       };
     case 'infra':
       return {
@@ -103,7 +104,7 @@ export function NewsList({
 
   return (
     <div>
-      {chips && (
+      {chips && chips.options.length > 1 && (
         <ChipBar
           label="Filter stories"
           options={chips.options}

@@ -42,7 +42,6 @@ export function buildDataset(fixture?: { patch?: Record<string, Rec[]>; addCompa
     companies: merged.companies,
     methods,
     tools,
-    launches: [],
     xposts: [],
     sharedLinks: [],
     alerts: [],

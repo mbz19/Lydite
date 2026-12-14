@@ -1,6 +1,7 @@
 """Mirror of lib/rank.ts score() (BUILD_PROMPT §5.2). Keep the two in step.
 
 score = recency + sourceTier + sectionWeight + aiBonus + consumerImpact
+aiBonus applies only to Personal Finance stories (money, regulation).
 recency = round(40 × max(0, 1 − hoursOld / 24)), hoursOld measured from the latest publishedAt in the set.
 An explicit `rank` replaces the computed score.
 """
@@ -9,7 +10,8 @@ from __future__ import annotations
 from .common import parse_iso
 
 SOURCE_TIER_POINTS = {1: 20, 2: 15, 3: 8}
-SECTION_WEIGHT = {"money": 25, "infra": 20, "regulation": 15, "models": 8, "papers": 5, "on-x": 0}  # lib/rank.ts
+SECTION_WEIGHT = {"infra": 30, "models": 15, "regulation": 12, "money": 10, "papers": 8, "on-x": 0}  # lib/rank.ts
+PF_SECTIONS = {"money", "regulation"}  # lib/labels.ts SECTION_DESK: the `pf` desk; AI_BONUS applies only there
 AI_BONUS = 10
 
 
@@ -29,7 +31,7 @@ def score(s: dict, latest_iso: str) -> float:
         recency
         + SOURCE_TIER_POINTS[s["sourceTier"]]
         + SECTION_WEIGHT[s["section"]]
-        + (AI_BONUS if s.get("aiInvolved") else 0)
+        + (AI_BONUS if s.get("aiInvolved") and s["section"] in PF_SECTIONS else 0)
         + s.get("consumerImpact", 0)
     )
 

@@ -7,7 +7,6 @@ import type {
   ConsumerAlert,
   Deal,
   ExcludedDomains,
-  Launch,
   Method,
   SharedLink,
   Story,
@@ -29,7 +28,6 @@ export interface Dataset {
   companies: Company[];
   methods: Method[];
   tools: Tool[];
-  launches: Launch[];
   xposts: XPost[];
   sharedLinks: SharedLink[];
   alerts: ConsumerAlert[];
@@ -95,7 +93,6 @@ function labeledRecords(d: Dataset): Labeled[] {
       sample: c.sample,
       urls: [...c.footnotes.map((f) => f.url), ...(c.website ? [c.website] : [])],
     })),
-    ...d.launches.map((x) => ({ kind: 'launch', id: x.slug, sample: x.sample, urls: [x.sourceUrl] })),
     ...d.xposts.map((x) => ({ kind: 'x-post', id: x.id, sample: x.sample, urls: [x.url] })),
     ...d.sharedLinks.map((x) => ({ kind: 'shared-link', id: x.url, sample: x.sample, urls: [x.url] })),
     ...d.alerts.map((x) => ({ kind: 'alert', id: x.url, sample: x.sample, urls: [x.url] })),
@@ -174,11 +171,6 @@ export function checkSampleIsolation(d: Dataset): string[] {
         errs.push(`[4 sample isolation] sample deal ${x.id} references real company ${slug}`);
     }
   }
-  for (const l of d.launches) {
-    const c = bySlug.get(l.companySlug);
-    if (l.sample && c && !c.sample)
-      errs.push(`[4 sample isolation] sample launch ${l.slug} references real company ${l.companySlug}`);
-  }
   return errs;
 }
 
@@ -249,10 +241,6 @@ export function checkReferences(d: Dataset, topicIds: readonly string[]): string
       errs.push(`[7 references] deal ${x.id} → unknown company ${x.companySlug}`);
     if (x.counterpartySlug && !companies.has(x.counterpartySlug))
       errs.push(`[7 references] deal ${x.id} → unknown counterparty ${x.counterpartySlug}`);
-  }
-  for (const l of d.launches) {
-    if (!companies.has(l.companySlug))
-      errs.push(`[7 references] launch ${l.slug} → unknown company ${l.companySlug}`);
   }
   for (const p of d.postTopics ?? []) {
     p.topics.forEach(

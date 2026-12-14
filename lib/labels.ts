@@ -7,7 +7,6 @@ import type {
   ClaimLabel,
   DealStatus,
   DealType,
-  LaunchType,
   MethodStage,
   MethodStatus,
   MoneyTopic,
@@ -134,6 +133,20 @@ export const AI_TOPIC_LABELS: Record<AiTopic, string> = {
   policy: 'Policy',
 };
 export const AI_TOPIC_ORDER = Object.keys(AI_TOPIC_LABELS) as AiTopic[];
+/** Topic ids that place a paper under Personal Finance: the money topics plus the fintech-era finance topics. */
+export const PF_TOPIC_IDS: TopicId[] = [
+  ...MONEY_TOPIC_ORDER,
+  'aml',
+  'banking',
+  'blockchain',
+  'crypto',
+  'fintech',
+  'insurtech',
+  'lending',
+  'open-banking',
+  'payments',
+  'regulation',
+];
 
 export const AGENCY_LABELS: Record<Agency, string> = {
   cfpb: 'CFPB',
@@ -155,8 +168,21 @@ export const AGENCY_LABELS: Record<Agency, string> = {
   epa: 'EPA',
   state: 'States',
 };
-/** Regulation chips (§5.2). FINRA and IRS stories appear under All. */
-export const AGENCY_CHIPS: Agency[] = ['cfpb', 'sec', 'fed', 'occ', 'fdic', 'ftc', 'state'];
+/**
+ * Regulation chips (Personal Finance: anything governmental about money). Other agencies appear under All;
+ * energy agencies (FERC, DOE, NRC…) belong to AI Infrastructure's policy topic, not this section.
+ */
+export const AGENCY_CHIPS: Agency[] = [
+  'fed',
+  'cfpb',
+  'sec',
+  'occ',
+  'fdic',
+  'ftc',
+  'bls',
+  'treasury',
+  'state',
+];
 
 export const VENUE_LABELS: Record<Venue, string> = { arxiv: 'arXiv', ssrn: 'SSRN', journal: 'Journal' };
 
@@ -188,14 +214,6 @@ export const STAGE_LABELS: Record<MethodStage, { title: string; blurb: string; p
   prove: { title: 'Prove It', blurb: "showing it's fair and safe", paperChip: 'Fairness' },
 };
 export const STAGE_ORDER: MethodStage[] = ['score', 'watch', 'advise', 'move', 'prove'];
-
-export const LAUNCH_TYPE_LABELS: Record<LaunchType, string> = {
-  feature: 'Feature',
-  app: 'App',
-  api: 'API',
-  model: 'Model',
-  policy: 'Policy',
-};
 
 export const AUDIENCE_LABELS = { consumer: 'Consumer', business: 'Business', mixed: 'Mixed' } as const;
 export const CONSUMER_FACING_LABELS = {

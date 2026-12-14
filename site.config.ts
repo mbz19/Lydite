@@ -45,13 +45,13 @@ export const siteConfig = {
   showSampleStories: false,
 
   /**
-   * Home page caps per ET day (Merik, 2026-12-12): the home page (Today and its section blocks) shows at most
-   * `storiesPerDay` stories a day, the highest-ranked, of which at most `modelsPerDay` are Models & Labs (the cap
-   * that was `aiTechPerDay` before the AI-infrastructure pivot; Phase 2 revisits it). Section pages (/news/…), topics
-   * and profiles show every published story. Today's own limits (≤1 Models & Labs in the top 5, ≤3 in Rest of
-   * Today) still apply.
+   * Home page caps per ET day (Merik, 2026-12-12; AI-infrastructure pivot, Phase 2): the home page (Today and its
+   * section blocks) shows at most `storiesPerDay` stories a day, the highest-ranked, of which at most `modelsPerDay`
+   * are Models & Labs and at most `personalFinancePerDay` are Personal Finance (Your Money + Regulation). The
+   * Personal Finance home block shows at most `personalFinanceBlock` stories. Section pages (/news/…), topics and
+   * profiles show every published story. Today's own limits (lib/rank.ts TOP5_RULES, CAROUSEL_CAPS) still apply.
    */
-  home: { storiesPerDay: 30, modelsPerDay: 10 },
+  home: { storiesPerDay: 30, modelsPerDay: 10, personalFinancePerDay: 8, personalFinanceBlock: 5 },
 
   /** Stories and company profiles whose companies intersect `companySlugs` show `text`. */
   disclosures: [

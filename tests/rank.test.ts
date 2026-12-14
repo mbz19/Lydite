@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { score, scoreParts, selectTop5, type RankInput } from '@/lib/rank';
+import {
+  CAROUSEL_CAPS,
+  SECTION_WEIGHT,
+  TOP5_RULES,
+  score,
+  scoreParts,
+  selectTop5,
+  type RankInput,
+} from '@/lib/rank';
 
 const LATEST = '2026-12-08T16:00:00-05:00';
 let n = 0;
@@ -30,10 +38,25 @@ describe('score', () => {
     expect(p).toMatchObject({
       recency: 20,
       sourceTier: 15,
-      sectionWeight: 25,
+      sectionWeight: 10,
       aiBonus: 10,
       consumerImpact: 7,
-      total: 77,
+      total: 62,
+    });
+  });
+  it('gives the AI bonus to Personal Finance stories only', () => {
+    expect(scoreParts(s('regulation', { aiInvolved: true }), LATEST).aiBonus).toBe(10);
+    for (const sec of ['infra', 'models', 'papers'] as const)
+      expect(scoreParts(s(sec, { aiInvolved: true }), LATEST).aiBonus).toBe(0);
+  });
+  it('weighs AI Infrastructure highest, then Models & Labs, then Personal Finance and Papers', () => {
+    expect(SECTION_WEIGHT).toEqual({
+      infra: 30,
+      models: 15,
+      regulation: 12,
+      money: 10,
+      papers: 8,
+      'on-x': 0,
     });
   });
   it('recency bottoms out at 0 after 24 hours', () => {
@@ -45,40 +68,40 @@ describe('score', () => {
 });
 
 describe('selectTop5', () => {
-  it('swaps in Your Money and AI Infrastructure stories to meet the quotas', () => {
-    // Regulation outscores everything via consumer impact; the day has money and infra candidates.
+  it('uses the Phase 2 rules: ≥3 AI Infrastructure, ≤1 Personal Finance, ≤1 Models & Labs', () => {
+    expect(TOP5_RULES).toEqual({ min: { infra: 3 }, max: { pf: 1, models: 1 } });
+    expect(CAROUSEL_CAPS).toEqual({ models: 3, pf: 2 });
+  });
+
+  it('swaps in AI Infrastructure stories to meet the quota, then caps Personal Finance at one', () => {
     const day = [
-      s('regulation', { slug: 'r1', consumerImpact: 10, aiInvolved: true }),
-      s('regulation', { slug: 'r2', consumerImpact: 10, aiInvolved: true }),
-      s('regulation', { slug: 'r3', consumerImpact: 10, aiInvolved: true }),
-      s('regulation', { slug: 'r4', consumerImpact: 10, aiInvolved: true }),
-      s('regulation', { slug: 'r5', consumerImpact: 10, aiInvolved: true }),
-      s('money', { slug: 'm1', consumerImpact: 0 }),
-      s('money', { slug: 'm2', consumerImpact: 0, publishedAt: '2026-12-08T10:00:00-05:00' }),
-      s('infra', { slug: 'f1', consumerImpact: 0 }),
-      s('papers', { slug: 'c1' }),
+      s('regulation', { slug: 'r1', rank: 100 }),
+      s('regulation', { slug: 'r2', rank: 99 }),
+      s('money', { slug: 'm1', rank: 98 }),
+      s('money', { slug: 'm2', rank: 97 }),
+      s('papers', { slug: 'c1', rank: 96 }),
+      s('infra', { slug: 'f1', rank: 50 }),
+      s('infra', { slug: 'f2', rank: 49 }),
+      s('infra', { slug: 'f3', rank: 48 }),
+      s('models', { slug: 'ai1', rank: 47 }),
+      s('papers', { slug: 'c2', rank: 46 }),
     ];
     const top = selectTop5(day, LATEST).map((x) => x.slug);
-    expect(top).toHaveLength(5);
-    expect(top.filter((x) => x.startsWith('m'))).toHaveLength(2);
-    expect(top.filter((x) => x.startsWith('f'))).toHaveLength(1);
-    // The highest-scoring regulation stories survive; the lowest are swapped out.
-    expect(top).toContain('r1');
-    expect(top).toContain('r2');
-    expect(top).not.toContain('r5');
+    // Quota: c1, m2, m1 make way for f1–f3. Cap: r2 makes way for c1, the best story left outside a full group.
+    expect(top).toEqual(['r1', 'c1', 'f1', 'f2', 'f3']);
   });
 
   it('sorts the final five by score (slot 1 = top story)', () => {
     const day = [
       s('papers', { slug: 'p' }),
       s('money', { slug: 'm1', consumerImpact: 9 }),
-      s('money', { slug: 'm2' }),
       s('infra', { slug: 'f' }),
       s('regulation', { slug: 'r' }),
+      s('models', { slug: 'ai' }),
     ];
     const top = selectTop5(day, LATEST);
     for (let i = 1; i < top.length; i++) expect(top[i - 1].score).toBeGreaterThanOrEqual(top[i].score);
-    expect(top[0].slug).toBe('m1');
+    expect(top.map((x) => x.slug)).toEqual(['f', 'ai', 'm1', 'r', 'p']);
   });
 
   it('breaks ties by publishedAt (newer first), then slug', () => {
@@ -93,34 +116,30 @@ describe('selectTop5', () => {
     expect(top.map((x) => x.slug)).toEqual(['a', 'b', 'c']);
   });
 
-  it('handles a day with no AI Infrastructure story without looping', () => {
-    const early = '2026-12-08T14:00:00-05:00';
+  it('handles a day with no AI Infrastructure story without looping, and never swaps in a capped extra', () => {
     const day = [
-      s('regulation', { slug: 'r1', consumerImpact: 10, aiInvolved: true }), // 95
-      s('regulation', { slug: 'r2', consumerImpact: 10, aiInvolved: true }),
-      s('regulation', { slug: 'r3', consumerImpact: 10, aiInvolved: true }),
-      s('papers', { slug: 'c1', consumerImpact: 10, aiInvolved: true }), // 85
-      s('papers', { slug: 'p1', consumerImpact: 10, aiInvolved: true }), // 85
-      s('money', { slug: 'm1', consumerImpact: 0, publishedAt: early }), // 82
-      s('money', { slug: 'm2', consumerImpact: 0, publishedAt: early }),
-      s('money', { slug: 'm3', consumerImpact: 0, publishedAt: early }),
+      s('regulation', { slug: 'r1', rank: 100 }),
+      s('money', { slug: 'm1', rank: 99 }),
+      s('money', { slug: 'm2', rank: 98 }),
+      s('models', { slug: 'ai1', rank: 97 }),
+      s('models', { slug: 'ai2', rank: 96 }),
+      s('papers', { slug: 'c1', rank: 90 }),
+      s('papers', { slug: 'c2', rank: 89 }),
+      s('papers', { slug: 'c3', rank: 88 }),
     ];
-    const top = selectTop5(day, LATEST).map((x) => x.slug);
-    // Papers (lowest, no quota) are swapped out; there is no AI Infrastructure story to swap in.
-    expect(top).toEqual(['r1', 'r2', 'r3', 'm1', 'm2']);
+    // m2, m1 → c1, c2 (Personal Finance cap); ai2 → c3, skipping m1/m2 because Personal Finance is full.
+    expect(selectTop5(day, LATEST).map((x) => x.slug)).toEqual(['r1', 'ai1', 'c1', 'c2', 'c3']);
   });
 
-  it('swaps out a surplus Your Money story when AI Infrastructure is missing', () => {
+  it('keeps capped extras when there is nothing else to swap in (a thin day still fills its slots)', () => {
     const day = [
-      s('money', { slug: 'm1', consumerImpact: 10 }),
-      s('money', { slug: 'm2', consumerImpact: 9 }),
-      s('money', { slug: 'm3', consumerImpact: 8 }),
-      s('money', { slug: 'm4', consumerImpact: 7 }),
-      s('money', { slug: 'm5', consumerImpact: 6 }),
-      s('infra', { slug: 'f1', consumerImpact: 0 }),
+      s('regulation', { slug: 'r1', rank: 100 }),
+      s('money', { slug: 'm1', rank: 99 }),
+      s('money', { slug: 'm2', rank: 98 }),
+      s('models', { slug: 'ai1', rank: 97 }),
+      s('models', { slug: 'ai2', rank: 96 }),
     ];
-    const top = selectTop5(day, LATEST).map((x) => x.slug);
-    expect(top).toEqual(['m1', 'm2', 'm3', 'm4', 'f1']);
+    expect(selectTop5(day, LATEST).map((x) => x.slug)).toEqual(['r1', 'm1', 'm2', 'ai1', 'ai2']);
   });
 
   it('returns fewer than five on a thin day', () => {
@@ -129,41 +148,18 @@ describe('selectTop5', () => {
 });
 
 describe('Models & Labs', () => {
-  it('weighs models at 8 (between papers 5 and regulation 15)', () => {
-    expect(scoreParts(s('models'), LATEST).sectionWeight).toBe(8);
-  });
-
   it('caps slots 1–5 at one models story, keeping the highest-scoring one', () => {
     const day = [
       s('models', { slug: 'ai1', rank: 100 }),
       s('models', { slug: 'ai2', rank: 99 }),
       s('models', { slug: 'ai3', rank: 98 }),
-      s('money', { slug: 'm1', rank: 90 }),
-      s('money', { slug: 'm2', rank: 89 }),
-      s('infra', { slug: 'f1', rank: 88 }),
+      s('infra', { slug: 'f1', rank: 90 }),
+      s('infra', { slug: 'f2', rank: 89 }),
+      s('infra', { slug: 'f3', rank: 88 }),
       s('papers', { slug: 'c1', rank: 50 }),
       s('regulation', { slug: 'r1', rank: 40 }),
     ];
-    const top = selectTop5(day, LATEST).map((x) => x.slug);
-    expect(top).toEqual(['ai1', 'm1', 'm2', 'f1', 'c1']);
-  });
-
-  it('applies the cap after the quota swap, and the quotas still hold', () => {
-    const day = [
-      s('models', { slug: 'ai1', rank: 100 }),
-      s('models', { slug: 'ai2', rank: 99 }),
-      s('papers', { slug: 'c1', rank: 95 }),
-      s('papers', { slug: 'c2', rank: 94 }),
-      s('papers', { slug: 'c3', rank: 93 }),
-      s('money', { slug: 'm1', rank: 50 }),
-      s('money', { slug: 'm2', rank: 49 }),
-      s('infra', { slug: 'f1', rank: 40 }),
-    ];
-    const top = selectTop5(day, LATEST);
-    expect(top.map((x) => x.slug)).toEqual(['ai1', 'c1', 'm1', 'm2', 'f1']);
-    expect(top.filter((x) => x.section === 'models')).toHaveLength(1);
-    expect(top.filter((x) => x.section === 'money')).toHaveLength(2);
-    expect(top.filter((x) => x.section === 'infra')).toHaveLength(1);
+    expect(selectTop5(day, LATEST).map((x) => x.slug)).toEqual(['ai1', 'f1', 'f2', 'f3', 'c1']);
   });
 
   it('keeps extra models stories when there is nothing else to swap in (no loop)', () => {
@@ -178,12 +174,12 @@ describe('Models & Labs', () => {
   it('one models story in the top 5 is left alone', () => {
     const day = [
       s('models', { slug: 'ai1', rank: 100 }),
-      s('money', { slug: 'm1', rank: 90 }),
-      s('money', { slug: 'm2', rank: 89 }),
-      s('infra', { slug: 'f1', rank: 88 }),
+      s('infra', { slug: 'f1', rank: 90 }),
+      s('infra', { slug: 'f2', rank: 89 }),
+      s('infra', { slug: 'f3', rank: 88 }),
       s('papers', { slug: 'c1', rank: 87 }),
       s('papers', { slug: 'c2', rank: 10 }),
     ];
-    expect(selectTop5(day, LATEST).map((x) => x.slug)).toEqual(['ai1', 'm1', 'm2', 'f1', 'c1']);
+    expect(selectTop5(day, LATEST).map((x) => x.slug)).toEqual(['ai1', 'f1', 'f2', 'f3', 'c1']);
   });
 });
