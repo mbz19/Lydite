@@ -20,7 +20,8 @@ describe('§8 copy is verbatim', () => {
   }
   it('headline mode: §8.2 and §8.6 carry the headline-mode copy; the AI-mode copy sits in a comment', () => {
     expect(COPY['8.2'].body).toContain('Merik reviews the list and chooses what goes up.');
-    expect(COPY['8.2'].body).not.toMatch(/AI model/);
+    // No AI-mode process steps ("AI models and labs" is a coverage area, not a process step).
+    expect(COPY['8.2'].body).not.toMatch(/One AI model|second model|third model|written and checked by AI/i);
     expect(COPY['8.6'].body.split('\n')[0]).toBe(
       "- News items are publishers' headlines and short excerpts, chosen by Merik. His notes are labeled as his and are his opinion.",
     );

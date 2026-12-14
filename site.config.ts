@@ -4,9 +4,9 @@
  */
 export const siteConfig = {
   name: 'Lydite',
-  tagline: 'Personal finance and fintech news for Americans, with a close eye on AI in money.',
+  tagline: 'AI infrastructure news: chips, data centers, power and the money behind them.',
   description:
-    'Lydite covers personal finance and fintech news for Americans, with a close eye on how AI is changing both: the companies building it, the regulators policing it, the research behind it, and what it means for your money.',
+    'Lydite covers the AI buildout: chips, data centers, power and grid, and the money behind them, focused on the United States and its global supply chain. A second desk covers personal finance. Every item links to its source.',
   // TODO: set the production domain before launch.
   // The GitHub Pages build overrides this with NEXT_PUBLIC_SITE_URL (canonical links, sitemap, RSS point there).
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://lydite.com',

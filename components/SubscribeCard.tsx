@@ -8,7 +8,7 @@ export function SubscribeCard() {
         Get Lydite by email
       </h2>
       <p className="text-ink-2 mt-2">
-        Personal finance and fintech news, checked against its sources. Daily or weekly.
+        AI infrastructure news, chosen by Merik and linked to its sources. Daily or weekly.
       </p>
       <form
         action={`https://buttondown.com/api/emails/embed-subscribe/${siteConfig.buttondown.username}`}

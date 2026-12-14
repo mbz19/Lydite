@@ -77,6 +77,7 @@ describe('drafts', () => {
     vi.stubEnv('SHOW_DRAFTS', '1');
     vi.resetModules();
     const data = await import('@/lib/data');
-    expect(data.getPosts().filter((p) => p.frontmatter.draft)).toHaveLength(4);
+    // 3 seed drafts: why-lydite was retired in the AI-infrastructure pivot (Phase 3).
+    expect(data.getPosts().filter((p) => p.frontmatter.draft)).toHaveLength(3);
   });
 });

@@ -452,14 +452,16 @@ Regenerate scripts (already written; keep them and don't rewrite them):
 
 ## 8. Site copy (original; use verbatim)
 
-> Revised by Merik on 2026-12-08: §8.2 step 1, §8.4 Directory, §8.6 last bullet. Revised 2026-12-09: §8.2 step 2, §8.5 Research and AI. Revised 2026-12-10 for headline mode (HEADLINE_MODE_ADDON.md): §8.2 and §8.6 first bullet replaced (both **approved by Merik, 2026-12-10**); the AI-mode versions are kept in the comment below. §8.4 Directory, first sentence replaced (**approved by Merik, 2026-12-10**). Anything inside `[[…]]` is an unresolved placeholder: render it as-is, and list it in the pre-launch checklist (§12).
+> Revised by Merik on 2026-12-08: §8.2 step 1, §8.4 Directory, §8.6 last bullet. Revised 2026-12-09: §8.2 step 2, §8.5 Research and AI. Revised 2026-12-10 for headline mode (HEADLINE_MODE_ADDON.md): §8.2 and §8.6 first bullet replaced (both **approved by Merik, 2026-12-10**); the AI-mode versions are kept in the comment below. §8.4 Directory, first sentence replaced (**approved by Merik, 2026-12-10**). Revised 2026-12-14 for the AI-infrastructure pivot: §8.1 second paragraph, §8.2 steps 1–2 (and step 2 of the AI-mode copy), §8.3 Regulatory status, §8.5 (**approved by Merik, 2026-12-14**). New §8.4 Directory and Deals text is approved and lands with Phase 5 (pivot brief), when the data matches it:
+> **Directory.** Companies building and paying for AI infrastructure: cloud providers, chipmakers, power and cooling suppliers, utilities, data center operators and owners, GPU clouds, and the investors and AI labs behind the demand. Fintech companies and banks from the earlier Directory stay under a Personal Finance filter. Public companies link to their SEC filings. Most figures haven't been researched yet; we fill them in from sources over time. [rest of the paragraph unchanged]
+> **Deals.** AI infrastructure deals: capacity leases, power purchase agreements, chip supply agreements, capital spending plans, financings, acquisitions and IPOs. They come only from the company's own announcement, an investor's own page, an official filing or an established newsroom. Never from X posts, newsletters or blogs. Anything inside `[[…]]` is an unresolved placeholder: render it as-is, and list it in the pre-launch checklist (§12).
 
 <!-- use when mode = ai: the AI-mode copy for §8.2 and the first bullet of §8.6. Swap it in (verbatim)
 when site.config.mode becomes 'ai', then regenerate content/copy.ts. The copy extractor ignores comments.
 
 ### 8.2 Publishing Process (mode = ai)
 1. Every morning, we check company newsrooms, US regulators, research papers and established newsrooms for new stories.
-2. One AI model keeps stories about personal finance, fintech and AI, and removes duplicates.
+2. One AI model keeps stories about AI infrastructure, AI models and labs, and personal finance, and removes duplicates.
 3. A second model writes each story using only its original source.
 4. A third model checks every sentence against that source and deletes anything the source doesn't support. Stories that fail aren't published.
 5. Every story links to its source.
@@ -473,11 +475,11 @@ when site.config.mode becomes 'ai', then regenerate content/copy.ts. The copy ex
 ### 8.1 About Lydite
 > Lydite is the old name for a touchstone. Assayers drew a piece of gold across the black stone, and the color of the streak showed how pure it was. Lydia, the kingdom the stone is named after, also struck the world's first coins.
 >
-> AI is becoming a new touchstone for money. It decides who gets a loan, flags which payments look like fraud, and increasingly tells people what to do with their savings. Lydite covers personal finance and fintech news for Americans, with a close eye on how AI is changing both: the companies building it, the regulators policing it, the research behind it, and what it means for your money.
+> AI runs on physical things: chips, data centers, power plants and transmission lines, and the money that pays for them. Lydite covers that buildout, focused on the United States and the global supply chain behind it: who is building, who is paying, which grids and rules stand in the way, and the research that sets what comes next. A second desk, Personal Finance, covers news about your own money and the government decisions that move it. Every item links to its source, so you can test it yourself.
 
 ### 8.2 Publishing Process
-1. Every morning, we check company newsrooms, US regulators, research papers and established newsrooms for new stories.
-2. Software sorts stories about personal finance, fintech and AI, and removes duplicates.
+1. Every morning, we check company newsrooms and filings, government agencies, trade publications, research papers and established newsrooms for new stories.
+2. Software sorts stories about AI infrastructure, AI models and labs, and personal finance, and removes duplicates.
 3. Merik reviews the list and chooses what goes up. Some stories get a short note from him, marked with his name.
 4. Every story shows the publisher's own headline and a short excerpt, and links to the original.
 
@@ -486,7 +488,7 @@ when site.config.mode becomes 'ai', then regenerate content/copy.ts. The copy ex
 ### 8.3 Labels
 **Source:** Peer-reviewed (accepted at a journal or conference) · Preprint (a paper not yet peer-reviewed) · Company (the company's own announcement; we mark claims it makes about itself) · Press (a news report) · Regulator (a release, rule or action from a US agency) · Filing (an SEC or other official filing) · X post (a post by the named person, linked).
 **Claim strength:** Filed (in a regulatory filing or audited report) · Company-reported (the company says so, and nobody independent has confirmed it) · Reportedly (a newsroom reported it without confirmation) · Unverified (we couldn't confirm it; shown only when the story depends on it).
-**Regulatory status:** Proposed · Final rule · Guidance · Enforcement · Speech.
+**Regulatory status:** Proposed · Final rule · Guidance · Enforcement · Speech · Decision (a rate decision, an order or a ruling) · Data release (official statistics, such as inflation, jobs or energy data) · Research (a paper by an agency's own staff).
 **Partly verified:** the main claim holds, but one detail couldn't be confirmed. The story names that detail.
 
 ### 8.4 Methodology
@@ -500,7 +502,7 @@ when site.config.mode becomes 'ai', then regenerate content/copy.ts. The copy ex
 Tiers: **S** = offered by a regulated provider and scores 80+ · **A** 60–79 · **B** 40–59 · **C** 20–39 · **D** under 20. A tier describes evidence and transparency. It is not a recommendation.
 
 ### 8.5 Sources & Coverage
-**Regulators:** CFPB, SEC, Federal Reserve, OCC, FDIC, FTC, FINRA and state financial regulators. **Research and AI:** arXiv (quantitative finance, AI, machine learning), peer-reviewed journals, and announcements from major AI labs. **Companies:** official newsrooms, blogs and filings. **News:** established newsrooms, banking and payments trade publications, and press wires. We only use sources anyone can read for free, so you can always check our work. **People:** a curated list of regulators, founders, researchers and journalists on X (coming soon). **Coverage:** United States only.
+**Government:** energy and trade agencies (FERC, Department of Energy, EIA, NRC, Commerce's export controls) and state utility commissions; for Personal Finance, the CFPB, SEC, Federal Reserve, OCC, FDIC, FTC, FINRA, Treasury, BLS and state financial regulators. **Research:** arXiv (computer hardware, distributed computing, AI, machine learning, quantitative finance), peer-reviewed journals, and announcements from major AI labs. **Companies:** official newsrooms, blogs and SEC filings. **News:** established newsrooms; data center, semiconductor and energy trade publications; and press wires. We only use sources anyone can read for free, so you can always check our work. **People:** a curated list of engineers, founders, researchers, regulators and journalists on X (coming soon). **Coverage:** focused on the United States, including the global supply chain behind American AI infrastructure.
 
 ### 8.6 Limits & Disclosures
 - News items are publishers' headlines and short excerpts, chosen by Merik. His notes are labeled as his and are his opinion.

@@ -7,7 +7,7 @@ import { formatDateMedium } from '@/lib/dates';
 
 export const metadata: Metadata = {
   title: 'Posts',
-  description: 'Long-form posts by Merik on personal finance, fintech and AI in consumer money.',
+  description: 'Posts by Merik on AI infrastructure, the companies building it, and personal finance.',
 };
 
 export default function PostsPage() {

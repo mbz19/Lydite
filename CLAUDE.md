@@ -33,6 +33,11 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
 - **Home page:** Today → AI Infrastructure → Models & Labs → Papers → Personal Finance (one block, All / Your Money /
   Regulation chips) → On X. Papers chips are by desk (AI Infrastructure / Personal Finance, from `topics`), hidden
   while empty. "Why it matters for your money" is now "Why it matters". Six fictional infra seed stories exist.
+- **Copy (Phase 3, approved by Merik 2026-12-14):** §8.1 second paragraph, §8.2 steps 1–2 (and AI-mode step 2),
+  §8.3 statuses, §8.5, tagline, description, default title, SubscribeCard, Posts description and the Lydite
+  directory entry are AI-infrastructure copy. The new §8.4 Directory/Deals text is approved but parked in the §8
+  revision note: apply it in Phase 5 with the Directory/Deals subtitles, then regenerate `content/copy.ts`.
+  `why-lydite` is retired; the other 3 seed drafts stay (prelaunch flags them). No stock-holdings line in §8.6 yet.
 - **Deals** will cover AI infrastructure only; **Launches** (data, schema, component) and the home Companies block are
   removed; the Companies news tab is retired (Merik, 2026-12-14).
 - The pipeline still tags sources with the old sections; `classify.site_section()` maps them (fintech/companies →
