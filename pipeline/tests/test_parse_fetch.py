@@ -137,3 +137,20 @@ def test_user_agent():
     assert seen["ua"] == "LyditeBot/0.1 (+https://lydite.com/about#sources)"  # contact email goes to sec.gov only
     fetcher(httpx.MockTransport(handler)).get("https://www.sec.gov/x")
     assert seen["ua"] == "LyditeBot/0.1 (+https://lydite.com/about#sources; test@example.org)"
+
+
+def test_zone_less_us_dates_are_parsed_not_inferred():
+    """Fierce Network writes "Dec 14, 2026 1:14pm"; it must not be dated at fetch time (old items would look new)."""
+    from datetime import datetime, timezone
+    from pipeline.parse import parse_feed
+
+    rss = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Fierce</title>
+    <item><title>A data center story</title><link>https://www.fierce-network.com/cloud/a</link>
+    <pubDate>Dec 10, 2026 2:42pm</pubDate></item>
+    <item><title>No date</title><link>https://www.fierce-network.com/cloud/b</link></item>
+    </channel></rss>"""
+    fetched = datetime(2026, 12, 14, 18, 0, tzinfo=timezone.utc)
+    pf = parse_feed(rss, source={"id": "fierce-network", "name": "Fierce", "tier": 2}, feed={"url": "https://x/rss"}, fetched_at=fetched)
+    dated, undated = pf.items
+    assert not dated.published_inferred and dated.published.startswith("2026-12-10T14:42")
+    assert undated.published_inferred

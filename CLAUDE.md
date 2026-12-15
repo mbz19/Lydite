@@ -157,6 +157,12 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   terms, fetch each new page once for its title. robots.txt still wins. Built in Phase 4. Checked and not fetchable:
   WSJ (paywalled; robots.txt disallows its feeds, so not even discovery), Reuters, The Register, The Next Platform,
   Eaton (robots.txt), HPCwire (bot challenge), Cushman & Wakefield (robots.txt; manual adds only), CNBC Tech.
+- **More data-center news sites (Merik, 2026-12-14):** added DataCenterPost (tier 3, many company announcements), Fierce
+  Network, Light Reading and Capacity Media (all strict and US-filtered: mostly telecom). Checked and not added:
+  Network World (robots.txt disallows its feed), The Next Platform (robots.txt), SDxCentral, Computer Weekly and HPCwire
+  (403), insideHPC (TLS error), DatacenterNews (US site's certificate is invalid; the Asia edition is out of scope).
+  `parse._loose_date` reads zone-less US dates such as Fierce's "Dec 14, 2026 1:14pm" as US Eastern; otherwise those
+  items were dated at fetch time and old articles looked new.
 - Tests: `pipeline/.venv/bin/python -m pytest pipeline/tests -q` (no network).
 
 ## Hard rules

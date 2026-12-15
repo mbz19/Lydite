@@ -1296,6 +1296,92 @@ sources:
   last_verified: '2026-12-14'
   items_7d: 20
   verify_notes: 2 articles checked, open
+- id: datacenterpost
+  name: DataCenterPost
+  publisher: DataCenterPost
+  tier: 3
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://datacenterpost.com/
+  domain: datacenterpost.com
+  feeds:
+  - url: https://datacenterpost.com/feed/
+    ok: true
+  us_filter: true
+  notes: Merik asked for more data-center news sites (2026-12-14). Trade site that runs many company announcements, so tier
+    3; robots.txt allows the feed and articles.
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 16
+  verify_notes: 2 articles checked, open
+- id: fierce-network
+  name: Fierce Network (data center and cloud coverage)
+  publisher: Fierce Network
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.fierce-network.com/
+  domain: fierce-network.com
+  feeds:
+  - url: https://www.fierce-network.com/rss/xml
+    ok: true
+  us_filter: true
+  strict: true
+  notes: Merik asked for more data-center news sites (2026-12-14). Mostly telecom, so strict (needs a data-center/AI term,
+    not a generic one).
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 25
+  verify_notes: 2 articles checked, open
+- id: lightreading
+  name: Light Reading (data center and AI networking)
+  publisher: Light Reading
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.lightreading.com/
+  domain: lightreading.com
+  feeds:
+  - url: https://www.lightreading.com/rss.xml
+    ok: true
+  us_filter: true
+  strict: true
+  notes: Merik asked for more data-center news sites (2026-12-14). Mostly telecom, so strict.
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 36
+  verify_notes: 2 articles checked, open
+- id: capacitymedia
+  name: Capacity Media (data centers and connectivity)
+  publisher: Capacity
+  tier: 2
+  role: trade
+  access: open
+  sections:
+  - infra
+  segments: []
+  url: https://www.capacitymedia.com/
+  domain: capacitymedia.com
+  feeds:
+  - url: https://www.capacitymedia.com/rss
+    ok: true
+  us_filter: true
+  strict: true
+  notes: Merik asked for more data-center news sites (2026-12-14). Global wholesale telecom and data-center trade title, so
+    strict and US-filtered.
+  status: ok
+  last_verified: '2026-12-14'
+  items_7d: 6
+  verify_notes: 2 articles checked, open
 - id: datacentremagazine
   name: Data Centre Magazine
   publisher: Data Centre Magazine

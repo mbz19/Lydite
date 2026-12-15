@@ -8,6 +8,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from typing import Callable
+from zoneinfo import ZoneInfo
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from xml.etree import ElementTree as ET_XML
 
@@ -121,6 +122,25 @@ def _dt_from_struct(st) -> datetime | None:
         return None
 
 
+# Zone-less US-style dates some feeds use instead of RFC 822 (Fierce Network: "Dec 14, 2026 1:14pm"). feedparser
+# leaves them unparsed; without this, the item would be dated at fetch time and old articles would look new.
+_LOOSE_FORMATS = ("%b %d, %Y %I:%M%p", "%B %d, %Y %I:%M%p", "%b %d, %Y", "%B %d, %Y")
+_ET = ZoneInfo("America/New_York")
+
+
+def _loose_date(raw: str | None) -> datetime | None:
+    """Parse a zone-less US-style date as US Eastern (these feeds are US publishers); None if it doesn't match."""
+    if not raw:
+        return None
+    text = " ".join(raw.split())
+    for fmt in _LOOSE_FORMATS:
+        try:
+            return datetime.strptime(text, fmt).replace(tzinfo=_ET).astimezone(timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
 # ── Feeds ───────────────────────────────────────────────────────────────────
 @dataclass
 class ParsedFeed:
@@ -159,7 +179,12 @@ def parse_feed(
         if not link:
             continue
         url = canonicalize(link, resolve)
-        dt = _dt_from_struct(e.get("published_parsed")) or _dt_from_struct(e.get("updated_parsed"))
+        dt = (
+            _dt_from_struct(e.get("published_parsed"))
+            or _dt_from_struct(e.get("updated_parsed"))
+            or _loose_date(e.get("published"))
+            or _loose_date(e.get("updated"))
+        )
         inferred = dt is None
         dt = dt or fetched_at
         desc = e.get("summary") or ""
