@@ -7,18 +7,28 @@ import { getCompanies, getCompany, getStories } from '@/lib/data';
 import { formatDateMedium, formatShortET } from '@/lib/dates';
 import {
   dealsForCompany,
+  edgarCompanyUrl,
+  filingLinks,
   foundedCell,
   fundingCell,
   hqCell,
   hqFootnote,
   isBank,
   lastRoundCell,
+  listingCell,
   partnersCell,
+  statusCell,
   toDealRow,
   ycFootnote,
   type Cell,
 } from '@/lib/directory';
-import { AUDIENCE_LABELS, COMPANY_SOURCE_LABELS, CONSUMER_FACING_LABELS, SEGMENT_LABELS } from '@/lib/labels';
+import {
+  AUDIENCE_LABELS,
+  COMPANY_SOURCE_LABELS,
+  CONSUMER_FACING_LABELS,
+  INFRA_CATEGORY_LABELS,
+  SEGMENT_LABELS,
+} from '@/lib/labels';
 import { disclosuresFor, initials, toCard } from '@/lib/news';
 import { StoryLink } from '@/components/news/StoryBits';
 import type { Company } from '@/lib/schema';
@@ -102,6 +112,91 @@ function Lead({ c }: { c: Company }) {
   return <p className="text-ink-3 text-[18px] leading-[30px] italic">Description not yet sourced.</p>;
 }
 
+/** AI-infrastructure facts (pivot Phase 5): status, listing, former names and SEC filing links, each footnoted. */
+function InfraFacts({ c }: { c: Company }) {
+  const status = statusCell(c);
+  const listing = listingCell(c);
+  const links = filingLinks(c);
+  return (
+    <>
+      <Row label="Status">
+        {c.status === 'subsidiary' && c.parent?.slug ? (
+          <span>
+            Subsidiary of{' '}
+            <Link href={`/directory/${c.parent.slug}`} className="text-gold-ink hover:underline">
+              {c.parent.name}
+            </Link>
+            {status.fn && <FnRef n={status.fn.n} />}
+          </span>
+        ) : (
+          <Figure cell={status} />
+        )}
+        {c.ownership && <span className="text-ink-2 block text-[15px]">{c.ownership}</span>}
+      </Row>
+      {c.status === 'public' && (
+        <Row label="Listing">
+          <Figure cell={listing} />
+        </Row>
+      )}
+      {c.formerNames && c.formerNames.length > 0 && (
+        <Row label="Formerly">
+          {c.formerNames.join(', ')}
+          {c.nameFootnote && <FnRef n={c.nameFootnote} />}
+        </Row>
+      )}
+      <Row label="SEC filings">
+        {links.length ? (
+          <ul className="space-y-1">
+            {links.map((l) => (
+              <li key={l.form}>
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gold-ink hover:underline"
+                >
+                  {l.label} ↗
+                </a>
+              </li>
+            ))}
+            {c.edgarName && c.edgarName.toLowerCase() !== c.name.toLowerCase() && (
+              <li className="text-ink-3 text-[14px]">
+                Files as {c.edgarName}
+                {c.edgarFootnote && <FnRef n={c.edgarFootnote} />}
+              </li>
+            )}
+          </ul>
+        ) : c.pastFilings && c.cik ? (
+          <a
+            href={edgarCompanyUrl(c.cik)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gold-ink hover:underline"
+          >
+            Past filings on EDGAR ↗
+          </a>
+        ) : (
+          <span className="text-ink-3">
+            {c.status === 'public' ? 'Not an SEC filer' : 'No SEC filings linked'}
+          </span>
+        )}
+      </Row>
+      {c.supplementalUrl && (
+        <Row label="Supplemental package">
+          <a
+            href={c.supplementalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gold-ink hover:underline"
+          >
+            Quarterly supplemental (investor relations) ↗
+          </a>
+        </Row>
+      )}
+    </>
+  );
+}
+
 export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = getCompany(slug);
@@ -137,6 +232,11 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               {c.name}
             </h1>
             <p className="mt-2 flex flex-wrap items-center gap-1.5">
+              {c.category && (
+                <span className="border-rule text-ink-2 rounded-[4px] border px-2 py-0.5 text-[13px]">
+                  {INFRA_CATEGORY_LABELS[c.category]}
+                </span>
+              )}
               {c.segment.map((s) => (
                 <span key={s} className="border-rule text-ink-2 rounded-[4px] border px-2 py-0.5 text-[13px]">
                   {SEGMENT_LABELS[s]}
@@ -175,7 +275,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
           </h2>
           <table className="w-full border-collapse">
             <tbody>
-              {bank ? (
+              {c.category && <InfraFacts c={c} />}
+              {c.category && c.status === 'public' ? null : bank ? (
                 <>
                   <Row label="Total assets">
                     <Figure cell={fundingCell(c)} />
@@ -236,7 +337,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               )}
               {c.audience && <Row label="Audience">{AUDIENCE_LABELS[c.audience]}</Row>}
               {typeof c.aiNative === 'boolean' && <Row label="AI-native">{c.aiNative ? 'Yes' : 'No'}</Row>}
-              {c.ticker && <Row label="Ticker">{c.ticker}</Row>}
+              {c.ticker && !c.category && <Row label="Ticker">{c.ticker}</Row>}
               {c.website && (
                 <Row label="Website">
                   <a

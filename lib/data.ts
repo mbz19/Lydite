@@ -105,6 +105,14 @@ export function loadYc(raw: unknown = readJson('companies.yc.json')): Company[] 
   );
 }
 
+/** AI-infrastructure Directory (pivot Phase 5): curated, checked records with facts and footnotes, no figures. */
+export function loadInfra(raw: unknown = readJson('companies.infra.json')): Company[] {
+  return parseArray('companies.infra.json', CompanySchema, raw).map((c) => ({
+    ...c,
+    source: 'infra' as const,
+  }));
+}
+
 /** Reads banks.fdic.json when present (pipeline/seed_banks.py), else banks.json. */
 export function banksFile(): string {
   return fs.existsSync(path.join(DATA, 'banks.fdic.json')) ? 'banks.fdic.json' : 'banks.json';
@@ -206,6 +214,7 @@ function load(): Loaded {
     ...c,
     source: 'manual' as const,
   }));
+  const infra = loadInfra();
   const watchlist = loadWatchlist();
   const yc = loadYc();
   const bankFile = banksFile();
@@ -221,7 +230,7 @@ function load(): Loaded {
   );
   const posts = loadPosts();
 
-  const rawCompanies = [...sampleCompanies, ...manual, ...watchlist, ...yc, ...banks];
+  const rawCompanies = [...sampleCompanies, ...manual, ...infra, ...watchlist, ...yc, ...banks];
   const merged = mergeCompanies(rawCompanies, aliases);
 
   const dataset: Dataset = {
@@ -250,7 +259,7 @@ function load(): Loaded {
     `stories ${stories.length} · deals ${deals.length} · companies ${merged.companies.length} (from ${rawCompanies.length} records) · methods ${methods.length} · tools ${tools.length} · x posts ${xposts.length} · shared links ${sharedLinks.length} · alerts ${alerts.length} · posts ${posts.length}`,
     `stories by section: ${NewsSection.options.map((sec) => `${sec} ${stories.filter((x) => x.section === sec).length}`).join(' · ')}`,
     `news mode ${siteConfig.mode}: headline-shaped ${stories.filter((x) => !x.summary).length} · AI-written ${stories.filter((x) => x.summary).length} · with a note ${stories.filter((x) => x.note).length} · story pages ${stories.filter((x) => x.note || x.summary).length}`,
-    `company records by source: sample ${sampleCompanies.length} · manual ${manual.length} · watchlist ${watchlist.length} · yc-directory ${yc.length} · ${bankFile} ${banks.length} (fed-lbr ${bySource('fed-lbr')}, fdic ${bySource('fdic')}, manual ${banks.filter((b) => b.source === 'manual').length})`,
+    `company records by source: sample ${sampleCompanies.length} · manual ${manual.length} · infra ${infra.length} · watchlist ${watchlist.length} · yc-directory ${yc.length} · ${bankFile} ${banks.length} (fed-lbr ${bySource('fed-lbr')}, fdic ${bySource('fdic')}, manual ${banks.filter((b) => b.source === 'manual').length})`,
     `sample records: ${[...stories, ...deals, ...sampleCompanies, ...tools, ...xposts, ...sharedLinks, ...alerts].filter((r) => r.sample).length}`,
   ];
 

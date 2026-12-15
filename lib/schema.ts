@@ -43,7 +43,23 @@ export const Segment = z.enum([
   'big-tech',
   'incumbents',
 ]);
-export const DealType = z.enum(['funding', 'acquisition', 'merger', 'ipo', 'partnership', 'charter-license']);
+/**
+ * Deal types. AI-infrastructure types added 2026-12-14 (pivot Phase 5): capacity leases, power purchase agreements,
+ * chip supply agreements, capital spending plans and financings. The fintech types stay for Personal Finance deals.
+ */
+export const DealType = z.enum([
+  'capacity-lease',
+  'ppa',
+  'chip-supply',
+  'capex',
+  'financing',
+  'funding',
+  'acquisition',
+  'merger',
+  'ipo',
+  'partnership',
+  'charter-license',
+]);
 export const DealStatus = z.enum(['announced', 'pending-approval', 'closed', 'terminated']);
 /**
  * AI-infrastructure pivot (2026-12-14): `infra` is new; `models` replaces `ai-tech`; Your Money (`money`) absorbs
@@ -103,7 +119,30 @@ export const FigureField = z.enum([
   'founded',
 ]);
 export const TopicIdSchema = z.enum(TOPIC_IDS);
-export const CompanySource = z.enum(['yc-directory', 'watchlist', 'fed-lbr', 'fdic', 'manual']);
+export const CompanySource = z.enum(['yc-directory', 'watchlist', 'fed-lbr', 'fdic', 'manual', 'infra']);
+/** AI-infrastructure Directory categories (pivot Phase 5; the appendix codes HYP, CHIP, … in the pivot brief). */
+export const InfraCategory = z.enum([
+  'hyperscaler',
+  'chips',
+  'equipment',
+  'utility',
+  'neocloud',
+  'miner',
+  'reit',
+  'operator',
+  'capital',
+  'lab',
+  'chip-startup',
+  'power-startup',
+  'cooling-startup',
+  'inference-startup',
+]);
+/** public = listed somewhere; subsidiary = owned by one parent company; private = neither. */
+export const ListingStatus = z.enum(['public', 'private', 'subsidiary']);
+/** How the company reports to the SEC: domestic forms, foreign-issuer forms, Form D only, or not at all. */
+export const SecMode = z.enum(['edgar', 'edgar-foreign', 'form-d', 'none']);
+/** EDGAR form types a profile links to (each is an EDGAR filter; "424B" matches every 424B prospectus). */
+export const FilingForm = z.enum(['10-K', '10-Q', '8-K', 'S-1', '424B', '20-F', '6-K', 'F-1', 'D']);
 export const Tier = z.enum(['S', 'A', 'B', 'C', 'D']);
 
 export type SourceLabel = z.infer<typeof SourceLabel>;
@@ -122,6 +161,10 @@ export type Agency = z.infer<typeof Agency>;
 export type Venue = z.infer<typeof Venue>;
 export type FigureField = z.infer<typeof FigureField>;
 export type CompanySource = z.infer<typeof CompanySource>;
+export type InfraCategory = z.infer<typeof InfraCategory>;
+export type ListingStatus = z.infer<typeof ListingStatus>;
+export type SecMode = z.infer<typeof SecMode>;
+export type FilingForm = z.infer<typeof FilingForm>;
 export type Tier = z.infer<typeof Tier>;
 
 // ── Primitives ──────────────────────────────────────────────────────────────
@@ -237,58 +280,104 @@ export const FootnoteSchema = z.strictObject({
 });
 export type Footnote = z.infer<typeof FootnoteSchema>;
 
-export const CompanySchema = z.looseObject({
-  slug: Slug,
-  name: z.string().min(1),
-  segment: z.array(Segment).min(1),
-  description: z.string().optional(),
-  hq: z.object({ city: z.string().nullable(), state: z.string().nullable() }).nullable().optional(),
-  founded: z.number().int().optional(),
-  fundingTotal: z.strictObject({ value: UsdInt, footnote: z.number().int() }).nullable().optional(),
-  lastRound: z
-    .strictObject({ name: z.string(), date: IsoDate, footnote: z.number().int() })
-    .nullable()
-    .optional(),
-  partners: z.array(z.strictObject({ name: z.string(), footnote: z.number().int() })),
-  footnotes: z.array(FootnoteSchema),
-  /** Absent or null = never checked. */
-  lastChecked: IsoDate.nullable().optional(),
-  unconfirmed: z.array(z.string()),
-  undisclosed: z.array(FigureField).optional(),
-  addedAt: IsoDate,
-  pinned: z.boolean().optional(),
-  sample: z.boolean(),
-  // Real-company datasets (§7a)
-  source: CompanySource.optional(),
-  sources: z.array(z.string()).optional(),
-  group: z.string().optional(),
-  ticker: z.string().nullable().optional(),
-  products: z.array(z.string()).optional(),
-  watchFor: z.array(z.string()).optional(),
-  aiNative: z.boolean().optional(),
-  audience: z.enum(['consumer', 'business', 'mixed']).optional(),
-  oneLiner: z.string().optional(),
-  website: z.string().nullable().optional(),
-  ycBatch: z.string().optional(),
-  teamSize: z.number().int().nullable().optional(),
-  consumerFacing: z.enum(['yes', 'limited', 'no', 'unknown']).optional(),
-  charter: z.string().optional(),
-  holdingCompany: z.string().nullable().optional(),
-  assets: z
-    .strictObject({
-      valueMillions: z.number().nonnegative(),
-      display: z.string().optional(),
-      asOf: z.string(),
-      footnote: z.number().int(),
-    })
-    .nullable()
-    .optional(),
-  fedRank: z.number().int().nullable().optional(),
-  // Set by the loader/merge, not by data files
-  aliases: z.array(z.string()).optional(),
-  bulkImport: z.boolean().optional(),
-  segmentAuto: z.boolean().optional(),
-});
+export const CompanySchema = z
+  .looseObject({
+    slug: Slug,
+    name: z.string().min(1),
+    /** Fintech segments (Personal Finance). AI-infrastructure records use `category` instead and may leave this empty. */
+    segment: z.array(Segment),
+    description: z.string().optional(),
+    hq: z.object({ city: z.string().nullable(), state: z.string().nullable() }).nullable().optional(),
+    founded: z.number().int().optional(),
+    fundingTotal: z.strictObject({ value: UsdInt, footnote: z.number().int() }).nullable().optional(),
+    lastRound: z
+      .strictObject({ name: z.string(), date: IsoDate, footnote: z.number().int() })
+      .nullable()
+      .optional(),
+    partners: z.array(z.strictObject({ name: z.string(), footnote: z.number().int() })),
+    footnotes: z.array(FootnoteSchema),
+    /** Absent or null = never checked. */
+    lastChecked: IsoDate.nullable().optional(),
+    unconfirmed: z.array(z.string()),
+    undisclosed: z.array(FigureField).optional(),
+    addedAt: IsoDate,
+    pinned: z.boolean().optional(),
+    sample: z.boolean(),
+    // Real-company datasets (§7a)
+    source: CompanySource.optional(),
+    sources: z.array(z.string()).optional(),
+    group: z.string().optional(),
+    ticker: z.string().nullable().optional(),
+    products: z.array(z.string()).optional(),
+    watchFor: z.array(z.string()).optional(),
+    aiNative: z.boolean().optional(),
+    audience: z.enum(['consumer', 'business', 'mixed']).optional(),
+    oneLiner: z.string().optional(),
+    website: z.string().nullable().optional(),
+    ycBatch: z.string().optional(),
+    teamSize: z.number().int().nullable().optional(),
+    consumerFacing: z.enum(['yes', 'limited', 'no', 'unknown']).optional(),
+    charter: z.string().optional(),
+    holdingCompany: z.string().nullable().optional(),
+    assets: z
+      .strictObject({
+        valueMillions: z.number().nonnegative(),
+        display: z.string().optional(),
+        asOf: z.string(),
+        footnote: z.number().int(),
+      })
+      .nullable()
+      .optional(),
+    fedRank: z.number().int().nullable().optional(),
+    // AI-infrastructure Directory (companies.infra.json, pivot Phase 5). No figures: facts only, each with a footnote.
+    category: InfraCategory.optional(),
+    status: ListingStatus.optional(),
+    exchange: z.string().nullable().optional(),
+    secMode: SecMode.optional(),
+    /** EDGAR CIK, 10 digits with leading zeros. */
+    cik: z
+      .string()
+      .regex(/^\d{10}$/, '10-digit CIK')
+      .optional(),
+    /** The company's name on EDGAR, when it differs in form from `name`. */
+    edgarName: z.string().optional(),
+    /** Listed within the last 3 years: the profile also links the IPO registration and 424B prospectuses. */
+    newIssuer: z.boolean().optional(),
+    /** EDGAR form filters the profile links to. */
+    filings: z.array(FilingForm).optional(),
+    /** Delisted or acquired: link the EDGAR archive of past filings. */
+    pastFilings: z.boolean().optional(),
+    parent: z.strictObject({ name: z.string().min(1), slug: z.string().optional() }).optional(),
+    /** Sourced ownership note for a private company (e.g. "Owned by …"). */
+    ownership: z.string().optional(),
+    formerNames: z.array(z.string()).optional(),
+    /** REITs: where the company publishes its quarterly supplemental package. */
+    supplementalUrl: Url.optional(),
+    /** Footnote numbers for the facts above. */
+    listingFootnote: z.number().int().optional(),
+    edgarFootnote: z.number().int().optional(),
+    statusFootnote: z.number().int().optional(),
+    nameFootnote: z.number().int().optional(),
+    /** Result of the one-time homepage check (ok, robots = robots.txt disallows bots, blocked = bot challenge). */
+    websiteCheck: z.enum(['ok', 'robots', 'blocked']).optional(),
+    // Set by the loader/merge, not by data files
+    aliases: z.array(z.string()).optional(),
+    bulkImport: z.boolean().optional(),
+    segmentAuto: z.boolean().optional(),
+  })
+  .superRefine((c, ctx) => {
+    if (!c.segment.length && !c.category && !c.pinned)
+      ctx.addIssue({ code: 'custom', message: 'a company needs a segment or an AI-infrastructure category' });
+    if ((c.filings?.length || c.pastFilings) && !c.cik)
+      ctx.addIssue({ code: 'custom', message: 'filing links need a cik' });
+    if (c.status === 'subsidiary' && !c.parent)
+      ctx.addIssue({ code: 'custom', message: "status 'subsidiary' needs a parent" });
+    for (const k of ['listingFootnote', 'edgarFootnote', 'statusFootnote', 'nameFootnote'] as const) {
+      const n = c[k];
+      if (n !== undefined && !c.footnotes.some((f) => f.n === n))
+        ctx.addIssue({ code: 'custom', message: `${k} ${n} has no footnote` });
+    }
+  });
 export type Company = z.infer<typeof CompanySchema>;
 
 /** Raw watchlist row (companies.watchlist.json): a curated list with no figures. */

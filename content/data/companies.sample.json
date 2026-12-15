@@ -1,470 +1,542 @@
 [
-  {
-    "slug": "northwind-credit",
-    "name": "Northwind Credit",
-    "segment": [
-      "lending"
-    ],
-    "description": "Northwind Credit is a fictional online lender used as sample data. It offers personal loans and small mortgages and says it uses cash-flow data alongside credit scores to decide applications.",
-    "hq": {
-      "city": "Columbus",
-      "state": "OH"
-    },
-    "partners": [
-      {
-        "name": "Bramblebank",
-        "footnote": 3
-      }
-    ],
-    "footnotes": [
-      {
-        "n": 1,
-        "title": "Northwind Credit funding announcement (sample)",
-        "url": "https://northwind-credit.example.com/news/funding",
-        "accessed": "2026-12-08"
-      },
-      {
-        "n": 2,
-        "title": "Northwind Credit Series C release (sample)",
-        "url": "https://northwind-credit.example.com/news/series-c",
-        "accessed": "2026-12-08"
-      },
-      {
-        "n": 3,
-        "title": "Bramblebank partner page (sample)",
-        "url": "https://bramblebank.example.com/partners",
-        "accessed": "2026-12-08"
-      }
-    ],
-    "unconfirmed": [
-      "number of active borrowers"
-    ],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2017,
-    "fundingTotal": {
-      "value": 182000000,
-      "footnote": 1
-    },
-    "lastRound": {
-      "name": "Series C",
-      "date": "2026-03-04",
-      "footnote": 2
-    },
-    "lastChecked": "2026-12-07"
+ {
+  "slug": "northwind-credit",
+  "name": "Northwind Credit",
+  "segment": [
+   "lending"
+  ],
+  "description": "Northwind Credit is a fictional online lender used as sample data. It offers personal loans and small mortgages and says it uses cash-flow data alongside credit scores to decide applications.",
+  "hq": {
+   "city": "Columbus",
+   "state": "OH"
   },
-  {
-    "slug": "halcyon-pay",
-    "name": "Halcyon Pay",
-    "segment": [
-      "payments"
-    ],
-    "description": "Halcyon Pay is a fictional payments app used as sample data. It offers a debit card, peer-to-peer transfers and an AI assistant that explains card disputes.",
-    "hq": {
-      "city": "Austin",
-      "state": "TX"
-    },
-    "partners": [],
-    "footnotes": [
-      {
-        "n": 1,
-        "title": "Halcyon Pay Series C announcement (sample)",
-        "url": "https://halcyonpay.example.com/newsroom/series-c",
-        "accessed": "2026-12-08"
-      }
-    ],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2019,
-    "fundingTotal": {
-      "value": 260000000,
-      "footnote": 1
-    },
-    "lastRound": {
-      "name": "Series C",
-      "date": "2026-12-08",
-      "footnote": 1
-    },
-    "lastChecked": "2026-12-08",
-    "undisclosed": [
-      "partners"
-    ]
-  },
-  {
-    "slug": "ferrule-wealth",
-    "name": "Ferrule Wealth",
-    "segment": [
-      "wealth"
-    ],
-    "description": "Ferrule Wealth is a fictional robo-adviser used as sample data. It manages automated portfolios and is testing an AI assistant that answers account questions.",
-    "hq": {
-      "city": "Boston",
-      "state": "MA"
-    },
-    "partners": [],
-    "footnotes": [
-      {
-        "n": 1,
-        "title": "Ferrule Wealth Series A release (sample)",
-        "url": "https://ferrule.example.com/press/series-a",
-        "accessed": "2026-12-08"
-      }
-    ],
-    "unconfirmed": [
-      "assets under management"
-    ],
-    "addedAt": "2026-11-20",
-    "sample": true,
-    "founded": 2020,
-    "lastRound": {
-      "name": "Series A",
-      "date": "2026-12-05",
-      "footnote": 1
-    },
-    "lastChecked": "2026-12-05",
-    "undisclosed": [
-      "fundingTotal"
-    ]
-  },
-  {
-    "slug": "bramblebank",
+  "partners": [
+   {
     "name": "Bramblebank",
-    "segment": [
-      "banking"
-    ],
-    "description": "Bramblebank is a fictional digital bank used as sample data. It offers high-yield savings and checking accounts and partners with fintech apps.",
-    "hq": {
-      "city": "Charlotte",
-      "state": "NC"
-    },
-    "partners": [
-      {
-        "name": "Northwind Credit",
-        "footnote": 1
-      },
-      {
-        "name": "Juniper Remit",
-        "footnote": 2
-      }
-    ],
-    "footnotes": [
-      {
-        "n": 1,
-        "title": "Bramblebank partner page (sample)",
-        "url": "https://bramblebank.example.com/partners",
-        "accessed": "2026-12-08"
-      },
-      {
-        "n": 2,
-        "title": "Juniper Remit card program note (sample)",
-        "url": "https://juniperremit.example.com/news/card",
-        "accessed": "2026-12-08"
-      }
-    ],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2015,
-    "lastChecked": "2026-12-06",
-    "undisclosed": [
-      "fundingTotal",
-      "lastRound"
-    ]
+    "footnote": 3
+   }
+  ],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Northwind Credit funding announcement (sample)",
+    "url": "https://northwind-credit.example.com/news/funding",
+    "accessed": "2026-12-08"
+   },
+   {
+    "n": 2,
+    "title": "Northwind Credit Series C release (sample)",
+    "url": "https://northwind-credit.example.com/news/series-c",
+    "accessed": "2026-12-08"
+   },
+   {
+    "n": 3,
+    "title": "Bramblebank partner page (sample)",
+    "url": "https://bramblebank.example.com/partners",
+    "accessed": "2026-12-08"
+   }
+  ],
+  "unconfirmed": [
+   "number of active borrowers"
+  ],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2017,
+  "fundingTotal": {
+   "value": 182000000,
+   "footnote": 1
   },
-  {
-    "slug": "quillguard",
-    "name": "Quillguard",
-    "segment": [
-      "fraud-risk"
-    ],
-    "description": "Quillguard is a fictional fraud-prevention company used as sample data. It sells models that score transactions for fraud risk to banks and card issuers.",
-    "hq": {
-      "city": "Atlanta",
-      "state": "GA"
-    },
-    "partners": [],
-    "footnotes": [
-      {
-        "n": 1,
-        "title": "Quillguard seed announcement (sample)",
-        "url": "https://quillguard.example.com/blog/seed",
-        "accessed": "2026-12-08"
-      }
-    ],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2021,
-    "fundingTotal": {
-      "value": 6500000,
-      "footnote": 1
-    },
-    "lastRound": {
-      "name": "Seed",
-      "date": "2026-12-03",
-      "footnote": 1
-    },
-    "lastChecked": "2026-12-03"
+  "lastRound": {
+   "name": "Series C",
+   "date": "2026-03-04",
+   "footnote": 2
   },
-  {
-    "slug": "covey-mutual",
-    "name": "Covey Mutual",
-    "segment": [
-      "insurance"
-    ],
-    "description": "Covey Mutual is a fictional insurtech used as sample data. It sells renters and auto insurance and uses an AI model to triage claims.",
-    "hq": {
-      "city": "Des Moines",
-      "state": "IA"
-    },
-    "partners": [],
-    "footnotes": [
-      {
-        "n": 1,
-        "title": "Covey Mutual Series B release (sample)",
-        "url": "https://coveymutual.example.com/news/series-b",
-        "accessed": "2026-12-08"
-      }
-    ],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2018,
-    "fundingTotal": {
-      "value": 97000000,
-      "footnote": 1
-    },
-    "lastRound": {
-      "name": "Series B",
-      "date": "2026-11-30",
-      "footnote": 1
-    },
-    "lastChecked": "2026-11-30",
-    "undisclosed": [
-      "partners"
-    ]
+  "lastChecked": "2026-12-07"
+ },
+ {
+  "slug": "halcyon-pay",
+  "name": "Halcyon Pay",
+  "segment": [
+   "payments"
+  ],
+  "description": "Halcyon Pay is a fictional payments app used as sample data. It offers a debit card, peer-to-peer transfers and an AI assistant that explains card disputes.",
+  "hq": {
+   "city": "Austin",
+   "state": "TX"
   },
-  {
-    "slug": "tallow-data",
-    "name": "Tallow Data",
-    "segment": [
-      "data-infra"
-    ],
-    "description": "Tallow Data is a fictional data-infrastructure company used as sample data. It connects bank accounts to apps and categorizes transactions.",
-    "hq": {
-      "city": "Denver",
-      "state": "CO"
-    },
-    "partners": [],
-    "footnotes": [],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2016
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Halcyon Pay Series C announcement (sample)",
+    "url": "https://halcyonpay.example.com/newsroom/series-c",
+    "accessed": "2026-12-08"
+   }
+  ],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2019,
+  "fundingTotal": {
+   "value": 260000000,
+   "footnote": 1
   },
-  {
-    "slug": "marlin-coin",
-    "name": "Marlin Coin",
-    "segment": [
-      "crypto"
-    ],
-    "description": "Marlin Coin is a fictional crypto company used as sample data. It issues a dollar-backed token and runs a consumer wallet.",
-    "hq": {
-      "city": "Miami",
-      "state": "FL"
-    },
-    "partners": [],
-    "footnotes": [],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2022,
-    "lastChecked": "2026-12-04",
-    "undisclosed": [
-      "fundingTotal",
-      "lastRound",
-      "partners"
-    ]
+  "lastRound": {
+   "name": "Series C",
+   "date": "2026-12-08",
+   "footnote": 1
   },
-  {
-    "slug": "lattice-rail",
-    "name": "Lattice Rail Network",
-    "segment": [
-      "networks"
-    ],
-    "description": "Lattice Rail Network is a fictional payment network used as sample data. It runs an account-to-account payment rail for merchants.",
-    "hq": {
-      "city": "Chicago",
-      "state": "IL"
-    },
-    "partners": [],
-    "footnotes": [],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2012
+  "lastChecked": "2026-12-08",
+  "undisclosed": [
+   "partners"
+  ]
+ },
+ {
+  "slug": "ferrule-wealth",
+  "name": "Ferrule Wealth",
+  "segment": [
+   "wealth"
+  ],
+  "description": "Ferrule Wealth is a fictional robo-adviser used as sample data. It manages automated portfolios and is testing an AI assistant that answers account questions.",
+  "hq": {
+   "city": "Boston",
+   "state": "MA"
   },
-  {
-    "slug": "mosaic-systems",
-    "name": "Mosaic Systems",
-    "segment": [
-      "big-tech"
-    ],
-    "description": "Mosaic Systems is a fictional large technology company used as sample data. It runs a phone wallet and an AI shopping assistant.",
-    "hq": {
-      "city": "Seattle",
-      "state": "WA"
-    },
-    "partners": [],
-    "footnotes": [],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2004,
-    "lastChecked": "2026-11-18",
-    "undisclosed": [
-      "fundingTotal",
-      "lastRound"
-    ]
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Ferrule Wealth Series A release (sample)",
+    "url": "https://ferrule.example.com/press/series-a",
+    "accessed": "2026-12-08"
+   }
+  ],
+  "unconfirmed": [
+   "assets under management"
+  ],
+  "addedAt": "2026-11-20",
+  "sample": true,
+  "founded": 2020,
+  "lastRound": {
+   "name": "Series A",
+   "date": "2026-12-05",
+   "footnote": 1
   },
-  {
-    "slug": "first-heron-bank",
-    "name": "First Heron Bank",
-    "segment": [
-      "incumbents"
-    ],
-    "description": "First Heron Bank is a fictional regional bank used as sample data. It has branches in four states and a mobile app with an AI assistant.",
-    "hq": {
-      "city": "Richmond",
-      "state": "VA"
-    },
-    "partners": [
-      {
-        "name": "Quillguard",
-        "footnote": 1
-      }
-    ],
-    "footnotes": [
-      {
-        "n": 1,
-        "title": "Quillguard customer story (sample)",
-        "url": "https://quillguard.example.com/customers/first-heron",
-        "accessed": "2026-12-08"
-      }
-    ],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 1921,
-    "lastChecked": "2026-11-26"
+  "lastChecked": "2026-12-05",
+  "undisclosed": [
+   "fundingTotal"
+  ]
+ },
+ {
+  "slug": "bramblebank",
+  "name": "Bramblebank",
+  "segment": [
+   "banking"
+  ],
+  "description": "Bramblebank is a fictional digital bank used as sample data. It offers high-yield savings and checking accounts and partners with fintech apps.",
+  "hq": {
+   "city": "Charlotte",
+   "state": "NC"
   },
-  {
-    "slug": "pebblestone-lending",
-    "name": "Pebblestone Lending",
-    "segment": [
-      "lending"
-    ],
-    "description": "Pebblestone Lending is a fictional student-loan refinancer used as sample data.",
-    "hq": {
-      "city": "Minneapolis",
-      "state": "MN"
-    },
-    "partners": [],
-    "footnotes": [],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2018
-  },
-  {
-    "slug": "juniper-remit",
+  "partners": [
+   {
+    "name": "Northwind Credit",
+    "footnote": 1
+   },
+   {
     "name": "Juniper Remit",
-    "segment": [
-      "payments"
-    ],
-    "description": "Juniper Remit is a fictional remittance app used as sample data. It sends money from the US to more than 40 countries.",
-    "hq": {
-      "city": "San Diego",
-      "state": "CA"
-    },
-    "partners": [],
-    "footnotes": [],
-    "unconfirmed": [],
-    "addedAt": "2026-12-05",
-    "sample": true,
-    "founded": 2020
+    "footnote": 2
+   }
+  ],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Bramblebank partner page (sample)",
+    "url": "https://bramblebank.example.com/partners",
+    "accessed": "2026-12-08"
+   },
+   {
+    "n": 2,
+    "title": "Juniper Remit card program note (sample)",
+    "url": "https://juniperremit.example.com/news/card",
+    "accessed": "2026-12-08"
+   }
+  ],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2015,
+  "lastChecked": "2026-12-06",
+  "undisclosed": [
+   "fundingTotal",
+   "lastRound"
+  ]
+ },
+ {
+  "slug": "quillguard",
+  "name": "Quillguard",
+  "segment": [
+   "fraud-risk"
+  ],
+  "description": "Quillguard is a fictional fraud-prevention company used as sample data. It sells models that score transactions for fraud risk to banks and card issuers.",
+  "hq": {
+   "city": "Atlanta",
+   "state": "GA"
   },
-  {
-    "slug": "kestrel-advisor",
-    "name": "Kestrel Advisor",
-    "segment": [
-      "wealth"
-    ],
-    "description": "Kestrel Advisor is a fictional retirement-planning company used as sample data. It went public in a sample IPO.",
-    "hq": {
-      "city": "Phoenix",
-      "state": "AZ"
-    },
-    "partners": [],
-    "footnotes": [
-      {
-        "n": 1,
-        "title": "Kestrel Advisor prospectus (sample)",
-        "url": "https://kestrel.example.com/investors/prospectus",
-        "accessed": "2026-12-08"
-      }
-    ],
-    "unconfirmed": [],
-    "addedAt": "2026-11-12",
-    "sample": true,
-    "founded": 2014,
-    "lastRound": {
-      "name": "IPO",
-      "date": "2026-11-20",
-      "footnote": 1
-    },
-    "lastChecked": "2026-11-20",
-    "undisclosed": [
-      "partners"
-    ]
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Quillguard seed announcement (sample)",
+    "url": "https://quillguard.example.com/blog/seed",
+    "accessed": "2026-12-08"
+   }
+  ],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2021,
+  "fundingTotal": {
+   "value": 6500000,
+   "footnote": 1
   },
-  {
-    "slug": "cinder-id",
-    "name": "Cinder ID",
-    "segment": [
-      "fraud-risk",
-      "data-infra"
-    ],
-    "description": "Cinder ID is a fictional identity-verification company used as sample data. It checks selfies and documents and looks for deepfakes.",
-    "hq": {
-      "city": "Pittsburgh",
-      "state": "PA"
-    },
-    "partners": [],
-    "footnotes": [],
-    "unconfirmed": [],
-    "addedAt": "2026-12-07",
-    "sample": true,
-    "founded": 2023
+  "lastRound": {
+   "name": "Seed",
+   "date": "2026-12-03",
+   "footnote": 1
   },
-  {
-    "slug": "driftwood-savings",
-    "name": "Driftwood Savings",
-    "segment": [
-      "banking",
-      "incumbents"
-    ],
-    "description": "Driftwood Savings is a fictional savings bank used as sample data.",
-    "hq": {
-      "city": "Portland",
-      "state": "ME"
-    },
-    "partners": [],
-    "footnotes": [],
-    "unconfirmed": [],
-    "addedAt": "2026-12-03",
-    "sample": true,
-    "founded": 1952
-  }
+  "lastChecked": "2026-12-03"
+ },
+ {
+  "slug": "covey-mutual",
+  "name": "Covey Mutual",
+  "segment": [
+   "insurance"
+  ],
+  "description": "Covey Mutual is a fictional insurtech used as sample data. It sells renters and auto insurance and uses an AI model to triage claims.",
+  "hq": {
+   "city": "Des Moines",
+   "state": "IA"
+  },
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Covey Mutual Series B release (sample)",
+    "url": "https://coveymutual.example.com/news/series-b",
+    "accessed": "2026-12-08"
+   }
+  ],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2018,
+  "fundingTotal": {
+   "value": 97000000,
+   "footnote": 1
+  },
+  "lastRound": {
+   "name": "Series B",
+   "date": "2026-11-30",
+   "footnote": 1
+  },
+  "lastChecked": "2026-11-30",
+  "undisclosed": [
+   "partners"
+  ]
+ },
+ {
+  "slug": "tallow-data",
+  "name": "Tallow Data",
+  "segment": [
+   "data-infra"
+  ],
+  "description": "Tallow Data is a fictional data-infrastructure company used as sample data. It connects bank accounts to apps and categorizes transactions.",
+  "hq": {
+   "city": "Denver",
+   "state": "CO"
+  },
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2016
+ },
+ {
+  "slug": "marlin-coin",
+  "name": "Marlin Coin",
+  "segment": [
+   "crypto"
+  ],
+  "description": "Marlin Coin is a fictional crypto company used as sample data. It issues a dollar-backed token and runs a consumer wallet.",
+  "hq": {
+   "city": "Miami",
+   "state": "FL"
+  },
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2022,
+  "lastChecked": "2026-12-04",
+  "undisclosed": [
+   "fundingTotal",
+   "lastRound",
+   "partners"
+  ]
+ },
+ {
+  "slug": "lattice-rail",
+  "name": "Lattice Rail Network",
+  "segment": [
+   "networks"
+  ],
+  "description": "Lattice Rail Network is a fictional payment network used as sample data. It runs an account-to-account payment rail for merchants.",
+  "hq": {
+   "city": "Chicago",
+   "state": "IL"
+  },
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2012
+ },
+ {
+  "slug": "mosaic-systems",
+  "name": "Mosaic Systems",
+  "segment": [
+   "big-tech"
+  ],
+  "description": "Mosaic Systems is a fictional large technology company used as sample data. It runs a phone wallet and an AI shopping assistant.",
+  "hq": {
+   "city": "Seattle",
+   "state": "WA"
+  },
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2004,
+  "lastChecked": "2026-11-18",
+  "undisclosed": [
+   "fundingTotal",
+   "lastRound"
+  ]
+ },
+ {
+  "slug": "first-heron-bank",
+  "name": "First Heron Bank",
+  "segment": [
+   "incumbents"
+  ],
+  "description": "First Heron Bank is a fictional regional bank used as sample data. It has branches in four states and a mobile app with an AI assistant.",
+  "hq": {
+   "city": "Richmond",
+   "state": "VA"
+  },
+  "partners": [
+   {
+    "name": "Quillguard",
+    "footnote": 1
+   }
+  ],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Quillguard customer story (sample)",
+    "url": "https://quillguard.example.com/customers/first-heron",
+    "accessed": "2026-12-08"
+   }
+  ],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 1921,
+  "lastChecked": "2026-11-26"
+ },
+ {
+  "slug": "pebblestone-lending",
+  "name": "Pebblestone Lending",
+  "segment": [
+   "lending"
+  ],
+  "description": "Pebblestone Lending is a fictional student-loan refinancer used as sample data.",
+  "hq": {
+   "city": "Minneapolis",
+   "state": "MN"
+  },
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2018
+ },
+ {
+  "slug": "juniper-remit",
+  "name": "Juniper Remit",
+  "segment": [
+   "payments"
+  ],
+  "description": "Juniper Remit is a fictional remittance app used as sample data. It sends money from the US to more than 40 countries.",
+  "hq": {
+   "city": "San Diego",
+   "state": "CA"
+  },
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-12-05",
+  "sample": true,
+  "founded": 2020
+ },
+ {
+  "slug": "kestrel-advisor",
+  "name": "Kestrel Advisor",
+  "segment": [
+   "wealth"
+  ],
+  "description": "Kestrel Advisor is a fictional retirement-planning company used as sample data. It went public in a sample IPO.",
+  "hq": {
+   "city": "Phoenix",
+   "state": "AZ"
+  },
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Kestrel Advisor prospectus (sample)",
+    "url": "https://kestrel.example.com/investors/prospectus",
+    "accessed": "2026-12-08"
+   }
+  ],
+  "unconfirmed": [],
+  "addedAt": "2026-11-12",
+  "sample": true,
+  "founded": 2014,
+  "lastRound": {
+   "name": "IPO",
+   "date": "2026-11-20",
+   "footnote": 1
+  },
+  "lastChecked": "2026-11-20",
+  "undisclosed": [
+   "partners"
+  ]
+ },
+ {
+  "slug": "cinder-id",
+  "name": "Cinder ID",
+  "segment": [
+   "fraud-risk",
+   "data-infra"
+  ],
+  "description": "Cinder ID is a fictional identity-verification company used as sample data. It checks selfies and documents and looks for deepfakes.",
+  "hq": {
+   "city": "Pittsburgh",
+   "state": "PA"
+  },
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-12-07",
+  "sample": true,
+  "founded": 2023
+ },
+ {
+  "slug": "driftwood-savings",
+  "name": "Driftwood Savings",
+  "segment": [
+   "banking",
+   "incumbents"
+  ],
+  "description": "Driftwood Savings is a fictional savings bank used as sample data.",
+  "hq": {
+   "city": "Portland",
+   "state": "ME"
+  },
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-12-03",
+  "sample": true,
+  "founded": 1952
+ },
+ {
+  "segment": [],
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-12-08",
+  "sample": true,
+  "slug": "granitepeak",
+  "name": "Granitepeak",
+  "category": "operator",
+  "status": "private",
+  "description": "Granitepeak is a fictional data center developer used as sample data. It builds and leases large campuses for cloud and AI tenants.",
+  "hq": {
+   "city": "Abilene",
+   "state": "TX"
+  },
+  "founded": 2019
+ },
+ {
+  "segment": [],
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-12-08",
+  "sample": true,
+  "slug": "tessellate-semi",
+  "name": "Tessellate Semi",
+  "category": "chip-startup",
+  "status": "private",
+  "description": "Tessellate Semi is a fictional AI-accelerator startup used as sample data.",
+  "hq": {
+   "city": "Santa Clara",
+   "state": "CA"
+  },
+  "founded": 2021
+ },
+ {
+  "segment": [],
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-12-08",
+  "sample": true,
+  "slug": "cobaltline-cloud",
+  "name": "Cobaltline Cloud",
+  "category": "neocloud",
+  "status": "private",
+  "description": "Cobaltline Cloud is a fictional GPU cloud used as sample data. It rents AI compute by the hour and on multi-year contracts.",
+  "hq": {
+   "city": "Atlanta",
+   "state": "GA"
+  },
+  "founded": 2020
+ },
+ {
+  "segment": [],
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "addedAt": "2026-12-08",
+  "sample": true,
+  "slug": "example-cloud-co",
+  "name": "Example Cloud Co.",
+  "category": "hyperscaler",
+  "status": "public",
+  "description": "Example Cloud Co. is a fictional hyperscaler used as sample data.",
+  "hq": {
+   "city": "Seattle",
+   "state": "WA"
+  },
+  "founded": 2004
+ }
 ]

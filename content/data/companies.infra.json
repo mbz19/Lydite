@@ -1,0 +1,5646 @@
+[
+ {
+  "slug": "microsoft",
+  "name": "Microsoft",
+  "segment": [],
+  "category": "hyperscaler",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: MICROSOFT CORP (CIK 789019)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "MSFT",
+  "exchange": "Nasdaq",
+  "cik": "0000789019",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "MICROSOFT CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.microsoft.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "google-alphabet",
+  "name": "Alphabet",
+  "segment": [],
+  "category": "hyperscaler",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Alphabet Inc. (CIK 1652044)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "GOOGL",
+  "exchange": "Nasdaq",
+  "cik": "0001652044",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Alphabet Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://abc.xyz/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "amazon",
+  "name": "Amazon",
+  "segment": [],
+  "category": "hyperscaler",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: AMAZON COM INC (CIK 1018724)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018724&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "AMZN",
+  "exchange": "Nasdaq",
+  "cik": "0001018724",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "AMAZON COM INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.aboutamazon.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "meta",
+  "name": "Meta Platforms",
+  "segment": [],
+  "category": "hyperscaler",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Meta Platforms, Inc. (CIK 1326801)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001326801&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "META",
+  "exchange": "Nasdaq",
+  "cik": "0001326801",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Meta Platforms, Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://about.meta.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "oracle",
+  "name": "Oracle",
+  "segment": [],
+  "category": "hyperscaler",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: ORACLE CORP (CIK 1341439)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001341439&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "ORCL",
+  "exchange": "NYSE",
+  "cik": "0001341439",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "ORACLE CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.oracle.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "ibm",
+  "name": "IBM",
+  "segment": [],
+  "category": "hyperscaler",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: INTERNATIONAL BUSINESS MACHINES CORP (CIK 51143)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000051143&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "IBM",
+  "exchange": "NYSE",
+  "cik": "0000051143",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "INTERNATIONAL BUSINESS MACHINES CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.ibm.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "nvidia",
+  "name": "Nvidia",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: NVIDIA CORP (CIK 1045810)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "NVDA",
+  "exchange": "Nasdaq",
+  "cik": "0001045810",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "NVIDIA CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.nvidia.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "amd",
+  "name": "AMD",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: ADVANCED MICRO DEVICES INC (CIK 2488)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000002488&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "AMD",
+  "exchange": "Nasdaq",
+  "cik": "0000002488",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "ADVANCED MICRO DEVICES INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.amd.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "broadcom",
+  "name": "Broadcom",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Broadcom Inc. (CIK 1730168)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001730168&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "AVGO",
+  "exchange": "Nasdaq",
+  "cik": "0001730168",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Broadcom Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.broadcom.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "marvell-technology",
+  "name": "Marvell Technology",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Marvell Technology, Inc. (CIK 1835632)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001835632&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "MRVL",
+  "exchange": "Nasdaq",
+  "cik": "0001835632",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Marvell Technology, Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.marvell.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "intel",
+  "name": "Intel",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: INTEL CORP (CIK 50863)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000050863&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "INTC",
+  "exchange": "Nasdaq",
+  "cik": "0000050863",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "INTEL CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.intel.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "micron-technology",
+  "name": "Micron Technology",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: MICRON TECHNOLOGY INC (CIK 723125)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000723125&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "MU",
+  "exchange": "Nasdaq",
+  "cik": "0000723125",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "MICRON TECHNOLOGY INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.micron.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "arm-holdings",
+  "name": "Arm Holdings",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: ARM HOLDINGS PLC /UK (CIK 1973239)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001973239&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "ARM",
+  "exchange": "Nasdaq",
+  "cik": "0001973239",
+  "listingFootnote": 1,
+  "secMode": "edgar-foreign",
+  "edgarName": "ARM HOLDINGS PLC /UK",
+  "newIssuer": false,
+  "filings": [
+   "20-F",
+   "6-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.arm.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "taiwan-semiconductor",
+  "name": "Taiwan Semiconductor",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD (CIK 1046179)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001046179&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "TSM",
+  "exchange": "NYSE",
+  "cik": "0001046179",
+  "listingFootnote": 1,
+  "secMode": "edgar-foreign",
+  "edgarName": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+  "newIssuer": false,
+  "filings": [
+   "20-F",
+   "6-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.tsmc.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "asml",
+  "name": "ASML",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: ASML HOLDING NV (CIK 937966)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000937966&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "ASML",
+  "exchange": "Nasdaq",
+  "cik": "0000937966",
+  "listingFootnote": 1,
+  "secMode": "edgar-foreign",
+  "edgarName": "ASML HOLDING NV",
+  "newIssuer": false,
+  "filings": [
+   "20-F",
+   "6-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.asml.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "applied-materials",
+  "name": "Applied Materials",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: APPLIED MATERIALS INC /DE (CIK 6951)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000006951&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "AMAT",
+  "exchange": "Nasdaq",
+  "cik": "0000006951",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "APPLIED MATERIALS INC /DE",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.appliedmaterials.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "lam-research",
+  "name": "Lam Research",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: LAM RESEARCH CORP (CIK 707549)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000707549&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "LRCX",
+  "exchange": "Nasdaq",
+  "cik": "0000707549",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "LAM RESEARCH CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.lamresearch.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "kla",
+  "name": "KLA",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: KLA CORP (CIK 319201)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000319201&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "KLAC",
+  "exchange": "Nasdaq",
+  "cik": "0000319201",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "KLA CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.kla.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "astera-labs",
+  "name": "Astera Labs",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Astera Labs, Inc. (CIK 1736297)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001736297&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "ALAB",
+  "exchange": "Nasdaq",
+  "cik": "0001736297",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Astera Labs, Inc.",
+  "newIssuer": true,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K",
+   "S-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.asteralabs.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "credo-technology",
+  "name": "Credo Technology",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Credo Technology Group Holding Ltd (CIK 1807794)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001807794&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CRDO",
+  "exchange": "Nasdaq",
+  "cik": "0001807794",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Credo Technology Group Holding Ltd",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://credosemi.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "coherent",
+  "name": "Coherent",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: COHERENT CORP. (CIK 820318)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000820318&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "COHR",
+  "exchange": "NYSE",
+  "cik": "0000820318",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "COHERENT CORP.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.coherent.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "lumentum",
+  "name": "Lumentum",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Lumentum Holdings Inc. (CIK 1633978)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001633978&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "LITE",
+  "exchange": "Nasdaq",
+  "cik": "0001633978",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Lumentum Holdings Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.lumentum.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "ciena",
+  "name": "Ciena",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: CIENA CORP (CIK 936395)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000936395&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CIEN",
+  "exchange": "NYSE",
+  "cik": "0000936395",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "CIENA CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.ciena.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "corning",
+  "name": "Corning",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: CORNING INC /NY (CIK 24741)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000024741&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "GLW",
+  "exchange": "NYSE",
+  "cik": "0000024741",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "CORNING INC /NY",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.corning.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "arista-networks",
+  "name": "Arista Networks",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Arista Networks, Inc. (CIK 1596532)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001596532&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "ANET",
+  "exchange": "NYSE",
+  "cik": "0001596532",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Arista Networks, Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.arista.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "super-micro-computer",
+  "name": "Super Micro Computer",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Super Micro Computer, Inc. (CIK 1375365)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001375365&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "SMCI",
+  "exchange": "Nasdaq",
+  "cik": "0001375365",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Super Micro Computer, Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.supermicro.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "dell-technologies",
+  "name": "Dell Technologies",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Dell Technologies Inc. (CIK 1571996)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001571996&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "DELL",
+  "exchange": "NYSE",
+  "cik": "0001571996",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Dell Technologies Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.dell.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "hewlett-packard-enterprise",
+  "name": "Hewlett Packard Enterprise",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Hewlett Packard Enterprise Co (CIK 1645590)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001645590&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "HPE",
+  "exchange": "NYSE",
+  "cik": "0001645590",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Hewlett Packard Enterprise Co",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.hpe.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "jabil",
+  "name": "Jabil",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: JABIL INC (CIK 898293)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000898293&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "JBL",
+  "exchange": "NYSE",
+  "cik": "0000898293",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "JABIL INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.jabil.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "amkor-technology",
+  "name": "Amkor Technology",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: AMKOR TECHNOLOGY, INC. (CIK 1047127)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001047127&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "AMKR",
+  "exchange": "Nasdaq",
+  "cik": "0001047127",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "AMKOR TECHNOLOGY, INC.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://amkor.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "synopsys",
+  "name": "Synopsys",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: SYNOPSYS INC (CIK 883241)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000883241&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "SNPS",
+  "exchange": "Nasdaq",
+  "cik": "0000883241",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "SYNOPSYS INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.synopsys.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "cadence-design-systems",
+  "name": "Cadence Design Systems",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: CADENCE DESIGN SYSTEMS INC (CIK 813672)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000813672&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CDNS",
+  "exchange": "Nasdaq",
+  "cik": "0000813672",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "CADENCE DESIGN SYSTEMS INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.cadence.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "rambus",
+  "name": "Rambus",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: RAMBUS INC (CIK 917273)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000917273&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "RMBS",
+  "exchange": "Nasdaq",
+  "cik": "0000917273",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "RAMBUS INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.rambus.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "fabrinet",
+  "name": "Fabrinet",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Fabrinet (CIK 1408710)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001408710&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "FN",
+  "exchange": "NYSE",
+  "cik": "0001408710",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Fabrinet",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.fabrinet.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "sk-hynix",
+  "name": "SK hynix",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: SK hynix Inc. (CIK 2120882)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002120882&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "SKHY",
+  "exchange": "Nasdaq",
+  "cik": "0002120882",
+  "listingFootnote": 1,
+  "secMode": "edgar-foreign",
+  "edgarName": "SK hynix Inc.",
+  "newIssuer": true,
+  "filings": [
+   "20-F",
+   "6-K",
+   "F-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.skhynix.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "samsung",
+  "name": "Samsung Electronics",
+  "segment": [],
+  "category": "chips",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Samsung Electronics IR: listing information",
+    "url": "https://www.samsung.com/global/ir/stock-information/listing-Info",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "005930",
+  "exchange": "Korea Exchange",
+  "secMode": "none",
+  "filings": [],
+  "listingFootnote": 1,
+  "website": "https://www.samsung.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "vertiv",
+  "name": "Vertiv",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Vertiv Holdings Co (CIK 1674101)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001674101&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "VRT",
+  "exchange": "NYSE",
+  "cik": "0001674101",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Vertiv Holdings Co",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.vertiv.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "eaton",
+  "name": "Eaton",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Eaton Corp plc (CIK 1551182)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001551182&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "ETN",
+  "exchange": "NYSE",
+  "cik": "0001551182",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Eaton Corp plc",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.eaton.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "ge-vernova",
+  "name": "GE Vernova",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: GE Vernova Inc. (CIK 1996810)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001996810&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "GEV",
+  "exchange": "NYSE",
+  "cik": "0001996810",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "GE Vernova Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.gevernova.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "bloom-energy",
+  "name": "Bloom Energy",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Bloom Energy Corp (CIK 1664703)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001664703&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "BE",
+  "exchange": "NYSE",
+  "cik": "0001664703",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Bloom Energy Corp",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.bloomenergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "quanta-services",
+  "name": "Quanta Services",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: QUANTA SERVICES, INC. (CIK 1050915)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001050915&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "PWR",
+  "exchange": "NYSE",
+  "cik": "0001050915",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "QUANTA SERVICES, INC.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.quantaservices.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "modexus-solutions",
+  "name": "Modexus Solutions",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Modexus Solutions 8-K, Exhibit 99.1: name change from Modine Manufacturing",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000067347/000110465926128553/tm2629849d1_ex99-1.htm",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 3,
+    "title": "SEC EDGAR: MODEXUS SOLUTIONS, INC. (CIK 67347)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000067347&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "formerNames": [
+   "Modine Manufacturing"
+  ],
+  "nameFootnote": 1,
+  "status": "public",
+  "ticker": "MOD",
+  "exchange": "NYSE",
+  "cik": "0000067347",
+  "listingFootnote": 2,
+  "secMode": "edgar",
+  "edgarName": "MODEXUS SOLUTIONS, INC.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 3,
+  "website": "https://www.modexussolutions.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "nvent-electric",
+  "name": "nVent Electric",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: nVent Electric plc (CIK 1720635)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001720635&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "NVT",
+  "exchange": "NYSE",
+  "cik": "0001720635",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "nVent Electric plc",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.nvent.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "hubbell",
+  "name": "Hubbell",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: HUBBELL INC (CIK 48898)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000048898&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "HUBB",
+  "exchange": "NYSE",
+  "cik": "0000048898",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "HUBBELL INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.hubbell.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "powell-industries",
+  "name": "Powell Industries",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: POWELL INDUSTRIES INC (CIK 80420)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000080420&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "POWL",
+  "exchange": "Nasdaq",
+  "cik": "0000080420",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "POWELL INDUSTRIES INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.powellind.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "caterpillar",
+  "name": "Caterpillar",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: CATERPILLAR INC (CIK 18230)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000018230&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CAT",
+  "exchange": "NYSE",
+  "cik": "0000018230",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "CATERPILLAR INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.caterpillar.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "cummins",
+  "name": "Cummins",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: CUMMINS INC (CIK 26172)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000026172&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CMI",
+  "exchange": "NYSE",
+  "cik": "0000026172",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "CUMMINS INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.cummins.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "schneider-electric",
+  "name": "Schneider Electric",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Schneider Electric IR: share information",
+    "url": "https://www.se.com/ww/en/about-us/investor-relations/share-information/share-price",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "SU",
+  "exchange": "Euronext Paris",
+  "secMode": "none",
+  "filings": [],
+  "listingFootnote": 1,
+  "website": "https://www.se.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "omterra",
+  "name": "Omterra",
+  "segment": [],
+  "category": "equipment",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Siemens Energy press release: Omterra brand announcement",
+    "url": "https://www.siemens-energy.com/global/en/home/press-releases/omterra-brand-announcement.html",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "formerNames": [
+   "Siemens Energy"
+  ],
+  "nameFootnote": 1,
+  "status": "public",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.omterra.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "constellation-energy",
+  "name": "Constellation Energy",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Constellation Energy Corp (CIK 1868275)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001868275&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CEG",
+  "exchange": "Nasdaq",
+  "cik": "0001868275",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Constellation Energy Corp",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.constellationenergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "vistra",
+  "name": "Vistra",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Vistra Corp. (CIK 1692819)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001692819&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "VST",
+  "exchange": "NYSE",
+  "cik": "0001692819",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Vistra Corp.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://vistracorp.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "talen-energy",
+  "name": "Talen Energy",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Talen Energy Corp (CIK 1622536)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001622536&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "TLN",
+  "exchange": "Nasdaq",
+  "cik": "0001622536",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Talen Energy Corp",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://talenenergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "nrg-energy",
+  "name": "NRG Energy",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: NRG ENERGY, INC. (CIK 1013871)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001013871&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "NRG",
+  "exchange": "NYSE",
+  "cik": "0001013871",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "NRG ENERGY, INC.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.nrg.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "dominion-energy",
+  "name": "Dominion Energy",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: DOMINION ENERGY, INC (CIK 715957)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000715957&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "D",
+  "exchange": "NYSE",
+  "cik": "0000715957",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "DOMINION ENERGY, INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.dominionenergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "american-electric-power",
+  "name": "American Electric Power",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: AMERICAN ELECTRIC POWER CO INC (CIK 4904)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000004904&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "AEP",
+  "exchange": "Nasdaq",
+  "cik": "0000004904",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "AMERICAN ELECTRIC POWER CO INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.aep.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "southern-company",
+  "name": "Southern Company",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: SOUTHERN CO (CIK 92122)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000092122&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "SO",
+  "exchange": "NYSE",
+  "cik": "0000092122",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "SOUTHERN CO",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.southerncompany.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "duke-energy",
+  "name": "Duke Energy",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Duke Energy CORP (CIK 1326160)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001326160&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "DUK",
+  "exchange": "NYSE",
+  "cik": "0001326160",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Duke Energy CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.duke-energy.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "entergy",
+  "name": "Entergy",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: ENTERGY CORP /DE/ (CIK 65984)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000065984&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "ETR",
+  "exchange": "NYSE",
+  "cik": "0000065984",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "ENTERGY CORP /DE/",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.entergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "nextera-energy",
+  "name": "NextEra Energy",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: NEXTERA ENERGY INC (CIK 753308)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000753308&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "NEE",
+  "exchange": "NYSE",
+  "cik": "0000753308",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "NEXTERA ENERGY INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.nexteraenergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "exelon",
+  "name": "Exelon",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: EXELON CORP (CIK 1109357)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001109357&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "EXC",
+  "exchange": "Nasdaq",
+  "cik": "0001109357",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "EXELON CORP",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.exeloncorp.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "ppl",
+  "name": "PPL",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: PPL Corp (CIK 922224)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000922224&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "PPL",
+  "exchange": "NYSE",
+  "cik": "0000922224",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "PPL Corp",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.pplweb.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "williams-companies",
+  "name": "Williams Companies",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: WILLIAMS COMPANIES, INC. (CIK 107263)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000107263&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "WMB",
+  "exchange": "NYSE",
+  "cik": "0000107263",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "WILLIAMS COMPANIES, INC.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.williams.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "oklo",
+  "name": "Oklo",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Oklo Inc. (CIK 1849056)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001849056&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "OKLO",
+  "exchange": "NYSE",
+  "cik": "0001849056",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Oklo Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://oklo.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "nuscale-power",
+  "name": "NuScale Power",
+  "segment": [],
+  "category": "utility",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: NUSCALE POWER Corp (CIK 1822966)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001822966&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "SMR",
+  "exchange": "NYSE",
+  "cik": "0001822966",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "NUSCALE POWER Corp",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.nuscalepower.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "coreweave",
+  "name": "CoreWeave",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: CoreWeave, Inc. (CIK 1769628)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001769628&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CRWV",
+  "exchange": "Nasdaq",
+  "cik": "0001769628",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "CoreWeave, Inc.",
+  "newIssuer": true,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K",
+   "S-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.coreweave.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "nebius-group",
+  "name": "Nebius Group",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Nebius Group N.V. (CIK 1513845)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001513845&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "NBIS",
+  "exchange": "Nasdaq",
+  "cik": "0001513845",
+  "listingFootnote": 1,
+  "secMode": "edgar-foreign",
+  "edgarName": "Nebius Group N.V.",
+  "newIssuer": false,
+  "filings": [
+   "20-F",
+   "6-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://nebius.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "lambda",
+  "name": "Lambda",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1954966)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001954966&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001954966",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://lambda.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "crusoe",
+  "name": "Crusoe",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1924674)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001924674&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001924674",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.crusoe.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "together-ai",
+  "name": "Together AI",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.together.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "vultr",
+  "name": "Vultr",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.vultr.com/",
+  "websiteCheck": "blocked"
+ },
+ {
+  "slug": "nscale",
+  "name": "Nscale",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Nscale plc registration statement (CIK 2110365)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002110365&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0002110365",
+  "secMode": "edgar-foreign",
+  "filings": [
+   "S-1"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.nscale.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "fluidstack",
+  "name": "Fluidstack",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.fluidstack.io/",
+  "websiteCheck": "blocked"
+ },
+ {
+  "slug": "voltage-park",
+  "name": "Voltage Park",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.voltagepark.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "tensorwave",
+  "name": "TensorWave",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 2066342)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002066342&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0002066342",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://tensorwave.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "firmus-technologies",
+  "name": "Firmus Technologies",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://firmus.co/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "lancium",
+  "name": "Lancium",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1886863)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001886863&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001886863",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://lancium.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "hyperbolic",
+  "name": "Hyperbolic",
+  "segment": [],
+  "category": "neocloud",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.hyperbolic.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "iren",
+  "name": "IREN",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: IREN Ltd (CIK 1878848)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001878848&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "IREN",
+  "exchange": "Nasdaq",
+  "cik": "0001878848",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "IREN Ltd",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://iren.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "applied-digital",
+  "name": "Applied Digital",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Applied Digital Corp. (CIK 1144879)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001144879&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "APLD",
+  "exchange": "Nasdaq",
+  "cik": "0001144879",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Applied Digital Corp.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.applieddigital.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "cipher-digital",
+  "name": "Cipher Digital",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Cipher Digital Inc. (CIK 1819989)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001819989&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "formerNames": [
+   "Cipher Mining"
+  ],
+  "status": "public",
+  "ticker": "CIFR",
+  "exchange": "Nasdaq",
+  "cik": "0001819989",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Cipher Digital Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://cipherdigital.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "terawulf",
+  "name": "TeraWulf",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: TERAWULF INC. (CIK 1083301)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001083301&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "WULF",
+  "exchange": "Nasdaq",
+  "cik": "0001083301",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "TERAWULF INC.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.terawulf.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "core-scientific",
+  "name": "Core Scientific",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Core Scientific, Inc./tx (CIK 1839341)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001839341&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CORZ",
+  "exchange": "Nasdaq",
+  "cik": "0001839341",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Core Scientific, Inc./tx",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://corescientific.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "hut-8",
+  "name": "Hut 8",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Hut 8 Corp. (CIK 1964789)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001964789&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "HUT",
+  "exchange": "Nasdaq",
+  "cik": "0001964789",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Hut 8 Corp.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://hut8.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "galaxy-digital",
+  "name": "Galaxy Digital",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Galaxy Digital Inc. (CIK 1859392)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001859392&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "GLXY",
+  "exchange": "Nasdaq",
+  "cik": "0001859392",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Galaxy Digital Inc.",
+  "newIssuer": true,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K",
+   "S-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.galaxy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "riot-platforms",
+  "name": "Riot Platforms",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Riot Platforms, Inc. (CIK 1167419)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001167419&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "RIOT",
+  "exchange": "Nasdaq",
+  "cik": "0001167419",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Riot Platforms, Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.riotplatforms.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "mara-holdings",
+  "name": "MARA Holdings",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: MARA Holdings, Inc. (CIK 1507605)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001507605&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "MARA",
+  "exchange": "Nasdaq",
+  "cik": "0001507605",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "MARA Holdings, Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.mara.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "whitefiber",
+  "name": "WhiteFiber",
+  "segment": [],
+  "category": "miner",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: WhiteFiber, Inc. (CIK 2042022)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002042022&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "WYFI",
+  "exchange": "Nasdaq",
+  "cik": "0002042022",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "WhiteFiber, Inc.",
+  "newIssuer": true,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K",
+   "S-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.whitefiber.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "equinix",
+  "name": "Equinix",
+  "segment": [],
+  "category": "reit",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: EQUINIX INC (CIK 1101239)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001101239&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "EQIX",
+  "exchange": "Nasdaq",
+  "cik": "0001101239",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "EQUINIX INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.equinix.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "digital-realty-trust",
+  "name": "Digital Realty Trust",
+  "segment": [],
+  "category": "reit",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: DIGITAL REALTY TRUST, INC. (CIK 1297996)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001297996&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "DLR",
+  "exchange": "NYSE",
+  "cik": "0001297996",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "DIGITAL REALTY TRUST, INC.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.digitalrealty.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "iron-mountain",
+  "name": "Iron Mountain",
+  "segment": [],
+  "category": "reit",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: IRON MOUNTAIN INC (CIK 1020569)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001020569&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "IRM",
+  "exchange": "NYSE",
+  "cik": "0001020569",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "IRON MOUNTAIN INC",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "supplementalUrl": "https://investors.ironmountain.com/financials/quarterly-results/default.aspx",
+  "website": "https://www.ironmountain.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "american-tower",
+  "name": "American Tower",
+  "segment": [],
+  "category": "reit",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: AMERICAN TOWER CORP /MA/ (CIK 1053507)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001053507&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "AMT",
+  "exchange": "NYSE",
+  "cik": "0001053507",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "AMERICAN TOWER CORP /MA/",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.americantower.com/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "digitalbridge",
+  "name": "DigitalBridge",
+  "segment": [],
+  "category": "reit",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: DigitalBridge Group, Inc. (8-K of Sept. 30, 2026: acquisition completed, delisted)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001679688&owner=include&count=40",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "DatacenterDynamics: SoftBank closes DigitalBridge acquisition",
+    "url": "https://datacenterdynamics.com/en/news/softbank-closes-digitalbridge-acquisition",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "subsidiary",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001679688",
+  "secMode": "none",
+  "filings": [],
+  "pastFilings": true,
+  "edgarFootnote": 1,
+  "parent": {
+   "name": "SoftBank Group",
+   "slug": "softbank-group"
+  },
+  "statusFootnote": 2,
+  "website": "https://www.digitalbridge.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "uniti-group",
+  "name": "Uniti Group",
+  "segment": [],
+  "category": "reit",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Uniti Group Inc. (CIK 2020795)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002020795&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "UNIT",
+  "exchange": "Nasdaq",
+  "cik": "0002020795",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Uniti Group Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "supplementalUrl": "https://investor.uniti.com/",
+  "website": "https://www.uniti.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "vantage-data-centers",
+  "name": "Vantage Data Centers",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://vantage-dc.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "aligned-data-centers",
+  "name": "Aligned Data Centers",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "DatacenterDynamics: MGX, AIP and BlackRock's GIP complete acquisition of Aligned Data Centers",
+    "url": "https://www.datacenterdynamics.com/en/news/mgx-aip-and-blackrocks-gip-complete-40bn-acquisition-of-aligned-data-centers/",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "ownership": "Owned by AIP, MGX and BlackRock's GIP since July 2026",
+  "statusFootnote": 1,
+  "website": "https://aligneddc.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "qts",
+  "name": "QTS",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://qtsdatacenters.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "cyrusone",
+  "name": "CyrusOne",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.cyrusone.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "stack-infrastructure",
+  "name": "Stack Infrastructure",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.stackinfra.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "switch",
+  "name": "Switch",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.switch.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "compass-datacenters",
+  "name": "Compass Datacenters",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.compassdatacenters.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "edgecore-digital-infrastructure",
+  "name": "EdgeCore Digital Infrastructure",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://edgecore.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "prime-data-centers",
+  "name": "Prime Data Centers",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://primedatacenters.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "related-digital",
+  "name": "Related Digital",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://relateddigital.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "sabey-data-centers",
+  "name": "Sabey Data Centers",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://sabeydatacenters.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "databank",
+  "name": "DataBank",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.databank.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "flexential",
+  "name": "Flexential",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.flexential.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "ntt-global-data-centers",
+  "name": "NTT Global Data Centers",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "NTT DATA: globalizes sales and client services of its data center business",
+    "url": "https://services.global.ntt/en-us/newsroom/ntt-data-globalizes-sales-and-client-services-of-its-data-center-business",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "subsidiary",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "parent": {
+   "name": "NTT DATA"
+  },
+  "statusFootnote": 1,
+  "website": "https://services.global.ntt/en-us/services-and-products/global-data-centers",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "yondr-group",
+  "name": "Yondr Group",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "DigitalBridge and La Caisse complete acquisition of Yondr Group",
+    "url": "https://seekingalpha.com/pr/20153811-digitalbridge-and-la-caisse-complete-acquisition-of-yondr-group",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "ownership": "Owned by DigitalBridge and La Caisse",
+  "statusFootnote": 1,
+  "website": "https://www.yondrgroup.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "stream-data-centers",
+  "name": "Stream Data Centers",
+  "segment": [],
+  "category": "operator",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.streamdatacenters.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "blackstone",
+  "name": "Blackstone",
+  "segment": [],
+  "category": "capital",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Blackstone Inc. (CIK 1393818)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001393818&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "BX",
+  "exchange": "NYSE",
+  "cik": "0001393818",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Blackstone Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.blackstone.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "blue-owl-capital",
+  "name": "Blue Owl Capital",
+  "segment": [],
+  "category": "capital",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: BLUE OWL CAPITAL INC. (CIK 1823945)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001823945&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "OWL",
+  "exchange": "NYSE",
+  "cik": "0001823945",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "BLUE OWL CAPITAL INC.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.blueowl.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "brookfield",
+  "name": "Brookfield",
+  "segment": [],
+  "category": "capital",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Brookfield Corp Ltd. (CIK 2161815)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002161815&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "BN",
+  "exchange": "NYSE",
+  "cik": "0002161815",
+  "listingFootnote": 1,
+  "secMode": "edgar-foreign",
+  "edgarName": "Brookfield Corp Ltd.",
+  "newIssuer": false,
+  "filings": [
+   "20-F",
+   "6-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.brookfield.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "kkr",
+  "name": "KKR",
+  "segment": [],
+  "category": "capital",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: KKR & Co. Inc. (CIK 1404912)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001404912&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "KKR",
+  "exchange": "NYSE",
+  "cik": "0001404912",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "KKR & Co. Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.kkr.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "apollo-global-management",
+  "name": "Apollo Global Management",
+  "segment": [],
+  "category": "capital",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Apollo Global Management, Inc. (CIK 1858681)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001858681&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "APO",
+  "exchange": "NYSE",
+  "cik": "0001858681",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Apollo Global Management, Inc.",
+  "newIssuer": false,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.apollo.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "softbank-group",
+  "name": "SoftBank Group",
+  "segment": [],
+  "category": "capital",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SoftBank Group annual report FY2025 (securities code 9984, TSE Prime)",
+    "url": "https://group.softbank/media/Project/sbg/sbg/pdf/ir/financials/annual_reports/annual-report_fy2025_08_en.pdf",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "9984",
+  "exchange": "Tokyo Stock Exchange",
+  "secMode": "none",
+  "filings": [],
+  "listingFootnote": 1,
+  "website": "https://group.softbank/en",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "mgx",
+  "name": "MGX",
+  "segment": [],
+  "category": "capital",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.mgx.ae/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "openai",
+  "name": "OpenAI",
+  "segment": [],
+  "category": "lab",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://openai.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "anthropic",
+  "name": "Anthropic",
+  "segment": [],
+  "category": "lab",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Anthropic, PBC (CIK 2130357)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002130357&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "ANT",
+  "exchange": "Nasdaq",
+  "cik": "0002130357",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Anthropic, PBC",
+  "newIssuer": true,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K",
+   "S-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.anthropic.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "xai",
+  "name": "xAI",
+  "segment": [],
+  "category": "lab",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "TechCrunch: SpaceX acquires xAI (Feb. 2, 2026)",
+    "url": "https://techcrunch.com/2026/02/02/elon-musk-spacex-acquires-xai-data-centers-space-merger/",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "subsidiary",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "parent": {
+   "name": "SpaceX"
+  },
+  "statusFootnote": 1,
+  "website": "https://x.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "mistral-ai",
+  "name": "Mistral AI",
+  "segment": [],
+  "category": "lab",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://mistral.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "cohere",
+  "name": "Cohere",
+  "segment": [],
+  "category": "lab",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://cohere.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "safe-superintelligence",
+  "name": "Safe Superintelligence",
+  "segment": [],
+  "category": "lab",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://ssi.inc/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "thinking-machines-lab",
+  "name": "Thinking Machines Lab",
+  "segment": [],
+  "category": "lab",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://thinkingmachines.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "cerebras",
+  "name": "Cerebras",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Cerebras Systems Inc. (CIK 2021728)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002021728&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "CBRS",
+  "exchange": "Nasdaq",
+  "cik": "0002021728",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Cerebras Systems Inc.",
+  "newIssuer": true,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K",
+   "S-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://www.cerebras.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "groq",
+  "name": "Groq",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1686725)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001686725&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [
+   "Status after Nvidia's December 2025 licensing deal (Groq says it stays independent)"
+  ],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001686725",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://groq.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "sambanova",
+  "name": "SambaNova",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1733073)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001733073&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001733073",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://sambanova.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "etched",
+  "name": "Etched",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.etched.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "d-matrix",
+  "name": "d-Matrix",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.d-matrix.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "lightmatter",
+  "name": "Lightmatter",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1768622)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001768622&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001768622",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://lightmatter.co/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "ayar-labs",
+  "name": "Ayar Labs",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://ayarlabs.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "tenstorrent",
+  "name": "Tenstorrent",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://tenstorrent.com/",
+  "websiteCheck": "blocked"
+ },
+ {
+  "slug": "celestial-ai",
+  "name": "Celestial AI",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Marvell: Marvell completes acquisition of Celestial AI",
+    "url": "https://www.marvell.com/company/newsroom/marvell-completes-acquisition-of-celestial-ai.html",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "subsidiary",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "parent": {
+   "name": "Marvell Technology",
+   "slug": "marvell-technology"
+  },
+  "statusFootnote": 1,
+  "website": "https://www.celestial.ai/",
+  "websiteCheck": "robots"
+ },
+ {
+  "slug": "matx",
+  "name": "MatX",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 2004726)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002004726&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0002004726",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://matx.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "positron",
+  "name": "Positron",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 2077932)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002077932&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0002077932",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.positron.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "rebellions",
+  "name": "Rebellions",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://rebellions.ai/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "enfabrica",
+  "name": "Enfabrica",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1985332)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001985332&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [
+   "Status after Nvidia's 2025 hiring and licensing deal"
+  ],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001985332",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.enfabrica.net/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "eliyan",
+  "name": "Eliyan",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://eliyan.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "xscape-photonics",
+  "name": "Xscape Photonics",
+  "segment": [],
+  "category": "chip-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.xscapephotonics.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "fervo-energy",
+  "name": "Fervo Energy",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: Fervo Energy Co (CIK 1853868)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001853868&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "FRVO",
+  "exchange": "Nasdaq",
+  "cik": "0001853868",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "Fervo Energy Co",
+  "newIssuer": true,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K",
+   "S-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://fervoenergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "commonwealth-fusion-systems",
+  "name": "Commonwealth Fusion Systems",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1744079)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001744079&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001744079",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://cfs.energy/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "helion-energy",
+  "name": "Helion Energy",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1615940)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001615940&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001615940",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.helionenergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "terrapower",
+  "name": "TerraPower",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.terrapower.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "x-energy",
+  "name": "X-energy",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC company tickers and exchanges file",
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "accessed": "2026-12-14"
+   },
+   {
+    "n": 2,
+    "title": "SEC EDGAR: X-Energy, Inc. (CIK 2088896)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088896&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "public",
+  "ticker": "XE",
+  "exchange": "Nasdaq",
+  "cik": "0002088896",
+  "listingFootnote": 1,
+  "secMode": "edgar",
+  "edgarName": "X-Energy, Inc.",
+  "newIssuer": true,
+  "filings": [
+   "10-K",
+   "10-Q",
+   "8-K",
+   "S-1",
+   "424B"
+  ],
+  "edgarFootnote": 2,
+  "website": "https://x-energy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "kairos-power",
+  "name": "Kairos Power",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://kairospower.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "last-energy",
+  "name": "Last Energy",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.lastenergy.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "radiant-industries",
+  "name": "Radiant Industries",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1914078)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001914078&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001914078",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.radiantnuclear.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "valar-atomics",
+  "name": "Valar Atomics",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.valaratomics.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "base-power",
+  "name": "Base Power",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.basepowercompany.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "redwood-materials",
+  "name": "Redwood Materials",
+  "segment": [],
+  "category": "power-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1705348)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001705348&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001705348",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.redwoodmaterials.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "liquidstack",
+  "name": "LiquidStack",
+  "segment": [],
+  "category": "cooling-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "Trane Technologies: completes acquisition of LiquidStack",
+    "url": "https://www.nasdaq.com/press-release/trane-technologies-completes-acquisition-liquidstack-2026-03-03",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "subsidiary",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "parent": {
+   "name": "Trane Technologies"
+  },
+  "statusFootnote": 1,
+  "website": "https://liquidstack.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "submer",
+  "name": "Submer",
+  "segment": [],
+  "category": "cooling-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://submer.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "iceotope",
+  "name": "Iceotope",
+  "segment": [],
+  "category": "cooling-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.iceotope.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "jetcool",
+  "name": "JetCool",
+  "segment": [],
+  "category": "cooling-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "JetCool website (\"a Flex company\")",
+    "url": "https://jetcool.com/",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "subsidiary",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "parent": {
+   "name": "Flex"
+  },
+  "statusFootnote": 1,
+  "website": "https://jetcool.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "coolit-systems",
+  "name": "CoolIT Systems",
+  "segment": [],
+  "category": "cooling-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1529161)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001529161&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001529161",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.coolitsystems.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "accelsius",
+  "name": "Accelsius",
+  "segment": [],
+  "category": "cooling-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1942295)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001942295&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001942295",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://accelsius.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "vast-data",
+  "name": "Vast Data",
+  "segment": [],
+  "category": "inference-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.vastdata.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "weka",
+  "name": "Weka",
+  "segment": [],
+  "category": "inference-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://www.weka.io/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "modal-labs",
+  "name": "Modal Labs",
+  "segment": [],
+  "category": "inference-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 2088132)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0002088132&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0002088132",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://modal.com/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "baseten",
+  "name": "Baseten",
+  "segment": [],
+  "category": "inference-startup",
+  "partners": [],
+  "footnotes": [
+   {
+    "n": 1,
+    "title": "SEC EDGAR: Form D filings (CIK 1865393)",
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001865393&owner=include&count=40",
+    "accessed": "2026-12-14"
+   }
+  ],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "cik": "0001865393",
+  "secMode": "form-d",
+  "filings": [
+   "D"
+  ],
+  "edgarFootnote": 1,
+  "website": "https://www.baseten.co/",
+  "websiteCheck": "ok"
+ },
+ {
+  "slug": "fireworks-ai",
+  "name": "Fireworks AI",
+  "segment": [],
+  "category": "inference-startup",
+  "partners": [],
+  "footnotes": [],
+  "unconfirmed": [],
+  "lastChecked": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "source": "infra",
+  "bulkImport": true,
+  "sample": false,
+  "status": "private",
+  "ticker": null,
+  "exchange": null,
+  "secMode": "none",
+  "filings": [],
+  "website": "https://fireworks.ai/",
+  "websiteCheck": "ok"
+ }
+]

@@ -6,9 +6,15 @@ import { getCompanies, getCompany, getDeals } from './data';
 import { daysBetween, formatDateMedium, formatDateShort } from './dates';
 import { fieldStatus } from './fieldStatus';
 import { compareNullsLast, formatAssetsMillions, formatUsd } from './format';
-import { DEAL_STATUS_LABELS, DEAL_TYPE_LABELS } from './labels';
+import {
+  DEAL_STATUS_LABELS,
+  DEAL_TYPE_LABELS,
+  INFRA_CATEGORY_LABELS,
+  LISTING_STATUS_LABELS,
+  type Desk,
+} from './labels';
 import { initials } from './news';
-import type { Company, Deal, DealType, FigureField, Segment } from './schema';
+import type { Company, Deal, DealType, FigureField, FilingForm, InfraCategory, Segment } from './schema';
 
 export type CellStatus = 'sourced' | 'undisclosed' | 'unsourced' | 'na';
 export interface Cell {
@@ -26,6 +32,16 @@ export interface DirectoryRow {
   slug: string;
   name: string;
   initials: string;
+  /** Which Directory views list the company: AI Infrastructure, Personal Finance, or both. */
+  desks: Desk[];
+  category: InfraCategory | null;
+  categoryLabel: string | null;
+  /** "Public", "Private" or "Subsidiary of X". */
+  status: Cell;
+  /** "Nasdaq: NVDA" for listed companies. */
+  listing: Cell;
+  /** The company's EDGAR page, when it files with the SEC. */
+  filings: { label: string; url: string } | null;
   segments: Segment[];
   segmentAuto: boolean;
   sources: string[];
@@ -174,12 +190,91 @@ export function foundedCell(c: Company): Cell {
   return emptyCell(c, 'founded');
 }
 
+// ── AI-infrastructure facts (pivot Phase 5) ─────────────────────────────────
+const PF_SOURCES = new Set(['watchlist', 'yc-directory', 'fed-lbr', 'fdic']);
+
+/** AI Infrastructure lists companies with a category; Personal Finance lists the fintech records and banks. */
+export function desksOf(c: Company): Desk[] {
+  const sources = c.sources ?? (c.source ? [c.source] : []);
+  const ai = Boolean(c.category) || Boolean(c.pinned);
+  const pf =
+    Boolean(c.pinned) || sources.some((s) => PF_SOURCES.has(s)) || (!c.category && c.segment.length > 0);
+  return [...(ai ? (['ai'] as const) : []), ...(pf ? (['pf'] as const) : [])];
+}
+
+export function edgarCompanyUrl(cik: string, form?: FilingForm): string {
+  const type = form ? `&type=${encodeURIComponent(form)}` : '';
+  return `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}${type}&dateb=&owner=include&count=40`;
+}
+
+const FORM_LABELS: Record<FilingForm, string> = {
+  '10-K': '10-K annual reports',
+  '10-Q': '10-Q quarterly reports',
+  '8-K': '8-K current reports',
+  'S-1': 'S-1 registration statements',
+  '424B': '424B prospectuses',
+  '20-F': '20-F annual reports',
+  '6-K': '6-K reports',
+  'F-1': 'F-1 registration statements',
+  D: 'Form D (private offerings)',
+};
+
+/** The EDGAR filter links a profile shows, in the order the data lists them. */
+export function filingLinks(c: Company): { form: FilingForm; label: string; url: string }[] {
+  if (!c.cik) return [];
+  return (c.filings ?? []).map((form) => ({
+    form,
+    label: FORM_LABELS[form],
+    url: edgarCompanyUrl(c.cik!, form),
+  }));
+}
+
+export function statusCell(c: Company): Cell {
+  if (!c.status)
+    return {
+      text: NOT_SOURCED,
+      status: 'unsourced',
+      title: 'Lydite hasn’t researched this yet.',
+      sort: null,
+    };
+  const text =
+    c.status === 'subsidiary' && c.parent
+      ? `Subsidiary of ${c.parent.name}`
+      : LISTING_STATUS_LABELS[c.status];
+  return { text, status: 'sourced', fn: fnFor(c, c.statusFootnote), sort: text };
+}
+
+export function listingCell(c: Company): Cell {
+  if (c.status !== 'public') return { text: '—', status: 'na', sort: null };
+  if (!c.ticker || !c.exchange)
+    return {
+      text: NOT_SOURCED,
+      status: 'unsourced',
+      title: 'Lydite hasn’t researched this yet.',
+      sort: null,
+    };
+  const text = `${c.exchange}: ${c.ticker}`;
+  return { text, status: 'sourced', fn: fnFor(c, c.listingFootnote), sort: text };
+}
+
 export function toDirectoryRow(c: Company): DirectoryRow {
   const sources = c.sources ?? (c.source ? [c.source] : []);
   return {
     slug: c.slug,
     name: c.name,
     initials: initials(c.name),
+    desks: desksOf(c),
+    category: c.category ?? null,
+    categoryLabel: c.category ? INFRA_CATEGORY_LABELS[c.category] : null,
+    status: statusCell(c),
+    listing: listingCell(c),
+    filings:
+      c.cik && (c.filings?.length || c.pastFilings)
+        ? {
+            label: c.pastFilings && !c.filings?.length ? 'Past filings' : 'EDGAR',
+            url: edgarCompanyUrl(c.cik),
+          }
+        : null,
     segments: c.segment,
     segmentAuto: Boolean(c.segmentAuto),
     sources,
@@ -196,7 +291,16 @@ export function toDirectoryRow(c: Company): DirectoryRow {
     partners: partnersCell(c),
     hq: hqCell(c),
     founded: foundedCell(c),
-    search: [c.name, c.slug, c.holdingCompany, c.ticker, c.oneLiner, ...(c.products ?? [])]
+    search: [
+      c.name,
+      c.slug,
+      c.holdingCompany,
+      c.ticker,
+      c.oneLiner,
+      c.parent?.name,
+      ...(c.formerNames ?? []),
+      ...(c.products ?? []),
+    ]
       .filter(Boolean)
       .join(' ')
       .toLowerCase(),
@@ -220,6 +324,7 @@ export function newCompanies(
 ): { slug: string; name: string; initials: string; addedAt: string; addedLabel: string; sample: boolean }[] {
   const all = getCompanies();
   const latest = all
+    .filter((c) => !c.bulkImport && !c.pinned)
     .map((c) => c.addedAt)
     .sort()
     .at(-1);
@@ -242,6 +347,9 @@ export function newCompanies(
 // ── Deals ───────────────────────────────────────────────────────────────────
 export interface DealRow {
   id: string;
+  /** AI Infrastructure when the company has an AI-infrastructure category, else Personal Finance. */
+  desk: Desk;
+  categoryLabel: string | null;
   date: string;
   dateLabel: string;
   type: DealType;
@@ -258,7 +366,9 @@ export interface DealRow {
   search: string;
 }
 
-const AMOUNT_APPLIES: DealType[] = ['funding', 'acquisition', 'merger', 'ipo'];
+const AMOUNT_APPLIES: DealType[] = ['funding', 'acquisition', 'merger', 'ipo', 'financing', 'capex'];
+/** A valuation only means something for a raise or an IPO. */
+const VALUATION_APPLIES: DealType[] = ['funding', 'ipo'];
 
 export function toDealRow(d: Deal): DealRow {
   const co = getCompany(d.companySlug);
@@ -273,7 +383,9 @@ export function toDealRow(d: Deal): DealRow {
   const valuation: Cell =
     d.valuation !== null
       ? { text: formatUsd(d.valuation)!, status: 'sourced', sort: d.valuation }
-      : { text: NOT_PUBLIC, status: 'undisclosed', title: 'Not disclosed in the source.', sort: null };
+      : VALUATION_APPLIES.includes(d.type)
+        ? { text: NOT_PUBLIC, status: 'undisclosed', title: 'Not disclosed in the source.', sort: null }
+        : { text: '—', status: 'na', sort: null };
 
   let investors: DealRow['investors'];
   if (d.investors.length) {
@@ -285,6 +397,11 @@ export function toDealRow(d: Deal): DealRow {
     };
   } else if (cp) {
     const prefix = {
+      'capacity-lease': 'Tenant',
+      ppa: 'With',
+      'chip-supply': 'With',
+      capex: 'With',
+      financing: 'With',
       acquisition: 'Target',
       merger: 'With',
       partnership: 'Partner',
@@ -300,6 +417,8 @@ export function toDealRow(d: Deal): DealRow {
 
   return {
     id: d.id,
+    desk: co?.category ? 'ai' : 'pf',
+    categoryLabel: co?.category ? INFRA_CATEGORY_LABELS[co.category] : null,
     date: d.date,
     dateLabel: formatDateMedium(d.date),
     type: d.type,

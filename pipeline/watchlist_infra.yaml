@@ -1,7 +1,10 @@
 # AI-infrastructure watchlist (pivot Phase 4, 2026-12-14). Pipeline-only: it never creates Directory records.
-# Source: the seed list in Merik's pivot brief (appendix), unverified. EDGAR names seen 2026-12-14 that differ from
-# the list: MOD files as "MODEXUS SOLUTIONS, INC." (Modine's CIK 67347), CIFR as "Cipher Digital Inc.". Phase 5 verifies every entry against EDGAR and
-# the company's own site before anything reaches the Directory; fix entries here when it does.
+# Source: the seed list in Merik's pivot brief (appendix). Phase 5 (2026-12-14) checked every entry against SEC EDGAR,
+# SEC's ticker file and the company's own site; the checked facts live in content/data/companies.infra.json (the
+# Directory), and the changes it found are applied here: CIKs for the 11 formerly pending filers; Modine is now Modexus
+# Solutions, Cipher Mining is Cipher Digital, Siemens Energy is Omterra (old names stay in `match`); SK hynix, Cerebras,
+# Fervo, X-energy and Anthropic are now SEC-listed; Nscale has filed an S-1; DigitalBridge was taken private by SoftBank.
+# Entries owned by another company (xAI, Celestial AI, LiquidStack, JetCool) stay here for news matching.
 #
 # Fields
 #   name      display name (used in EDGAR filing headlines: "{name} files 8-K: …")
@@ -32,13 +35,13 @@
 - { name: Marvell Technology, match: [Marvell], category: CHIP, ticker: MRVL, sec: edgar, alone: true }
 - { name: Intel, category: CHIP, ticker: INTC, sec: edgar, alone: true }
 - { name: Micron Technology, match: [Micron], category: CHIP, ticker: MU, sec: edgar, alone: true }
-- { name: Arm Holdings, match: [Arm Holdings], category: CHIP, ticker: ARM, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: true }
+- { name: Arm Holdings, match: [Arm Holdings], category: CHIP, ticker: ARM, sec: edgar, cik: 1973239, alone: true }
 - { name: Taiwan Semiconductor, match: [TSMC, Taiwan Semiconductor], category: CHIP, ticker: TSM, sec: edgar, alone: true }
 - { name: ASML, category: CHIP, ticker: ASML, sec: edgar, alone: true }
 - { name: Applied Materials, category: CHIP, ticker: AMAT, sec: edgar, alone: true }
 - { name: Lam Research, category: CHIP, ticker: LRCX, sec: edgar, alone: true }
 - { name: KLA, match: [KLA Corp, KLA Corporation], category: CHIP, ticker: KLAC, sec: edgar, alone: true }
-- { name: Astera Labs, category: CHIP, ticker: ALAB, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: true }
+- { name: Astera Labs, category: CHIP, ticker: ALAB, sec: edgar, cik: 1736297, alone: true }
 - { name: Credo Technology, match: [Credo Technology], category: CHIP, ticker: CRDO, sec: edgar, alone: true }
 - { name: Coherent, match: [Coherent Corp], category: CHIP, ticker: COHR, sec: edgar, alone: true }
 - { name: Lumentum, category: CHIP, ticker: LITE, sec: edgar, alone: true }
@@ -54,26 +57,26 @@
 - { name: Cadence Design Systems, match: [Cadence Design Systems], category: CHIP, ticker: CDNS, sec: edgar, alone: false }
 - { name: Rambus, category: CHIP, ticker: RMBS, sec: edgar, alone: true }
 - { name: Fabrinet, category: CHIP, ticker: FN, sec: edgar, alone: true }
-- { name: SK Hynix, match: [SK Hynix, SK hynix], category: CHIP, ticker: null, sec: none, alone: true }
+- { name: SK hynix, match: [SK Hynix, SK hynix], category: CHIP, ticker: SKHY, sec: edgar, cik: 2120882, alone: true }
 - { name: Samsung Electronics, match: [Samsung Electronics, Samsung], category: CHIP, ticker: null, sec: none, alone: false }
 
 - { name: Vertiv, category: EQUIP, ticker: VRT, sec: edgar, alone: true, ai_topic: data-centers }
 - { name: Eaton, category: EQUIP, ticker: ETN, sec: edgar, alone: false }
-- { name: GE Vernova, category: EQUIP, ticker: GEV, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: true }
+- { name: GE Vernova, category: EQUIP, ticker: GEV, sec: edgar, cik: 1996810, alone: true }
 - { name: Bloom Energy, category: EQUIP, ticker: BE, sec: edgar, alone: true }
 - { name: Quanta Services, category: EQUIP, ticker: PWR, sec: edgar, alone: false }
-- { name: Modine Manufacturing, match: [Modine], category: EQUIP, ticker: MOD, sec: edgar, alone: false, ai_topic: data-centers }
+- { name: Modexus Solutions, match: [Modexus, Modine], category: EQUIP, ticker: MOD, sec: edgar, cik: 67347, alone: false, ai_topic: data-centers }
 - { name: nVent Electric, match: [nVent], category: EQUIP, ticker: NVT, sec: edgar, alone: false, ai_topic: data-centers }
 - { name: Hubbell, category: EQUIP, ticker: HUBB, sec: edgar, alone: false }
 - { name: Powell Industries, category: EQUIP, ticker: POWL, sec: edgar, alone: false }
 - { name: Caterpillar, category: EQUIP, ticker: CAT, sec: edgar, alone: false }
 - { name: Cummins, category: EQUIP, ticker: CMI, sec: edgar, alone: false }
 - { name: Schneider Electric, category: EQUIP, ticker: null, sec: none, alone: false }
-- { name: Siemens Energy, category: EQUIP, ticker: null, sec: none, alone: false }
+- { name: Omterra, match: [Omterra, Siemens Energy], category: EQUIP, ticker: null, sec: none, alone: false }
 
 - { name: Constellation Energy, category: UTIL, ticker: CEG, sec: edgar, alone: true }
 - { name: Vistra, category: UTIL, ticker: VST, sec: edgar, alone: true }
-- { name: Talen Energy, category: UTIL, ticker: TLN, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: true }
+- { name: Talen Energy, category: UTIL, ticker: TLN, sec: edgar, cik: 1622536, alone: true }
 - { name: NRG Energy, match: [NRG Energy, NRG], category: UTIL, ticker: NRG, sec: edgar, alone: false }
 - { name: Dominion Energy, category: UTIL, ticker: D, sec: edgar, alone: false }
 - { name: American Electric Power, match: [American Electric Power, AEP], category: UTIL, ticker: AEP, sec: edgar, alone: false }
@@ -84,16 +87,16 @@
 - { name: Exelon, category: UTIL, ticker: EXC, sec: edgar, alone: false }
 - { name: PPL, match: [PPL Corp, PPL Electric], category: UTIL, ticker: PPL, sec: edgar, alone: false }
 - { name: Williams Companies, match: [Williams Companies], category: UTIL, ticker: WMB, sec: edgar, alone: false }
-- { name: Oklo, category: UTIL, ticker: OKLO, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: true }
+- { name: Oklo, category: UTIL, ticker: OKLO, sec: edgar, cik: 1849056, alone: true }
 - { name: NuScale Power, match: [NuScale], category: UTIL, ticker: SMR, sec: edgar, alone: true }
 
-- { name: CoreWeave, category: NEO, ticker: CRWV, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: true }
-- { name: Nebius Group, match: [Nebius], category: NEO, ticker: NBIS, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: true }
+- { name: CoreWeave, category: NEO, ticker: CRWV, sec: edgar, cik: 1769628, alone: true }
+- { name: Nebius Group, match: [Nebius], category: NEO, ticker: NBIS, sec: edgar, cik: 1513845, alone: true }
 - { name: Lambda, match: [Lambda Labs, Lambda Inc], category: NEO, ticker: null, sec: none, alone: true }
 - { name: Crusoe, match: [Crusoe Energy, Crusoe], category: NEO, ticker: null, sec: none, alone: true }
 - { name: Together AI, category: NEO, ticker: null, sec: none, alone: true }
 - { name: Vultr, category: NEO, ticker: null, sec: none, alone: true }
-- { name: Nscale, category: NEO, ticker: null, sec: none, alone: true }
+- { name: Nscale, category: NEO, ticker: null, sec: edgar, cik: 2110365, alone: true }
 - { name: Fluidstack, category: NEO, ticker: null, sec: none, alone: true }
 - { name: Voltage Park, category: NEO, ticker: null, sec: none, alone: true }
 - { name: TensorWave, category: NEO, ticker: null, sec: none, alone: true }
@@ -103,21 +106,21 @@
 
 - { name: IREN, category: MINER, ticker: IREN, sec: edgar, alone: true }
 - { name: Applied Digital, category: MINER, ticker: APLD, sec: edgar, alone: true }
-- { name: Cipher Mining, category: MINER, ticker: CIFR, sec: edgar, alone: true }
+- { name: Cipher Digital, match: [Cipher Digital, Cipher Mining], category: MINER, ticker: CIFR, sec: edgar, alone: true }
 - { name: TeraWulf, category: MINER, ticker: WULF, sec: edgar, alone: true }
 - { name: Core Scientific, category: MINER, ticker: CORZ, sec: edgar, alone: true }
-- { name: Hut 8, category: MINER, ticker: HUT, sec: pending, sec_note: "ticker resolves to the pre-merger HUT 8 MINING CORP; needs its CIK (Phase 5)", alone: false }
+- { name: Hut 8, category: MINER, ticker: HUT, sec: edgar, cik: 1964789, alone: false }
 - { name: Galaxy Digital, category: MINER, ticker: GLXY, sec: edgar, alone: false }
 - { name: Riot Platforms, category: MINER, ticker: RIOT, sec: edgar, alone: false }
 - { name: MARA Holdings, category: MINER, ticker: MARA, sec: edgar, alone: false }
-- { name: WhiteFiber, category: MINER, ticker: WYFI, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: true }
+- { name: WhiteFiber, category: MINER, ticker: WYFI, sec: edgar, cik: 2042022, alone: true }
 
 - { name: Equinix, category: REIT, ticker: EQIX, sec: edgar, alone: true }
 - { name: Digital Realty Trust, match: [Digital Realty], category: REIT, ticker: DLR, sec: edgar, alone: true }
 - { name: Iron Mountain, category: REIT, ticker: IRM, sec: edgar, alone: false }
 - { name: American Tower, category: REIT, ticker: AMT, sec: edgar, alone: false }
-- { name: DigitalBridge, category: REIT, ticker: DBRG, sec: edgar, alone: true }
-- { name: Uniti Group, match: [Uniti Group], category: REIT, ticker: UNIT, sec: pending, sec_note: "ticker resolves to the pre-merger Uniti Group LLC; needs its CIK (Phase 5)", alone: false }
+- { name: DigitalBridge, category: REIT, ticker: null, sec: none, alone: true }
+- { name: Uniti Group, match: [Uniti Group], category: REIT, ticker: UNIT, sec: edgar, cik: 2020795, alone: false }
 
 - { name: Vantage Data Centers, category: OPER, ticker: null, sec: none, alone: true }
 - { name: Aligned Data Centers, category: OPER, ticker: null, sec: none, alone: true }
@@ -138,21 +141,21 @@
 
 - { name: Blackstone, category: CAP, ticker: BX, sec: edgar, alone: false }
 - { name: Blue Owl Capital, match: [Blue Owl], category: CAP, ticker: OWL, sec: edgar, alone: false }
-- { name: Brookfield, category: CAP, ticker: BN, sec: pending, sec_note: "ticker not found on EDGAR; needs its CIK (Phase 5)", alone: false }
+- { name: Brookfield, category: CAP, ticker: BN, sec: edgar, cik: 2161815, alone: false }
 - { name: KKR, category: CAP, ticker: KKR, sec: edgar, alone: false }
 - { name: Apollo Global Management, match: [Apollo Global Management, Apollo Global], category: CAP, ticker: APO, sec: edgar, alone: false }
 - { name: SoftBank Group, match: [SoftBank], category: CAP, ticker: null, sec: none, alone: false }
 - { name: MGX, category: CAP, ticker: null, sec: none, alone: false }
 
 - { name: OpenAI, category: LAB, ticker: null, sec: none, alone: false }
-- { name: Anthropic, category: LAB, ticker: null, sec: none, alone: false }
+- { name: Anthropic, category: LAB, ticker: ANT, sec: edgar, cik: 2130357, alone: false }
 - { name: xAI, category: LAB, ticker: null, sec: none, alone: false }
 - { name: Mistral AI, match: [Mistral AI, Mistral], category: LAB, ticker: null, sec: none, alone: false }
 - { name: Cohere, category: LAB, ticker: null, sec: none, alone: false }
 - { name: Safe Superintelligence, category: LAB, ticker: null, sec: none, alone: false }
 - { name: Thinking Machines Lab, category: LAB, ticker: null, sec: none, alone: false }
 
-- { name: Cerebras, category: S-CHIP, ticker: null, sec: none, alone: true }
+- { name: Cerebras, category: S-CHIP, ticker: CBRS, sec: edgar, cik: 2021728, alone: true }
 - { name: Groq, category: S-CHIP, ticker: null, sec: none, alone: true }
 - { name: SambaNova, category: S-CHIP, ticker: null, sec: none, alone: true }
 - { name: Etched, match: [Etched AI], category: S-CHIP, ticker: null, sec: none, alone: false }
@@ -169,11 +172,11 @@
 - { name: Xscape Photonics, category: S-CHIP, ticker: null, sec: none, alone: true }
 - { name: Rivos, category: S-CHIP, ticker: null, sec: none, alone: true }
 
-- { name: Fervo Energy, category: S-POWER, ticker: null, sec: none, alone: true }
+- { name: Fervo Energy, category: S-POWER, ticker: FRVO, sec: edgar, cik: 1853868, alone: true }
 - { name: Commonwealth Fusion Systems, category: S-POWER, ticker: null, sec: none, alone: true }
 - { name: Helion Energy, match: [Helion Energy, Helion], category: S-POWER, ticker: null, sec: none, alone: true }
 - { name: TerraPower, category: S-POWER, ticker: null, sec: none, alone: true }
-- { name: X-energy, category: S-POWER, ticker: null, sec: none, alone: true }
+- { name: X-energy, category: S-POWER, ticker: XE, sec: edgar, cik: 2088896, alone: true }
 - { name: Kairos Power, category: S-POWER, ticker: null, sec: none, alone: true }
 - { name: Last Energy, category: S-POWER, ticker: null, sec: none, alone: true }
 - { name: Radiant Industries, match: [Radiant Industries, Radiant Nuclear], category: S-POWER, ticker: null, sec: none, alone: true }

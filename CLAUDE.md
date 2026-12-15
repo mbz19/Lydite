@@ -35,11 +35,30 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   while empty. "Why it matters for your money" is now "Why it matters". Six fictional infra seed stories exist.
 - **Copy (Phase 3, approved by Merik 2026-12-14):** §8.1 second paragraph, §8.2 steps 1–2 (and AI-mode step 2),
   §8.3 statuses, §8.5, tagline, description, default title, SubscribeCard, Posts description and the Lydite
-  directory entry are AI-infrastructure copy. The new §8.4 Directory/Deals text is approved but parked in the §8
-  revision note: apply it in Phase 5 with the Directory/Deals subtitles, then regenerate `content/copy.ts`.
+  directory entry are AI-infrastructure copy. The new §8.4 Directory/Deals text was applied in Phase 5 (minus the
+  stray `[[…]]` placeholder sentence at the end of the approved Deals text, which is a builder rule, not page copy).
   `why-lydite` is retired; the other 3 seed drafts stay (prelaunch flags them). No stock-holdings line in §8.6 yet.
-- **Deals** will cover AI infrastructure only; **Launches** (data, schema, component) and the home Companies block are
-  removed; the Companies news tab is retired (Merik, 2026-12-14).
+- **Launches** (data, schema, component) and the home Companies block are removed; the Companies news tab is retired
+  (Merik, 2026-12-14).
+- **Directory and Deals (Phase 5, 2026-12-14).** `content/data/companies.infra.json` (source `infra`, precedence
+  manual > infra > watchlist) holds the AI-infrastructure Directory: 160 companies from the brief's appendix, each
+  checked on 2026-12-14 against SEC's `company_tickers_exchange.json` (approved by Merik), each filer's EDGAR company
+  Atom feed, EDGAR name search (Form D/S-1) and one fetch of the company's homepage (robots.txt honored). Fields:
+  `category` (InfraCategory), `status` (public/private/subsidiary + `parent`), `ticker`, `exchange`, `secMode`,
+  `cik`, `filings` (EDGAR form filters the profile links), `newIssuer` (IPO in the last 3 years: adds S-1/F-1 and
+  424B), `pastFilings`, `formerNames`, `ownership`, `supplementalUrl` (REITs, only Iron Mountain and Uniti were
+  verifiable), `lastChecked`, and `listingFootnote`/`edgarFootnote`/`statusFootnote`/`nameFootnote` pointing into
+  `footnotes` (merge remaps them). **No figures** (invariant 3 covers `infra`). `segment` may be empty when `category`
+  is set. Rivos was dropped (Meta's purchase unconfirmed, site blocks bots). Form D links only where the EDGAR filer's
+  name and state clearly match; noisy SPV matches were skipped. The Directory has two views (`desksOf`): AI
+  Infrastructure (default; category chips, Status filter, Category/Status/Listing/SEC filings columns) and Personal
+  Finance (`?desk=pf`; the old fintech/YC/bank table and filters). Seven watchlist companies merge with their infra
+  record (amazon, microsoft, meta, google-alphabet, samsung, openai, anthropic) and show in both views.
+  **Deals:** new types `capacity-lease`, `ppa`, `chip-supply`, `capex`, `financing`; a deal's desk follows its
+  company (`category` → AI Infrastructure), and the table opens on AI Infrastructure with `DEAL_TYPES_BY_DESK` chips.
+  Four fictional infra sample companies (Granitepeak, Tessellate Semi, Cobaltline Cloud, Example Cloud Co.) and five
+  sample infra deals match the infra seed stories. `pipeline/watchlist_infra.yaml` follows the Directory
+  (`test_watchlist_agrees_with_the_directory`).
 - **Pipeline (Phase 4):** `sources.yaml` uses the site sections (old names still map via `classify.site_section()`).
   **Lane I** (`config.yaml` `lane_i`, `lane_i_generic`, `lane_i_needs_ai`) sends an item to AI Infrastructure ahead of
   Lanes A/C; generic terms count only from a non-`strict` infra source. Company names come from
@@ -52,9 +71,10 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
 - **EDGAR:** `python -m pipeline.edgar_feeds [--dry-run]` writes source `sec-edgar-companies` (one Atom feed per
   `sec: edgar` watchlist entry, by `cik` or ticker); forms in `config.yaml` `edgar.forms`; headline "{name} files
   {form}: {8-K item names}", no excerpt, never fetched. User-Agent carries Merik's contact email on sec.gov requests only
-  (`fetch.CONTACT_HOSTS`; from gitignored `pipeline/config.local.yaml` or `LYDITE_CONTACT_EMAIL`, never `config.yaml` or any committed file: the repo is public; run_local.sh refuses to run without it); `http.host_intervals_s` caps sec.gov at 5 req/s. 11 entries are
-  `sec: pending` (ticker doesn't resolve, or resolves to a pre-merger entity): they need CIKs (Phase 5, SEC ticker JSON
-  is ask-first). Check verify_sources' "EDGAR: <name>" note matches the company after any change.
+  (`fetch.CONTACT_HOSTS`; from gitignored `pipeline/config.local.yaml` or `LYDITE_CONTACT_EMAIL`, never `config.yaml` or
+  any committed file: the repo is public; run_local.sh refuses to run without it); `http.host_intervals_s` caps sec.gov
+  at 5 req/s. Since Phase 5 no entry is `sec: pending`: new or ambiguous listings use `cik`. Check verify_sources'
+  "EDGAR: <name>" note matches the company after any change.
 - **Regular sitemaps** (`type: sitemap-plain`, Merik allowed 2026-12-14) for JLL and CBRE research: only `path_include`
   URLs with a lastmod; the headline is the page's own title (from extraction), never the URL slug. Colliers' robots.txt
   answers 403 (blocked), Newmark has a bot challenge, Cushman & Wakefield disallows bots: none are fetched.
@@ -86,7 +106,7 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   `halcyon-card-ai-dispute-letters`. `tests/ai-mode.test.ts` mocks `mode: 'ai'` to check the switch.
 - §8.2 and the §8.6 first bullet carry the headline-mode copy (**approved by Merik, 2026-12-10**). The AI-mode
   copy sits in an HTML comment in BUILD_PROMPT §8 marked "use when mode = ai"; `extract-copy.mjs` skips comments.
-- §8.4 Directory now opens "US fintech companies and banks, starting from public lists. Most figures haven't been
+- (Superseded by the pivot's §8.4, Phase 5.) §8.4 Directory opened "US fintech companies and banks, starting from public lists. Most figures haven't been
   researched yet; we fill them in from sources over time." (**approved by Merik, 2026-12-10**; the Directory page
   subtitle repeats it). Lydite's own entry (`companies.manual.json` `description`) describes headline mode
   ("Merik chooses each news item…"). Rewrite it if `mode` becomes `'ai'`. The seed post `why-lydite.mdx` still
@@ -111,8 +131,8 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   after any change to `lib/schema.ts` or company data, or `run_local.sh` stops.
 - **Runs on Merik's Mac via `pipeline/run_local.sh`** (main only; commits only `pipeline/state/*.json` +
   `pipeline/review/queue.json`, then pushes). **The launchd job (`pipeline/com.lydite.pipeline.plist`) and the
-  GitHub workflow stay off until Merik says otherwise**; never run both. (Merik turned the launchd job on 2026-12-12;
-  the workflow stays off.)
+  GitHub workflow stay off until Merik says otherwise**; never run both. (Merik turned the launchd job on 2026-12-12,
+  then had it unloaded and disabled on 2026-12-14 while the product is revamped; the workflow stays off.)
 - **Keys only in the environment, the macOS Keychain (`lydite-anthropic`) or the `ant` sign-in, never in a file.**
   Headline mode never reads one.
 - **Scope (Merik, 2026-12-12):** regulation, fintech, credit, banks (`keywords.bank_names`), startups (fintech or not) and
@@ -329,6 +349,9 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   headline to the first paragraph) and both excerpt builders drop a leading copy of the headline (OCC/Fed feeds).
   Seed-day tests read only sample stories (`getToday(stories)`), since real stories now set "today". Today on Dec 12 has
   no Your Money story (none approved for that day), so the ≥2 quota can't be met; the lead is a Yahoo commentary piece.
+- **AI-infrastructure pivot, Phase 5 (Directory, Deals, SEC filings) — done 2026-12-14** (commit "phase 5"): see
+  "Directory and Deals" under the pivot notes above. Scheduled runs are off for the revamp (launchd job unloaded and
+  disabled by Merik's request, 2026-12-14).
 - **AI-infrastructure pivot, Phase 0 (audit) and Phase 1 (taxonomy, schema, migration) — done 2026-12-14** on branch
   `pivot-ai-infra` (commit "phase 1"). 126 approved stories migrated (infra 17, models 25, money 54, regulation 13,
   papers 17); no field but section/aiTopic (and regStatus on the 3 FEDS Notes) changed. Next: Phase 2 (ranking, home).

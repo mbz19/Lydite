@@ -1,4 +1,5 @@
-// Phase-5 check against the served build (`pnpm start`), for /directory and /deals:
+// Phase-5 check against the served build (`pnpm start`), for /directory and /deals (both views since the pivot's
+// Phase 5: AI Infrastructure, the default, and Personal Finance):
 // no layout shift on load; pagination, every filter, search and every column's sort run client-side
 // (one document load per page); empty values sort last in both directions; Map shows its placeholder.
 import puppeteer from 'puppeteer-core';
@@ -65,19 +66,83 @@ function nullsLast(cells, what) {
       els.map((e) => e.textContent.trim()),
     );
 
+  const sel = (label, v) => page.select(`xpath/.//label[contains(., "${label}")]/select`, v);
+  const tab = (label) => page.click(`xpath/.//div[@role="tablist"]/button[contains(., "${label}")]`);
+  const sortAll = async (cols, N, what) => {
+    for (const [i, label] of cols.entries()) {
+      for (const dir of ['descending', 'ascending']) {
+        while ((await sortState(page, label)) !== dir) await page.click(sortBtn(label));
+        let cells = [];
+        for (;;) {
+          cells = cells.concat(await col(page, i + 1));
+          const next = await page.$('xpath/.//button[contains(., "Next")][not(@disabled)]');
+          if (!next) break;
+          await next.click();
+        }
+        if (cells.length !== N) fail(`${what} ${label} ${dir}: ${cells.length} rows`);
+        if (i === 0 && !cells[0].includes('Lydite')) fail(`${what} ${label} ${dir}: Lydite not pinned`);
+        const rest = cells.slice(1);
+        const firstEmpty = nullsLast(rest, `${what} ${label} ${dir}`);
+        if (label === 'Founded') {
+          const yrs = rest.filter((t) => /^\d{4}$/.test(t)).map(Number);
+          const ok = yrs.every((y, k) => !k || (dir === 'ascending' ? yrs[k - 1] <= y : yrs[k - 1] >= y));
+          if (!ok) fail(`Founded ${dir} out of order`);
+        }
+        console.log(
+          `  sort ${label} ${dir}: first empty at ${firstEmpty < 0 ? 'none' : `${firstEmpty + 1}/${N - 1}`}`,
+        );
+        while (await page.$('xpath/.//button[contains(., "Previous")][not(@disabled)]'))
+          await page.click('xpath/.//button[contains(., "Previous")]');
+      }
+    }
+  };
+
+  // AI Infrastructure view (default)
+  const ai = index.filter((r) => r.desks.includes('ai'));
+  const pf = index.filter((r) => r.desks.includes('pf'));
+  const AI = ai.length;
+  const PF = pf.length;
   const s0 = await status();
-  if (!/Showing 1–50 of 468/.test(s0)) fail(`initial status: ${s0}`);
-  if (index.length !== 468) fail(`index has ${index.length} rows`);
+  if (!new RegExp(`Showing 1–50 of ${AI}`).test(s0)) fail(`initial status: ${s0}`);
   if ((await names())[0] !== 'Lydite') fail('Lydite is not pinned first');
+  {
+    const chips = await page.$$eval('div[aria-label="Filter by category"] button', (bs) =>
+      bs.map((b) => [b.childNodes[0].textContent.trim(), Number(b.querySelector('.count')?.textContent)]),
+    );
+    for (const [label, count] of chips.slice(1)) {
+      await clickChip(page, 'Filter by category', label);
+      const got = /No companies/.test(await status()) ? 0 : await total();
+      if (got !== count) fail(`category ${label}: table ${got}, chip ${count}`);
+    }
+    console.log(`  ${chips.length - 1} category chips match their counts`);
+    await clickChip(page, 'Filter by category', 'All');
+    for (const v of ['public', 'private', 'subsidiary']) {
+      await sel('Status', v);
+      const want = ai.filter((r) => r.status.text.toLowerCase().startsWith(v)).length;
+      const got = /No companies/.test(await status()) ? 0 : await total();
+      console.log(`  Status=${v}: ${got} (index ${want})`);
+      if (got !== want) fail(`Status=${v}: ${got}, index says ${want}`);
+    }
+    await sel('Status', 'all');
+    const box = 'input[type=search][placeholder="Find a company"]';
+    await page.type(box, 'nvidia');
+    if (!(await names()).some((n) => n === 'Nvidia')) fail('search "nvidia" misses Nvidia');
+    await clearBox(page, box);
+    await sortAll(['Company', 'Category', 'Status', 'Listing', 'SEC filings'], AI, 'Directory (AI)');
+  }
+
+  // Personal Finance view: the earlier fintech + bank Directory.
+  await tab('Personal Finance');
+  if (!new RegExp(`Showing 1–50 of ${PF}`).test(await status())) fail(`PF status: ${await status()}`);
+  if ((await names())[0] !== 'Lydite') fail('Lydite is not pinned first (PF)');
 
   // Pagination
   await page.click('xpath/.//button[contains(., "Next")]');
-  if (!/Showing 51–100 of 468/.test(await status())) fail(`page 2: ${await status()}`);
+  if (!/Showing 51–100 of /.test(await status())) fail(`page 2: ${await status()}`);
   if ((await names()).length !== 50) fail('page 2 does not show 50 rows');
   await page.click('xpath/.//button[contains(., "Previous")]');
 
   // Filters: each count must equal the count computed from the prebuilt index.
-  const sel = (label, v) => page.select(`xpath/.//label[contains(., "${label}")]/select`, v);
   const checks = [
     ['Source', 'watchlist', (r) => r.isWatchlist],
     ['Source', 'yc', (r) => r.isYc],
@@ -87,7 +152,7 @@ function nullsLast(cells, what) {
   ];
   for (const [label, v, pred] of checks) {
     await sel(label, v);
-    const want = index.filter(pred).length;
+    const want = pf.filter(pred).length;
     const got = /No companies/.test(await status()) ? 0 : await total();
     console.log(`  ${label}=${v}: ${got} (index ${want})`);
     if (got !== want) fail(`${label}=${v}: ${got}, index says ${want}`);
@@ -95,7 +160,7 @@ function nullsLast(cells, what) {
   }
   await page.click('xpath/.//label[contains(., "AI-native")]/input');
   {
-    const want = index.filter((r) => r.aiNative).length;
+    const want = pf.filter((r) => r.aiNative).length;
     const got = await total();
     console.log(`  AI-native: ${got} (index ${want})`);
     if (got !== want) fail(`AI-native: ${got}, index says ${want}`);
@@ -118,44 +183,14 @@ function nullsLast(cells, what) {
   await page.type(box, 'stripe');
   if (!(await names()).some((n) => n.startsWith('Stripe'))) fail('search "stripe" misses Stripe');
   await clearBox(page, box);
-  if ((await total()) !== 468) fail('clearing search does not restore 468');
+  if ((await total()) !== PF) fail(`clearing search does not restore ${PF}`);
 
   // Sort every column both ways, across every page; empty cells last; row count intact.
-  const cols = [
-    'Company',
-    'Segment',
-    'Funding / Assets',
-    'Last round',
-    'Named partners/customers',
-    'HQ',
-    'Founded',
-  ];
-  for (const [i, label] of cols.entries()) {
-    for (const dir of ['descending', 'ascending']) {
-      while ((await sortState(page, label)) !== dir) await page.click(sortBtn(label));
-      let cells = [];
-      for (;;) {
-        cells = cells.concat(await col(page, i + 1));
-        const next = await page.$('xpath/.//button[contains(., "Next")][not(@disabled)]');
-        if (!next) break;
-        await next.click();
-      }
-      if (cells.length !== 468) fail(`${label} ${dir}: ${cells.length} rows`);
-      if (!cells[0].includes('Lydite') && i === 0) fail(`${label} ${dir}: Lydite not pinned`);
-      const rest = cells.slice(1);
-      const firstEmpty = nullsLast(rest, `Directory ${label} ${dir}`);
-      if (label === 'Founded') {
-        const yrs = rest.filter((t) => /^\d{4}$/.test(t)).map(Number);
-        const ok = yrs.every((y, k) => !k || (dir === 'ascending' ? yrs[k - 1] <= y : yrs[k - 1] >= y));
-        if (!ok) fail(`Founded ${dir} out of order`);
-      }
-      console.log(
-        `  sort ${label} ${dir}: first empty at ${firstEmpty < 0 ? 'none' : `${firstEmpty + 1}/467`}`,
-      );
-      while (await page.$('xpath/.//button[contains(., "Previous")][not(@disabled)]'))
-        await page.click('xpath/.//button[contains(., "Previous")]');
-    }
-  }
+  await sortAll(
+    ['Company', 'Segment', 'Funding / Assets', 'Last round', 'Named partners/customers', 'HQ', 'Founded'],
+    PF,
+    'Directory (PF)',
+  );
 
   // Map toggle
   await page.click('xpath/.//div[@aria-label="View"]/button[.="Map"]');
@@ -171,35 +206,42 @@ function nullsLast(cells, what) {
 {
   const { page, docs } = await open('/deals');
   const rowCount = () => page.$$eval('tbody tr', (r) => r.length);
-  const n = await rowCount();
-  console.log(`  ${n} deals`);
-  const cols = ['Date', 'Company', 'Segment', 'Type', 'Round / Detail', 'Amount', 'Valuation', 'Investors'];
-  for (const [i, label] of cols.entries()) {
-    for (const dir of ['descending', 'ascending']) {
-      while ((await sortState(page, label)) !== dir) await page.click(sortBtn(label));
-      const cells = await col(page, i + 1);
-      if (cells.length !== n) fail(`Deals ${label} ${dir}: ${cells.length} rows`);
-      const firstEmpty = nullsLast(cells, `Deals ${label} ${dir}`);
-      console.log(
-        `  sort ${label} ${dir}: first empty at ${firstEmpty < 0 ? 'none' : `${firstEmpty + 1}/${n}`}`,
+  for (const [desk, middle, groups] of [
+    ['AI Infrastructure', 'Category', ['Filter by deal type']],
+    ['Personal Finance', 'Segment', ['Filter by segment', 'Filter by deal type']],
+  ]) {
+    await page.click(`xpath/.//div[@role="tablist"]/button[contains(., "${desk}")]`);
+    const n = await rowCount();
+    console.log(`  ${desk}: ${n} deals`);
+    const cols = ['Date', 'Company', middle, 'Type', 'Round / Detail', 'Amount', 'Valuation', 'Investors'];
+    for (const [i, label] of cols.entries()) {
+      for (const dir of ['descending', 'ascending']) {
+        while ((await sortState(page, label)) !== dir) await page.click(sortBtn(label));
+        const cells = await col(page, i + 1);
+        if (cells.length !== n) fail(`Deals ${label} ${dir}: ${cells.length} rows`);
+        const firstEmpty = nullsLast(cells, `Deals ${desk} ${label} ${dir}`);
+        console.log(
+          `  sort ${label} ${dir}: first empty at ${firstEmpty < 0 ? 'none' : `${firstEmpty + 1}/${n}`}`,
+        );
+      }
+    }
+    for (const group of groups) {
+      const chips = await page.$$eval(`div[aria-label="${group}"] button`, (bs) =>
+        bs.map((b) => [
+          b.childNodes[0].textContent.trim(),
+          Number(b.querySelector('.count')?.textContent ?? -1),
+        ]),
       );
+      for (const [label, count] of chips.slice(1)) {
+        await clickChip(page, group, label);
+        const got = await rowCount();
+        if (got !== count) fail(`Deals ${group} ${label}: ${got} rows, chip says ${count}`);
+      }
+      await clickChip(page, group, 'All');
+      console.log(`  ${group}: ${chips.length - 1} chips match their counts`);
     }
   }
-  for (const group of ['Filter by segment', 'Filter by deal type']) {
-    const chips = await page.$$eval(`div[aria-label="${group}"] button`, (bs) =>
-      bs.map((b) => [
-        b.childNodes[0].textContent.trim(),
-        Number(b.querySelector('.count')?.textContent ?? -1),
-      ]),
-    );
-    for (const [label, count] of chips.slice(1)) {
-      await clickChip(page, group, label);
-      const got = await rowCount();
-      if (got !== count) fail(`Deals ${group} ${label}: ${got} rows, chip says ${count}`);
-    }
-    await clickChip(page, group, 'All');
-    console.log(`  ${group}: ${chips.length - 1} chips match their counts`);
-  }
+  const n = await rowCount();
   const box = 'input[type=search][placeholder="Find a company"]';
   await page.type(box, 'halcyon');
   const hits = await col(page, 2);

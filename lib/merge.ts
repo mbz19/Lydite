@@ -3,7 +3,7 @@
  *
  * 1. Match by slug (after applying explicit aliases from content/data/aliases.json). If slugs differ, records
  *    from *different* sources match by normalized website domain. Never by name alone.
- * 2. Precedence when both records have a field: manual > watchlist > fdic > fed-lbr > yc-directory.
+ * 2. Precedence when both records have a field: manual > infra > watchlist > fdic > fed-lbr > yc-directory.
  *    Field by field; each kept figure brings its own footnote. Footnotes are combined and renumbered.
  * 3. Union segment, products, watchFor. ycBatch and oneLiner always come from YC.
  * 4. `sources` lists every contributing source.
@@ -12,7 +12,14 @@
  */
 import type { Alias, Company, CompanySource, Footnote } from './schema';
 
-export const PRECEDENCE: CompanySource[] = ['manual', 'watchlist', 'fdic', 'fed-lbr', 'yc-directory'];
+export const PRECEDENCE: CompanySource[] = [
+  'manual',
+  'infra',
+  'watchlist',
+  'fdic',
+  'fed-lbr',
+  'yc-directory',
+];
 
 export function sourceOf(c: Company): CompanySource {
   return c.source ?? 'manual';
@@ -38,6 +45,8 @@ export interface MergeResult {
 }
 
 const UNION_FIELDS = ['segment', 'products', 'watchFor', 'unconfirmed'] as const;
+/** Fields holding a footnote number (AI-infrastructure facts); remapped like figures when footnotes are renumbered. */
+const FOOTNOTE_REF_FIELDS = ['listingFootnote', 'edgarFootnote', 'statusFootnote', 'nameFootnote'] as const;
 const YC_FIELDS = ['ycBatch', 'oneLiner'] as const;
 const SKIP_FIELDS = new Set<string>([
   'slug',
@@ -56,6 +65,7 @@ const SKIP_FIELDS = new Set<string>([
   'bulkImport',
   ...UNION_FIELDS,
   ...YC_FIELDS,
+  ...FOOTNOTE_REF_FIELDS,
 ]);
 
 function isPresent(v: unknown): boolean {
@@ -210,6 +220,12 @@ function mergeGroup(group: Company[], canonical: (s: string) => string): Company
   out.partners = partnersFrom
     ? partnersFrom.partners.map((p) => ({ ...p, footnote: fn(partnersFrom, p.footnote) }))
     : [];
+
+  // Footnote references travel with the record that set them.
+  for (const k of FOOTNOTE_REF_FIELDS) {
+    const from = ordered.find((r) => typeof r[k] === 'number');
+    if (from) out[k] = fn(from, from[k] as number);
+  }
 
   // Unions
   for (const k of UNION_FIELDS) {

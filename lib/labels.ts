@@ -7,6 +7,8 @@ import type {
   ClaimLabel,
   DealStatus,
   DealType,
+  InfraCategory,
+  ListingStatus,
   MethodStage,
   MethodStatus,
   MoneyTopic,
@@ -187,6 +189,11 @@ export const AGENCY_CHIPS: Agency[] = [
 export const VENUE_LABELS: Record<Venue, string> = { arxiv: 'arXiv', ssrn: 'SSRN', journal: 'Journal' };
 
 export const DEAL_TYPE_LABELS: Record<DealType, string> = {
+  'capacity-lease': 'Capacity lease',
+  ppa: 'Power purchase agreement',
+  'chip-supply': 'Chip supply',
+  capex: 'Capex plan',
+  financing: 'Financing',
   funding: 'Funding',
   acquisition: 'Acquisition',
   merger: 'Merger',
@@ -194,6 +201,36 @@ export const DEAL_TYPE_LABELS: Record<DealType, string> = {
   partnership: 'Partnership',
   'charter-license': 'Charter/License',
 };
+/** Deal types shown on each desk's chip row (AI Infrastructure first; the fintech types are Personal Finance). */
+export const DEAL_TYPES_BY_DESK: Record<Desk, DealType[]> = {
+  ai: ['capacity-lease', 'ppa', 'chip-supply', 'capex', 'financing', 'acquisition', 'ipo'],
+  pf: ['funding', 'acquisition', 'merger', 'ipo', 'partnership', 'charter-license'],
+};
+export const DESK_LABELS: Record<Desk, string> = { ai: 'AI Infrastructure', pf: 'Personal Finance' };
+
+export const INFRA_CATEGORY_LABELS: Record<InfraCategory, string> = {
+  hyperscaler: 'Hyperscalers',
+  chips: 'Chips & networking',
+  equipment: 'Power & cooling equipment',
+  utility: 'Utilities & power producers',
+  neocloud: 'Neoclouds',
+  miner: 'Miners turned AI hosts',
+  reit: 'Data center REITs',
+  operator: 'Data center operators',
+  capital: 'Capital providers',
+  lab: 'AI labs',
+  'chip-startup': 'Chip startups',
+  'power-startup': 'Power startups',
+  'cooling-startup': 'Cooling startups',
+  'inference-startup': 'Inference & storage startups',
+};
+export const INFRA_CATEGORY_ORDER = Object.keys(INFRA_CATEGORY_LABELS) as InfraCategory[];
+export const LISTING_STATUS_LABELS: Record<ListingStatus, string> = {
+  public: 'Public',
+  private: 'Private',
+  subsidiary: 'Subsidiary',
+};
+
 export const DEAL_STATUS_LABELS: Record<DealStatus, string> = {
   announced: 'Announced',
   'pending-approval': 'Pending approval',
@@ -228,6 +265,7 @@ export const COMPANY_SOURCE_LABELS = {
   'fed-lbr': 'Federal Reserve',
   fdic: 'FDIC',
   manual: 'Manual',
+  infra: 'Lydite AI-infrastructure list (checked against SEC EDGAR and company sites)',
 } as const;
 
 const TOPIC_MAP = new Map<string, string>(TOPICS.map((t) => [t.id, t.label]));

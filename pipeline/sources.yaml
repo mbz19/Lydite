@@ -1879,6 +1879,10 @@ sources:
     ai_topic: chips
     ok: true
     check: 'EDGAR: MICRON TECHNOLOGY INC (0000723125); stale: newest item 2026-11-05'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1973239&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Arm Holdings
+    ai_topic: chips
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TSM&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: Taiwan Semiconductor
@@ -1909,6 +1913,10 @@ sources:
     ai_topic: chips
     ok: true
     check: 'EDGAR: KLA CORP (0000319201); stale: newest item 2026-11-06'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1736297&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Astera Labs
+    ai_topic: chips
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CRDO&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: Credo Technology
@@ -1999,6 +2007,10 @@ sources:
     ai_topic: chips
     ok: true
     check: 'EDGAR: Fabrinet (0001408710)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2120882&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: SK hynix
+    ai_topic: chips
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VRT&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: Vertiv
@@ -2011,6 +2023,10 @@ sources:
     ai_topic: power-grid
     ok: true
     check: 'EDGAR: Eaton Corp plc (0001551182); stale: newest item 2026-11-03'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1996810&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: GE Vernova
+    ai_topic: power-grid
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BE&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: Bloom Energy
@@ -2023,12 +2039,10 @@ sources:
     ai_topic: power-grid
     ok: true
     check: 'EDGAR: QUANTA SERVICES, INC. (0001050915); stale: newest item 2026-10-29'
-  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MOD&type=&dateb=&owner=include&count=100&output=atom
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=67347&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
-    company: Modine Manufacturing
+    company: Modexus Solutions
     ai_topic: data-centers
-    ok: true
-    check: 'EDGAR: MODEXUS SOLUTIONS, INC. (0000067347)'
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVT&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: nVent Electric
@@ -2071,6 +2085,10 @@ sources:
     ai_topic: power-grid
     ok: true
     check: 'EDGAR: Vistra Corp. (0001692819); stale: newest item 2026-11-16'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1622536&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Talen Energy
+    ai_topic: power-grid
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NRG&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: NRG Energy
@@ -2131,12 +2149,24 @@ sources:
     ai_topic: power-grid
     ok: true
     check: 'EDGAR: WILLIAMS COMPANIES, INC. (0000107263); stale: newest item 2026-11-02'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1849056&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Oklo
+    ai_topic: power-grid
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SMR&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: NuScale Power
     ai_topic: power-grid
     ok: true
     check: 'EDGAR: NUSCALE POWER Corp (0001822966); stale: newest item 2026-11-05'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1769628&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: CoreWeave
+    ai_topic: neoclouds
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1513845&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Nebius Group
+    ai_topic: neoclouds
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IREN&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: IREN
@@ -2151,7 +2181,7 @@ sources:
     check: 'EDGAR: Applied Digital Corp. (0001144879)'
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CIFR&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
-    company: Cipher Mining
+    company: Cipher Digital
     ai_topic: data-centers
     ok: true
     check: 'EDGAR: Cipher Digital Inc. (0001819989); stale: newest item 2026-11-02'
@@ -2167,6 +2197,10 @@ sources:
     ai_topic: data-centers
     ok: true
     check: 'EDGAR: Core Scientific, Inc./tx (0001839341); stale: newest item 2026-11-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1964789&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Hut 8
+    ai_topic: data-centers
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GLXY&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: Galaxy Digital
@@ -2185,6 +2219,10 @@ sources:
     ai_topic: data-centers
     ok: true
     check: 'EDGAR: MARA Holdings, Inc. (0001507605); stale: newest item 2026-11-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2042022&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: WhiteFiber
+    ai_topic: data-centers
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EQIX&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: Equinix
@@ -2209,12 +2247,10 @@ sources:
     ai_topic: data-centers
     ok: true
     check: 'EDGAR: AMERICAN TOWER CORP /MA/ (0001053507); stale: newest item 2026-12-04'
-  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DBRG&type=&dateb=&owner=include&count=100&output=atom
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2020795&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
-    company: DigitalBridge
+    company: Uniti Group
     ai_topic: data-centers
-    ok: true
-    check: 'EDGAR: DigitalBridge Group, Inc. (0001679688); stale: newest item 2026-09-30'
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BX&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: Blackstone
@@ -2227,6 +2263,10 @@ sources:
     ai_topic: capex-financing
     ok: true
     check: 'EDGAR: BLUE OWL CAPITAL INC. (0001823945); stale: newest item 2026-10-30'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2161815&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Brookfield
+    ai_topic: capex-financing
   - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=KKR&type=&dateb=&owner=include&count=100&output=atom
     type: edgar
     company: KKR
@@ -2239,6 +2279,22 @@ sources:
     ai_topic: capex-financing
     ok: true
     check: 'EDGAR: Apollo Global Management, Inc. (0001858681)'
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2130357&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Anthropic
+    ai_topic: capex-financing
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2021728&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Cerebras
+    ai_topic: chips
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1853868&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: Fervo Energy
+    ai_topic: power-grid
+  - url: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2088896&type=&dateb=&owner=include&count=100&output=atom
+    type: edgar
+    company: X-energy
+    ai_topic: power-grid
   forms:
   - 10-K
   - 10-K/A

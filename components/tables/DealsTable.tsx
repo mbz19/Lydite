@@ -4,7 +4,14 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { DealRow } from '@/lib/directory';
 import { compareNullsLast } from '@/lib/format';
-import { DEAL_TYPE_LABELS, SEGMENT_LABELS, SEGMENT_ORDER } from '@/lib/labels';
+import {
+  DEAL_TYPE_LABELS,
+  DEAL_TYPES_BY_DESK,
+  DESK_LABELS,
+  SEGMENT_LABELS,
+  SEGMENT_ORDER,
+  type Desk,
+} from '@/lib/labels';
 import type { DealType, Segment } from '@/lib/schema';
 import { ChipBar, type ChipOption } from '../ChipBar';
 import { InitialsTile, SampleChip } from '../ui';
@@ -17,11 +24,12 @@ import {
   type SortDir,
 } from './TableBits';
 
-const TYPES: DealType[] = ['funding', 'acquisition', 'merger', 'ipo', 'partnership', 'charter-license'];
+const DESKS: Desk[] = ['ai', 'pf'];
 
 const sortKey: Record<string, (r: DealRow) => string | number | null> = {
   date: (r) => r.date,
   company: (r) => r.company?.name ?? null,
+  category: (r) => r.categoryLabel,
   segment: (r) => (r.segments[0] ? SEGMENT_LABELS[r.segments[0]] : null),
   type: (r) => r.typeLabel,
   round: (r) => r.round,
@@ -30,7 +38,9 @@ const sortKey: Record<string, (r: DealRow) => string | number | null> = {
   investors: (r) => r.investors.sort,
 };
 
-export function DealsTable({ rows }: { rows: DealRow[] }) {
+export function DealsTable({ rows: allRows }: { rows: DealRow[] }) {
+  const [desk, setDesk] = useState<Desk>('ai');
+  const rows = useMemo(() => allRows.filter((r) => r.desk === desk), [allRows, desk]);
   const [segment, setSegment] = useState<'all' | Segment>('all');
   const [type, setType] = useState<'all' | DealType>('all');
   const [q, setQ] = useState('');
@@ -47,7 +57,7 @@ export function DealsTable({ rows }: { rows: DealRow[] }) {
   ];
   const typeOptions: ChipOption<'all' | DealType>[] = [
     { value: 'all', label: 'All' },
-    ...TYPES.map((t) => ({
+    ...DEAL_TYPES_BY_DESK[desk].map((t) => ({
       value: t,
       label: DEAL_TYPE_LABELS[t],
       count: rows.filter((r) => r.type === t).length,
@@ -73,10 +83,39 @@ export function DealsTable({ rows }: { rows: DealRow[] }) {
         : { col, dir: col === 'date' || col === 'amount' || col === 'valuation' ? 'desc' : 'asc' },
     );
 
+  const switchDesk = (d: Desk) => {
+    setDesk(d);
+    setSegment('all');
+    setType('all');
+  };
+
   return (
     <div>
-      <ChipBar label="Filter by segment" options={segOptions} value={segment} onChange={setSegment} />
-      <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div role="tablist" aria-label="Deals view" className="border-rule mb-5 flex gap-6 border-b">
+        {DESKS.map((d) => (
+          <button
+            key={d}
+            type="button"
+            role="tab"
+            aria-selected={desk === d}
+            onClick={() => switchDesk(d)}
+            className={`-mb-px border-b-2 pb-2.5 text-[15px] font-semibold ${
+              desk === d ? 'border-gold text-ink' : 'text-ink-3 hover:text-ink border-transparent'
+            }`}
+          >
+            {DESK_LABELS[d]}
+            <span className="text-ink-3 tnum ml-1.5 font-mono text-[12px] font-normal">
+              {allRows.filter((r) => r.desk === d).length}
+            </span>
+          </button>
+        ))}
+      </div>
+      {desk === 'pf' && (
+        <div className="mb-3">
+          <ChipBar label="Filter by segment" options={segOptions} value={segment} onChange={setSegment} />
+        </div>
+      )}
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex min-w-0 items-center gap-2">
           <span className="text-meta text-ink-3 shrink-0">Type</span>
           <ChipBar label="Filter by deal type" options={typeOptions} value={type} onChange={setType} />
@@ -105,7 +144,11 @@ export function DealsTable({ rows }: { rows: DealRow[] }) {
                   onSort={onSort}
                   className="bg-paper sticky left-0"
                 />
-                <SortHeader label="Segment" col="segment" sort={sort} onSort={onSort} />
+                {desk === 'ai' ? (
+                  <SortHeader label="Category" col="category" sort={sort} onSort={onSort} />
+                ) : (
+                  <SortHeader label="Segment" col="segment" sort={sort} onSort={onSort} />
+                )}
                 <SortHeader label="Type" col="type" sort={sort} onSort={onSort} />
                 <SortHeader label="Round / Detail" col="round" sort={sort} onSort={onSort} />
                 <SortHeader label="Amount" col="amount" sort={sort} onSort={onSort} align="right" />
@@ -134,16 +177,20 @@ export function DealsTable({ rows }: { rows: DealRow[] }) {
                     {r.sample && <SampleChip className="mt-1.5 ml-11" />}
                   </th>
                   <td className="px-3 py-4">
-                    <span className="flex flex-wrap gap-1">
-                      {r.segments.map((s) => (
-                        <span
-                          key={s}
-                          className="border-rule text-ink-2 rounded-[4px] border px-2 py-0.5 text-[13px] whitespace-nowrap"
-                        >
-                          {SEGMENT_LABELS[s]}
-                        </span>
-                      ))}
-                    </span>
+                    {desk === 'ai' ? (
+                      <span className="text-ink-2 text-[14px]">{r.categoryLabel ?? '—'}</span>
+                    ) : (
+                      <span className="flex flex-wrap gap-1">
+                        {r.segments.map((s) => (
+                          <span
+                            key={s}
+                            className="border-rule text-ink-2 rounded-[4px] border px-2 py-0.5 text-[13px] whitespace-nowrap"
+                          >
+                            {SEGMENT_LABELS[s]}
+                          </span>
+                        ))}
+                      </span>
+                    )}
                   </td>
                   <td className="text-ink-2 px-3 py-4">{r.typeLabel}</td>
                   <td className="px-3 py-4">

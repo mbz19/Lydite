@@ -193,5 +193,84 @@
     "sourceLabel": "company",
     "sample": true,
     "counterpartySlug": "lattice-rail"
+  },
+  {
+    "id": "granitepeak-abilene-lease",
+    "date": "2026-12-08",
+    "type": "capacity-lease",
+    "companySlug": "granitepeak",
+    "counterpartySlug": "cobaltline-cloud",
+    "status": "announced",
+    "round": "120 MW lease at the Abilene campus",
+    "amount": null,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://dcwire.example.com/granitepeak-cobaltline-lease",
+    "sourceLabel": "press",
+    "sample": true
+  },
+  {
+    "id": "granitepeak-abilene-ppa",
+    "date": "2026-12-06",
+    "type": "ppa",
+    "companySlug": "granitepeak",
+    "status": "announced",
+    "round": "15-year wind and solar PPA for the Abilene campus",
+    "amount": null,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://granitepeak.example.com/news/abilene-ppa",
+    "sourceLabel": "company",
+    "sample": true
+  },
+  {
+    "id": "tessellate-hbm-supply",
+    "date": "2026-12-08",
+    "type": "chip-supply",
+    "companySlug": "tessellate-semi",
+    "status": "announced",
+    "round": "Three-year HBM memory supply agreement",
+    "amount": null,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://tessellate.example.com/news/hbm-supply",
+    "sourceLabel": "company",
+    "sample": true
+  },
+  {
+    "id": "cobaltline-gpu-loan",
+    "date": "2026-12-08",
+    "type": "financing",
+    "companySlug": "cobaltline-cloud",
+    "status": "closed",
+    "round": "GPU-backed debt facility",
+    "amount": 1200000000,
+    "valuation": null,
+    "investors": [
+      {
+        "name": "Orrin Street Capital",
+        "lead": true
+      },
+      {
+        "name": "Saltmarsh Partners"
+      }
+    ],
+    "sourceUrl": "https://infrafinance.example.com/cobaltline-gpu-loan",
+    "sourceLabel": "press",
+    "sample": true
+  },
+  {
+    "id": "example-cloud-capex-2027",
+    "date": "2026-12-08",
+    "type": "capex",
+    "companySlug": "example-cloud-co",
+    "status": "announced",
+    "round": "Raises next year's capital spending forecast",
+    "amount": null,
+    "valuation": null,
+    "investors": [],
+    "sourceUrl": "https://examplecloud.example.com/investors/capex-update",
+    "sourceLabel": "filing",
+    "sample": true
   }
 ]

@@ -5,6 +5,9 @@ import { getCompanies, getCompany } from '@/lib/data';
 import {
   dealRows,
   directoryRows,
+  filingLinks,
+  listingCell,
+  statusCell,
   fundingCell,
   hqFootnote,
   lastRoundCell,
@@ -62,7 +65,14 @@ describe('directory', () => {
   it('New Companies: recent, non-bulk, max 6, newest first', () => {
     const fresh = newCompanies();
     expect(fresh.length).toBeLessThanOrEqual(6);
-    expect(fresh.map((c) => c.slug)).toEqual(['cinder-id', 'juniper-remit', 'driftwood-savings']);
+    expect(fresh.map((c) => c.slug)).toEqual([
+      'cobaltline-cloud',
+      'example-cloud-co',
+      'granitepeak',
+      'tessellate-semi',
+      'cinder-id',
+      'juniper-remit',
+    ]);
   });
 
   it('every company gets a static profile in the build (if built)', () => {
@@ -73,11 +83,87 @@ describe('directory', () => {
   });
 });
 
+describe('AI-infrastructure Directory (pivot Phase 5)', () => {
+  const rows = directoryRows();
+  const ai = rows.filter((r) => r.desks.includes('ai'));
+  const pf = rows.filter((r) => r.desks.includes('pf'));
+
+  it('defaults to AI infrastructure; fintech companies and banks stay under Personal Finance', () => {
+    expect(ai.length).toBeGreaterThan(150);
+    expect(ai.every((r) => r.category || r.pinned)).toBe(true);
+    expect(pf.some((r) => r.isBank) && pf.some((r) => r.isYc)).toBe(true);
+    expect(pf.find((r) => r.slug === 'nvidia')).toBeUndefined();
+    // Watchlist names that are also infra companies show in both views.
+    expect(rows.find((r) => r.slug === 'meta')!.desks).toEqual(['ai', 'pf']);
+    expect(rows[0].slug).toBe('lydite');
+  });
+
+  it('public SEC filers link 10-K/10-Q/8-K; new issuers add S-1 and 424B; foreign filers 20-F and 6-K', () => {
+    expect(filingLinks(getCompany('nvidia')!).map((l) => l.form)).toEqual(['10-K', '10-Q', '8-K']);
+    expect(filingLinks(getCompany('coreweave')!).map((l) => l.form)).toEqual([
+      '10-K',
+      '10-Q',
+      '8-K',
+      'S-1',
+      '424B',
+    ]);
+    expect(filingLinks(getCompany('sk-hynix')!).map((l) => l.form)).toEqual(['20-F', '6-K', 'F-1', '424B']);
+    expect(filingLinks(getCompany('nvidia')!)[0].url).toBe(
+      'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K&dateb=&owner=include&count=40',
+    );
+  });
+
+  it('private companies link Form D only when one exists', () => {
+    expect(filingLinks(getCompany('crusoe')!).map((l) => l.form)).toEqual(['D']);
+    expect(filingLinks(getCompany('mistral-ai')!)).toEqual([]);
+  });
+
+  it('listing and status cite their sources; an unsourced ticker reads "Not yet sourced"', () => {
+    const n = getCompany('nvidia')!;
+    expect(listingCell(n).text).toBe('Nasdaq: NVDA');
+    expect(listingCell(n).fn?.url).toMatch(/company_tickers_exchange\.json$/);
+    expect(listingCell(getCompany('omterra')!).text).toBe('Not yet sourced');
+    const x = getCompany('xai')!;
+    expect(statusCell(x).text).toBe('Subsidiary of SpaceX');
+    expect(statusCell(x).fn).toBeDefined();
+    expect(statusCell(getCompany('digitalbridge')!).text).toBe('Subsidiary of SoftBank Group');
+  });
+
+  it('real AI-infrastructure records carry no figures', () => {
+    for (const c of getCompanies().filter((c) => c.category && !c.sample)) {
+      expect(c.fundingTotal ?? null).toBeNull();
+      expect(c.lastRound ?? null).toBeNull();
+      expect(c.lastChecked).toBe('2026-12-14');
+      expect(fundingCell(c).status).not.toBe('sourced');
+    }
+  });
+
+  it('REIT supplemental links only where the company publishes one', () => {
+    const withSupp = getCompanies()
+      .filter((c) => c.supplementalUrl)
+      .map((c) => c.slug);
+    expect(withSupp.sort()).toEqual(['iron-mountain', 'uniti-group']);
+  });
+});
+
 describe('deals', () => {
   const rows = dealRows();
   it('formats amounts and keeps amountDisplay', () => {
     expect(rows.find((r) => r.id === 'halcyon-pay-series-c')!.amount.text).toBe('$120M');
     expect(rows.find((r) => r.id === 'first-heron-driftwood-merger')!.amount.text).toBe('$410M (stock)');
+  });
+  it('deals split by desk: AI-infrastructure types for infra companies, fintech deals under Personal Finance', () => {
+    expect(
+      rows
+        .filter((r) => r.desk === 'ai')
+        .map((r) => r.type)
+        .sort(),
+    ).toEqual(['capacity-lease', 'capex', 'chip-supply', 'financing', 'ppa']);
+    expect(rows.find((r) => r.id === 'halcyon-pay-series-c')!.desk).toBe('pf');
+    expect(rows.find((r) => r.id === 'granitepeak-abilene-lease')!.valuation.text).toBe('—');
+    expect(rows.find((r) => r.id === 'granitepeak-abilene-lease')!.investors.text).toBe(
+      'Tenant: Cobaltline Cloud',
+    );
   });
   it('null valuation reads "Not public"', () => {
     expect(rows.find((r) => r.id === 'ferrule-series-a')!.valuation.text).toBe('Not public');

@@ -131,11 +131,11 @@ export function checkFootnotes(d: Dataset): string[] {
   return [...new Set(errs)];
 }
 
-/** 3. No invented figures on real companies from watchlist or YC. */
+/** 3. No invented figures on real companies from the watchlist, YC or the AI-infrastructure list. */
 export function checkNoInventedFigures(d: Dataset): string[] {
   const errs: string[] = [];
   for (const c of d.rawCompanies) {
-    if (c.source !== 'watchlist' && c.source !== 'yc-directory') continue;
+    if (c.source !== 'watchlist' && c.source !== 'yc-directory' && c.source !== 'infra') continue;
     const bad = [
       c.fundingTotal ? 'fundingTotal' : null,
       c.lastRound ? 'lastRound' : null,
@@ -246,6 +246,10 @@ export function checkReferences(d: Dataset, topicIds: readonly string[]): string
     p.topics.forEach(
       (t) => !topics.has(t) && errs.push(`[7 references] post ${p.slug} → unknown topic ${t}`),
     );
+  }
+  for (const c of d.companies) {
+    if (c.parent?.slug && !companies.has(c.parent.slug))
+      errs.push(`[7 references] company ${c.slug} → unknown parent ${c.parent.slug}`);
   }
   const slugSeen = new Map<string, number>();
   d.companies.forEach((c) => slugSeen.set(c.slug, (slugSeen.get(c.slug) ?? 0) + 1));

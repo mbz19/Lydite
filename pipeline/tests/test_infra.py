@@ -267,3 +267,21 @@ def test_contact_email_only_sent_to_sec():
     assert seen["feeds.example.com/rss"] == "LyditeBot/0.1 (+https://lydite.com/about#sources)"
     assert seen["notsec.gov/rss"] == "LyditeBot/0.1 (+https://lydite.com/about#sources)"
     assert "x@example.com" not in seen["feeds.example.com/after-redirect"]
+
+
+def test_watchlist_agrees_with_the_directory():
+    """Phase 5: the Directory (companies.infra.json) holds the checked facts; the pipeline watchlist must not drift."""
+    import json
+    directory = json.loads((REPO / "content" / "data" / "companies.infra.json").read_text())
+    by_cik = {int(c["cik"]): c for c in directory if c.get("cik")}
+    by_ticker = {c["ticker"]: c for c in directory if c.get("ticker")}
+    for w in read_yaml(REPO / "pipeline" / "watchlist_infra.yaml"):
+        assert w["sec"] in ("edgar", "none"), f'{w["name"]}: sec {w["sec"]}'
+        if w["sec"] != "edgar":
+            continue
+        rec = by_cik.get(w["cik"]) if w.get("cik") else by_ticker.get(w["ticker"])
+        assert rec, f'{w["name"]}: no Directory record with its cik/ticker'
+        names = {rec["name"].lower(), *(n.lower() for n in rec.get("formerNames", []))}
+        assert w["name"].lower() in names or rec["name"].lower().startswith(w["name"].lower().split()[0]), (w["name"], rec["name"])
+        if w.get("ticker") and rec.get("ticker"):
+            assert w["ticker"] == rec["ticker"], (w["name"], w["ticker"], rec["ticker"])
