@@ -1,242 +1,617 @@
 {
   "https://abcnews.go.com/abcnews/moneyheadlines": {
-    "etag": "W/\"riCnI1q8AAPrVuDfZsdZqQ==\"",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "W/\"E74twCywDS0PYYMgIS4Lhg==\"",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://apnews.com/news-sitemap-content.xml": {
-    "last_modified": "Sun, 13 Dec 2026 21:12:41 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "last_modified": "Tue, 15 Dec 2026 01:34:48 GMT",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://arstechnica.com/ai/feed/": {
-    "etag": "\"acc891e7226bdc9907ea6cfac72e8aa0\"",
-    "last_modified": "Sun, 13 Dec 2026 12:05:14 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "\"a02b54e2bd87914e68197e26a415fac8\"",
+    "last_modified": "Mon, 14 Dec 2026 22:34:45 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://blog.google/technology/ai/rss/": {
-    "checked": "2026-12-13T21:17:14+00:00"
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://consumer.ftc.gov/blog/gd-rss.xml": {
-    "etag": "\"1797196506\"",
-    "last_modified": "Sun, 13 Dec 2026 21:15:06 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "\"1797298526\"",
+    "last_modified": "Tue, 15 Dec 2026 01:35:26 GMT",
+    "checked": "2026-12-15T01:37:03+00:00"
+  },
+  "https://datacenterpost.com/feed/": {
+    "last_modified": "Mon, 14 Dec 2026 17:30:54 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://datacentremagazine.com/sitemaps/news.xml": {
+    "last_modified": "Tue, 15 Dec 2026 01:36:47 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
   },
   "https://deepmind.google/blog/rss.xml": {
-    "etag": "\"GLbrjQ\"",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "\"DCLg5w\"",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeGVtRWA==": {
-    "etag": "459d3613cab8bed16efed7b91a2bb21b",
-    "last_modified": "Sun, 13 Dec 2026 21:12:59 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "8a5e29a0dda6d3a0d9c0aa7926e5ca58",
+    "last_modified": "Tue, 15 Dec 2026 01:00:00 GMT",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://feeds.arstechnica.com/arstechnica/tech-policy": {
-    "etag": "\"acc891e7226bdc9907ea6cfac72e8aa0\"",
-    "last_modified": "Sun, 13 Dec 2026 12:05:14 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "\"a02b54e2bd87914e68197e26a415fac8\"",
+    "last_modified": "Mon, 14 Dec 2026 22:34:45 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://feeds.bloomberg.com/economics/news.rss": {
-    "etag": "W/\"14c5-HK65r5yq8U+scC0CLtW+mHdP+14\"",
-    "checked": "2026-12-13T21:17:17+00:00"
+    "etag": "W/\"3b36-DSRp47RYNl1eBSoPwc7WkaGcqmw\"",
+    "checked": "2026-12-15T01:37:07+00:00"
   },
   "https://feeds.bloomberg.com/markets/news.rss": {
-    "etag": "W/\"41f3-zKeTIcjpYw+a/1jpih1C+gsJ63k\"",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "W/\"3a5d-QMWWK2eRKRpworwQP/23aJ5H+bQ\"",
+    "checked": "2026-12-15T01:37:06+00:00"
   },
   "https://feeds.bloomberg.com/technology/news.rss": {
-    "etag": "W/\"1e9d-qop+RRKXIM+Ho02pDdU6G7uri1E\"",
-    "checked": "2026-12-13T21:17:18+00:00"
+    "etag": "W/\"4099-5jnZ9PMZ4Y7Z1lXz1s0JciPQA7k\"",
+    "checked": "2026-12-15T01:37:08+00:00"
   },
   "https://feeds.nbcnews.com/nbcnews/public/business": {
-    "checked": "2026-12-13T21:17:15+00:00"
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://feeds.npr.org/1006/rss.xml": {
-    "checked": "2026-12-13T21:17:15+00:00"
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://finance.yahoo.com/news-sitemap.xml": {
-    "etag": "\"f93568af6a5acfb4703cdfa724bd8d52\"",
-    "last_modified": "Sun, 13 Dec 2026 21:14:25 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "\"e23a020cba4b0ec0b797dbae4bc09c34\"",
+    "last_modified": "Tue, 15 Dec 2026 01:35:38 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://fintech.global/feed/": {
-    "etag": "\"597f4287cb075c09e78035395ddcb7da-gzip\"",
-    "last_modified": "Fri, 11 Dec 2026 16:39:17 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "\"d267e6e3b992a3181e48569d12e58dd3-gzip\"",
+    "last_modified": "Mon, 14 Dec 2026 16:43:05 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://fintechmagazine.com/sitemaps/news.xml": {
-    "last_modified": "Sun, 13 Dec 2026 21:13:13 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "last_modified": "Tue, 15 Dec 2026 01:32:42 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
+  },
+  "https://heatmap.news/feeds/feed.rss": {
+    "etag": "\"d0505cdc4269bf1d19657da0f0e85943\"",
+    "last_modified": "Mon, 14 Dec 2026 14:11:02 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
   },
   "https://libertystreeteconomics.newyorkfed.org/feed/": {
-    "etag": "W/\"49f91e0d17667dd28e6bf765ea606626\"",
-    "last_modified": "Fri, 11 Dec 2026 14:21:34 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "W/\"c01ebe65e3e37de378abd03a71e7db66\"",
+    "last_modified": "Mon, 14 Dec 2026 17:46:25 GMT",
+    "checked": "2026-12-15T01:37:03+00:00"
   },
   "https://mistral.ai/news/rss": {
     "etag": "W/\"c7ce685ea915d62b3d5dc9ee788479b7-ssl\"",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://news.microsoft.com/source/feed/": {
-    "etag": "\"295ca0054fa8e0a73c9d2a3ca79b9c0f\"",
-    "last_modified": "Fri, 11 Dec 2026 18:44:45 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "\"01f17a4873d2cf5a9aad525ca42c34c5\"",
+    "last_modified": "Mon, 14 Dec 2026 20:35:05 GMT",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://openai.com/news/rss.xml": {
-    "checked": "2026-12-13T21:17:14+00:00"
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://rss.arxiv.org/rss/cs.AI": {
-    "etag": "142d66a659f6d21054ec11597ed09df7b751620467f7a5073a63d3a6f2b83226",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "24a9281d5f9cee59860a6c89a1390a54d8386880ffc31f9eb74d9e1d64704749",
+    "checked": "2026-12-15T01:37:05+00:00"
+  },
+  "https://rss.arxiv.org/rss/cs.AR": {
+    "etag": "f6890b5b0d0055dfbfd50b788675632abefabe8ba9d9f338085c9c87a263b206",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://rss.arxiv.org/rss/cs.DC": {
+    "etag": "ed44b9a6acb70ff19df97446c7005cbe6e77c9c1970ee061f8472db6ba0a895d",
+    "checked": "2026-12-15T01:37:08+00:00"
   },
   "https://rss.arxiv.org/rss/cs.LG": {
-    "etag": "7b20319b0634cf4cfa6f0324c564c2c194c6a26b0b527ff65bd2f1bfe87700fb",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "310ac1b3e1113a995306563e51695c1e4b8f9899459655127a0a86a85e5fadff",
+    "checked": "2026-12-15T01:37:06+00:00"
   },
   "https://rss.arxiv.org/rss/q-fin": {
-    "etag": "c1a6ed8ea92a7103d157be729f1243c8116acf42e11d81f8d13c918594be4e67",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "c89a749951b2059db0edbf06776cb8d298d7bf561a0ee190b55c6fdd4463e721",
+    "checked": "2026-12-15T01:37:03+00:00"
+  },
+  "https://semiengineering.com/feed/": {
+    "etag": "W/\"a380beb618a46bebe038f372e21e2b94\"",
+    "last_modified": "Mon, 14 Dec 2026 23:27:05 GMT",
+    "checked": "2026-12-15T01:37:08+00:00"
   },
   "https://tearsheet.co/feed/": {
-    "etag": "W/\"0edf3fbc739e485cfceee8a642bd25e0\"",
-    "last_modified": "Fri, 11 Dec 2026 17:11:06 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "W/\"8028eb36039a56d3e59835e422a1ef3e\"",
+    "last_modified": "Mon, 14 Dec 2026 12:30:00 GMT",
+    "checked": "2026-12-15T01:37:06+00:00"
   },
   "https://techcrunch.com/category/artificial-intelligence/feed/": {
-    "etag": "W/\"5eb51410caafc02c44cba3f0135e575e\"",
-    "last_modified": "Sun, 13 Dec 2026 20:10:17 GMT",
-    "checked": "2026-12-13T21:17:17+00:00"
+    "etag": "W/\"09ce98fd3ef37078b9ee1902cf292b7e\"",
+    "last_modified": "Tue, 15 Dec 2026 01:06:48 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://techcrunch.com/category/fintech/feed/": {
-    "etag": "W/\"5eb51410caafc02c44cba3f0135e575e\"",
-    "last_modified": "Sun, 13 Dec 2026 20:10:17 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "W/\"09ce98fd3ef37078b9ee1902cf292b7e\"",
+    "last_modified": "Tue, 15 Dec 2026 01:06:48 GMT",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://techcrunch.com/category/startups/feed/": {
-    "etag": "W/\"5eb51410caafc02c44cba3f0135e575e\"",
-    "last_modified": "Sun, 13 Dec 2026 20:10:17 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "W/\"09ce98fd3ef37078b9ee1902cf292b7e\"",
+    "last_modified": "Tue, 15 Dec 2026 01:06:48 GMT",
+    "checked": "2026-12-15T01:37:06+00:00"
   },
   "https://www.bankingdive.com/feeds/news/": {
-    "last_modified": "Fri, 11 Dec 2026 17:36:00 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "last_modified": "Mon, 14 Dec 2026 19:00:57 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
+  },
+  "https://www.bisnow.com/feed/": {
+    "etag": "\"f69d2f4bc0fd3a64aa138fc5da51467f-gzip\"",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.canarymedia.com/rss": {
+    "last_modified": "Tue, 15 Dec 2026 00:44:58 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.capacitymedia.com/rss": {
+    "etag": "\"a7f301937b3a163ed4c63c95b0988732\"",
+    "last_modified": "Mon, 14 Dec 2026 10:02:10 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.cbre.com/shared-sitemap/books.xml": {
+    "last_modified": "Tue, 15 Dec 2026 01:22:16 GMT",
+    "checked": "2026-12-15T01:37:09+00:00"
+  },
+  "https://www.cbre.com/shared-sitemap/brief.xml": {
+    "last_modified": "Tue, 15 Dec 2026 01:30:26 GMT",
+    "checked": "2026-12-15T01:37:08+00:00"
   },
   "https://www.cbsnews.com/latest/rss/moneywatch": {
-    "last_modified": "Sun, 13 Dec 2026 21:13:05 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "last_modified": "Tue, 15 Dec 2026 01:36:41 GMT",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://www.cfodive.com/feeds/news/": {
-    "last_modified": "Fri, 11 Dec 2026 21:07:23 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "last_modified": "Mon, 14 Dec 2026 21:39:33 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://www.cnbc.com/sitemap_news.xml": {
     "etag": "W/\"ce12-660cf6fddf4f4\"",
     "last_modified": "Sat, 21 Nov 2026 20:45:11 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://www.coindesk.com/arc/outboundfeeds/rss/": {
-    "etag": "W/\"NHwwk6Tbf8v5WU2aJibBsuUuksE\"",
-    "last_modified": "Sun, 13 Dec 2026 19:30:00 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "W/\"memRgICcCdb084VQaPDA0Kpqzba\"",
+    "last_modified": "Mon, 14 Dec 2026 23:13:16 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://www.consumerfinance.gov/about-us/newsroom/feed/": {
     "etag": "\"cf2d4f2b316921693e3174aab3eeda30\"",
     "last_modified": "Thu, 10 Dec 2026 05:00:00 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "checked": "2026-12-15T01:37:03+00:00"
   },
   "https://www.crowdfundinsider.com/feed/": {
-    "etag": "W/\"e7a1d929930163bd663d5bf8b4b4f1ba\"",
-    "last_modified": "Sun, 13 Dec 2026 21:13:17 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "W/\"21d6567291e3faa7a5058e24f680214a\"",
+    "last_modified": "Tue, 15 Dec 2026 00:53:09 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
+  },
+  "https://www.datacenterdynamics.com/en/rss/": {
+    "last_modified": "Mon, 14 Dec 2026 17:38:06 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.datacenterfrontier.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D": {
+    "last_modified": "Tue, 15 Dec 2026 01:28:03 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.datacenterknowledge.com/rss.xml": {
+    "last_modified": "Tue, 15 Dec 2026 01:37:07 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.eetimes.com/feed/": {
+    "etag": "W/\"5b428e3363b4317ad51062c9bab50336\"",
+    "last_modified": "Mon, 14 Dec 2026 23:00:17 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.eia.gov/rss/press_rss.xml": {
+    "etag": "\"80f3fd43287dd1:0\"",
+    "last_modified": "Tue, 08 Dec 2026 16:40:27 GMT",
+    "checked": "2026-12-15T01:37:08+00:00"
+  },
+  "https://www.energy.gov/newsroom/rss/": {
+    "checked": "2026-12-15T01:37:07+00:00"
   },
   "https://www.fdic.gov/rss.xml": {
-    "etag": "\"1797193149\"",
-    "last_modified": "Sun, 13 Dec 2026 20:19:09 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "\"1797295040\"",
+    "last_modified": "Tue, 15 Dec 2026 00:37:20 GMT",
+    "checked": "2026-12-15T01:37:03+00:00"
   },
   "https://www.federalreserve.gov/feeds/feds_notes.xml": {
     "etag": "W/\"3f9a97a9989dd1:0\"",
     "last_modified": "Fri, 11 Dec 2026 18:00:16 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://www.federalreserve.gov/feeds/press_all.xml": {
     "etag": "W/\"9ee4cab48889dd1:0\"",
     "last_modified": "Fri, 11 Dec 2026 16:00:13 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "checked": "2026-12-15T01:37:03+00:00"
+  },
+  "https://www.fierce-network.com/rss/xml": {
+    "etag": "W/\"1797297976\"",
+    "last_modified": "Tue, 15 Dec 2026 01:26:16 GMT",
+    "checked": "2026-12-15T01:37:06+00:00"
   },
   "https://www.finextra.com/rss/headlines.aspx": {
-    "last_modified": "Sun, 13 Dec 2026 21:04:02 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "last_modified": "Tue, 15 Dec 2026 01:32:09 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://www.finra.org/media-center/newsreleases/rss/": {
-    "etag": "W/\"1797048480\"",
-    "last_modified": "Sat, 12 Dec 2026 04:08:00 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "W/\"1797298222\"",
+    "last_modified": "Tue, 15 Dec 2026 01:30:22 GMT",
+    "checked": "2026-12-15T01:37:03+00:00"
   },
   "https://www.fintechfutures.com/rss.xml": {
-    "last_modified": "Sun, 13 Dec 2026 21:17:16 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "last_modified": "Tue, 15 Dec 2026 01:37:06 GMT",
+    "checked": "2026-12-15T01:37:06+00:00"
   },
   "https://www.forbes.com/news_sitemap.xml": {
-    "checked": "2026-12-13T21:17:16+00:00"
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://www.ftc.gov/feeds/press-release.xml": {
-    "etag": "\"1797196351\"",
-    "last_modified": "Sun, 13 Dec 2026 21:12:31 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "\"1797298343\"",
+    "last_modified": "Tue, 15 Dec 2026 01:32:23 GMT",
+    "checked": "2026-12-15T01:37:03+00:00"
+  },
+  "https://www.jll.com/en-us/sitemap.xml": {
+    "checked": "2026-12-15T01:37:08+00:00"
+  },
+  "https://www.latitudemedia.com/feed/": {
+    "etag": "W/\"f33b4e096c0c312d59f87fe5a3f23dad\"",
+    "last_modified": "Mon, 14 Dec 2026 13:52:19 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.lightreading.com/rss.xml": {
+    "last_modified": "Tue, 15 Dec 2026 01:37:06 GMT",
+    "checked": "2026-12-15T01:37:06+00:00"
   },
   "https://www.nist.gov/news-events/news/rss.xml": {
-    "etag": "\"1797195666-gzip\"",
-    "last_modified": "Sun, 13 Dec 2026 21:01:06 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "\"1797298229-gzip\"",
+    "last_modified": "Tue, 15 Dec 2026 01:30:29 GMT",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://www.occ.gov/rss/occ_news.xml": {
-    "etag": "\"80127b83fc88dd1:0\"",
-    "last_modified": "Thu, 10 Dec 2026 23:16:41 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "\"07245d46d8bdd1:0\"",
+    "last_modified": "Mon, 14 Dec 2026 01:52:52 GMT",
+    "checked": "2026-12-15T01:37:04+00:00"
   },
   "https://www.paymentsdive.com/feeds/news/": {
-    "last_modified": "Fri, 11 Dec 2026 15:52:00 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "last_modified": "Mon, 14 Dec 2026 16:01:00 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://www.pbs.org/newshour/feeds/rss/economy": {
-    "etag": "W/\"2612b3c584b613436ef5af7dbf109f33\"",
-    "last_modified": "Sun, 13 Dec 2026 21:13:44 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "W/\"784a0b374b30d363562d809b04adbf15\"",
+    "last_modified": "Tue, 15 Dec 2026 01:34:34 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
+  },
+  "https://www.powermag.com/feed/": {
+    "etag": "\"92607a10ca8d03978fd01819247ca420\"",
+    "last_modified": "Mon, 14 Dec 2026 17:43:52 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.prnewswire.com/rss/computer-electronics-latest-news/computer-electronics-latest-news-list.rss": {
+    "last_modified": "Tue, 15 Dec 2026 01:29:36 GMT",
+    "checked": "2026-12-15T01:37:08+00:00"
+  },
+  "https://www.prnewswire.com/rss/energy-latest-news/energy-latest-news-list.rss": {
+    "last_modified": "Tue, 15 Dec 2026 01:27:35 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
   },
   "https://www.prnewswire.com/rss/financial-services-latest-news/financial-services-latest-news-list.rss": {
-    "last_modified": "Sun, 13 Dec 2026 21:12:37 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "last_modified": "Tue, 15 Dec 2026 01:35:36 GMT",
+    "checked": "2026-12-15T01:37:03+00:00"
   },
   "https://www.pymnts.com/feed/": {
-    "etag": "W/\"a11e5552e3bfb77ae865045575015ac0\"",
-    "last_modified": "Sun, 13 Dec 2026 14:50:42 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "W/\"5c3a3a218d73097ab0bfe947c1de0232\"",
+    "last_modified": "Tue, 15 Dec 2026 01:11:33 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://www.retaildive.com/feeds/news/": {
-    "last_modified": "Fri, 11 Dec 2026 17:04:00 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "last_modified": "Mon, 14 Dec 2026 17:28:00 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1513845&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:42+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1622536&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:41+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1736297&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:42+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1769628&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:03+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1849056&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:58+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1853868&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:14+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1964789&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:42+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1973239&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:26+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1996810&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:35+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2020795&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:10+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2021728&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:13+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2042022&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:11+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2088896&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:14+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2120882&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:22+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2130357&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:13+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2161815&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:59+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=67347&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:40+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AEP&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:42+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMAT&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:32+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMD&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:23+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMKR&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:51+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMT&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:10+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMZN&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:14+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ANET&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:52+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=APLD&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:23+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=APO&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:12+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ASML&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:26+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AVGO&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:24+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BE&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:02+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BX&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:10+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CAT&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:01+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CDNS&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:15+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CEG&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:59+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CIEN&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:14+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CIFR&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:24+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CMI&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:36+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=COHR&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:43+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CORZ&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:41+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CRDO&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:42+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=D&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:56+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DELL&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:13+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DLR&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:59+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DUK&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:43+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EQIX&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:11+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ETN&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:35+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ETR&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:59+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EXC&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:00+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FN&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:21+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GLW&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:52+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GLXY&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:03+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GOOGL&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:13+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HPE&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:14+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HUBB&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:41+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IBM&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:22+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=INTC&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:41+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IREN&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:23+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IRM&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:09+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=JBL&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:14+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=KKR&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:40:12+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=KLAC&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:25+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LITE&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:51+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LRCX&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:33+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MARA&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:43+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=META&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:14+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MRVL&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:24+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MSFT&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:13+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MU&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:25+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NEE&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:00+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NRG&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:52+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVDA&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:23+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVT&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:47+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ORCL&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:22+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=OWL&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:44+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=POWL&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:42+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PPL&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:01+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PWR&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:40+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RIOT&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:43+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RMBS&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:21+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SMCI&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:53+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SMR&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:02+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SNPS&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:15+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SO&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:43+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TSM&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:37:26+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VRT&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:34+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VST&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:44+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=WMB&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:38:56+00:00"
+  },
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=WULF&type=&dateb=&owner=include&count=100&output=atom": {
+    "checked": "2026-12-15T01:39:24+00:00"
   },
   "https://www.sec.gov/enforcement-litigation/litigation-releases/rss": {
-    "etag": "\"1797173333\"",
-    "last_modified": "Sun, 13 Dec 2026 14:48:53 GMT",
-    "checked": "2026-12-13T21:17:15+00:00"
+    "etag": "\"1797296796\"",
+    "last_modified": "Tue, 15 Dec 2026 01:06:36 GMT",
+    "checked": "2026-12-15T01:37:03+00:00"
   },
   "https://www.sec.gov/news/pressreleases.rss": {
-    "etag": "\"1797196486\"",
-    "last_modified": "Sun, 13 Dec 2026 21:14:46 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "\"1797298355\"",
+    "last_modified": "Tue, 15 Dec 2026 01:32:35 GMT",
+    "checked": "2026-12-15T01:37:03+00:00"
+  },
+  "https://www.servethehome.com/feed/": {
+    "etag": "\"ec73919979a89aaad338f4257f338dca\"",
+    "last_modified": "Mon, 14 Dec 2026 23:16:36 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
   },
   "https://www.theblock.co/rss.xml": {
-    "etag": "W/\"bc2f12120e0ddb6a76ff556b5c6c7f64\"",
-    "last_modified": "Sun, 13 Dec 2026 19:49:19 GMT",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "W/\"de462fff4a8a2927fe7da7a106e631dd\"",
+    "last_modified": "Mon, 14 Dec 2026 23:59:32 GMT",
+    "checked": "2026-12-15T01:37:05+00:00"
   },
   "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml": {
-    "etag": "W/\"f98172f70cad7a893758d1baa995a67f\"",
-    "checked": "2026-12-13T21:17:16+00:00"
+    "etag": "W/\"42ebec311d833e01e4c26af63dbff65a\"",
+    "checked": "2026-12-15T01:37:05+00:00"
+  },
+  "https://www.tomshardware.com/feeds/all": {
+    "checked": "2026-12-15T01:37:07+00:00"
+  },
+  "https://www.utilitydive.com/feeds/news/": {
+    "last_modified": "Mon, 14 Dec 2026 14:31:22 GMT",
+    "checked": "2026-12-15T01:37:07+00:00"
   },
   "https://www.whitehouse.gov/news/feed/": {
-    "etag": "W/\"8f4ea0c8340ac6e063df224e75a13dae\"",
-    "last_modified": "Sun, 13 Dec 2026 15:33:55 GMT",
-    "checked": "2026-12-13T21:17:14+00:00"
+    "etag": "W/\"2c5ddf807af4af3669b64b28fa458b0d\"",
+    "last_modified": "Tue, 15 Dec 2026 00:40:49 GMT",
+    "checked": "2026-12-15T01:37:04+00:00"
   }
 }
