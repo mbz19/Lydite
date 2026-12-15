@@ -7,6 +7,7 @@ window_hours: 36
 dedupe_hours: 48
 published_lookback_days: 7     # stories.json entries this recent are dedupe anchors (§6)
 max_candidates: 60             # articles fetched per run; 40 until the infra sources (Phase 4)
+max_candidates_per_publisher: 8   # of max_candidates; one whole-site feed (Yahoo) must not fill the run (Merik, 2026-12-14)
 max_models_candidates: 20      # of max_candidates (§7), Models & Labs items; was max_ai_tech_candidates
 min_words_ungated: 350
 fuzzy_title_threshold: 88      # rapidfuzz token_set_ratio (§6)

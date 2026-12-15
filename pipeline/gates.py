@@ -15,6 +15,19 @@ DROP_PATH = "path-rule"
 DROP_NON_US = "non-us"
 DROP_NO_KEYWORD = "no-keyword-match"
 DROP_LANGUAGE = "non-english"
+DROP_LAW_FIRM = "law-firm-notice"
+# Shareholder-lawsuit solicitations from law firms ("Securities Fraud Lawsuit … Contact the … Law Group"). They name
+# real companies, ride wire feeds and score high on tier, but they are ads, not news (Merik, 2026-12-14).
+LAW_FIRM_RX = re.compile(
+    r"\b(?:securities\s+(?:fraud|class\s+action|law)\b.*\b(?:lawsuit|violations|investigation)|"
+    r"class\s+action\s+(?:lawsuit|filed|alert|reminder|deadline)|"
+    r"(?:investors?|shareholders?)\s+(?:who\s+(?:lost|suffered)|with\s+(?:large\s+)?losses|alert|rights)|"
+    r"(?:lead\s+plaintiff|deadline\s+alert)|"
+    r"contact\s+(?:the\s+)?[\w&.,' -]{2,40}?\s+law\s+(?:group|firm|offices?)|"
+    r"(?:rosen|pomerantz|levi\s*&\s*korsinsky|bragar\s+eagel|faruqi|glancy|gross\s+law|schall|bernstein\s+liebhard|"
+    r"kessler\s+topaz|robbins\s+geller|bronstein|portnoy|hagens\s+berman|sbs\s+law|djs\s+law)\b)",
+    re.I,
+)
 FUTURE_SLACK = timedelta(hours=1)
 
 _ES_PT = {"de", "la", "el", "los", "las", "del", "para", "con", "por", "una", "um", "uma", "dos", "das", "não", "y", "en",
@@ -165,6 +178,9 @@ class Gates:
         # 4b. Language: Lydite is English-only
         if looks_non_english(item.title, item.language):
             return DROP_LANGUAGE
+        # 4c. Law-firm shareholder-lawsuit solicitations
+        if LAW_FIRM_RX.search(item.title):
+            return DROP_LAW_FIRM
         text = f"{item.title} {item.excerpt}"
         # 5. US filter
         if src.get("us_filter") and self.non_us.any(text) and not (

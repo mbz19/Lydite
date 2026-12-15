@@ -285,3 +285,33 @@ def test_watchlist_agrees_with_the_directory():
         assert w["name"].lower() in names or rec["name"].lower().startswith(w["name"].lower().split()[0]), (w["name"], rec["name"])
         if w.get("ticker") and rec.get("ticker"):
             assert w["ticker"] == rec["ticker"], (w["name"], w["ticker"], rec["ticker"])
+
+
+def test_law_firm_lawsuit_notices_are_dropped_and_news_is_not():
+    from pipeline.gates import LAW_FIRM_RX
+
+    ads = [
+        "SMR Investors Have Opportunity to Lead NuScale Power Corporation Securities Fraud Lawsuit with SBS Law",
+        "Intel Corporation Sued for Securities Law Violations - Contact the DJS Law Group to Discuss Your Rights - INTC",
+        "CoreWeave Class Action Lawsuit Filed: Investors With Losses Should Contact the Firm",
+        "ROSEN, A TOP RANKED LAW FIRM, Encourages Oklo Inc. Investors to Secure Counsel",
+        "Shareholder Alert: Pomerantz Law Firm Investigates Claims On Behalf of Investors of Vertiv",
+    ]
+    news = [
+        "SEC charges crypto lender with securities fraud",
+        "Applied Digital sues rival Nscale's CRO over alleged trade secret theft",
+        "FTC sues to block the Synopsys deal",
+        "CoreWeave Closes $4.3 Billion Investment-Grade Financing Facility",
+        "Investors pour money into AI data centers",
+    ]
+    assert all(LAW_FIRM_RX.search(t) for t in ads), [t for t in ads if not LAW_FIRM_RX.search(t)]
+    assert not any(LAW_FIRM_RX.search(t) for t in news), [t for t in news if LAW_FIRM_RX.search(t)]
+
+
+def test_publisher_cap_groups_source_ids_by_publisher():
+    from pipeline.run import publisher_of
+
+    sources = {"yahoo-finance-pf": {"publisher": "Yahoo Finance"}, "yahoo-finance-tech": {"publisher": "Yahoo Finance"}}
+    assert publisher_of(sources, "yahoo-finance-pf") == publisher_of(sources, "yahoo-finance-tech") == "yahoo finance"
+    assert publisher_of(sources, "unknown-feed") == "unknown-feed"
+    assert yaml.safe_load((REPO / "pipeline" / "config.yaml").read_text())["max_candidates_per_publisher"] == 8

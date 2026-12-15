@@ -82,6 +82,13 @@ def ingestible(src: dict) -> bool:
     return src.get("ingest", True) and src.get("status", "ok") not in SKIP_STATUSES and bool(src.get("feeds"))
 
 
+def publisher_of(sources: dict, source_id: str) -> str:
+    """The publisher a source belongs to (several source ids can share one: Yahoo's sitemap sections). Primary
+    sources such as SEC EDGAR and wire press releases count by source id, so they are capped per feed."""
+    src = sources.get(source_id, {})
+    return (src.get("publisher") or source_id).strip().lower()
+
+
 def prelim_score(item: Item, now: datetime, window: timedelta, sources: dict | None = None) -> float:
     """Extraction order (§7): tier + keyword hits + recency + the site's section weight (lib/rank.ts), so AI
     Infrastructure candidates come before a flood of papers or whole-site feeds."""
@@ -253,15 +260,25 @@ def run(args, *, paths: Paths | None = None, transport: httpx.BaseTransport | No
                         have.add(m.url)
 
         # ── Candidates for extraction (§7): top max_cand by preliminary score, ≤ max_models_candidates Models & Labs ──
+        # A publisher (all of its source ids, e.g. Yahoo's three sitemap sections) takes at most
+        # max_candidates_per_publisher slots, so one whole-site feed can't crowd out the trade press.
         live.sort(key=lambda c: -prelim_score(c.rep, now, window, sources))
+        per_pub_cap = cfg.get("max_candidates_per_publisher") or max_cand
         chosen, ai_n, deferred = [], 0, []
+        per_pub: Counter[str] = Counter()
         for c in live:
             is_ai = c.rep.section_hint == "models"
-            if len(chosen) >= max_cand or (is_ai and ai_n >= cfg["max_models_candidates"]):
+            pub = publisher_of(sources, c.rep.source_id)
+            if (
+                len(chosen) >= max_cand
+                or (is_ai and ai_n >= cfg["max_models_candidates"])
+                or (pub and per_pub[pub] >= per_pub_cap)
+            ):
                 deferred.append(c)  # not processed: may return in a later run
                 continue
             chosen.append(c)
             ai_n += is_ai
+            per_pub[pub] += 1
         for c in deferred:  # dropped for this run, and marked seen like every processed item (§9)
             for m in c.members:
                 stats[m.source_id].dropped["candidate-cap"] += 1
@@ -559,7 +576,7 @@ def render_report(*, run_id, mode, now, args, sources, active, stats, clusters, 
     L.append("")
     L.append(f"- Feeds: fetched {sum(s.fetched for s in stats.values())}, 304 {sum(s.not_modified for s in stats.values())}, errors {sum(len(s.errors) for s in stats.values())}")
     L.append(f"- Items parsed {sum(s.items for s in stats.values())}, new {sum(s.new for s in stats.values())}")
-    gate_order = ["window", "seen", "excluded-domain", "path-rule", "non-english", "non-us", "no-keyword-match"]
+    gate_order = ["window", "seen", "excluded-domain", "path-rule", "non-english", "law-firm-notice", "non-us", "no-keyword-match"]
     L.append("- Gates: " + ", ".join(f"{g} {tot.get(g, 0)}" for g in gate_order))
     L.append(f"- Clusters: {clusters} · sent to extraction: {chosen} · deferred (candidate cap): {tot.get('candidate-cap', 0)}")
     ex_status = Counter(e.status for _, e in extracted)

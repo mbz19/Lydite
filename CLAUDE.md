@@ -161,6 +161,10 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   Network, Light Reading and Capacity Media (all strict and US-filtered: mostly telecom). Checked and not added:
   Network World (robots.txt disallows its feed), The Next Platform (robots.txt), SDxCentral, Computer Weekly and HPCwire
   (403), insideHPC (TLS error), DatacenterNews (US site's certificate is invalid; the Asia edition is out of scope).
+  **Per-publisher cap (Merik, 2026-12-14):** `max_candidates_per_publisher: 8` of the 60 extraction slots per run,
+  counted by `publisher` (Yahoo's three sitemap sections are one publisher), because Yahoo's whole-site sitemap is
+  always freshest and filled 30+ of 40 queued items. Law-firm shareholder-lawsuit notices are dropped at the gates
+  (`gates.LAW_FIRM_RX`, reason `law-firm-notice`).
   `parse._loose_date` reads zone-less US dates such as Fierce's "Dec 14, 2026 1:14pm" as US Eastern; otherwise those
   items were dated at fetch time and old articles looked new.
 - Tests: `pipeline/.venv/bin/python -m pytest pipeline/tests -q` (no network).

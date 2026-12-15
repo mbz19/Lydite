@@ -157,9 +157,23 @@ def test_queue_per_run_limit(repo, web):
              for i in range(45)]
     web.add("https://trade.test/feed/", rss(items))
     cfg = (repo.config).read_text().replace("max_candidates: 40", "max_candidates: 60")
+    cfg = cfg.replace("max_candidates_per_publisher: 8", "max_candidates_per_publisher: 100")  # one feed here
     repo.config.write_text(cfg)
     res = run(Args(sources="trade"), paths=repo, transport=web.transport, now=NOW, sleep=lambda s: None)
     assert len(read_json(repo.queue)) == 40 and "queue-cap 5" in res.report
+
+
+def test_one_publisher_takes_at_most_its_share_of_candidates(repo, web):
+    import random
+
+    rnd = random.Random(7)
+    word = lambda: "".join(rnd.choice("bcdfghklmnprstvz") + rnd.choice("aeiou") for _ in range(3)).capitalize()
+    items = [{"title": f"{word()} {word()} bank {word()} checking account {word()} {word()}", "link": f"https://trade.test/s{i}",
+              "desc": "The bank raised rates on savings and checking accounts for all customers this week, it said.", "hours_ago": 1 + i / 10}
+             for i in range(20)]
+    web.add("https://trade.test/feed/", rss(items))
+    res = run(Args(sources="trade"), paths=repo, transport=web.transport, now=NOW, sleep=lambda s: None)
+    assert len(read_json(repo.queue)) == 8 and "candidate-cap" in res.report
 
 
 def test_already_published_is_dropped(repo, web):
