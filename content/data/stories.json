@@ -4936,5 +4936,821 @@
     "consumerImpact": 0,
     "sample": false,
     "reviewedBy": "Merik"
+  },
+  {
+    "slug": "taiwan-s-tsmc-reaches-record-74-global-foundry-market-share-2026-12-14",
+    "headline": "Taiwan's TSMC reaches record 74% global foundry market share",
+    "excerpt": "Taiwan Semiconductor Manufacturing Co (TSMC) (TWSE: 2330, NYSE: TSM) took a record 74% of the global foundry market in the third quarter, up from 72.5% in the second, Taipei Times reported on December 14, citing market researcher TrendForce.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/articles/taiwans-tsmc-reaches-record-74-010627384.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T20:06:27-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "sk-hynix-nasdaqgs-skhy-wins-second-straight-gsa-award-as-hbm-push-2026-12-14",
+    "headline": "SK hynix (NasdaqGS:SKHY) Wins Second Straight GSA Award As HBM Push Gains Attention",
+    "excerpt": "SK hynix (NasdaqGS:SKHY) received major recognition at the Global Semiconductor Alliance Awards for the second consecutive year. The award highlights the company's high bandwidth memory, or HBM, progress for AI applications and related research efforts.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/articles/sk-hynix-nasdaqgs-skhy-wins-001301859.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T19:13:01-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [
+      "sk-hynix"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "synopsys-files-8-k-departure-of-directors-or-certain-officers-item-5-2026-12-14",
+    "headline": "Synopsys files 8-K: Departure of Directors or Certain Officers (Item 5.02)",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "filing",
+    "sourceName": "SEC EDGAR",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/883241/000119312526496038/0001193125-26-496038-index.htm",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T16:30:12-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [
+      "synopsys"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "agency": "sec",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "cloudflare-announces-cloudflare-everywhere-bringing-its-platform-to-2026-12-14",
+    "headline": "Cloudflare Announces Cloudflare Everywhere, Bringing Its Platform to Customers' Own Data Centers and Private Clouds",
+    "excerpt": "SAN FRANCISCO--(BUSINESS WIRE)--Companies will be able to run the building blocks of Cloudflare's platform in a private cloud or an on-premises data center.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "company",
+    "sourceName": "Press release",
+    "sourceUrl": "http://www.businesswire.com/news/home/20261214013208/en/Cloudflare-Announces-Cloudflare-Everywhere-Bringing-Its-Platform-to-Customers-Own-Data-Centers-and-Private-Clouds/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T16:17:00-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "alsoCoveredBy": [
+      {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/technology/articles/cloudflare-announces-cloudflare-everywhere-bringing-211700936.html"
+      }
+    ],
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "chamath-palihapitiya-warns-the-ai-data-center-boom-is-hitting-a-2026-12-14",
+    "headline": "Chamath Palihapitiya Warns the AI Data Center Boom Is Hitting a Funding Wall",
+    "excerpt": "SPY has dropped 7% this month as Chamath Palihapitiya points to NScale pausing a West Virginia data center for Anthropic after failing to raise money.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/chamath-palihapitiya-warns-ai-data-000728162.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T19:07:28-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "ai-is-at-the-cusp-of-recursive-self-improvement-says-microns-ceo-he-2026-12-14",
+    "headline": "AI Is at “the Cusp of Recursive Self-Improvement,” Says Micron’s CEO. He Needs That to Keep Demand Running Hot",
+    "excerpt": "Micron Technology (MU) CEO Sanjay Mehrotra believes recursive self-improvement in AI could become another major driver of memory demand. Sandisk (SNDK) saw its data center revenue surge 61% sequentially, while Lam Research (LRCX) reported 62% year-over-year systems revenue growth.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/ai-cusp-recursive-self-improvement-000627264.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T19:06:27-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "will-the-nvidia-scandal-help-rival-chip-makers-2026-12-14",
+    "headline": "Will the Nvidia scandal help rival chip makers?",
+    "excerpt": "Beneath the scandal whirling around the leadership of Nvidia lies a company that has a dominant position in the market for chips used to train and operate AI.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/nvidia-scandal-help-rival-chip-000322924.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T19:03:22-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [
+      "nvidia"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "buried-in-jensen-huang-s-testimony-nvidia-plans-to-stop-selling-its-2026-12-14",
+    "headline": "Buried in Jensen Huang's Testimony: Nvidia Plans to Stop Selling Its Newest AI Systems to Some Customers",
+    "excerpt": "Most of the headlines from Nvidia (NASDAQ: NVDA) CEO Jensen Huang's closed-door House Intelligence Committee testimony on Dec. 10 focused on his apology for \"poor judgment about security\" and his admission that Nvidia chips were indeed diverted to China.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Yahoo Finance",
+    "sourceUrl": "https://finance.yahoo.com/technology/ai/articles/buried-jensen-huangs-testimony-nvidia-230402887.html",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T18:04:02-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [
+      "nvidia"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "meta-s-1m-investment-the-first-of-120m-commitment-to-the-power-to-2026-12-14",
+    "headline": "Meta's $1M investment the first of $120M commitment to The Power to Care, supporting Entergy Louisiana customers in need",
+    "excerpt": "Funding will help vulnerable Louisiana households access utility bill assistance BATON ROUGE, La., Dec.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "company",
+    "sourceName": "Press release",
+    "sourceUrl": "https://www.prnewswire.com/news-releases/metas-1m-investment-the-first-of-120m-commitment-to-the-power-to-care-supporting-entergy-louisiana-customers-in-need-302966933.html",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T14:41:00-05:00",
+    "topics": [
+      "power-grid"
+    ],
+    "segments": [],
+    "companies": [
+      "entergy"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "power-grid",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "duke-energy-files-424b3-prospectus-2026-12-14",
+    "headline": "Duke Energy files 424B3: Prospectus",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "filing",
+    "sourceName": "SEC EDGAR",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000055/0001326160-26-000055-index.htm",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T12:46:46-05:00",
+    "topics": [
+      "power-grid"
+    ],
+    "segments": [],
+    "companies": [
+      "duke-energy"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "power-grid",
+    "agency": "sec",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "federal-permitting-law-will-change-how-data-centers-compete-for-power-2026-12-14",
+    "headline": "Federal Permitting Law Will Change How Data Centers Compete For Power",
+    "excerpt": "Industry players expect the BAAJA permitting law to raise data center power costs, reshape grid access and accelerate behind-the-meter generation.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Bisnow",
+    "sourceUrl": "https://www.bisnow.com/news/national/data-center-power/federal-permitting-law-will-change-how-data-centers-compete-for-power",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T15:00:27-05:00",
+    "topics": [
+      "policy"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "policy",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "report-punitive-taxes-on-data-center-power-usage-can-backfire-2026-12-14",
+    "headline": "Report: Punitive Taxes on Data Center Power Usage Can Backfire",
+    "excerpt": "Unequal Tax Law in 12 States Discriminates Against Data Centers; Recent Trends Could Discourage Self-Generated Power WASHINGTON, Dec.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "company",
+    "sourceName": "Press release",
+    "sourceUrl": "https://www.prnewswire.com/news-releases/report-punitive-taxes-on-data-center-power-usage-can-backfire-302966806.html",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T11:58:00-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "picojool-names-ajit-barve-vice-president-of-engineering-2026-12-14",
+    "headline": "PicoJool Names Ajit Barve Vice President of Engineering",
+    "excerpt": "PALO ALTO, Calif.--(BUSINESS WIRE)--PicoJool, a developer of VCSEL-based optical connectivity for AI infrastructure, announced that Ajit Barve has joined the company as vice president of engineering.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "company",
+    "sourceName": "Press release",
+    "sourceUrl": "http://www.businesswire.com/news/home/20261214604216/en/PicoJool-Names-Ajit-Barve-Vice-President-of-Engineering/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T11:00:00-05:00",
+    "topics": [
+      "capex-financing"
+    ],
+    "segments": [],
+    "companies": [
+      "lumentum"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "capex-financing",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "how-one-bad-optical-link-can-stall-an-entire-ai-cluster-2026-12-14",
+    "headline": "How one bad optical link can stall an entire AI cluster",
+    "excerpt": "EXCLUSIVE: Cisco optical networking chief Bill Gartner explains why the economic consequences of optical component failures have never been greater.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Fierce Network",
+    "sourceUrl": "https://www.fierce-network.com/broadband/how-one-bad-optical-link-can-stall-entire-ai-cluster",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T13:25:00-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "coreweave-closes-4-3-billion-investment-grade-financing-facility-2026-12-14",
+    "headline": "CoreWeave Closes $4.3 Billion Investment-Grade Financing Facility, Further Capitalizing on the Strength of its Contracted Customer Demand",
+    "excerpt": "LIVINGSTON, N.J.--(BUSINESS WIRE)--CoreWeave, Inc. (Nasdaq: CRWV), The Essential Cloud for AI®, today announced it has closed a $4.3 billion investment-grade rated delayed draw term loan facility (“DDTL 4.5 Facility”).",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "company",
+    "sourceName": "Press release",
+    "sourceUrl": "http://www.businesswire.com/news/home/20261214713654/en/CoreWeave-Closes-4.3-Billion-Investment-Grade-Financing-Facility-Further-Capitalizing-on-the-Strength-of-its-Contracted-Customer-Demand/?feedref=JjAwJuNHiystnCoBq_hl-WsGkFyUNMTSNrPsg57HLEqqcp-o_pnudlUwsb5apQ1S4gUE65BTfjH3-pSuqdv0gW3cb3F4oTIgUqCPafFkgu5AneicJQDNboWvodvG82E0",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T08:30:00-05:00",
+    "topics": [
+      "neoclouds"
+    ],
+    "segments": [
+      "payments"
+    ],
+    "companies": [
+      "coreweave",
+      "yc-grade"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 3,
+    "sample": false,
+    "aiTopic": "neoclouds",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "oil-prices-fall-amid-potential-iran-conflict-de-escalation-key-2026-12-14",
+    "headline": "Oil Prices Fall Amid Potential Iran Conflict De-Escalation : Key Implications for Fintech, Crypto, AI Infrastructure Heading into 2027",
+    "excerpt": "Global energy markets experienced a dramatic shift on Friday as Brent crude slipped under the $85 per barrel threshold for the first time since August, fueled by growing optimism over a potential diplomatic easing in the ongoing Iran conflict.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/329280-oil-prices-fall-amid-potential-iran-conflict-de-escalation-key-implications-for-fintech-crypto-ai-infrastructure-heading-into-2027/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T13:11:48-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "space-compute-for-who-2026-12-14",
+    "headline": "Space compute for who?",
+    "excerpt": "Unpacking demand for the orbital data center revolution",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "DCD",
+    "sourceUrl": "https://www.datacenterdynamics.com/en/analysis/space-compute-for-who/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T12:16:53-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds-2026-12-14",
+    "headline": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
+    "excerpt": "Cooling AI chips has become one of the industry’s most stubborn and expensive bottlenecks.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "TechCrunch",
+    "sourceUrl": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T12:00:00-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "soluna-and-applied-digital-close-jv-for-project-dorothy-3-data-center-2026-12-14",
+    "headline": "Soluna and Applied Digital close JV for Project Dorothy 3 data center in Texas",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "DCD",
+    "sourceUrl": "https://www.datacenterdynamics.com/en/news/soluna-and-applied-digital-close-jv-for-project-dorothy-3-data-center-in-texas/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T11:50:24-05:00",
+    "topics": [
+      "capex-financing"
+    ],
+    "segments": [],
+    "companies": [
+      "applied-digital"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "capex-financing",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "stack-infrastructure-and-openai-consider-data-center-in-watford-uk-2026-12-14",
+    "headline": "Stack Infrastructure and OpenAI consider data center in Watford, UK",
+    "excerpt": "Stack lining up \"several billions\" in investment for project",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "DCD",
+    "sourceUrl": "https://www.datacenterdynamics.com/en/news/stack-infrastructure-and-openai-consider-data-center-in-watford-uk/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T11:50:12-05:00",
+    "topics": [
+      "capex-financing"
+    ],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "openai",
+      "stack-infrastructure"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "capex-financing",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "republican-senator-proposes-one-year-moratorium-on-ai-data-centers-2026-12-14",
+    "headline": "Republican senator proposes one-year moratorium on AI data centers",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "DCD",
+    "sourceUrl": "https://www.datacenterdynamics.com/en/news/republican-senator-proposes-one-year-moratorium-on-ai-data-centers/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T11:47:19-05:00",
+    "topics": [
+      "policy"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "policy",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "anthropic-ceo-dario-amodei-says-nvidias-jensen-huang-and-metas-mark-2026-12-14",
+    "headline": "Anthropic CEO Dario Amodei Says Nvidia’s Jensen Huang and Meta’s Mark Zuckerburg Don’t Fully Understand How AI Systems Work",
+    "excerpt": "Anthropic (NASDAQ: ANT) has formally escalated its internal warning levels regarding advanced artificial intelligence, concluding that frontier large language models carry a higher likelihood of triggering severe, unintended harm by acting contrary to human goals than they did just four…",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Crowdfund Insider",
+    "sourceUrl": "https://www.crowdfundinsider.com/2026/12/329278-anthropic-ceo-dario-amodei-says-nvidias-jensen-huang-and-metas-mark-zuckerburg-dont-fully-understand-how-ai-systems-work/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T11:40:35-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [
+      "big-tech"
+    ],
+    "companies": [
+      "anthropic",
+      "nvidia"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "fiber-density-in-ai-clusters-why-lanes-and-tiers-drive-network-growth-2026-12-14",
+    "headline": "Fiber density in AI clusters: Why lanes and tiers drive network growth",
+    "excerpt": "How AI clusters multiply fiber from the accelerator port to the campus, and how to plan for it",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "DCD",
+    "sourceUrl": "https://www.datacenterdynamics.com/en/whitepapers/fiber-density-in-ai-clusters-why-lanes-and-tiers-drive-network-growth/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T11:38:57-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "hewlett-packard-enterprise-files-10-k-annual-report-2026-12-14",
+    "headline": "Hewlett Packard Enterprise files 10-K: Annual report",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "filing",
+    "sourceName": "SEC EDGAR",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000100/0001645590-26-000100-index.htm",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T08:15:22-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [
+      "hewlett-packard-enterprise"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "agency": "sec",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "goldco-direct-llc-trevor-gerszt-johnathan-douglas-jd-koehler-kenneth-2026-12-14",
+    "headline": "Goldco Direct LLC; Trevor Gerszt; Johnathan Douglas (“JD”) Koehler; Kenneth (“Sean”) Dozier; James Assalley",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "regulation",
+    "sourceLabel": "regulator",
+    "sourceName": "SEC",
+    "sourceUrl": "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26718",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T18:07:48-05:00",
+    "topics": [
+      "regulation"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "regStatus": "enforcement",
+    "agency": "sec",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "tsmc-targets-830x-ai-memory-bandwidth-leap-by-2029-with-3d-stacked-2026-12-14",
+    "headline": "TSMC targets 830x AI memory bandwidth leap by 2029 with 3D-stacked SRAM",
+    "excerpt": "Larger CoWoS packages, advanced HBM base dies, and vertically integrated memory enable unprecedented bandwidth for future AI accelerators.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Tom's Hardware",
+    "sourceUrl": "https://www.tomshardware.com/tech-industry/artificial-intelligence/tsmc-targets-830x-ai-memory-bandwidth-leap-by-2029-with-3d-stacked-sram-cowos-roadmap-scales-to-24-hbm5e-stacks-on-massive-interposers-over-12-000-mm2",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T10:37:18-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "applied-digital-files-8-k-entry-into-a-material-definitive-agreement-2026-12-14",
+    "headline": "Applied Digital files 8-K: Entry into a Material Definitive Agreement (Item 1.01); Creation of a Direct Financial Obligation or an Obligation under an Off-Balance Sheet Arrangement of a Registrant (Item 2.03)",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "filing",
+    "sourceName": "SEC EDGAR",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/0001493152-26-056589-index.htm",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T07:30:26-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [
+      "payments"
+    ],
+    "companies": [
+      "applied-digital",
+      "yc-balance"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "agency": "sec",
+    "alsoCoveredBy": [
+      {
+        "name": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/0001769628-26-000496-index.htm"
+      }
+    ],
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "terawulf-files-8-k-regulation-fd-disclosure-item-7-01-other-events-2026-12-14",
+    "headline": "TeraWulf files 8-K: Regulation FD Disclosure (Item 7.01); Other Events (Item 8.01)",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "filing",
+    "sourceName": "SEC EDGAR",
+    "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/0001628280-26-078720-index.htm",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T07:25:05-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [],
+    "companies": [
+      "terawulf"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "agency": "sec",
+    "alsoCoveredBy": [
+      {
+        "name": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/0001193125-26-495937-index.htm"
+      },
+      {
+        "name": "SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110465926136948/0001104659-26-136948-index.htm"
+      }
+    ],
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "puct-signs-off-on-1-2gw-aws-power-deal-at-vistra-s-comanche-peak-2026-12-14",
+    "headline": "PUCT signs off on 1.2GW AWS power deal at Vistra's Comanche Peak nuclear plant in Texas",
+    "excerpt": "Set to power a planned AWS data center behind the meter",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "DCD",
+    "sourceUrl": "https://www.datacenterdynamics.com/en/news/puct-signs-off-on-12gw-aws-power-deal-at-vistras-comanche-peak-nuclear-plant-in-texas/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T10:09:13-05:00",
+    "topics": [
+      "power-grid"
+    ],
+    "segments": [],
+    "companies": [
+      "vistra"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "power-grid",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "broadcom-posts-record-q4-revenue-driven-by-booming-ai-chip-and-2026-12-14",
+    "headline": "Broadcom posts record Q4 revenue driven by booming AI chip and software demand",
+    "excerpt": "Stage set for 2027 debut of 200-terabit Tomahawk 7",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "DCD",
+    "sourceUrl": "https://www.datacenterdynamics.com/en/news/broadcom-posts-record-q4-revenue-driven-by-booming-ai-chip-and-software-demand/",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T09:50:00-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [
+      "broadcom"
+    ],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "bt-taps-ciena-for-quantum-safe-intercity-data-route-2026-12-14",
+    "headline": "BT taps Ciena for 'quantum-safe' intercity data route",
+    "excerpt": "BT has added quantum-safe connectivity to its fiber route between Croydon and Manchester using equipment from Ciena, saying this is the UK's first quantum-safe intercity connection.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Light Reading",
+    "sourceUrl": "https://www.lightreading.com/security/bt-taps-ciena-for-quantum-safe-intercity-data-route",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T09:47:45-05:00",
+    "topics": [
+      "chips"
+    ],
+    "segments": [],
+    "companies": [
+      "ciena"
+    ],
+    "aiInvolved": false,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "chips",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "wikipedia-owner-says-hardware-costs-have-tripled-in-one-year-pushing-2026-12-14",
+    "headline": "Wikipedia owner says hardware costs have tripled in one year, pushing $13 million",
+    "excerpt": "Wikimedia estimates a tripling in hardware costs due to the AI data center craze.",
+    "classifiedBy": "rules",
+    "section": "infra",
+    "sourceLabel": "press",
+    "sourceName": "Tom's Hardware",
+    "sourceUrl": "https://www.tomshardware.com/pc-components/wikipedia-owner-says-hardware-costs-have-tripled-in-one-year-pushing-usd13-million-ai-bots-and-scrapers-are-putting-a-big-strain-on-its-servers",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T09:47:31-05:00",
+    "topics": [
+      "data-centers"
+    ],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "aiTopic": "data-centers",
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "cyberattacks-target-us-government-agencies-with-ai-driven-exploitation-2026-12-14",
+    "headline": "Cyberattacks target US government agencies with AI-driven exploitation",
+    "excerpt": "Several federal, state and local government agencies across the U.S. have been targeted in cyberattacks that exploited a recently disclosed vulnerability in Microsoft’s software, according to research from three cybersecurity firms.",
+    "classifiedBy": "rules",
+    "section": "models",
+    "sourceLabel": "press",
+    "sourceName": "AP News",
+    "sourceUrl": "https://apnews.com/article/government-agency-cyberattacks-microsoft-ai-exploitation-328dbee8ec8a46c53768edc0348f1936",
+    "sourceTier": 2,
+    "publishedAt": "2026-12-14T18:25:46-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "reviewedBy": "Merik"
+  },
+  {
+    "slug": "small-ai-models-sharpen-video-on-windows-pcs-even-with-limited-2026-12-14",
+    "headline": "Small AI models sharpen video on Windows PCs, even with limited bandwidth",
+    "excerpt": "",
+    "classifiedBy": "rules",
+    "section": "models",
+    "sourceLabel": "company",
+    "sourceName": "Microsoft",
+    "sourceUrl": "https://commandline.microsoft.com/small-models-real-time-frames-bringing-streaming-super-resolution-to-windows-11-pcs/",
+    "sourceTier": 1,
+    "publishedAt": "2026-12-14T15:35:04-05:00",
+    "topics": [],
+    "segments": [],
+    "companies": [],
+    "aiInvolved": true,
+    "consumerImpact": 0,
+    "sample": false,
+    "reviewedBy": "Merik"
   }
 ]
