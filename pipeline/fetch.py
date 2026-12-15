@@ -21,9 +21,19 @@ from .common import host_of
 ROBOTS_AGENT = "LyditeBot"
 
 
-def user_agent(contact_email: str) -> str:
+# Only these hosts (and their subdomains) see the contact email; SEC requires one in the User-Agent. Every other site
+# gets the plain User-Agent, so the address isn't handed to every feed we read.
+CONTACT_HOSTS = ("sec.gov",)
+
+
+def user_agent(contact_email: str = "") -> str:
     contact = f"; {contact_email}" if contact_email else ""
     return f"LyditeBot/0.1 (+https://lydite.com/about#sources{contact})"
+
+
+def wants_contact(url: str) -> bool:
+    h = host_of(url)
+    return any(h == c or h.endswith("." + c) for c in CONTACT_HOSTS)
 
 
 @dataclass
@@ -67,12 +77,15 @@ class Fetcher:
         transport: httpx.BaseTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
-        self.ua = user_agent(contact_email)
+        self.ua = user_agent()
+        self.ua_contact = user_agent(contact_email)
         self.client = httpx.Client(
             timeout=timeout_s,
             headers={"User-Agent": self.ua, "Accept-Encoding": "gzip, deflate"},
             follow_redirects=True,
             transport=transport,
+            # Runs for every request sent, redirect hops included, so a redirect off sec.gov drops the email again.
+            event_hooks={"request": [self._set_user_agent]},
         )
         self.http_cache = http_cache if http_cache is not None else {}
         self.robots_cache = robots_cache if robots_cache is not None else {}
@@ -91,6 +104,9 @@ class Fetcher:
 
     def close(self) -> None:
         self.client.close()
+
+    def _set_user_agent(self, request: httpx.Request) -> None:
+        request.headers["User-Agent"] = self.ua_contact if wants_contact(str(request.url)) else self.ua
 
     # ── rate limiting ───────────────────────────────────────────────────────
     def _wait_turn(self, host: str) -> threading.Lock:

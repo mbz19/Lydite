@@ -215,7 +215,7 @@ def test_sec_host_interval_and_relative_urls():
     for _ in range(3):
         f.get("https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany")
     assert waits and max(waits) <= 0.2
-    assert "x@example.com" in f.ua
+    assert "x@example.com" in f.ua_contact and "x@example.com" not in f.ua
     assert f.allowed("/sitemap.xml") is False and f.get("/sitemap.xml").error == "robots-disallowed"
     f.close()
 
@@ -243,3 +243,27 @@ def test_contact_email_comes_from_local_file_or_env(tmp_path, monkeypatch):
 
 def test_committed_config_has_no_contact_email():
     assert read_yaml(REPO / "pipeline" / "config.yaml")["contact_email"] == ""
+
+
+def test_contact_email_only_sent_to_sec():
+    seen = {}
+
+    def handler(r):
+        if r.url.host == "www.sec.gov" and r.url.path == "/hop":
+            return httpx.Response(302, headers={"location": "https://feeds.example.com/after-redirect"})
+        seen[f"{r.url.host}{r.url.path}"] = r.headers["user-agent"]
+        return httpx.Response(404 if r.url.path == "/robots.txt" else 200, text="ok")
+
+    f = Fetcher("x@example.com", transport=httpx.MockTransport(handler), sleep=lambda s: None)
+    f.get("https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany")
+    f.get("https://efts.sec.gov/LATEST/search-index")
+    f.get("https://feeds.example.com/rss")
+    f.get("https://notsec.gov/rss")
+    f.get("https://www.sec.gov/hop")
+    f.close()
+    assert "x@example.com" in seen["www.sec.gov/cgi-bin/browse-edgar"]
+    assert "x@example.com" in seen["www.sec.gov/robots.txt"]
+    assert "x@example.com" in seen["efts.sec.gov/LATEST/search-index"]
+    assert seen["feeds.example.com/rss"] == "LyditeBot/0.1 (+https://lydite.com/about#sources)"
+    assert seen["notsec.gov/rss"] == "LyditeBot/0.1 (+https://lydite.com/about#sources)"
+    assert "x@example.com" not in seen["feeds.example.com/after-redirect"]

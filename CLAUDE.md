@@ -51,8 +51,8 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   section weights; `max_candidates` 60. Window drops are no longer written to seen.json.
 - **EDGAR:** `python -m pipeline.edgar_feeds [--dry-run]` writes source `sec-edgar-companies` (one Atom feed per
   `sec: edgar` watchlist entry, by `cik` or ticker); forms in `config.yaml` `edgar.forms`; headline "{name} files
-  {form}: {8-K item names}", no excerpt, never fetched. User-Agent carries Merik's contact email
-  (from gitignored `pipeline/config.local.yaml` or `LYDITE_CONTACT_EMAIL`, never `config.yaml` or any committed file: the repo is public; run_local.sh refuses to run without it); `http.host_intervals_s` caps sec.gov at 5 req/s. 11 entries are
+  {form}: {8-K item names}", no excerpt, never fetched. User-Agent carries Merik's contact email on sec.gov requests only
+  (`fetch.CONTACT_HOSTS`; from gitignored `pipeline/config.local.yaml` or `LYDITE_CONTACT_EMAIL`, never `config.yaml` or any committed file: the repo is public; run_local.sh refuses to run without it); `http.host_intervals_s` caps sec.gov at 5 req/s. 11 entries are
   `sec: pending` (ticker doesn't resolve, or resolves to a pre-merger entity): they need CIKs (Phase 5, SEC ticker JSON
   is ask-first). Check verify_sources' "EDGAR: <name>" note matches the company after any change.
 - **Regular sitemaps** (`type: sitemap-plain`, Merik allowed 2026-12-14) for JLL and CBRE research: only `path_include`

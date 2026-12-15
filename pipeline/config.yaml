@@ -2,7 +2,7 @@
 # word boundaries; an alphabetic term also matches its plural (-s/-es), so "fee" matches "fees".
 mode: headline                 # headline | ai — mirrors site.config.mode; headline needs no API key. Ask before switching.
 contact_email: ""             # Never set here (the repo is public). Put it in pipeline/config.local.yaml (gitignored) or
-                               # LYDITE_CONTACT_EMAIL. Sent in the User-Agent; SEC requires a contact.
+                               # LYDITE_CONTACT_EMAIL. Sent in the User-Agent to sec.gov only (SEC requires a contact).
 window_hours: 36
 dedupe_hours: 48
 published_lookback_days: 7     # stories.json entries this recent are dedupe anchors (§6)

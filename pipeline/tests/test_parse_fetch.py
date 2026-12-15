@@ -134,4 +134,6 @@ def test_user_agent():
         return httpx.Response(404)
 
     fetcher(httpx.MockTransport(handler)).get("https://ua.test/x")
+    assert seen["ua"] == "LyditeBot/0.1 (+https://lydite.com/about#sources)"  # contact email goes to sec.gov only
+    fetcher(httpx.MockTransport(handler)).get("https://www.sec.gov/x")
     assert seen["ua"] == "LyditeBot/0.1 (+https://lydite.com/about#sources; test@example.org)"
