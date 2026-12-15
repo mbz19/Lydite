@@ -5,13 +5,13 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from './Logo';
 import { SearchBox } from './SearchBox';
-import { MAIN_NAV, NEWS_SUBNAV, activeMain, newsSubnavState } from '@/lib/nav';
+import { MAIN_NAV, activeMain, subnavState } from '@/lib/nav';
 import { siteConfig } from '@/site.config';
 
 export function SiteHeader() {
   const pathname = usePathname() ?? '/';
   const main = activeMain(pathname);
-  const sub = newsSubnavState(pathname);
+  const sub = subnavState(pathname);
   const [open, setOpen] = useState(false);
   // On narrow screens the sub-nav scrolls sideways; bring the active tab (e.g. AI & Tech, On X) into view.
   const subRef = useRef<HTMLUListElement>(null);
@@ -106,14 +106,17 @@ export function SiteHeader() {
         </div>
       )}
 
-      {sub.show && (
+      {sub.nav && (
         <div className="border-rule border-t">
-          <nav aria-label="News sections" className="mx-auto max-w-[1248px] px-6">
+          <nav
+            aria-label={sub.nav === 'pf' ? 'Personal Finance sections' : 'News sections'}
+            className="mx-auto max-w-[1248px] px-6"
+          >
             <ul
               ref={subRef}
               className="no-scrollbar relative -mb-px flex gap-7 overflow-x-auto py-3 text-[16px] whitespace-nowrap"
             >
-              {NEWS_SUBNAV.map((item) => (
+              {sub.items.map((item) => (
                 <li key={item.href} className="pb-[10px]">
                   <Link
                     href={item.href}

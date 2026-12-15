@@ -3,7 +3,7 @@ import { siteConfig } from '@/site.config';
 import { TOPICS } from '@/content/topics';
 import { getCompanies, getMethods, getPosts, getStories } from '@/lib/data';
 import { hasStoryPage } from '@/lib/news';
-import { NEWS_SUBNAV } from '@/lib/nav';
+import { NEWS_SUBNAV, PF_SUBNAV } from '@/lib/nav';
 
 export const dynamic = 'force-static';
 
@@ -13,10 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Section pages come from the sub-nav; retired section URLs (LEGACY_SECTION_PATHS) forward and are left out.
   const fixed = [
     ...NEWS_SUBNAV.map((n) => n.href),
+    ...PF_SUBNAV.map((n) => n.href), // includes /playbook
     '/posts',
     '/deals',
     '/directory',
-    '/playbook',
     '/playbook/tools',
     '/about',
   ];

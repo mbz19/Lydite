@@ -12,6 +12,7 @@ import {
   VENUE_LABELS,
 } from '@/lib/labels';
 import type { AiTopic } from '@/lib/schema';
+import { PF_GROUP_LABELS, inPfGroup, type PfGroup } from '@/lib/personalFinance';
 import { ChipBar, LoadMore, type ChipOption } from '../ChipBar';
 import { AiTag, InitialsTile, Pill, SampleChip, SectionHeader } from '../ui';
 import { MerikNote, SourceLine, StoryLink, WhyItMatters } from './StoryBits';
@@ -29,26 +30,29 @@ function Src({ s, time = true }: { s: StoryCard; time?: boolean }) {
 }
 
 // ── Personal Finance ────────────────────────────────────────────────────────
-type PfTab = 'all' | 'money' | 'regulation';
+type PfTab = 'all' | PfGroup;
 /**
- * The second desk on the home page: Your Money and Regulation together, capped at `limit` stories (siteConfig.home
- * .personalFinanceBlock) so it never outweighs the AI-infrastructure blocks. Regulation rows keep their status pill.
+ * The second desk on the home page: Your Money, Credit, Fintech and Regulation, capped at `limit` stories
+ * (siteConfig.home.personalFinanceBlock) so it never outweighs the AI-infrastructure blocks. Each chip matches its
+ * Personal Finance page (lib/personalFinance.ts). Regulation rows keep their status pill.
  */
 export function PersonalFinanceSection({ stories, limit }: { stories: StoryCard[]; limit: number }) {
   const [tab, setTab] = useState<PfTab>('all');
-  const filtered = (tab === 'all' ? stories : stories.filter((s) => s.section === tab)).slice(0, limit);
+  const filtered = (tab === 'all' ? stories : stories.filter((s) => inPfGroup(s, tab))).slice(0, limit);
   const [lead, ...rest] = filtered;
   const options: ChipOption<PfTab>[] = [
     { value: 'all', label: 'All' },
-    { value: 'money', label: SECTION_LABELS.money },
-    { value: 'regulation', label: SECTION_LABELS.regulation },
+    ...(['money', 'credit', 'fintech', 'regulation'] as const).map((g) => ({
+      value: g,
+      label: PF_GROUP_LABELS[g],
+    })),
   ];
   return (
     <section aria-labelledby="sec-pf">
       <SectionHeader
         id="sec-pf"
         title="Personal Finance"
-        href="/news/money"
+        href="/personal-finance"
         linkLabel="All personal finance"
       />
       <ChipBar label="Filter personal finance stories" options={options} value={tab} onChange={setTab} />

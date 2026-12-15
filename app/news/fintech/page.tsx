@@ -1,8 +1,8 @@
 import { MovedPage, movedMetadata } from '@/components/MovedPage';
 
-// Retired 2026-12-14 (AI-infrastructure pivot): fintech stories now live in Your Money.
-export const metadata = movedMetadata('Fintech', '/news/money');
+// Retired 2026-12-14 (AI-infrastructure pivot): fintech stories live in Personal Finance › Fintech (Phase 6).
+export const metadata = movedMetadata('Fintech', '/personal-finance/fintech');
 
 export default function FintechMoved() {
-  return <MovedPage title="Fintech" to="/news/money" toLabel="part of Your Money" />;
+  return <MovedPage title="Fintech" to="/personal-finance/fintech" toLabel="part of Personal Finance" />;
 }

@@ -156,7 +156,7 @@ export function SectionHeader({
   id?: string;
 }) {
   return (
-    <div className="mb-5 flex items-baseline justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
       <h2 id={id} className="font-serif text-[36px] leading-[44px] font-medium">
         {title}
       </h2>

@@ -15,8 +15,22 @@ import {
   MONEY_TOPIC_ORDER,
   SECTION_LABELS,
 } from '@/lib/labels';
+import { CREDIT_TOPICS } from '@/lib/personalFinance';
+import { TOPICS } from '@/content/topics';
 
-export type ListKind = 'infra' | 'models' | 'papers' | 'money' | 'regulation';
+export type ListKind = 'infra' | 'models' | 'papers' | 'money' | 'regulation' | 'credit' | 'fintech';
+
+/** Fintech page chips: the fintech-era topics, in this order; empty chips are hidden. */
+const FINTECH_CHIP_TOPICS = [
+  'funding',
+  'payments',
+  'lending',
+  'banking',
+  'crypto',
+  'insurtech',
+  'open-banking',
+];
+const TOPIC_LABEL = new Map<string, string>(TOPICS.map((t) => [t.id, t.label]));
 
 function chipOptions(
   kind: ListKind,
@@ -35,6 +49,30 @@ function chipOptions(
           })),
         ],
         test: (s, v) => s.moneyTopic === v,
+      };
+    case 'credit':
+      return {
+        options: [
+          { value: 'all', label: 'All', count: items.length },
+          ...CREDIT_TOPICS.map((t) => ({
+            value: t,
+            label: MONEY_TOPIC_LABELS[t],
+            count: count((s) => s.moneyTopic === t),
+          })),
+        ],
+        test: (s, v) => s.moneyTopic === v,
+      };
+    case 'fintech':
+      return {
+        options: [
+          { value: 'all', label: 'All', count: items.length },
+          ...FINTECH_CHIP_TOPICS.map((t) => ({
+            value: t,
+            label: TOPIC_LABEL.get(t) ?? t,
+            count: count((s) => s.topics.includes(t as never)),
+          })).filter((o) => o.count > 0),
+        ],
+        test: (s, v) => s.topics.includes(v as never),
       };
     case 'regulation':
       return {

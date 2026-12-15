@@ -97,7 +97,7 @@ export const SECTION_PATHS: Record<NewsSection, string> = {
  * noindex page that redirects (GitHub Pages has no server redirects), so no published URL breaks.
  */
 export const LEGACY_SECTION_PATHS: Record<string, string> = {
-  '/news/fintech': '/news/money',
+  '/news/fintech': '/personal-finance/fintech',
   '/news/ai-tech': '/news/models',
   '/news/companies': '/directory',
 };

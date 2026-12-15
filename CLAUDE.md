@@ -38,6 +38,17 @@ policy), US-focused (global supply chain allowed), with **Personal Finance** (Yo
   directory entry are AI-infrastructure copy. The new §8.4 Directory/Deals text was applied in Phase 5 (minus the
   stray `[[…]]` placeholder sentence at the end of the approved Deals text, which is a builder rule, not page copy).
   `why-lydite` is retired; the other 3 seed drafts stay (prelaunch flags them). No stock-holdings line in §8.6 yet.
+- **Personal Finance section (Phase 6, 2026-12-14).** Main nav: News · Posts · Deals · Directory · Personal Finance
+  · About (Personal Finance replaced Playbook). `/personal-finance` is the overview: the newest 4 stories of each part,
+  each story once (`pfGroupOf`), and the latest Playbook method stories. Its sub-nav (`PF_SUBNAV` in lib/nav.ts,
+  shown by `subnavState`) is Overview · Your Money (`/news/money`) · Credit (`/personal-finance/credit`) · Fintech
+  (`/personal-finance/fintech`) · Regulation (`/news/regulation`) · Playbook (`/playbook`, also active on Tools and
+  method pages). Your Money, Regulation and the Playbook keep their URLs; the News sub-nav lost Your Money and
+  Regulation. Credit and Fintech filter Your Money stories (lib/personalFinance.ts): Credit = `moneyTopic` in
+  credit-cards, credit-scores, loans-mortgages, student-loans; Fintech = Your Money with no `moneyTopic` (where the
+  retired Fintech section's company/industry stories went). `/news/fintech` now forwards to
+  `/personal-finance/fintech`. The home Personal Finance block links to `/personal-finance` and has a chip per part.
+  List pages carry no `data-pagefind-body`, like the other section pages, so the Pagefind index is unchanged.
 - **Launches** (data, schema, component) and the home Companies block are removed; the Companies news tab is retired
   (Merik, 2026-12-14).
 - **Directory and Deals (Phase 5, 2026-12-14).** `content/data/companies.infra.json` (source `infra`, precedence
@@ -349,6 +360,8 @@ lydite-anthropic -w`) → `ant` CLI sign-in. `run_local.sh` runs `ant auth statu
   headline to the first paragraph) and both excerpt builders drop a leading copy of the headline (OCC/Fed feeds).
   Seed-day tests read only sample stories (`getToday(stories)`), since real stories now set "today". Today on Dec 12 has
   no Your Money story (none approved for that day), so the ≥2 quota can't be met; the lead is a Yahoo commentary piece.
+- **AI-infrastructure pivot, Phase 6 (Personal Finance section) — done 2026-12-14** (commit "phase 6"): see
+  "Personal Finance section" under the pivot notes above.
 - **AI-infrastructure pivot, Phase 5 (Directory, Deals, SEC filings) — done 2026-12-14** (commit "phase 5"): see
   "Directory and Deals" under the pivot notes above. Scheduled runs are off for the revamp (launchd job unloaded and
   disabled by Merik's request, 2026-12-14).
